@@ -1,0 +1,12 @@
+# Heavy raw and generated data files (never need agent indexing)
+pipeline/raw_cn_dump/
+pipeline/generated/
+pipeline/.venv/
+app/public/api/latest/champions_full.json
+app/public/api/latest/items_full.json
+app/public/api/latest/runes_full.json
+
+# Build outputs & dependencies
+app/node_modules/
+app/dist/
+app/package-lock.json
