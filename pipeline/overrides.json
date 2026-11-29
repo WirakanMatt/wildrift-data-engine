@@ -752,8 +752,15 @@
       "stats": {
         "ad": 20,
         "ap": 35,
-        "vamp": 0.1
+        "vamp": 0.1,
+        "healShieldPower": 0.08
       },
+      "passives": [
+        {
+          "type": "damageAmp",
+          "pct": 0.05
+        }
+      ],
       "utilityTags": [
         "Sustain"
       ]
@@ -1180,6 +1187,45 @@
       "utilityTags": [
         "Sustain",
         "Frontline"
+      ]
+    },
+    {
+      "id": "warmogs_armor",
+      "name": "Warmog's Armor",
+      "category": "Tank / Survival",
+      "cost": 2850,
+      "uniqueGroups": [],
+      "stats": {
+        "hp": 700,
+        "abilityHaste": 20,
+        "healShieldPower": 0.15
+      },
+      "utilityTags": [
+        "Sustain",
+        "Frontline"
+      ]
+    },
+    {
+      "id": "gargoyle_stoneplate",
+      "name": "Gargoyle Stoneplate",
+      "category": "Tank / Survival",
+      "cost": 2900,
+      "uniqueGroups": [],
+      "stats": {
+        "hp": 200,
+        "armor": 45,
+        "mr": 45,
+        "abilityHaste": 10
+      },
+      "utilityTags": [
+        "Self-Shield",
+        "Frontline"
+      ],
+      "passives": [
+        {
+          "type": "stoneplateShield",
+          "maxHpPct": 0.25
+        }
       ]
     }
   ],

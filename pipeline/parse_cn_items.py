@@ -83,18 +83,43 @@ OVERRIDE_CATEGORY_MAP: dict[str, str] = {
     "heartsteel": "Tank / Survival",
     "sunfire_aegis": "Tank / Survival",
     "dawnshroud": "Tank / Survival",
+    "gargoyle_stoneplate": "Tank / Survival",
+    "warmogs_armor": "Tank / Survival",
+    "quicksilver_enchant": "Boots",
+    "stasis_enchant": "Boots",
+    "protobelt_enchant": "Boots",
+    "glorious_enchant": "Boots",
+    "repulsor_enchant": "Boots",
+    "magnetron_enchant": "Boots",
+    "veil_enchant": "Boots",
+    "dream_maker": "Support",
+    "ravenous_hydra": "AD / Fighter",
+    "stridebreaker": "AD / Fighter",
+    "goredrinker": "AD / Fighter",
+}
+
+
+T2_BOOT_EQUIP_IDS: set[str] = {"2403", "2405", "2406", "2407", "2408", "2409", "2410"}
+T3_BOOT_BY_T2_PARENT: dict[str, str] = {
+    "2403": "gunmetal_greaves",
+    "2405": "chainlaced_crushers",
+    "2406": "armored_advance",
+    "2407": "crimson_lucidity",
+    "2408": "immortal_treads",
+    "2409": "spellslingers_shoes",
+    "2410": "armorcrusher_boots",
 }
 
 
 CN_ICON_FALLBACK_NAMES: dict[str, list[str]] = {
     "crown_of_the_shattered_queen_alt_banshee": ["自然之力", "女妖面纱"],
-    "armorcrusher_boots": ["碎甲者之靴", "破甲之靴", "爆发之靴", "动感之靴"],
-    "chainlaced_crushers": ["链带碾压者", "锁链碾压者", "水银之靴"],
-    "armored_advance": ["装甲先锋", "铁板靴"],
-    "gunmetal_greaves": ["枪械金属胫甲", "狂战士胫甲"],
-    "immortal_treads": ["不朽胫甲", "不朽之靴", "贪婪之靴"],
-    "crimson_lucidity": ["猩红明朗之靴", "明朗之靴"],
-    "spellslingers_shoes": ["法术投掷者之鞋", "法穿之靴", "法力之靴"],
+    "armorcrusher_boots": ["碎甲者之靴", "破甲之靴"],
+    "chainlaced_crushers": ["带链碾碎者", "链带碾压者", "锁链碾压者"],
+    "armored_advance": ["装甲战靴", "装甲先锋"],
+    "gunmetal_greaves": ["炮铜胫甲", "枪械金属胫甲"],
+    "immortal_treads": ["不朽战靴", "不朽胫甲", "不朽之靴"],
+    "crimson_lucidity": ["猩红明朗", "猩红明朗之靴"],
+    "spellslingers_shoes": ["灵能使之靴", "法术投掷者之鞋"],
 }
 
 
@@ -210,13 +235,52 @@ def infer_utility_tags(name: str, desc: str, stats: dict[str, float]) -> list[st
         tags.append("Anti-Shield")
     if any(k in combined for k in ("法术护盾", "抵挡下一次敌方技能", "spellshield")):
         tags.append("Spellshield")
-    if any(k in combined for k in ("削减护甲", "降低护甲", "降低魔法抗性", "切割", "shred")):
+    if any(k in combined for k in ("削减护甲", "降低护甲", "降低魔法抗性", "魔法抗性削减", "切割", "shred")):
         tags.append("Team Shred")
     if any(k in combined for k in ("复活", "凝滞", "无法被选取", "守护天使", "stasis", "revive")):
         tags.append("Anti-Burst / Stasis")
     if any(k in combined for k in ("提供护盾", "获得护盾", "救主灵刃", "shield")):
         tags.append("Self-Shield")
     return sorted(set(tags))
+
+
+def extract_passives_from_cn_text(
+    cn_name: str, full_desc: str, stats: dict[str, float]
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Auto-parse structured combat passives and utility tags from CN tooltip text."""
+    passives: list[dict[str, Any]] = []
+    tags: list[str] = []
+    combined = f"{cn_name} {full_desc}"
+
+    if "咒刃" in combined:
+        passives.append({"type": "spellbladeAp", "baseAdMult": 1.0, "apRatio": 0.25})
+    if "目标当前生命值" in combined or "目标最大生命值" in combined:
+        passives.append(
+            {
+                "type": "onHitTargetCurrentHpPhysical",
+                "meleePct": 0.06,
+                "rangedPct": 0.04,
+            }
+        )
+    if "额外魔法伤害" in combined and "普攻" in combined:
+        passives.append({"type": "onHitMagic", "flat": 35, "apRatio": 0.15})
+    if (
+        ("获得护盾" in combined or "吸收" in combined or "的护盾" in combined)
+        and ("生命值" in combined or "最大" in combined or "额外" in combined)
+    ):
+        passives.append({"type": "stoneplateShield", "maxHpPct": 0.2})
+        tags.append("Self-Shield")
+
+    if "重伤" in combined:
+        tags.append("Anti-Heal")
+    if "护盾削减" in combined or "降低其护盾" in combined:
+        tags.append("Anti-Shield")
+    if "减速" in combined:
+        tags.append("Slow / Peel")
+    if any(k in combined for k in ("削减护甲", "降低护甲", "降低魔法抗性", "魔法抗性削减")):
+        tags.append("Team Shred")
+
+    return passives, sorted(set(tags))
 
 
 def extract_structured_stats(raw: dict[str, Any], full_desc: str) -> dict[str, float]:
@@ -395,15 +459,46 @@ def parse_cn_items() -> None:
         from_list = raw.get("from", []) or []
         item_type = str(raw.get("type", "")).strip()
 
-        is_boots = item_type.lower() == "boots" or any(k in cn_name for k in ("靴", "鞋", "胫甲"))
-        if is_boots:
+        is_t3_boot = (
+            2000 <= price <= 2200
+            and any(str(f) in T2_BOOT_EQUIP_IDS for f in from_list)
+        )
+        is_enchant = (
+            not is_t3_boot
+            and 500 <= price <= 1200
+            and (
+                "附魔" in cn_name
+                or "饰带" in cn_name
+                or any(str(f) in T2_BOOT_EQUIP_IDS for f in from_list)
+            )
+        )
+        is_boots = (
+            is_t3_boot
+            or item_type.lower() == "boots"
+            or (not is_enchant and any(k in cn_name for k in ("靴", "鞋", "胫甲")) and "碎甲者" in cn_name or any(k in cn_name for k in ("靴", "鞋", "胫甲", "碾碎者", "明朗")))
+        )
+        if is_enchant:
+            tier = "enchant"
+        elif is_boots:
             tier = "boots"
+        elif item_type.lower() == "recommend" and price < 500:
+            tier = "component"
         elif level_label in ("高级", "成装") or (price >= 2400 and not into_list):
             tier = "completed"
         else:
             tier = "component"
 
         translation = CN_ITEM_TRANSLATIONS.get(cn_name)
+        if translation is None and is_t3_boot:
+            for parent_id in from_list:
+                mapped_t3_id = T3_BOOT_BY_T2_PARENT.get(str(parent_id))
+                if mapped_t3_id:
+                    translation = (mapped_t3_id, mapped_t3_id.replace("_", " ").title() + " (T3)", "Boots")
+                    break
+
+        auto_passives, auto_tags = extract_passives_from_cn_text(cn_name, full_desc, stats)
+        utility_tags = sorted(set(utility_tags + auto_tags))
+
         ov = override_by_cn_id.get(eid)
         if ov is None and translation is not None:
             ov = override_by_id.get(translation[0])
@@ -416,7 +511,10 @@ def parse_cn_items() -> None:
             item_cost = ov["cost"] if ov["id"] in support_tank_ids else (price if price > 0 else ov["cost"])
             # Merge inferred unique groups with override unique groups
             inferred_groups = infer_unique_groups(cn_name, full_desc, stats, item_id=ov["id"])
+            if is_t3_boot and "boots" not in inferred_groups:
+                inferred_groups = sorted(set(inferred_groups + ["boots"]))
             merged_groups = sorted(set(ov.get("uniqueGroups", []) + inferred_groups))
+            raw_icon = str(raw.get("iconPath", "")).strip()
             entry: dict[str, Any] = {
                 **ov,
                 "cnEquipId": eid,
@@ -424,7 +522,7 @@ def parse_cn_items() -> None:
                 "cost": item_cost,
                 "category": category,
                 "englishVerified": True,
-                "icon": str(raw.get("iconPath", "")).strip() or fallback_icon_for(ov["id"]),
+                "icon": raw_icon or fallback_icon_for(ov["id"]),
                 "description": full_desc,
                 "englishDescription": build_english_item_description(
                     ov["id"], ov.get("stats", stats), combined_tags
@@ -434,6 +532,8 @@ def parse_cn_items() -> None:
                 "tier": tier,
                 "cnLiveStats": stats,
             }
+            if not entry.get("passives") and auto_passives:
+                entry["passives"] = auto_passives
             if ov["id"] in RANGED_ONLY_IDS or ov.get("rangedOnly"):
                 entry["rangedOnly"] = True
             matched_overrides.append(entry)
@@ -445,6 +545,9 @@ def parse_cn_items() -> None:
                 # Skip duplicate arena/variant equip.js rows that map to an already-seen ID
                 continue
             seen_ids.add(tr_id)
+            tr_groups = infer_unique_groups(cn_name, full_desc, stats, item_id=tr_id)
+            if is_t3_boot and "boots" not in tr_groups:
+                tr_groups = sorted(set(tr_groups + ["boots"]))
             tr_entry: dict[str, Any] = {
                 "id": tr_id,
                 "cnEquipId": eid,
@@ -453,7 +556,7 @@ def parse_cn_items() -> None:
                 "cost": price,
                 "category": tr_category,
                 "englishVerified": True,
-                "uniqueGroups": infer_unique_groups(cn_name, full_desc, stats, item_id=tr_id),
+                "uniqueGroups": tr_groups,
                 "stats": stats,
                 "utilityTags": utility_tags,
                 "icon": raw.get("iconPath", ""),
@@ -467,6 +570,8 @@ def parse_cn_items() -> None:
                 "itemType": item_type,
                 "tier": tier,
             }
+            if auto_passives:
+                tr_entry["passives"] = auto_passives
             if tr_id in RANGED_ONLY_IDS:
                 tr_entry["rangedOnly"] = True
             translated_cn.append(tr_entry)

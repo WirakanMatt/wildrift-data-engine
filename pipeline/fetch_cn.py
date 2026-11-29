@@ -90,11 +90,11 @@ def build_static_api() -> None:
         cid = str(champ.get("cnHeroId", ""))
         champ["cnRankStats"] = cn_ranks.get(cid)
 
-    # Curated UI feeds: all champions (verified first), English completed+boots items, canonical Patch 7.3g runes
+    # Curated UI feeds: all champions (verified first), English completed+boots+enchant items, canonical Patch 7.3g runes
     ui_items = [
         it
         for it in items_full
-        if it.get("englishVerified") and it.get("tier", "completed") in ("completed", "boots")
+        if it.get("englishVerified") and it.get("tier", "completed") in ("completed", "boots", "enchant")
     ]
     ui_runes = runes_full
 

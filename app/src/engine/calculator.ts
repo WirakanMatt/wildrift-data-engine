@@ -895,6 +895,10 @@ export function evaluateBuild(
   let auraHealMaxManaPct = 0;
   let bonusAllyHealFlat = 0;
   let linkedHealShieldPct = 0;
+  let stoneplateShieldRaw = 0;
+  let allyShieldActiveRaw = 0;
+  let allyShieldActiveCount = 0;
+  const activeBursts: Array<{ raw: number; damageType: "physical" | "magic" | "true" }> = [];
 
   for (const item of items) {
     for (const passive of item.passives ?? []) {
@@ -918,6 +922,20 @@ export function evaluateBuild(
         bonusAllyHealFlat += passive.amount;
       } else if (passive.type === "linkedHealShieldPct") {
         linkedHealShieldPct += passive.pct;
+      } else if (passive.type === "stoneplateShield") {
+        stoneplateShieldRaw += passive.maxHpPct * stats.maxHP;
+      } else if (passive.type === "activeBurst") {
+        const raw =
+          passive.flat +
+          (passive.bonusAD ?? 0) * stats.bonusAD +
+          (passive.ap ?? 0) * stats.ap;
+        activeBursts.push({ raw, damageType: passive.damageType });
+      } else if (passive.type === "allyShieldActive") {
+        allyShieldActiveRaw +=
+          passive.flat +
+          (passive.bonusHpRatio ?? 0) * stats.bonusHP +
+          (passive.apRatio ?? 0) * stats.ap;
+        allyShieldActiveCount += 1;
       }
     }
   }
@@ -1032,6 +1050,16 @@ export function evaluateBuild(
     (bonusPhysicalProcRaw + sunderedExtraRaw) * physMult * damageAmp * firstStrikeMult +
     bonusMagicProcRaw * magicMult * damageAmp * firstStrikeMult;
 
+  for (const aburst of activeBursts) {
+    const abMult =
+      aburst.damageType === "physical"
+        ? physMult
+        : aburst.damageType === "magic"
+        ? magicMult
+        : 1;
+    comboBurst += aburst.raw * abMult * damageAmp * firstStrikeMult;
+  }
+
   if (rune?.procDamage && (build.keystoneStacks > 0 || rune.maxStacks === 0)) {
     const pd = rune.procDamage;
     const stacks = Math.min(build.keystoneStacks, rune.maxStacks);
@@ -1134,7 +1162,7 @@ export function evaluateBuild(
       (shieldDef.bonusHpRatio ?? 0) * stats.bonusHP +
       (shieldDef.apRatio ?? 0) * stats.ap
     : 0;
-  const selfShield = rawSelfShield * (1 + stats.healShieldPower);
+  const selfShield = (rawSelfShield + stoneplateShieldRaw) * (1 + stats.healShieldPower);
 
   const enemyArPen = Math.max(0, Math.min(0.6, threat.enemyArmorPenPct ?? 0));
   const enemyMrPen = Math.max(0, Math.min(0.6, threat.enemyMagicPenPct ?? 0));
@@ -1187,7 +1215,8 @@ export function evaluateBuild(
       aeryBonus +
       guardianBonus +
       fontOfLifeBonus +
-      bonusAllyHealFlat;
+      bonusAllyHealFlat +
+      allyShieldActiveRaw;
     healShieldRotation =
       rawRotation * (1 + linkedHealShieldPct) * (1 + stats.healShieldPower) +
       auraHealMaxManaPct * stats.maxMana * 4;
@@ -1201,17 +1230,19 @@ export function evaluateBuild(
       colossusBonus +
       fontOfLifeBonus +
       twinguardSust +
-      bonusAllyHealFlat;
+      bonusAllyHealFlat +
+      allyShieldActiveRaw;
     healShieldRotation =
       rawTank * (1 + linkedHealShieldPct) * (1 + stats.healShieldPower) +
       auraHealMaxManaPct * stats.maxMana * 4;
   } else if (
     bonusAllyHealFlat > 0 ||
+    allyShieldActiveRaw > 0 ||
     guardianBonus > 0 ||
     fontOfLifeBonus > 0
   ) {
     healShieldRotation =
-      (guardianBonus + fontOfLifeBonus + bonusAllyHealFlat) *
+      (guardianBonus + fontOfLifeBonus + bonusAllyHealFlat + allyShieldActiveRaw) *
       (1 + linkedHealShieldPct) *
       (1 + stats.healShieldPower) +
       auraHealMaxManaPct * stats.maxMana * 4;
@@ -1240,7 +1271,8 @@ export function evaluateBuild(
   for (const tag of stats.utilityTags) {
     tagPeel += peelTagWeights[tag] ?? 0;
   }
-  const peelScore = stats.cdrPct * 110 + stats.tenacity * 35 + tagPeel;
+  const activeShieldPeel = allyShieldActiveCount * 14;
+  const peelScore = stats.cdrPct * 110 + stats.tenacity * 35 + tagPeel + activeShieldPeel;
 
   // Team Impact Score
   const itemTeamImpact = items.reduce(

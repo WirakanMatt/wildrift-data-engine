@@ -62,6 +62,79 @@ const EARLY_TRAP_SLOT_1_IDS = new Set([
   "mortal_reminder",
   "seryldas_grudge",
   "infinity_edge",
+  "amaranths_twinguard",
+  "warmogs_armor",
+]);
+
+const TRUE_SLOT_1_SPIKE_IDS = new Set([
+  "trinity_force",
+  "eclipse",
+  "dusk_and_dawn",
+  "sundered_sky",
+  "black_cleaver",
+  "blade_of_the_ruined_king",
+  "ludens_echo",
+  "rod_of_ages",
+  "riftmaker",
+  "lich_bane",
+  "heartsteel",
+  "sunfire_aegis",
+  "zekes_convergence",
+  "echoes_of_helia",
+  "harmonic_echo",
+  "nashors_tooth",
+  "youmuus_ghostblade",
+  "stormrazor",
+  "bloodthirster",
+  "essence_reaver",
+  "cosmic_drive",
+  "malignance",
+]);
+
+const PHYSICAL_ONLY_PEN_IDS = new Set([
+  "black_cleaver",
+  "seryldas_grudge",
+  "lord_dominiks_regards",
+  "mortal_reminder",
+  "armorcrusher_boots",
+]);
+
+const AP_SCALING_CORE_IDS = new Set([
+  "riftmaker",
+  "rabadons_deathcap",
+  "void_staff",
+  "cryptbloom",
+  "bloodletters_curse",
+]);
+
+const DEDICATED_DEFENSIVE_IDS = new Set([
+  "amaranths_twinguard",
+  "steraks_gage",
+  "deaths_dance",
+  "maw_of_malmortius",
+  "guardian_angel",
+  "warmogs_armor",
+  "gargoyle_stoneplate",
+  "force_of_nature",
+  "spirit_visage",
+  "kaenic_rookern",
+  "randuins_omen",
+  "frozen_heart",
+  "thornmail",
+  "iceborn_gauntlet",
+  "banshees_veil",
+  "unending_despair",
+  "radiant_virtue",
+]);
+
+const T3_BOOT_IDS = new Set([
+  "chainlaced_crushers",
+  "armored_advance",
+  "gunmetal_greaves",
+  "armorcrusher_boots",
+  "immortal_treads",
+  "crimson_lucidity",
+  "spellslingers_shoes",
 ]);
 
 const PURE_PCT_PEN_SLOT_2_IDS = new Set([
@@ -227,7 +300,33 @@ function defaultRuneTemplate(
 }
 
 function isBootItem(item: Item): boolean {
+  if (item.tier === "enchant") return false;
   return item.uniqueGroups.includes("boots") || item.category === "Boots";
+}
+
+function isT3Boot(item: Item): boolean {
+  return T3_BOOT_IDS.has(item.id) || item.name.includes("(T3)");
+}
+
+function hasSplitPenConflict(
+  cand: Item,
+  archetype: ChampionArchetype,
+  chosenItems: Item[]
+): boolean {
+  const isApArchetype = archetype === "APMage" || archetype === "APBruiser";
+  const hasApCore = chosenItems.some((it) => AP_SCALING_CORE_IDS.has(it.id));
+  const totalChosenAp = chosenItems.reduce((s, it) => s + (it.stats.ap ?? 0), 0);
+  const totalChosenAd = chosenItems.reduce((s, it) => s + (it.stats.ad ?? 0), 0);
+  const isApLeaning = isApArchetype || hasApCore || totalChosenAp > totalChosenAd + 30;
+
+  if (isApLeaning && PHYSICAL_ONLY_PEN_IDS.has(cand.id)) {
+    return true;
+  }
+  const hasPhysPen = chosenItems.some((it) => PHYSICAL_ONLY_PEN_IDS.has(it.id));
+  if (hasPhysPen && AP_SCALING_CORE_IDS.has(cand.id)) {
+    return true;
+  }
+  return false;
 }
 
 function isItemAllowedForArchetype(
@@ -245,6 +344,9 @@ function isItemAllowedForArchetype(
   }
 
   if (ENCHANTER_SUPPORT_IDS.has(item.id) && archetype !== "Enchanter") {
+    return false;
+  }
+  if ((archetype === "APMage" || archetype === "APBruiser") && PHYSICAL_ONLY_PEN_IDS.has(item.id)) {
     return false;
   }
 
@@ -563,6 +665,7 @@ interface OptimizeCustomOptions {
     chosenItems: Item[]
   ) => boolean;
   bootFilterArchetype?: ChampionArchetype | "ALL";
+  enforceBruiserFloors?: boolean;
 }
 
 function optimizeSingleBuild(
@@ -598,10 +701,64 @@ function optimizeSingleBuild(
         !chosenNames.has(cand.name) &&
         !cand.uniqueGroups.some((g) => usedGroups.has(g))
     );
-    const stagedPool = available.filter((cand) =>
-      isCandidateAllowedAtSlot(cand, slot, archetype, focus)
+    const stagedPool = available.filter(
+      (cand) =>
+        isCandidateAllowedAtSlot(cand, slot, archetype, focus) &&
+        !hasSplitPenConflict(cand, archetype, chosenItems)
     );
-    const basePool = stagedPool.length > 0 ? stagedPool : available;
+    let basePool = stagedPool.length > 0 ? stagedPool : available;
+
+    // Slot 1 must be a true 1st-item spike when available in the pool
+    if (slot === 0) {
+      const spikePool = basePool.filter((cand) => TRUE_SLOT_1_SPIKE_IDS.has(cand.id));
+      if (spikePool.length > 0) {
+        basePool = spikePool;
+      }
+    }
+
+    // Fighters & Hybrid Bruisers: enforce +550 bonus HP and +25 Ability Haste floor by Item 3,
+    // and at least 1 dedicated defensive/anti-burst item by Item 5 when facing Standard/Menacing threats.
+    const isBruiserOrHybrid =
+      options.enforceBruiserFloors ||
+      archetype === "ADFighter" ||
+      archetype === "APBruiser";
+    if (isBruiserOrHybrid && slot === 2) {
+      const curHP = chosenItems.reduce((s, it) => s + (it.stats.hp ?? 0), 0);
+      const curAH = chosenItems.reduce((s, it) => s + (it.stats.abilityHaste ?? 0), 0);
+      const needHP = curHP < 550;
+      const needAH = curAH < 25;
+      if (needHP || needAH) {
+        const bothFloor = basePool.filter(
+          (c) =>
+            (!needHP || curHP + (c.stats.hp ?? 0) >= 550) &&
+            (!needAH || curAH + (c.stats.abilityHaste ?? 0) >= 25)
+        );
+        if (bothFloor.length > 0) {
+          basePool = bothFloor;
+        } else {
+          const partialFloor = basePool.filter(
+            (c) =>
+              (needHP && (c.stats.hp ?? 0) > 0) ||
+              (needAH && (c.stats.abilityHaste ?? 0) > 0)
+          );
+          if (partialFloor.length > 0) {
+            basePool = partialFloor;
+          }
+        }
+      }
+    }
+    if (
+      isBruiserOrHybrid &&
+      slot === 4 &&
+      evalThreat.incomingBurst >= 2000 &&
+      !chosenItems.some((it) => DEDICATED_DEFENSIVE_IDS.has(it.id))
+    ) {
+      const defPool = basePool.filter((c) => DEDICATED_DEFENSIVE_IDS.has(c.id));
+      if (defPool.length > 0) {
+        basePool = defPool;
+      }
+    }
+
     const constrainedPool = options.slotConstraint
       ? basePool.filter((cand) =>
           options.slotConstraint!(cand, slot, chosenItems)
@@ -642,7 +799,7 @@ function optimizeSingleBuild(
   }
 
   const bootFilterArch = options.bootFilterArchetype;
-  const filteredBoots =
+  const filteredBoots = (
     bootFilterArch === "ALL"
       ? bootPool
       : bootPool.filter((b) =>
@@ -651,8 +808,33 @@ function optimizeSingleBuild(
             bootFilterArch ?? archetype,
             focus
           )
-        );
-  const bootCandidates = filteredBoots.length > 0 ? filteredBoots : bootPool;
+        )
+  ).filter((b) => !hasSplitPenConflict(b, archetype, chosenItems));
+
+  const t3Filtered = filteredBoots.filter(isT3Boot);
+  const t3All = bootPool.filter(
+    (b) => isT3Boot(b) && !hasSplitPenConflict(b, archetype, chosenItems)
+  );
+  const bootCandidates =
+    t3Filtered.length > 0
+      ? t3Filtered
+      : filteredBoots.length > 0
+      ? filteredBoots
+      : t3All.length > 0
+      ? t3All
+      : bootPool;
+
+  const bootThreatBonus = (boot: Item): number => {
+    let bonus = isT3Boot(boot) ? 100 : 0;
+    if (boot.id === "chainlaced_crushers" && evalThreat.magicShare >= 0.55) bonus += 45;
+    if (boot.id === "armored_advance" && evalThreat.magicShare <= 0.35) bonus += 45;
+    if (boot.id === "immortal_treads" && (archetype === "ADFighter" || archetype === "APBruiser" || options.enforceBruiserFloors)) bonus += 30;
+    if (boot.id === "spellslingers_shoes" && (archetype === "APMage" || archetype === "APBruiser")) bonus += 30;
+    if (boot.id === "armorcrusher_boots" && archetype === "ADAssassin") bonus += 30;
+    if (boot.id === "gunmetal_greaves" && archetype === "CritMarksman") bonus += 30;
+    if (boot.id === "crimson_lucidity" && archetype === "Enchanter") bonus += 30;
+    return bonus;
+  };
 
   let bestBoot: Item | null = null;
   let bestBootScore = -Infinity;
@@ -676,8 +858,7 @@ function optimizeSingleBuild(
     const baseScore = options.customScorer
       ? options.customScorer(ev, 5)
       : scoreEvaluation(ev, archetype, focus, 5);
-    const t3Bonus = boot.name.includes("(T3)") ? 5 : 0;
-    const score = baseScore + t3Bonus;
+    const score = baseScore + bootThreatBonus(boot);
     if (Number.isFinite(score) && score > bestBootScore) {
       bestBootScore = score;
       bestBoot = boot;
@@ -1091,6 +1272,7 @@ export function generateHybridComparison(
     {
       runeOverride: hybridRunes,
       bootFilterArchetype: "ALL",
+      enforceBruiserFloors: !champion.isRanged,
       customScorer: (ev) =>
         (ev.comboBurst + ev.autoDps * 2.2) * Math.pow(ev.weightedEHP / 2400, 0.55) +
         ev.stats.abilityHaste * 12 +

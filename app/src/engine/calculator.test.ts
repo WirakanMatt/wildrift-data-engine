@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   computeEffectiveResist,
@@ -1645,6 +1647,121 @@ describe("Wild Rift Combat Math Engine", () => {
         dummy
       );
       expect(dupBootEval.stats.warnings.some((w) => w.includes('"boots"'))).toBe(true);
+    }
+  });
+
+  it("Test 21: verifies zero untranslated CN names & distinct T3 boot icons in items.json, and enforces ranked build constraints for Volibear, Jax, Sylas, and Renekton", () => {
+    const itemsJsonPath = path.resolve(__dirname, "../../public/api/latest/items.json");
+    const liveItems: Item[] = JSON.parse(fs.readFileSync(itemsJsonPath, "utf-8"));
+    expect(liveItems.length).toBeGreaterThan(50);
+
+    // 1. Zero untranslated Chinese item names in items.json
+    const cjkRegex = /[\u4e00-\u9fff]/;
+    const untranslated = liveItems.filter(
+      (it) =>
+        it.category === "Untranslated CN" ||
+        it.englishVerified === false ||
+        cjkRegex.test(it.name)
+    );
+    expect(untranslated).toEqual([]);
+
+    // 2. All 7 Tier 3 boots have distinct, valid icon URLs
+    const t3BootIds = [
+      "chainlaced_crushers",
+      "armored_advance",
+      "gunmetal_greaves",
+      "armorcrusher_boots",
+      "immortal_treads",
+      "crimson_lucidity",
+      "spellslingers_shoes",
+    ];
+    const t3BootIcons = t3BootIds.map((id) => {
+      const boot = liveItems.find((it) => it.id === id);
+      expect(boot).toBeDefined();
+      expect(boot?.icon).toMatch(/^https:\/\//);
+      return boot!.icon!;
+    });
+    expect(new Set(t3BootIcons).size).toBe(7);
+
+    // 3. Ranked build constraints for Volibear, Jax, Sylas, and Renekton
+    const makeChamp = (id: string, name: string, roles: string[]): Champion => ({
+      id,
+      name,
+      isRanged: false,
+      roles,
+      stats: {
+        hp: { base: 670, perLevel: 118 },
+        mana: { base: 380, perLevel: 55 },
+        ad: { base: 64, perLevel: 4.1 },
+        armor: { base: 42, perLevel: 4.5 },
+        mr: { base: 36, perLevel: 1.7 },
+        attackSpeed: { base: 0.66, ratio: 0.66, baseBonusPct: 8, perLevelPct: 2.2 },
+      },
+      abilities: [],
+    });
+
+    const champs = [
+      makeChamp("volibear", "Volibear", ["战士", "坦克"]),
+      makeChamp("jax", "Jax", ["战士"]),
+      makeChamp("sylas", "Sylas", ["法师", "战士"]),
+      makeChamp("renekton", "Renekton", ["战士"]),
+    ];
+
+    const t3Boots: Item[] = t3BootIds.map((id) => liveItems.find((it) => it.id === id)!);
+    const rankedPool: Item[] = [
+      ...t3Boots,
+      { id: "trinity_force", name: "Trinity Force", cost: 3333, category: "AD / Fighter", englishVerified: true, uniqueGroups: ["spellblade"], stats: { ad: 30, hp: 250, attackSpeedPct: 30, abilityHaste: 25 }, passives: [{ type: "spellbladeAp", baseAdMult: 2.0, apRatio: 0 }] },
+      { id: "sundered_sky", name: "Sundered Sky", cost: 2900, category: "AD / Fighter", englishVerified: true, uniqueGroups: [], stats: { ad: 40, hp: 350, abilityHaste: 15 }, passives: [{ type: "guaranteedFirstAutoCrit" }] },
+      { id: "black_cleaver", name: "Black Cleaver", cost: 3000, category: "AD / Fighter", englishVerified: true, uniqueGroups: ["cleaver"], stats: { ad: 40, hp: 400, abilityHaste: 20, percentArmorReduction: 0.3 } },
+      { id: "eclipse", name: "Eclipse", cost: 2900, category: "AD / Fighter", englishVerified: true, uniqueGroups: [], stats: { ad: 55, abilityHaste: 20 }, passives: [{ type: "targetMaxHpPhysicalProc", pct: 0.06 }] },
+      { id: "steraks_gage", name: "Sterak's Gage", cost: 3200, category: "AD / Fighter", englishVerified: true, uniqueGroups: ["lifeline"], stats: { hp: 400, tenacity: 0.2 } },
+      { id: "deaths_dance", name: "Death's Dance", cost: 3300, category: "AD / Fighter", englishVerified: true, uniqueGroups: [], stats: { ad: 50, armor: 45, abilityHaste: 15 } },
+      { id: "terminus", name: "Terminus", cost: 3200, category: "AD / Fighter", englishVerified: true, uniqueGroups: ["last_whisper", "void_pen", "cleaver"], stats: { ad: 40, attackSpeedPct: 30 }, passives: [{ type: "terminusStacks", armorMrBonus: 24, penPct: 0.3, onHitMagic: 35 }] },
+      { id: "dusk_and_dawn", name: "Dusk and Dawn", cost: 3100, category: "AP / Mage", englishVerified: true, uniqueGroups: ["spellblade"], stats: { ap: 60, hp: 300, abilityHaste: 20, attackSpeedPct: 20 }, passives: [{ type: "spellbladeAp", baseAdMult: 0.75, apRatio: 0.1 }], meleePreferred: true },
+      { id: "riftmaker", name: "Riftmaker", cost: 3200, category: "AP / Mage", englishVerified: true, uniqueGroups: [], stats: { ap: 80, hp: 150, abilityHaste: 15, percentMagicPen: 0.07, vamp: 0.12 }, passives: [{ type: "damageAmp", pct: 0.09 }] },
+      { id: "cosmic_drive", name: "Cosmic Drive", cost: 2900, category: "AP / Mage", englishVerified: true, uniqueGroups: [], stats: { ap: 75, hp: 200, abilityHaste: 30 } },
+      { id: "rod_of_ages", name: "Rod of Ages", cost: 2800, category: "AP / Mage", englishVerified: true, uniqueGroups: [], stats: { ap: 120, hp: 450, mana: 600 } },
+      { id: "rabadons_deathcap", name: "Rabadon's Deathcap", cost: 3400, category: "AP / Mage", englishVerified: true, uniqueGroups: ["deathcap"], stats: { ap: 100, percentMagicPen: 0.07 }, passives: [{ type: "apMultiplier", pct: 0.4 }] },
+      { id: "void_staff", name: "Void Staff", cost: 2900, category: "AP / Mage", englishVerified: true, uniqueGroups: ["void_pen"], stats: { ap: 70, percentMagicPen: 0.4 } },
+      { id: "amaranths_twinguard", name: "Amaranth's Twinguard", cost: 3200, category: "Tank / Survival", englishVerified: true, uniqueGroups: [], stats: { hp: 300, armor: 50, mr: 50 }, passives: [{ type: "resistMultiplier", pct: 0.3, bonusTenacity: 0.2 }] },
+      { id: "warmogs_armor", name: "Warmog's Armor", cost: 2850, category: "Tank / Survival", englishVerified: true, uniqueGroups: [], stats: { hp: 700, abilityHaste: 20, healShieldPower: 0.15 } },
+    ];
+
+    const runes: Rune[] = [
+      { id: "conqueror", name: "Conqueror", slot: "keystone", tree: "Precision", maxStacks: 6 },
+      { id: "none", name: "None", slot: "keystone", maxStacks: 0 },
+    ];
+    const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 125, mr: 70 };
+    const threat: ThreatProfile = { magicShare: 0.45, incomingBurst: 3200 };
+    const itemMap = new Map(rankedPool.map((it) => [it.id, it]));
+
+    const badSlot1Ids = new Set(["rabadons_deathcap", "void_staff", "amaranths_twinguard", "warmogs_armor", "iceborn_gauntlet"]);
+    const defensiveIds = new Set(["amaranths_twinguard", "steraks_gage", "deaths_dance", "warmogs_armor"]);
+    const physPenIds = new Set(["black_cleaver", "seryldas_grudge", "lord_dominiks_regards", "mortal_reminder", "armorcrusher_boots"]);
+    const apCoreIds = new Set(["riftmaker", "rabadons_deathcap", "void_staff"]);
+    const t3Set = new Set(t3BootIds);
+
+    for (const champ of champs) {
+      const starters = generateStarterBuilds(champ, rankedPool, runes, dummy, threat);
+      for (const starter of starters) {
+        const ids = starter.build.itemIds;
+        expect(ids.length).toBe(6);
+        expect(badSlot1Ids.has(ids[0])).toBe(false);
+        expect(t3Set.has(ids[5])).toBe(true);
+
+        const firstThree = ids.slice(0, 3).map((id) => itemMap.get(id)!);
+        const hp3 = firstThree.reduce((s, it) => s + (it.stats.hp ?? 0), 0);
+        const ah3 = firstThree.reduce((s, it) => s + (it.stats.abilityHaste ?? 0), 0);
+        expect(hp3).toBeGreaterThanOrEqual(550);
+        expect(ah3).toBeGreaterThanOrEqual(25);
+
+        const firstFive = ids.slice(0, 5);
+        expect(firstFive.some((id) => defensiveIds.has(id))).toBe(true);
+
+        const hasApCore = ids.some((id) => apCoreIds.has(id));
+        const hasPhysPen = ids.some((id) => physPenIds.has(id));
+        expect(hasApCore && hasPhysPen).toBe(false);
+      }
     }
   });
 });

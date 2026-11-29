@@ -122,7 +122,10 @@ export type ItemPassive =
   | { type: "onHitMagic"; flat: number; apRatio?: number; adRatio?: number }
   | { type: "onHitAdaptive"; flat: number; adRatio: number; apRatio: number }
   | { type: "onHitTargetCurrentHpPhysical"; meleePct: number; rangedPct: number }
-  | { type: "terminusStacks"; armorMrBonus: number; penPct: number; onHitMagic: number };
+  | { type: "terminusStacks"; armorMrBonus: number; penPct: number; onHitMagic: number }
+  | { type: "stoneplateShield"; maxHpPct: number }
+  | { type: "activeBurst"; flat: number; bonusAD?: number; ap?: number; damageType: DamageType }
+  | { type: "allyShieldActive"; flat: number; bonusHpRatio?: number; apRatio?: number };
 
 export interface StatConversion {
   from: "maxMana" | "bonusHP";
@@ -135,6 +138,7 @@ export interface Item {
   name: string;
   cost: number;
   category?: string;
+  tier?: "completed" | "boots" | "enchant" | "component";
   englishVerified?: boolean;
   icon?: string;
   description?: string;

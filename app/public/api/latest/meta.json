@@ -1,6 +1,6 @@
 {
   "patch": "7.3g",
-  "generatedAt": "2026-11-29T05:09:27.525242+00:00",
+  "generatedAt": "2026-11-29T05:55:42.383611+00:00",
   "rules": {
     "maxLevel": 15,
     "baseCritMultiplier": 1.75,
@@ -22,8 +22,8 @@
   },
   "counts": {
     "champions": 143,
-    "items": 107,
-    "itemsFull": 191,
+    "items": 123,
+    "itemsFull": 185,
     "runes": 53,
     "runesFull": 53,
     "cnCatalogTotal": 143
