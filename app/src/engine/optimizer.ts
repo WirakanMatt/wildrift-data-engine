@@ -572,13 +572,14 @@ function optimizeSingleBuild(
     for (const g of bestItem.uniqueGroups) usedGroups.add(g);
   }
 
+  const bootFilterArch = options.bootFilterArchetype;
   const filteredBoots =
-    options.bootFilterArchetype === "ALL"
+    bootFilterArch === "ALL"
       ? bootPool
       : bootPool.filter((b) =>
           isBootAllowedForArchetype(
             b,
-            options.bootFilterArchetype ?? archetype,
+            bootFilterArch ?? archetype,
             focus
           )
         );
