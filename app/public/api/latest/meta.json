@@ -21,7 +21,7 @@
     "presets": "./api/latest/presets.json"
   },
   "counts": {
-    "champions": 143,
+    "champions": 144,
     "items": 123,
     "itemsFull": 185,
     "runes": 53,

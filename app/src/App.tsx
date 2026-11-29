@@ -537,7 +537,11 @@ export default function App() {
                   key={p.button}
                   type="button"
                   onClick={() =>
-                    setThreat({ ...p.value, enemyComposition: threat.enemyComposition })
+                    setThreat({
+                      ...p.value,
+                      enemyComposition: threat.enemyComposition,
+                      hasHeavyHealing: threat.hasHeavyHealing,
+                    })
                   }
                   style={{
                     fontSize: 12.5,
@@ -562,7 +566,11 @@ export default function App() {
                   key={p.button}
                   type="button"
                   onClick={() =>
-                    setThreat({ ...p.value, enemyComposition: threat.enemyComposition })
+                    setThreat({
+                      ...p.value,
+                      enemyComposition: threat.enemyComposition,
+                      hasHeavyHealing: threat.hasHeavyHealing,
+                    })
                   }
                   style={{
                     fontSize: 12.5,
@@ -643,6 +651,31 @@ export default function App() {
                 }
                 style={{ width: 72 }}
               />
+            </label>
+          </div>
+
+          <div style={{ marginTop: 10, fontSize: 13.5 }}>
+            <label
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                cursor: "pointer",
+                color: threat.hasHeavyHealing ? "#fca5a5" : "#cbd5e1",
+                fontWeight: threat.hasHeavyHealing ? 600 : 500,
+              }}
+            >
+              <input
+                type="checkbox"
+                checked={Boolean(threat.hasHeavyHealing)}
+                onChange={(e) =>
+                  setThreat({
+                    ...threat,
+                    hasHeavyHealing: e.target.checked,
+                  })
+                }
+              />
+              Enemy Heavy Healing (Anti-Heal Needed)
             </label>
           </div>
         </div>

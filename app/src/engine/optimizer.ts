@@ -308,6 +308,28 @@ const RESIST_DAMAGE_ITEM_IDS = new Set([
   "sunfire_aegis",
 ]);
 
+const ZERO_RESIST_PURE_HP_IDS = new Set([
+  "warmogs_armor",
+  "heartsteel",
+]);
+
+const RESIST_HASTE_TANK_PRIORITY_IDS = new Set([
+  "iceborn_gauntlet",
+  "unending_despair",
+  "amaranths_twinguard",
+  "thornmail",
+  "randuins_omen",
+  "kaenic_rookern",
+  "force_of_nature",
+]);
+
+const GRIEVOUS_WOUNDS_IDS = new Set([
+  "thornmail",
+  "mortal_reminder",
+  "morellonomicon",
+  "chempunk_chainsword",
+]);
+
 const BONUS_RESIST_SCALING_CHAMPION_IDS = new Set([
   "ksante",
   "k_sante",
@@ -547,7 +569,8 @@ function isItemAllowedForArchetype(
   item: Item,
   champion: Champion,
   archetype: ChampionArchetype,
-  focus: StrategyFocus
+  focus: StrategyFocus,
+  hasHeavyHealing = false
 ): boolean {
   const cat = item.category ?? "";
   if (cat === "Untranslated CN" || item.englishVerified === false) return false;
@@ -641,7 +664,11 @@ function isItemAllowedForArchetype(
     case "APBruiser": {
       if (cat === "AP / Mage") return true;
       if (cat === "Tank / Survival") {
-        return focus === "Survivability" || (item.stats.hp ?? 0) >= 250;
+        return (
+          focus === "Survivability" ||
+          (item.stats.hp ?? 0) >= 250 ||
+          (hasHeavyHealing && item.id === "thornmail")
+        );
       }
       return false;
     }
@@ -660,15 +687,27 @@ function isItemAllowedForArchetype(
       return (item.stats.critChance ?? 0) > 0;
     }
     case "ADAssassin": {
-      if (cat === "Lethality" || cat === "AD / Fighter" || cat === "Crit / Marksman") {
+      if (cat === "Lethality" || cat === "AD / Fighter") {
         return true;
+      }
+      if (cat === "Crit / Marksman") {
+        return (
+          (item.stats.flatArmorPen ?? 0) > 0 ||
+          champion.id.toLowerCase() === "akshan"
+        );
       }
       if (focus === "Survivability" && cat === "Tank / Survival") return true;
       return false;
     }
     case "ADFighter":
     default: {
-      if (cat === "AD / Fighter" || cat === "Crit / Marksman" || cat === "Lethality") {
+      if (cat === "AD / Fighter") {
+        return true;
+      }
+      if (cat === "Crit / Marksman" || cat === "Lethality") {
+        if (champion.subclass === "Diver") {
+          return hasHeavyHealing && item.id === "mortal_reminder";
+        }
         return true;
       }
       if (!champion.isRanged && isHybridChampion(champion)) {
@@ -684,7 +723,8 @@ function isItemAllowedForArchetype(
         return (
           focus === "Survivability" ||
           item.id === "amaranths_twinguard" ||
-          item.id === "iceborn_gauntlet"
+          (item.id === "iceborn_gauntlet" && champion.subclass !== "Diver") ||
+          (hasHeavyHealing && item.id === "thornmail")
         );
       }
       return false;
@@ -846,13 +886,90 @@ function scoreEvaluation(
   slot: number,
   counterCtx?: CounterTriangleContext,
   champion?: Champion,
-  candItem?: Item
+  candItem?: Item,
+  evalThreat?: ThreatProfile,
+  chosenItems: Item[] = []
 ): number {
+  const cid = champion?.id.toLowerCase() ?? "";
+  const isKsante = cid === "ksante" || cid === "k_sante";
+  const isResistScalingTank = Boolean(
+    champion && hasBonusResistAbilityScaling(champion)
+  );
+  let resistTankAdjustment = 0;
+  if (isResistScalingTank) {
+    const totalBonusResists =
+      (ev.stats.bonusArmor ?? 0) + (ev.stats.bonusMR ?? 0);
+    if (focus !== "Burst") {
+      resistTankAdjustment += totalBonusResists * (isKsante ? 4.5 : 2.5);
+    }
+    if (candItem && ZERO_RESIST_PURE_HP_IDS.has(candItem.id)) {
+      resistTankAdjustment -= isKsante ? 2200 : 550;
+    } else if (candItem && RESIST_HASTE_TANK_PRIORITY_IDS.has(candItem.id)) {
+      resistTankAdjustment += isKsante ? 280 : 200;
+    }
+  }
+
+  let assassinLethalityBonus = 0;
+  if (
+    archetype === "ADAssassin" &&
+    candItem &&
+    (focus === "Standard" || focus === "Burst") &&
+    (candItem.category === "Lethality" || (candItem.stats.flatArmorPen ?? 0) > 0)
+  ) {
+    assassinLethalityBonus = 280;
+  }
+
+  let antiHealBonus = 0;
+  if (candItem && GRIEVOUS_WOUNDS_IDS.has(candItem.id) && focus !== "Burst") {
+    const alreadyHasAntiHeal = chosenItems.some(
+      (it) =>
+        GRIEVOUS_WOUNDS_IDS.has(it.id) ||
+        (it.utilityTags ?? []).includes("Anti-Heal")
+    );
+    if (evalThreat?.hasHeavyHealing) {
+      if (!alreadyHasAntiHeal) {
+        if (candItem.id === "thornmail") {
+          antiHealBonus =
+            archetype === "VanguardTank"
+              ? 1200
+              : archetype === "ADFighter" || archetype === "APBruiser"
+              ? 1050
+              : 300;
+        } else if (candItem.id === "mortal_reminder") {
+          antiHealBonus =
+            archetype === "CritMarksman" || archetype === "ADAssassin"
+              ? 1450
+              : archetype === "ADFighter"
+              ? 650
+              : 0;
+        } else if (candItem.id === "morellonomicon") {
+          antiHealBonus =
+            archetype === "APMage" || archetype === "APBruiser"
+              ? 1400
+              : archetype === "Enchanter"
+              ? 950
+              : 0;
+        } else if (candItem.id === "chempunk_chainsword") {
+          antiHealBonus =
+            archetype === "ADFighter"
+              ? 1050
+              : archetype === "ADAssassin"
+              ? 600
+              : 0;
+        }
+      }
+    } else {
+      antiHealBonus = -80;
+    }
+  }
+
   if (focus === "Burst") {
     return (
       ev.comboBurst * 3.5 +
       ev.autoDps * 0.25 +
-      ev.weightedEHP * 0.015
+      ev.weightedEHP * 0.015 +
+      resistTankAdjustment +
+      assassinLethalityBonus
     );
   }
 
@@ -893,8 +1010,16 @@ function scoreEvaluation(
   let subclassItemBonus = 0;
   if (candItem && champion?.subclass === "Juggernaut" && JUGGERNAUT_PRIORITY_IDS.has(candItem.id)) {
     subclassItemBonus = 95;
-  } else if (candItem && champion?.subclass === "Diver" && DIVER_PRIORITY_IDS.has(candItem.id)) {
-    subclassItemBonus = 95;
+  } else if (candItem && champion?.subclass === "Diver") {
+    if (DIVER_PRIORITY_IDS.has(candItem.id)) {
+      subclassItemBonus = 450;
+    } else if (
+      focus !== "SustainedDPS" &&
+      (candItem.stats.attackSpeedPct ?? 0) >= 25 &&
+      !SHEEN_CORE_IDS.has(candItem.id)
+    ) {
+      subclassItemBonus = -450;
+    }
   } else if (
     candItem &&
     champion?.subclass === "Skirmisher" &&
@@ -931,7 +1056,8 @@ function scoreEvaluation(
         (tags.has("Anti-Heal") ? 140 : 0) +
         (tags.has("Ally Buff") ? 140 : 0) +
         (tags.has("Peel / CC") || tags.has("Slow / Peel") ? 120 : 0) +
-        subclassItemBonus
+        subclassItemBonus +
+        antiHealBonus
       );
     }
     let base =
@@ -948,7 +1074,7 @@ function scoreEvaluation(
         (ev.survivesBurst ? 600 : survBonus) +
         Math.max(-1500, ev.hpAfterEnemyBurst) * 0.2;
     }
-    return base + subclassItemBonus;
+    return base + subclassItemBonus + antiHealBonus;
   }
 
   if (archetype === "VanguardTank") {
@@ -964,7 +1090,9 @@ function scoreEvaluation(
         (tags.has("Team Damage Amp") ? 160 : 0) +
         (tags.has("Anti-Heal") ? 140 : 0) +
         subclassItemBonus +
-        bruiserSlotCoreBonus
+        bruiserSlotCoreBonus +
+        resistTankAdjustment +
+        antiHealBonus
       );
     }
     let base =
@@ -984,7 +1112,7 @@ function scoreEvaluation(
         ev.stats.tenacity * 450 * tenMult +
         (ev.survivesBurst ? 750 : 0);
     }
-    return base + subclassItemBonus + bruiserSlotCoreBonus;
+    return base + subclassItemBonus + bruiserSlotCoreBonus + resistTankAdjustment + antiHealBonus;
   }
 
   if (archetype === "ADFighter" || archetype === "APBruiser") {
@@ -998,7 +1126,9 @@ function scoreEvaluation(
         ev.comboBurst * 0.3 +
         Math.pow(Math.max(1000, ev.weightedEHP) / 2200, 0.2) * 120 +
         subclassItemBonus +
-        bruiserSlotCoreBonus
+        bruiserSlotCoreBonus +
+        resistTankAdjustment +
+        antiHealBonus
       );
     }
     const offense = ev.comboBurst * burstMult + ev.autoDps * 2.2 * dpsMult;
@@ -1014,7 +1144,9 @@ function scoreEvaluation(
       ev.teamImpactScore * 5 +
       penTriangleBonus +
       subclassItemBonus +
-      bruiserSlotCoreBonus;
+      bruiserSlotCoreBonus +
+      resistTankAdjustment +
+      antiHealBonus;
     if (focus === "Survivability") {
       return (
         ev.weightedEHP * 0.95 * ehpMult +
@@ -1027,7 +1159,8 @@ function scoreEvaluation(
         (tags.has("Sustain") ? 120 : 0) +
         (tags.has("Self-Shield") ? 120 : 0) +
         (tags.has("Anti-Burst / Stasis") ? 120 : 0) +
-        bruiserCore * 0.45
+        bruiserCore * 0.45 +
+        (resistTankAdjustment + antiHealBonus) * 0.55
       );
     }
     return bruiserCore;
@@ -1043,7 +1176,8 @@ function scoreEvaluation(
       ev.stats.abilityHaste * 8 +
       ev.comboBurst * 0.25 +
       subclassItemBonus +
-      bruiserSlotCoreBonus
+      bruiserSlotCoreBonus +
+      antiHealBonus
     );
   }
   if (focus === "Survivability") {
@@ -1060,7 +1194,8 @@ function scoreEvaluation(
       ev.teamImpactScore * 6 +
       penTriangleBonus +
       subclassItemBonus +
-      bruiserSlotCoreBonus
+      bruiserSlotCoreBonus +
+      antiHealBonus
     );
   }
 
@@ -1076,7 +1211,9 @@ function scoreEvaluation(
     earlyImpact +
     penTriangleBonus +
     subclassItemBonus +
-    bruiserSlotCoreBonus
+    bruiserSlotCoreBonus +
+    antiHealBonus +
+    assassinLethalityBonus
   );
 }
 
@@ -1143,7 +1280,14 @@ function optimizeSingleBuild(
       (cand) =>
         isCandidateAllowedAtSlot(cand, slot, archetype, focus, evalTarget, champion) &&
         !hasSplitPenConflict(cand, archetype, chosenItems) &&
-        !(preferDuskOverSunderer && cand.id === "divine_sunderer")
+        !(preferDuskOverSunderer && cand.id === "divine_sunderer") &&
+        !(
+          evalThreat.hasHeavyHealing &&
+          archetype === "CritMarksman" &&
+          slot < 2 &&
+          !isHeavyTankTarget &&
+          cand.id === "black_cleaver"
+        )
     );
     let basePool = stagedPool.length > 0 ? stagedPool : available;
 
@@ -1244,7 +1388,17 @@ function optimizeSingleBuild(
       );
       const score = options.customScorer
         ? options.customScorer(ev, slot)
-        : scoreEvaluation(ev, archetype, focus, slot, counterCtx, champion, cand);
+        : scoreEvaluation(
+            ev,
+            archetype,
+            focus,
+            slot,
+            counterCtx,
+            champion,
+            cand,
+            evalThreat,
+            chosenItems
+          );
       if (score > bestScore) {
         bestScore = score;
         bestItem = cand;
@@ -1296,6 +1450,15 @@ function optimizeSingleBuild(
     if (useDefBootTiebreak && boot.id === "chainlaced_crushers" && evalThreat.magicShare >= 0.55) bonus += 45;
     if (useDefBootTiebreak && boot.id === "armored_advance" && evalThreat.magicShare <= 0.35) bonus += 45;
     if (useDefBootTiebreak && boot.id === "immortal_treads" && (archetype === "ADFighter" || archetype === "APBruiser" || options.enforceBruiserFloors)) bonus += 30;
+    if (useDefBootTiebreak && champion.subclass === "Diver") {
+      if (boot.id === "armored_advance") {
+        bonus += evalThreat.magicShare <= 0.5 ? 160 : 110;
+      } else if (boot.id === "chainlaced_crushers") {
+        bonus += evalThreat.magicShare >= 0.5 ? 160 : 110;
+      } else if (boot.id === "immortal_treads") {
+        bonus += 90;
+      }
+    }
     if (boot.id === "spellslingers_shoes" && (archetype === "APMage" || archetype === "APBruiser")) bonus += 30;
     if (boot.id === "armorcrusher_boots" && archetype === "ADAssassin") bonus += 30;
     if (boot.id === "gunmetal_greaves" && archetype === "CritMarksman") bonus += 30;
@@ -1327,7 +1490,17 @@ function optimizeSingleBuild(
     );
     const baseScore = options.customScorer
       ? options.customScorer(ev, 5)
-      : scoreEvaluation(ev, archetype, focus, 5, counterCtx, champion, boot);
+      : scoreEvaluation(
+          ev,
+          archetype,
+          focus,
+          5,
+          counterCtx,
+          champion,
+          boot,
+          evalThreat,
+          chosenItems
+        );
     const score = baseScore + bootThreatBonus(boot);
     if (Number.isFinite(score) && score > bestBootScore) {
       bestBootScore = score;
@@ -1355,7 +1528,17 @@ function optimizeSingleBuild(
       );
       const baseScore = options.customScorer
         ? options.customScorer(ev, 5)
-        : scoreEvaluation(ev, archetype, focus, 5);
+        : scoreEvaluation(
+            ev,
+            archetype,
+            focus,
+            5,
+            counterCtx,
+            champion,
+            boot,
+            evalThreat,
+            chosenItems
+          );
       const t3Bonus = boot.name.includes("(T3)") ? 5 : 0;
       const score = baseScore + t3Bonus;
       if (!bestBoot || (Number.isFinite(score) && score > bestBootScore)) {
@@ -1384,7 +1567,7 @@ function getVariantSpecs(
   champion: Champion,
   archetype: ChampionArchetype,
   target: TargetDummy,
-  threat: ThreatProfile
+  threat?: ThreatProfile
 ): Array<{
   id: string;
   label: string;
@@ -1393,7 +1576,8 @@ function getVariantSpecs(
   evalTarget: TargetDummy;
 }> {
   const targetLabel = `${target.armor} AR / ${target.mr} MR`;
-  const threatLabel = `${Math.round(threat.magicShare * 100)}% Magic, ${threat.incomingBurst} Burst`;
+  const safeThreat = threat ?? { magicShare: 0.5, incomingBurst: 2800 };
+  const threatLabel = `${Math.round(safeThreat.magicShare * 100)}% Magic, ${safeThreat.incomingBurst} Burst`;
 
   if (archetype === "Enchanter") {
     return [
@@ -1498,8 +1682,9 @@ export function generateStarterBuilds(
   items: Item[],
   runes: Rune[],
   target: TargetDummy,
-  threat: ThreatProfile
+  threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 2800 }
 ): GeneratedStarterBuild[] {
+  const safeThreat = threat ?? { magicShare: 0.5, incomingBurst: 2800 };
   const archetype = inferChampionArchetype(champion);
   const isManaless =
     champion.stats.mana.base <= 100 && champion.stats.mana.perLevel === 0;
@@ -1514,11 +1699,17 @@ export function generateStarterBuilds(
 
   const bootPool = englishPool.filter(isBootItem);
   const nonBootPool = englishPool.filter((it) => !isBootItem(it));
-  const specs = getVariantSpecs(champion, archetype, target, threat);
+  const specs = getVariantSpecs(champion, archetype, target, safeThreat);
 
   const results = specs.map((spec) => {
     const filteredCore = nonBootPool.filter((it) =>
-      isItemAllowedForArchetype(it, champion, archetype, spec.focus)
+      isItemAllowedForArchetype(
+        it,
+        champion,
+        archetype,
+        spec.focus,
+        Boolean(safeThreat.hasHeavyHealing)
+      )
     );
     const corePool = filteredCore.length >= 5 ? filteredCore : nonBootPool;
 
@@ -1531,7 +1722,7 @@ export function generateStarterBuilds(
       items,
       runes,
       spec.evalTarget,
-      threat,
+      safeThreat,
       isManaless
     );
 
@@ -1542,7 +1733,7 @@ export function generateStarterBuilds(
       items,
       runes,
       target,
-      threat
+      safeThreat
     );
 
     return {
@@ -1566,7 +1757,13 @@ export function generateStarterBuilds(
     if (pureBurst.evaluation.comboBurst < standard.evaluation.comboBurst) {
       const burstSpec = specs[burstIdx];
       const filteredBurstCore = nonBootPool.filter((it) =>
-        isItemAllowedForArchetype(it, champion, archetype, "Burst")
+        isItemAllowedForArchetype(
+          it,
+          champion,
+          archetype,
+          "Burst",
+          Boolean(safeThreat.hasHeavyHealing)
+        )
       );
       const burstCorePool =
         filteredBurstCore.length >= 5 ? filteredBurstCore : nonBootPool;
@@ -1622,7 +1819,7 @@ export function generateStarterBuilds(
           items,
           runes,
           burstSpec.evalTarget,
-          threat,
+          safeThreat,
           isManaless,
           { runeOverride }
         );
@@ -1633,7 +1830,7 @@ export function generateStarterBuilds(
           items,
           runes,
           target,
-          threat
+          safeThreat
         );
         if (candidateEval.comboBurst > pureBurst.evaluation.comboBurst) {
           pureBurst = {

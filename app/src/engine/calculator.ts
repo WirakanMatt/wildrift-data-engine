@@ -87,6 +87,7 @@ const AD_ASSASSIN_IDS = new Set([
   "kha_zix",
   "rengar",
   "kayn",
+  "kayn_shadow",
   "pyke",
   "qiyana",
   "pantheon",
@@ -1003,6 +1004,9 @@ export function aggregateStats(
     }
     if (champion.passive.bonusPctMagicPen) {
       mrPenRemain *= 1 - champion.passive.bonusPctMagicPen;
+    }
+    if (champion.passive.physicalAbilityVamp) {
+      vamp += champion.passive.physicalAbilityVamp;
     }
   }
 

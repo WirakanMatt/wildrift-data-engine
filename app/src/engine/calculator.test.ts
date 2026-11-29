@@ -2258,8 +2258,11 @@ describe("Wild Rift Combat Math Engine", () => {
     const runes = publishedRunesRaw as unknown as Rune[];
     const champMap = new Map(champions.map((c) => [c.id, c]));
 
-    // 1. Only the 143 playable Wild Rift champions exist in champions.json (zero PC-only champions)
-    expect(champions).toHaveLength(143);
+    // 1. Only the 143 playable Wild Rift champions exist in champions.json (144 entries with Kayn split into Shadow Assassin & Rhaast; zero PC-only champions)
+    expect(champions).toHaveLength(144);
+    expect(champMap.has("kayn")).toBe(false);
+    expect(champMap.has("kayn_shadow")).toBe(true);
+    expect(champMap.has("kayn_rhaast")).toBe(true);
     const pcOnlyIds = [
       "gangplank",
       "illaoi",
@@ -2514,5 +2517,120 @@ describe("Wild Rift Combat Math Engine", () => {
     expect(
       jaxMaxDps.build.itemIds.slice(1).some((id) => armorPenShredSet.has(id))
     ).toBe(true);
+  });
+
+  it("Test 27: fixes K'Sante Warmog's over-prioritization, enforces Enemy Heavy Healing anti-heal slotting, and splits Kayn into Shadow Assassin & Rhaast", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const champMap = new Map(champions.map((c) => [c.id, c]));
+
+    const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 130, mr: 80 };
+    const noHealThreat: ThreatProfile = {
+      magicShare: 0.45,
+      incomingBurst: 3000,
+      enemyComposition: "Balanced",
+      hasHeavyHealing: false,
+    };
+    const heavyHealThreat: ThreatProfile = {
+      ...noHealThreat,
+      hasHeavyHealing: true,
+    };
+
+    // 1. K'Sante builds resist-scaling tank items (Iceborn, Amaranth's, etc.) and never Warmog's Armor / Heartsteel in Standard
+    const ksante = champMap.get("ksante")!;
+    expect(ksante).toBeDefined();
+    const ksanteStd = generateStarterBuilds(ksante, items, runes, dummy, noHealThreat)[0];
+    expect(ksanteStd.archetype).toBe("VanguardTank");
+    expect(ksanteStd.build.itemIds).toContain("iceborn_gauntlet");
+    expect(ksanteStd.build.itemIds).toContain("amaranths_twinguard");
+    expect(ksanteStd.build.itemIds).not.toContain("warmogs_armor");
+    expect(ksanteStd.build.itemIds).not.toContain("heartsteel");
+
+    // 2. Toggling threat.hasHeavyHealing slots Thornmail (Tank), Mortal Reminder (AD/Crit), and Morellonomicon (AP)
+    expect(ksanteStd.build.itemIds).not.toContain("thornmail");
+    const ksanteAntiHeal = generateStarterBuilds(ksante, items, runes, dummy, heavyHealThreat)[0];
+    expect(ksanteAntiHeal.build.itemIds).toContain("thornmail");
+
+    const jinx = champMap.get("jinx")!;
+    expect(jinx).toBeDefined();
+    const jinxNoHeal = generateStarterBuilds(jinx, items, runes, dummy, noHealThreat)[0];
+    const jinxAntiHeal = generateStarterBuilds(jinx, items, runes, dummy, heavyHealThreat)[0];
+    expect(jinxNoHeal.build.itemIds).not.toContain("mortal_reminder");
+    expect(jinxAntiHeal.build.itemIds).toContain("mortal_reminder");
+
+    const lux = champMap.get("lux")!;
+    expect(lux).toBeDefined();
+    const luxNoHeal = generateStarterBuilds(lux, items, runes, dummy, noHealThreat)[0];
+    const luxAntiHeal = generateStarterBuilds(lux, items, runes, dummy, heavyHealThreat)[0];
+    expect(luxNoHeal.build.itemIds).not.toContain("morellonomicon");
+    expect(luxAntiHeal.build.itemIds).toContain("morellonomicon");
+
+    // 3. Kayn split: kayn_shadow builds Lethality (Youmuu's / Serylda's) while kayn_rhaast builds AD Fighter Bruiser items
+    expect(champMap.has("kayn")).toBe(false);
+    const kaynShadow = champMap.get("kayn_shadow")!;
+    const kaynRhaast = champMap.get("kayn_rhaast")!;
+    expect(kaynShadow).toBeDefined();
+    expect(kaynRhaast).toBeDefined();
+    expect(kaynShadow.name).toBe("Kayn (Shadow Assassin)");
+    expect(kaynShadow.subclass).toBe("Assassin");
+    expect(kaynRhaast.name).toBe("Kayn (Rhaast — Darkin)");
+    expect(kaynRhaast.subclass).toBe("Diver");
+
+    const shadowStd = generateStarterBuilds(kaynShadow, items, runes, dummy, noHealThreat)[0];
+    expect(shadowStd.archetype).toBe("ADAssassin");
+    expect(shadowStd.build.itemIds).toContain("youmuus_ghostblade");
+    const lethalityPool = ["opportunity", "duskblade_of_draktharr", "edge_of_night", "serpents_fang", "hubris"];
+    expect(shadowStd.build.itemIds.some((id) => lethalityPool.includes(id))).toBe(true);
+    const shadowHighArmor = generateStarterBuilds(kaynShadow, items, runes, { maxHP: 2800, bonusHP: 1000, armor: 180, mr: 80 }, { magicShare: 0.5, incomingBurst: 2800 })[0];
+    expect(shadowHighArmor.build.itemIds).toContain("seryldas_grudge");
+    expect(shadowStd.build.itemIds[5]).toBe("armorcrusher_boots");
+
+    const rhaastStd = generateStarterBuilds(kaynRhaast, items, runes, dummy, noHealThreat)[0];
+    expect(rhaastStd.archetype).toBe("ADFighter");
+    expect(rhaastStd.build.itemIds).toContain("black_cleaver");
+    expect(
+      rhaastStd.build.itemIds.some((id) =>
+        ["eclipse", "sundered_sky", "deaths_dance", "steraks_gage"].includes(id)
+      )
+    ).toBe(true);
+    expect(
+      rhaastStd.build.itemIds.some((id) =>
+        ["trinity_force", "spear_of_shojin", "eclipse", "sundered_sky"].includes(id)
+      )
+    ).toBe(true);
+    for (const trap of [
+      "youmuus_ghostblade",
+      "opportunity",
+      "duskblade_of_draktharr",
+      "seryldas_grudge",
+    ]) {
+      expect(rhaastStd.build.itemIds).not.toContain(trap);
+    }
+    expect(["armored_advance", "chainlaced_crushers"]).toContain(rhaastStd.build.itemIds[5]);
+
+    const rhaastForbiddenLethality = [
+      "youmuus_ghostblade",
+      "duskblade_of_draktharr",
+      "edge_of_night",
+      "serpents_fang",
+      "the_collector",
+      "armorcrusher_boots",
+    ];
+    for (const trapId of rhaastForbiddenLethality) {
+      expect(rhaastStd.build.itemIds).not.toContain(trapId);
+    }
+
+    // Rhaast passive 30% physical ability vamp is reflected in stats
+    const rhaastEval = evaluateBuild(
+      kaynRhaast,
+      15,
+      { itemIds: [], keystoneId: "none", keystoneStacks: 0 },
+      items,
+      runes,
+      dummy,
+      noHealThreat
+    );
+    expect(rhaastEval.stats.vamp).toBeCloseTo(0.3, 4);
   });
 });

@@ -1302,6 +1302,417 @@
     }
   },
   {
+    "id": "kayn_rhaast",
+    "cnHeroId": "10005",
+    "name": "Kayn (Rhaast — Darkin)",
+    "cnName": "凯隐",
+    "cnTitle": "影流之镰",
+    "alias": "kaiyin",
+    "isRanged": false,
+    "moveSpeed": 3.5,
+    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10005.png",
+    "roles": [
+      "战士",
+      "刺客"
+    ],
+    "stats": {
+      "hp": {
+        "base": 630.0,
+        "perLevel": 128.0
+      },
+      "mana": {
+        "base": 420.0,
+        "perLevel": 60.0
+      },
+      "ad": {
+        "base": 70.0,
+        "perLevel": 4.0
+      },
+      "armor": {
+        "base": 40.0,
+        "perLevel": 5.0
+      },
+      "mr": {
+        "base": 36.0,
+        "perLevel": 2.0
+      },
+      "attackSpeed": {
+        "base": 0.658,
+        "ratio": 0.658,
+        "baseBonusPct": 20.0,
+        "perLevelPct": 1.8
+      }
+    },
+    "growthCurve": [
+      0.0,
+      7400.0,
+      7800.0,
+      8200.0,
+      8600.0,
+      9000.0,
+      9400.0,
+      9800.0,
+      10200.0,
+      10600.0,
+      11000.0,
+      11400.0,
+      11800.0,
+      12200.0,
+      12600.0
+    ],
+    "englishVerified": true,
+    "role": "Fighter",
+    "championClass": "Fighter",
+    "subclass": "Diver",
+    "archetype": "ADFighter",
+    "damageProfile": {
+      "physical": 0.95,
+      "magic": 0.0,
+      "true": 0.05
+    },
+    "rangeType": "melee",
+    "passive": {
+      "physicalAbilityVamp": 0.3
+    },
+    "abilities": [
+      {
+        "id": "kayn_rhaast_q",
+        "name": "Reaping Slash",
+        "damageType": "physical",
+        "base": [
+          140,
+          200,
+          260,
+          320
+        ],
+        "scaling": {
+          "totalAD": 1.5,
+          "targetMaxHP": 0.14
+        },
+        "cooldown": [
+          7,
+          6.5,
+          6,
+          5.5
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "kayn_rhaast_w",
+        "name": "Blade's Reach",
+        "damageType": "physical",
+        "base": [
+          105,
+          165,
+          225,
+          285
+        ],
+        "scaling": {
+          "totalAD": 1.2
+        },
+        "cooldown": [
+          11,
+          10,
+          9,
+          8
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "kayn_rhaast_r",
+        "name": "Umbral Trespass",
+        "damageType": "physical",
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scaling": {
+          "targetMaxHP": 0.36
+        },
+        "cooldown": [
+          80,
+          70,
+          60,
+          60
+        ],
+        "hits": 1,
+        "canCrit": false
+      }
+    ],
+    "rawSkills": [
+      {
+        "spellKey": "passive",
+        "name": "暗裔魔镰",
+        "description": "影流刺客凯隐和暗裔化身拉亚斯特展开对决。 对远程英雄造成伤害可为影流刺客充能，对近战英雄造成伤害可为暗裔化身充能。充能完成后，可在基地进行永久变身。 影流刺客：5秒内未受到敌方英雄的伤害或使用裂舍影后，自身的普攻和技能会对敌方英雄造成额外52%魔法伤害，持续3秒。 暗裔化身：对敌方英雄造成伤害时，回复伤害值24%的生命值（随等级成长）。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10050001_Kayn_P.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "巨镰横扫",
+        "description": "向前冲刺，造成70物理伤害，然后再挥舞镰刀，造成相同伤害。 暗裔化身：转为造成42加上目标最大生命值7%的物理伤害。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10050201_Kayn_Q.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "利刃纵贯",
+        "description": "向上挥击镰刀，对命中目标造成105物理伤害，并使其移动速度降低90%，此效果将在1.5秒间不断衰减。 影流刺客：使用此技能时可以移动，且范围提升。 暗裔化身：额外将敌人击飞，持续1秒。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10050301_Kayn_W.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "掠影步",
+        "description": "获得35%移动速度，且可以穿越地形，持续5秒。首次进入地形中时，回复100生命值。 受到禁锢效果、在地形外持续停留1.2秒或与敌方英雄交战，会使技能效果提前结束。 影流刺客：转为获得75%移动速度，免疫减速效果。技能冷却时间降低至7秒。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10050401_Kayn_E.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "裂舍影",
+        "description": "感染一名敌人，并变为不可选中状态，持续2.5秒。感染效果结束时，对该敌人造成200物理伤害。 再次施放：提前结束感染效果。 影流刺客：提升此技能的范围与破体而出时的距离，并在破体而出时刷新暗裔魔镰的冷却时间。 暗裔化身：转为造成15%最大生命值的物理伤害并回复目标最大生命值12%的生命值。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10050501_Kayn_R1.png"
+      }
+    ],
+    "cnVerified": true,
+    "cnRankStats": {
+      "winRate": 9.0,
+      "pickRate": 0.0,
+      "banRate": 1.0,
+      "statDate": "20261128"
+    }
+  },
+  {
+    "id": "kayn_shadow",
+    "cnHeroId": "10005",
+    "name": "Kayn (Shadow Assassin)",
+    "cnName": "凯隐",
+    "cnTitle": "影流之镰",
+    "alias": "kaiyin",
+    "isRanged": false,
+    "moveSpeed": 3.5,
+    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10005.png",
+    "roles": [
+      "刺客"
+    ],
+    "stats": {
+      "hp": {
+        "base": 630.0,
+        "perLevel": 128.0
+      },
+      "mana": {
+        "base": 420.0,
+        "perLevel": 60.0
+      },
+      "ad": {
+        "base": 70.0,
+        "perLevel": 4.0
+      },
+      "armor": {
+        "base": 40.0,
+        "perLevel": 5.0
+      },
+      "mr": {
+        "base": 36.0,
+        "perLevel": 2.0
+      },
+      "attackSpeed": {
+        "base": 0.658,
+        "ratio": 0.658,
+        "baseBonusPct": 20.0,
+        "perLevelPct": 1.8
+      }
+    },
+    "growthCurve": [
+      0.0,
+      7400.0,
+      7800.0,
+      8200.0,
+      8600.0,
+      9000.0,
+      9400.0,
+      9800.0,
+      10200.0,
+      10600.0,
+      11000.0,
+      11400.0,
+      11800.0,
+      12200.0,
+      12600.0
+    ],
+    "englishVerified": true,
+    "role": "Assassin",
+    "championClass": "Slayer",
+    "subclass": "Assassin",
+    "archetype": "ADAssassin",
+    "damageProfile": {
+      "physical": 0.75,
+      "magic": 0.25,
+      "true": 0.0
+    },
+    "rangeType": "melee",
+    "abilities": [
+      {
+        "id": "kayn_shadow_q",
+        "name": "Reaping Slash",
+        "damageType": "physical",
+        "base": [
+          140,
+          200,
+          260,
+          320
+        ],
+        "scaling": {
+          "totalAD": 1.5
+        },
+        "cooldown": [
+          7,
+          6.5,
+          6,
+          5.5
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "kayn_shadow_w",
+        "name": "Blade's Reach",
+        "damageType": "physical",
+        "base": [
+          105,
+          165,
+          225,
+          285
+        ],
+        "scaling": {
+          "totalAD": 1.2
+        },
+        "cooldown": [
+          11,
+          10,
+          9,
+          8
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "kayn_shadow_r",
+        "name": "Umbral Trespass",
+        "damageType": "physical",
+        "base": [
+          200,
+          300,
+          400,
+          400
+        ],
+        "scaling": {
+          "totalAD": 1.65
+        },
+        "cooldown": [
+          80,
+          70,
+          60,
+          60
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "kayn_shadow_passive",
+        "name": "The Darkin Scythe — Shadow Assassin Burst",
+        "damageType": "magic",
+        "base": [
+          140,
+          210,
+          280,
+          350
+        ],
+        "scaling": {
+          "totalAD": 1.35
+        },
+        "cooldown": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "hits": 1,
+        "canCrit": false
+      }
+    ],
+    "rawSkills": [
+      {
+        "spellKey": "passive",
+        "name": "暗裔魔镰",
+        "description": "影流刺客凯隐和暗裔化身拉亚斯特展开对决。 对远程英雄造成伤害可为影流刺客充能，对近战英雄造成伤害可为暗裔化身充能。充能完成后，可在基地进行永久变身。 影流刺客：5秒内未受到敌方英雄的伤害或使用裂舍影后，自身的普攻和技能会对敌方英雄造成额外52%魔法伤害，持续3秒。 暗裔化身：对敌方英雄造成伤害时，回复伤害值24%的生命值（随等级成长）。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10050001_Kayn_P.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "巨镰横扫",
+        "description": "向前冲刺，造成70物理伤害，然后再挥舞镰刀，造成相同伤害。 暗裔化身：转为造成42加上目标最大生命值7%的物理伤害。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10050201_Kayn_Q.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "利刃纵贯",
+        "description": "向上挥击镰刀，对命中目标造成105物理伤害，并使其移动速度降低90%，此效果将在1.5秒间不断衰减。 影流刺客：使用此技能时可以移动，且范围提升。 暗裔化身：额外将敌人击飞，持续1秒。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10050301_Kayn_W.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "掠影步",
+        "description": "获得35%移动速度，且可以穿越地形，持续5秒。首次进入地形中时，回复100生命值。 受到禁锢效果、在地形外持续停留1.2秒或与敌方英雄交战，会使技能效果提前结束。 影流刺客：转为获得75%移动速度，免疫减速效果。技能冷却时间降低至7秒。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10050401_Kayn_E.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "裂舍影",
+        "description": "感染一名敌人，并变为不可选中状态，持续2.5秒。感染效果结束时，对该敌人造成200物理伤害。 再次施放：提前结束感染效果。 影流刺客：提升此技能的范围与破体而出时的距离，并在破体而出时刷新暗裔魔镰的冷却时间。 暗裔化身：转为造成15%最大生命值的物理伤害并回复目标最大生命值12%的生命值。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10050501_Kayn_R1.png"
+      }
+    ],
+    "cnVerified": true,
+    "cnRankStats": {
+      "winRate": 9.0,
+      "pickRate": 0.0,
+      "banRate": 1.0,
+      "statDate": "20261128"
+    }
+  },
+  {
     "id": "mordekaiser",
     "cnHeroId": "10035",
     "name": "Mordekaiser",
@@ -8421,123 +8832,6 @@
       "winRate": -2.0,
       "pickRate": 0.0,
       "banRate": 0.0,
-      "statDate": "20261128"
-    }
-  },
-  {
-    "id": "kayn",
-    "cnHeroId": "10005",
-    "name": "Kayn",
-    "cnName": "凯隐",
-    "cnTitle": "影流之镰",
-    "alias": "kaiyin",
-    "isRanged": false,
-    "moveSpeed": 3.5,
-    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10005.png",
-    "roles": [
-      "刺客"
-    ],
-    "stats": {
-      "hp": {
-        "base": 630.0,
-        "perLevel": 128.0
-      },
-      "mana": {
-        "base": 420.0,
-        "perLevel": 60.0
-      },
-      "ad": {
-        "base": 70.0,
-        "perLevel": 4.0
-      },
-      "armor": {
-        "base": 40.0,
-        "perLevel": 5.0
-      },
-      "mr": {
-        "base": 36.0,
-        "perLevel": 2.0
-      },
-      "attackSpeed": {
-        "base": 0.658,
-        "ratio": 0.658,
-        "baseBonusPct": 20.0,
-        "perLevelPct": 1.8
-      }
-    },
-    "growthCurve": [
-      0.0,
-      7400.0,
-      7800.0,
-      8200.0,
-      8600.0,
-      9000.0,
-      9400.0,
-      9800.0,
-      10200.0,
-      10600.0,
-      11000.0,
-      11400.0,
-      11800.0,
-      12200.0,
-      12600.0
-    ],
-    "championClass": "Slayer",
-    "subclass": "Skirmisher",
-    "archetype": "ADFighter",
-    "abilities": [],
-    "rawSkills": [
-      {
-        "spellKey": "passive",
-        "name": "暗裔魔镰",
-        "description": "影流刺客凯隐和暗裔化身拉亚斯特展开对决。 对远程英雄造成伤害可为影流刺客充能，对近战英雄造成伤害可为暗裔化身充能。充能完成后，可在基地进行永久变身。 影流刺客：5秒内未受到敌方英雄的伤害或使用裂舍影后，自身的普攻和技能会对敌方英雄造成额外52%魔法伤害，持续3秒。 暗裔化身：对敌方英雄造成伤害时，回复伤害值24%的生命值（随等级成长）。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10050001_Kayn_P.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "巨镰横扫",
-        "description": "向前冲刺，造成70物理伤害，然后再挥舞镰刀，造成相同伤害。 暗裔化身：转为造成42加上目标最大生命值7%的物理伤害。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10050201_Kayn_Q.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "利刃纵贯",
-        "description": "向上挥击镰刀，对命中目标造成105物理伤害，并使其移动速度降低90%，此效果将在1.5秒间不断衰减。 影流刺客：使用此技能时可以移动，且范围提升。 暗裔化身：额外将敌人击飞，持续1秒。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10050301_Kayn_W.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "掠影步",
-        "description": "获得35%移动速度，且可以穿越地形，持续5秒。首次进入地形中时，回复100生命值。 受到禁锢效果、在地形外持续停留1.2秒或与敌方英雄交战，会使技能效果提前结束。 影流刺客：转为获得75%移动速度，免疫减速效果。技能冷却时间降低至7秒。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10050401_Kayn_E.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "裂舍影",
-        "description": "感染一名敌人，并变为不可选中状态，持续2.5秒。感染效果结束时，对该敌人造成200物理伤害。 再次施放：提前结束感染效果。 影流刺客：提升此技能的范围与破体而出时的距离，并在破体而出时刷新暗裔魔镰的冷却时间。 暗裔化身：转为造成15%最大生命值的物理伤害并回复目标最大生命值12%的生命值。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10050501_Kayn_R1.png"
-      }
-    ],
-    "cnVerified": true,
-    "cnRankStats": {
-      "winRate": 9.0,
-      "pickRate": 0.0,
-      "banRate": 1.0,
       "statDate": "20261128"
     }
   },

@@ -1655,6 +1655,202 @@
           "canCrit": false
         }
       ]
+    },
+    {
+      "id": "kayn_shadow",
+      "cnHeroId": "10005",
+      "name": "Kayn (Shadow Assassin)",
+      "englishVerified": true,
+      "role": "Assassin",
+      "championClass": "Slayer",
+      "subclass": "Assassin",
+      "archetype": "ADAssassin",
+      "damageProfile": {
+        "physical": 0.75,
+        "magic": 0.25,
+        "true": 0.0
+      },
+      "rangeType": "melee",
+      "isRanged": false,
+      "abilities": [
+        {
+          "id": "kayn_shadow_q",
+          "name": "Reaping Slash",
+          "damageType": "physical",
+          "base": [
+            140,
+            200,
+            260,
+            320
+          ],
+          "scaling": {
+            "totalAD": 1.5
+          },
+          "cooldown": [
+            7,
+            6.5,
+            6,
+            5.5
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "kayn_shadow_w",
+          "name": "Blade's Reach",
+          "damageType": "physical",
+          "base": [
+            105,
+            165,
+            225,
+            285
+          ],
+          "scaling": {
+            "totalAD": 1.2
+          },
+          "cooldown": [
+            11,
+            10,
+            9,
+            8
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "kayn_shadow_r",
+          "name": "Umbral Trespass",
+          "damageType": "physical",
+          "base": [
+            200,
+            300,
+            400,
+            400
+          ],
+          "scaling": {
+            "totalAD": 1.65
+          },
+          "cooldown": [
+            80,
+            70,
+            60,
+            60
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "kayn_shadow_passive",
+          "name": "The Darkin Scythe — Shadow Assassin Burst",
+          "damageType": "magic",
+          "base": [
+            140,
+            210,
+            280,
+            350
+          ],
+          "scaling": {
+            "totalAD": 1.35
+          },
+          "cooldown": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "hits": 1,
+          "canCrit": false
+        }
+      ]
+    },
+    {
+      "id": "kayn_rhaast",
+      "cnHeroId": "10005",
+      "name": "Kayn (Rhaast — Darkin)",
+      "englishVerified": true,
+      "role": "Fighter",
+      "championClass": "Fighter",
+      "subclass": "Diver",
+      "archetype": "ADFighter",
+      "damageProfile": {
+        "physical": 0.95,
+        "magic": 0.0,
+        "true": 0.05
+      },
+      "rangeType": "melee",
+      "isRanged": false,
+      "passive": {
+        "physicalAbilityVamp": 0.3
+      },
+      "abilities": [
+        {
+          "id": "kayn_rhaast_q",
+          "name": "Reaping Slash",
+          "damageType": "physical",
+          "base": [
+            140,
+            200,
+            260,
+            320
+          ],
+          "scaling": {
+            "totalAD": 1.5,
+            "targetMaxHP": 0.14
+          },
+          "cooldown": [
+            7,
+            6.5,
+            6,
+            5.5
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "kayn_rhaast_w",
+          "name": "Blade's Reach",
+          "damageType": "physical",
+          "base": [
+            105,
+            165,
+            225,
+            285
+          ],
+          "scaling": {
+            "totalAD": 1.2
+          },
+          "cooldown": [
+            11,
+            10,
+            9,
+            8
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "kayn_rhaast_r",
+          "name": "Umbral Trespass",
+          "damageType": "physical",
+          "base": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "scaling": {
+            "targetMaxHP": 0.36
+          },
+          "cooldown": [
+            80,
+            70,
+            60,
+            60
+          ],
+          "hits": 1,
+          "canCrit": false
+        }
+      ]
     }
   ],
   "items": [

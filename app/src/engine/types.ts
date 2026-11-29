@@ -45,6 +45,7 @@ export interface ChampionPassive {
   onHitMagicApRatio?: number;
   onHitEveryN?: number;
   bonusPctMagicPen?: number;
+  physicalAbilityVamp?: number;
 }
 
 export interface ChampionKitPassive {
@@ -293,6 +294,7 @@ export interface ThreatProfile {
   enemyArmorPenPct?: number;
   enemyMagicPenPct?: number;
   enemyComposition?: "Balanced" | "HeavyFrontline" | "DiveAssassin" | "PokeKite";
+  hasHeavyHealing?: boolean;
 }
 
 export interface BuildConfig {

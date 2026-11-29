@@ -143,6 +143,8 @@ WILD_RIFT_TAXONOMY: dict[str, dict[str, Any]] = {
     "gwen": {"championClass": "Slayer", "subclass": "Skirmisher"},
     "jax": {"championClass": "Slayer", "subclass": "Skirmisher"},
     "kayn": {"championClass": "Slayer", "subclass": "Skirmisher"},
+    "kaynshadow": {"championClass": "Slayer", "subclass": "Assassin"},
+    "kaynrhaast": {"championClass": "Fighter", "subclass": "Diver"},
     "lillia": {"championClass": "Slayer", "subclass": "Skirmisher"},
     "masteryi": {"championClass": "Slayer", "subclass": "Skirmisher"},
     "nilah": {"championClass": "Slayer", "subclass": "Skirmisher"},
@@ -519,9 +521,11 @@ async def run_parser(limit: int | None, use_cache: bool) -> None:
     GENERATED_DIR.mkdir(parents=True, exist_ok=True)
 
     overrides = json.loads(OVERRIDES_PATH.read_text(encoding="utf-8"))
-    override_by_cn = {
-        str(c.get("cnHeroId", "")): c for c in overrides.get("champions", [])
-    }
+    overrides_by_cn: dict[str, list[dict[str, Any]]] = {}
+    for c in overrides.get("champions", []):
+        cn_id = str(c.get("cnHeroId", ""))
+        if cn_id:
+            overrides_by_cn.setdefault(cn_id, []).append(c)
     override_by_id = {
         str(c.get("id", "")): c for c in overrides.get("champions", []) if c.get("id")
     }
@@ -554,7 +558,7 @@ async def run_parser(limit: int | None, use_cache: bool) -> None:
         hero_ids = sorted(hero_list_map.keys())
         if limit is not None:
             # Always include override champions first when using --limit
-            priority = [hid for hid in override_by_cn if hid in hero_list_map]
+            priority = [hid for hid in overrides_by_cn if hid in hero_list_map]
             remaining = [hid for hid in hero_ids if hid not in priority]
             hero_ids = (priority + remaining)[:limit]
 
@@ -577,23 +581,33 @@ async def run_parser(limit: int | None, use_cache: bool) -> None:
         cn_name = str(hero_obj.get("name", list_meta.get("name", f"Hero {hid}"))).strip()
         poster_en = english_name_from_poster(poster, alias or f"{cn_name} ({hid})")
         slug_id = slugify(poster_en, fallback="")
-        existing_override = (
-            override_by_cn.get(hid)
-            or override_by_id.get(slug_id)
-            or override_by_id_compact.get(slug_id.replace("_", ""))
+        matched_overrides: list[dict[str, Any] | None] = list(
+            overrides_by_cn.get(hid, [])
         )
-        effective_id = str(existing_override["id"]) if existing_override and existing_override.get("id") else slug_id
-        if lookup_taxonomy(effective_id) is None:
-            print(f"[SKIP] Ignoring non-Wild-Rift / PC-only champion: {effective_id} ({hid})")
-            continue
-        champions.append(
-            normalize_champion(
-                hid,
-                list_meta,
-                payload,
-                existing_override,
+        if not matched_overrides:
+            fallback_override = override_by_id.get(slug_id) or override_by_id_compact.get(
+                slug_id.replace("_", "")
             )
-        )
+            matched_overrides = [fallback_override]
+        for existing_override in matched_overrides:
+            effective_id = (
+                str(existing_override["id"])
+                if existing_override and existing_override.get("id")
+                else slug_id
+            )
+            if lookup_taxonomy(effective_id) is None:
+                print(
+                    f"[SKIP] Ignoring non-Wild-Rift / PC-only champion: {effective_id} ({hid})"
+                )
+                continue
+            champions.append(
+                normalize_champion(
+                    hid,
+                    list_meta,
+                    payload,
+                    existing_override,
+                )
+            )
 
     # Sort so hand-calibrated champions (with abilities) appear first, then alphabetically
     champions.sort(key=lambda c: (0 if c["abilities"] else 1, c["name"].lower()))
