@@ -425,6 +425,36 @@ def normalize_champion(
         else (existing_override.get("archetype") if existing_override else None)
     )
 
+    raw_skills = extract_raw_skills(detail_payload)
+    passive_skill = next(
+        (
+            sk
+            for sk in raw_skills
+            if str(sk.get("spellKey", "")).strip().lower() in ("p", "passive")
+        ),
+        raw_skills[0] if raw_skills else None,
+    )
+    passive_data: dict[str, Any] = {}
+    if passive_skill:
+        passive_data = {
+            "id": f"{champ_id}_passive",
+            "name": str(passive_skill.get("name", "")).strip() or "Innate Passive",
+            "icon": str(passive_skill.get("icon", "")).strip(),
+            "description": str(passive_skill.get("description", "")).strip(),
+        }
+    override_passive = existing_override.get("passive") if existing_override else None
+    if isinstance(override_passive, dict):
+        merged_passive = {**passive_data, **override_passive}
+        if not merged_passive.get("icon") and passive_data.get("icon"):
+            merged_passive["icon"] = passive_data["icon"]
+        if not merged_passive.get("id"):
+            merged_passive["id"] = f"{champ_id}_passive"
+        if not merged_passive.get("name"):
+            merged_passive["name"] = passive_data.get("name", "Innate Passive")
+        if not merged_passive.get("description"):
+            merged_passive["description"] = passive_data.get("description", "")
+        passive_data = merged_passive
+
     return {
         "id": champ_id,
         "cnHeroId": hero_id,
@@ -474,18 +504,14 @@ def normalize_champion(
             if existing_override and existing_override.get("rangeType")
             else {}
         ),
-        **(
-            {"passive": existing_override["passive"]}
-            if existing_override and existing_override.get("passive")
-            else {}
-        ),
+        **({"passive": passive_data} if passive_data else {}),
         **(
             {"kitPassive": existing_override["kitPassive"]}
             if existing_override and existing_override.get("kitPassive")
             else {}
         ),
         "abilities": (existing_override or {}).get("abilities", []),
-        "rawSkills": extract_raw_skills(detail_payload),
+        "rawSkills": raw_skills,
         "cnVerified": True,
     }
 

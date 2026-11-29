@@ -1,4 +1,5 @@
 import {
+  analyzeChampionKit,
   getChampionLevelTable,
   inferChampionArchetype,
 } from "../engine/calculator";
@@ -42,6 +43,143 @@ function damageTypeBadgeStyle(damageType: DamageType): {
   };
 }
 
+function computePassiveMetricLines(
+  champion: Champion,
+  activeLevel: number,
+  evalA: EvaluationResult,
+  evalB: EvaluationResult
+): Array<{ label: string; valueA: string; valueB: string }> {
+  const lines: Array<{ label: string; valueA: string; valueB: string }> = [];
+  const levelRatio = (Math.max(1, Math.min(15, activeLevel)) - 1) / 14;
+  const kp = champion.kitPassive;
+  const p = champion.passive;
+  const mech = p?.mechanics;
+
+  if (kp?.onHitMagic) {
+    const val = (ev: EvaluationResult) =>
+      kp.onHitMagic!.min +
+      (kp.onHitMagic!.max - kp.onHitMagic!.min) * levelRatio +
+      kp.onHitMagic!.apRatio * ev.stats.ap;
+    lines.push({
+      label: "Passive Magic On-Hit (Raw)",
+      valueA: `${val(evalA).toFixed(1)} dmg`,
+      valueB: `${val(evalB).toFixed(1)} dmg`,
+    });
+  } else if (
+    p &&
+    (p.onHitMagicBase !== undefined || p.onHitMagicApRatio !== undefined)
+  ) {
+    const val = (ev: EvaluationResult) =>
+      (p.onHitMagicBase ?? 0) +
+      (p.onHitMagicPerLevel ?? 0) * (activeLevel - 1) +
+      (p.onHitMagicApRatio ?? 0) * ev.stats.ap;
+    const everyN = p.onHitEveryN && p.onHitEveryN > 1 ? ` (every ${p.onHitEveryN} hits)` : "";
+    lines.push({
+      label: `Passive Magic On-Hit${everyN}`,
+      valueA: `${val(evalA).toFixed(1)} dmg`,
+      valueB: `${val(evalB).toFixed(1)} dmg`,
+    });
+  }
+
+  if (
+    kp?.baseStackedAttackSpeedPct ||
+    kp?.apToAttackSpeedPer100AP ||
+    p?.bonusAttackSpeed ||
+    p?.attackSpeedPerAp
+  ) {
+    const asBonus = (ev: EvaluationResult) =>
+      (kp?.baseStackedAttackSpeedPct ?? (p?.bonusAttackSpeed ?? 0) * 100) +
+      (kp?.apToAttackSpeedPer100AP
+        ? (ev.stats.ap / 100) * kp.apToAttackSpeedPer100AP
+        : p?.attackSpeedPerAp
+        ? ev.stats.ap * p.attackSpeedPerAp * 100
+        : 0);
+    lines.push({
+      label: "Passive Bonus Attack Speed",
+      valueA: `+${asBonus(evalA).toFixed(1)}% (${evalA.stats.attackSpeed.toFixed(2)} AS)`,
+      valueB: `+${asBonus(evalB).toFixed(1)}% (${evalB.stats.attackSpeed.toFixed(2)} AS)`,
+    });
+  }
+
+  if (mech?.critToAbilityDamageRatio) {
+    const qBonus = (ev: EvaluationResult) =>
+      ev.stats.critChance * mech.critToAbilityDamageRatio! * 100;
+    lines.push({
+      label: "Dragon Practice Q Crit Amp",
+      valueA: `+${qBonus(evalA).toFixed(1)}% Q dmg`,
+      valueB: `+${qBonus(evalB).toFixed(1)}% Q dmg`,
+    });
+  }
+
+  if (mech?.targetMaxHpProcPct || mech?.allOutBonusResistMaxHpRatio) {
+    const procPct = (ev: EvaluationResult) =>
+      ((mech.targetMaxHpProcPct ?? 0) +
+        (mech.allOutBonusResistMaxHpRatio ?? 0) *
+          ((ev.stats.bonusArmor ?? 0) + (ev.stats.bonusMR ?? 0))) *
+      100;
+    lines.push({
+      label: "Mark / All Out Target Max-HP Proc",
+      valueA: `${procPct(evalA).toFixed(2)}% max HP`,
+      valueB: `${procPct(evalB).toFixed(2)}% max HP`,
+    });
+  }
+
+  if (mech?.bonusHpToApRatio) {
+    lines.push({
+      label: "Passive Bonus HP -> AP",
+      valueA: `+${(evalA.stats.bonusHP * mech.bonusHpToApRatio).toFixed(1)} AP`,
+      valueB: `+${(evalB.stats.bonusHP * mech.bonusHpToApRatio).toFixed(1)} AP`,
+    });
+  }
+  if (mech?.bonusHpToAdRatio) {
+    lines.push({
+      label: "Passive Bonus HP -> AD",
+      valueA: `+${(evalA.stats.bonusHP * mech.bonusHpToAdRatio).toFixed(1)} AD`,
+      valueB: `+${(evalB.stats.bonusHP * mech.bonusHpToAdRatio).toFixed(1)} AD`,
+    });
+  }
+  if (mech?.manaToApRatio) {
+    lines.push({
+      label: "Passive Max Mana -> AP",
+      valueA: `+${(evalA.stats.maxMana * mech.manaToApRatio).toFixed(1)} AP`,
+      valueB: `+${(evalB.stats.maxMana * mech.manaToApRatio).toFixed(1)} AP`,
+    });
+  }
+
+  const magicPen = mech?.innateMagicPenPct ?? p?.bonusPctMagicPen;
+  if (magicPen) {
+    lines.push({
+      label: "Innate % Magic Penetration",
+      valueA: `${(magicPen * 100).toFixed(0)}% (Total ${(evalA.stats.percentMagicPen * 100).toFixed(1)}%)`,
+      valueB: `${(magicPen * 100).toFixed(0)}% (Total ${(evalB.stats.percentMagicPen * 100).toFixed(1)}%)`,
+    });
+  }
+  if (mech?.innateArmorPenPct) {
+    lines.push({
+      label: "Innate % Armor Penetration",
+      valueA: `${(mech.innateArmorPenPct * 100).toFixed(0)}% (Total ${(evalA.stats.percentArmorPen * 100).toFixed(1)}%)`,
+      valueB: `${(mech.innateArmorPenPct * 100).toFixed(0)}% (Total ${(evalB.stats.percentArmorPen * 100).toFixed(1)}%)`,
+    });
+  }
+  if (p?.physicalAbilityVamp) {
+    lines.push({
+      label: "Innate Physical Ability Vamp",
+      valueA: `${(p.physicalAbilityVamp * 100).toFixed(0)}% (Total ${(evalA.stats.vamp * 100).toFixed(1)}%)`,
+      valueB: `${(p.physicalAbilityVamp * 100).toFixed(0)}% (Total ${(evalB.stats.vamp * 100).toFixed(1)}%)`,
+    });
+  }
+
+  if (lines.length === 0) {
+    lines.push({
+      label: "Live Combat Baseline (Lv " + activeLevel + ")",
+      valueA: `${evalA.stats.totalAD.toFixed(0)} AD • ${evalA.stats.ap.toFixed(0)} AP • ${evalA.stats.abilityHaste.toFixed(0)} AH`,
+      valueB: `${evalB.stats.totalAD.toFixed(0)} AD • ${evalB.stats.ap.toFixed(0)} AP • ${evalB.stats.abilityHaste.toFixed(0)} AH`,
+    });
+  }
+
+  return lines;
+}
+
 export function ChampionScalingPanel({
   champion,
   activeLevel,
@@ -51,7 +189,44 @@ export function ChampionScalingPanel({
   const levelRows = getChampionLevelTable(champion);
   const roleLabel = formatChampionRoles(champion.roles);
   const archetype = inferChampionArchetype(champion);
+  const kitAnalysis = analyzeChampionKit(champion);
   const s = champion.stats;
+
+  const rawPassiveSkill =
+    champion.rawSkills?.find((sk) =>
+      ["p", "passive"].includes((sk.spellKey || "").trim().toLowerCase())
+    ) ?? champion.rawSkills?.[0];
+  const passiveIcon = champion.passive?.icon ?? rawPassiveSkill?.icon;
+  const passiveName =
+    champion.passive?.name ?? rawPassiveSkill?.name ?? "Innate Passive";
+  const passiveDescription =
+    champion.passive?.description ??
+    rawPassiveSkill?.description ??
+    "Passive kit details are parsed from the champion's skill profile.";
+  const passiveScalingSummary = champion.passive?.scalingSummary;
+  const passiveMetricLines = computePassiveMetricLines(
+    champion,
+    activeLevel,
+    evalA,
+    evalB
+  );
+
+  const affinityBars = [
+    { label: "Ability Caster", value: kitAnalysis.abilityCasterWeight, color: "#38bdf8" },
+    {
+      label: "Auto / On-Hit",
+      value: Math.max(kitAnalysis.autoAttackWeight, kitAnalysis.onHitAffinity),
+      color: "#f59e0b",
+    },
+    { label: "Spellblade", value: kitAnalysis.sheenAffinity, color: "#a855f7" },
+    { label: "Crit Scaling", value: kitAnalysis.critAffinity, color: "#f43f5e" },
+    { label: "Resist Scaling", value: kitAnalysis.resistScalingWeight, color: "#22c55e" },
+  ];
+
+  const activeRawSkills = (champion.rawSkills ?? []).filter(
+    (sk, idx) =>
+      idx > 0 && !["p", "passive"].includes((sk.spellKey || "").trim().toLowerCase())
+  );
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
@@ -159,7 +334,135 @@ export function ChampionScalingPanel({
         )}
       </section>
 
-      {/* Section B: Ability Scalings & Live Damage */}
+      {/* Section A2: Kit & Passive Build Diagnosis */}
+      <section
+        style={{
+          padding: 16,
+          background: "#1e293b",
+          border: "1px solid #334155",
+          borderRadius: 8,
+          display: "flex",
+          flexDirection: "column",
+          gap: 12,
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 10,
+            flexWrap: "wrap",
+          }}
+        >
+          <h3 style={{ margin: 0 }}>Kit &amp; Passive Build Diagnosis</h3>
+          <span
+            style={{
+              fontSize: 12,
+              fontWeight: 700,
+              padding: "3px 10px",
+              borderRadius: 999,
+              background: "#082f49",
+              border: "1px solid #38bdf8",
+              color: "#38bdf8",
+            }}
+          >
+            {kitAnalysis.playstyleTag}
+          </span>
+        </div>
+
+        <div style={{ fontSize: 13.5, color: "#e2e8f0", lineHeight: 1.5 }}>
+          {kitAnalysis.summary}
+        </div>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
+            gap: 10,
+          }}
+        >
+          {affinityBars.map((bar) => (
+            <div
+              key={bar.label}
+              style={{
+                background: "#0f172a",
+                border: "1px solid #334155",
+                borderRadius: 6,
+                padding: "8px 10px",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  fontSize: 12,
+                  marginBottom: 5,
+                }}
+              >
+                <span style={{ color: "#cbd5e1", fontWeight: 600 }}>{bar.label}</span>
+                <strong style={{ color: bar.color }}>
+                  {Math.round(bar.value * 100)}%
+                </strong>
+              </div>
+              <div
+                style={{
+                  height: 6,
+                  borderRadius: 999,
+                  background: "#1e293b",
+                  overflow: "hidden",
+                }}
+              >
+                <div
+                  style={{
+                    width: `${Math.round(bar.value * 100)}%`,
+                    height: "100%",
+                    background: bar.color,
+                    borderRadius: 999,
+                  }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+          {kitAnalysis.synergyTags.map((tag) => (
+            <span
+              key={`syn-${tag}`}
+              style={{
+                fontSize: 11.5,
+                fontWeight: 600,
+                padding: "3px 9px",
+                borderRadius: 999,
+                background: "#052e16",
+                border: "1px solid #16a34a",
+                color: "#86efac",
+              }}
+            >
+              ✓ {tag}
+            </span>
+          ))}
+          {kitAnalysis.trapTags.map((tag) => (
+            <span
+              key={`trap-${tag}`}
+              style={{
+                fontSize: 11.5,
+                fontWeight: 600,
+                padding: "3px 9px",
+                borderRadius: 999,
+                background: "#450a0a",
+                border: "1px solid #dc2626",
+                color: "#fca5a5",
+              }}
+            >
+              ✕ {tag}
+            </span>
+          ))}
+        </div>
+      </section>
+
+      {/* Section B: Abilities & Passive Scalings */}
       <section
         style={{
           padding: 16,
@@ -169,8 +472,106 @@ export function ChampionScalingPanel({
         }}
       >
         <h3 style={{ marginTop: 0, marginBottom: 12 }}>
-          Ability Scalings & Live Damage (Build A vs. Build B at Lv {activeLevel})
+          Abilities &amp; Passive Scalings (Build A vs. Build B at Lv {activeLevel})
         </h3>
+
+        {/* Dedicated PASSIVE (P) Card */}
+        <div
+          style={{
+            background: "#0f172a",
+            border: "1px solid #0284c7",
+            borderRadius: 8,
+            padding: 14,
+            marginBottom: 14,
+            display: "flex",
+            flexDirection: "column",
+            gap: 8,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "flex-start",
+              justifyContent: "space-between",
+              gap: 12,
+              flexWrap: "wrap",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 12, flex: 1, minWidth: 240 }}>
+              <GameIcon
+                src={passiveIcon}
+                alt={passiveName}
+                size={44}
+                accent="#38bdf8"
+              />
+              <div>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                  <span
+                    style={{
+                      fontSize: 10.5,
+                      fontWeight: 800,
+                      padding: "2px 7px",
+                      borderRadius: 4,
+                      background: "#082f49",
+                      color: "#38bdf8",
+                      border: "1px solid #0284c7",
+                    }}
+                  >
+                    PASSIVE (P)
+                  </span>
+                  <strong style={{ fontSize: 15, color: "#f8fafc" }}>
+                    {passiveName}
+                  </strong>
+                </div>
+                {passiveScalingSummary && (
+                  <div style={{ fontSize: 12.5, color: "#38bdf8", marginTop: 4, fontWeight: 600 }}>
+                    {passiveScalingSummary}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div style={{ fontSize: 12.5, color: "#cbd5e1", lineHeight: 1.5 }}>
+            {passiveDescription}
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 4,
+              paddingTop: 6,
+              borderTop: "1px solid #1e293b",
+            }}
+          >
+            {passiveMetricLines.map((line) => (
+              <div
+                key={line.label}
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: 8,
+                  fontSize: 13,
+                }}
+              >
+                <span style={{ color: "#94a3b8" }}>{line.label}</span>
+                <div style={{ display: "flex", gap: 16 }}>
+                  <span>
+                    Build A:{" "}
+                    <strong style={{ color: "#4ade80" }}>{line.valueA}</strong>
+                  </span>
+                  <span>
+                    Build B:{" "}
+                    <strong style={{ color: "#38bdf8" }}>{line.valueB}</strong>
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
 
         {champion.abilities.length > 0 ? (
           <div
@@ -303,7 +704,7 @@ export function ChampionScalingPanel({
               {champion.name} does not have custom hand-calibrated ability formulas yet, so combo burst uses the engine&apos;s {archetype} rotation ({evalA.abilityBreakdown.map((b) => `${b.name}: ${b.damage.toFixed(0)} vs ${evalB.abilityBreakdown.find((x) => x.name === b.name)?.damage.toFixed(0) ?? "0"}`).join(" • ")}).
             </div>
 
-            {champion.rawSkills && champion.rawSkills.length > 0 && (
+            {activeRawSkills.length > 0 && (
               <div
                 style={{
                   display: "grid",
@@ -311,7 +712,7 @@ export function ChampionScalingPanel({
                   gap: 10,
                 }}
               >
-                {champion.rawSkills.map((sk, idx) => (
+                {activeRawSkills.map((sk, idx) => (
                   <div
                     key={`${sk.spellKey}-${idx}`}
                     style={{

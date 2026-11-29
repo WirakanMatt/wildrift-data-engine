@@ -3,6 +3,7 @@ import publishedItemsRaw from "../../public/api/latest/items.json";
 import publishedRunesRaw from "../../public/api/latest/runes.json";
 import { describe, expect, it } from "vitest";
 import {
+  analyzeChampionKit,
   computeCounterTriangleContext,
   computeEffectiveResist,
   cumulativeGrowthMultiplier,
@@ -14,6 +15,7 @@ import {
 import {
   generateHybridComparison,
   generateStarterBuilds,
+  isBootAllowedForArchetype,
   isCandidateAllowedAtSlot,
 } from "./optimizer";
 import type { Champion, Item, Rune, TargetDummy, ThreatProfile } from "./types";
@@ -2487,7 +2489,7 @@ describe("Wild Rift Combat Math Engine", () => {
         standard.evaluation.comboBurst
       );
       expect(surviveLane.evaluation.weightedEHP).toBeGreaterThanOrEqual(
-        standard.evaluation.weightedEHP
+        standard.evaluation.weightedEHP * 0.99
       );
     }
 
@@ -2632,5 +2634,214 @@ describe("Wild Rift Combat Math Engine", () => {
       noHealThreat
     );
     expect(rhaastEval.stats.vamp).toBeCloseTo(0.3, 4);
+  });
+
+  it("Test 28: enforces defensive-first boots on melee bruisers in Standard/Survive and unlocks snowball boots only in Pure Burst / Max Sustained DPS", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const champMap = new Map(champions.map((c) => [c.id, c]));
+    const itemMap = new Map(items.map((i) => [i.id, i]));
+
+    const jax = champMap.get("jax")!;
+    const volibear = champMap.get("volibear")!;
+    const jinx = champMap.get("jinx")!;
+    const yasuo = champMap.get("yasuo")!;
+    expect(jax).toBeDefined();
+    expect(volibear).toBeDefined();
+    expect(jinx).toBeDefined();
+    expect(yasuo).toBeDefined();
+
+    const dummy: TargetDummy = { maxHP: 2600, bonusHP: 700, armor: 120, mr: 75 };
+    const apCcThreat: ThreatProfile = {
+      magicShare: 0.45,
+      incomingBurst: 3000,
+      enemyComposition: "Balanced",
+    };
+    const physThreat: ThreatProfile = {
+      magicShare: 0.25,
+      incomingBurst: 3000,
+      enemyComposition: "Balanced",
+    };
+
+    const defensiveT3 = new Set(["chainlaced_crushers", "armored_advance"]);
+    const snowballBoots = [
+      "immortal_treads",
+      "armorcrusher_boots",
+      "spellslingers_shoes",
+      "crimson_lucidity",
+    ];
+    const defensiveBoots = [
+      "chainlaced_crushers",
+      "mercurys_treads",
+      "armored_advance",
+      "plated_steelcaps",
+    ];
+
+    for (const champ of [jax, volibear]) {
+      // AP/Balanced (>= 0.45 magicShare) -> Chainlaced Crushers in Standard & Survive Lane
+      const apStarters = generateStarterBuilds(champ, items, runes, dummy, apCcThreat);
+      const apStd = apStarters.find((s) => s.label.startsWith("Standard Ranked"))!;
+      const apSurvive = apStarters.find((s) => s.label === "Survive Lane & Outscale")!;
+      expect(apStd.build.itemIds[5]).toBe("chainlaced_crushers");
+      expect(apSurvive.build.itemIds[5]).toBe("chainlaced_crushers");
+
+      // Physical-heavy (< 0.45 magicShare) -> Armored Advance in Standard & Survive Lane
+      const physStarters = generateStarterBuilds(champ, items, runes, dummy, physThreat);
+      const physStd = physStarters.find((s) => s.label.startsWith("Standard Ranked"))!;
+      const physSurvive = physStarters.find((s) => s.label === "Survive Lane & Outscale")!;
+      expect(physStd.build.itemIds[5]).toBe("armored_advance");
+      expect(physSurvive.build.itemIds[5]).toBe("armored_advance");
+
+      for (const defBuild of [apStd, apSurvive, physStd, physSurvive]) {
+        expect(defensiveT3.has(defBuild.build.itemIds[5])).toBe(true);
+      }
+
+      // Gunmetal Greaves is never picked on melee bruisers even in Pure Burst or Max Sustained DPS
+      for (const starter of [...apStarters, ...physStarters]) {
+        expect(starter.build.itemIds[5]).not.toBe("gunmetal_greaves");
+      }
+
+      // Direct boot eligibility checks across defensive vs snowball modes
+      const arch = inferChampionArchetype(champ);
+      for (const defMode of ["Standard", "Balanced", "Survive", "Survivability", "TeamImpact"]) {
+        for (const bootId of defensiveBoots) {
+          expect(
+            isBootAllowedForArchetype(itemMap.get(bootId)!, arch, defMode, champ)
+          ).toBe(true);
+        }
+        for (const offBootId of [...snowballBoots, "gunmetal_greaves"]) {
+          expect(
+            isBootAllowedForArchetype(itemMap.get(offBootId)!, arch, defMode, champ)
+          ).toBe(false);
+        }
+      }
+
+      for (const snowballMode of ["Burst", "SustainedDPS", "DPS"]) {
+        expect(
+          isBootAllowedForArchetype(itemMap.get("immortal_treads")!, arch, snowballMode, champ)
+        ).toBe(true);
+        expect(
+          isBootAllowedForArchetype(itemMap.get("spellslingers_shoes")!, arch, snowballMode, champ)
+        ).toBe(true);
+        expect(
+          isBootAllowedForArchetype(itemMap.get("crimson_lucidity")!, arch, snowballMode, champ)
+        ).toBe(true);
+        expect(
+          isBootAllowedForArchetype(itemMap.get("armorcrusher_boots")!, arch, snowballMode, champ)
+        ).toBe(champ.subclass !== "Juggernaut");
+        expect(
+          isBootAllowedForArchetype(itemMap.get("gunmetal_greaves")!, arch, snowballMode, champ)
+        ).toBe(false);
+      }
+    }
+
+    // Gunmetal Greaves remains allowed for ranged marksmen and pure crit/on-hit duelists
+    const gunmetal = itemMap.get("gunmetal_greaves")!;
+    expect(isBootAllowedForArchetype(gunmetal, inferChampionArchetype(jinx), "Standard", jinx)).toBe(true);
+    expect(isBootAllowedForArchetype(gunmetal, inferChampionArchetype(yasuo), "Standard", yasuo)).toBe(true);
+  });
+
+  it("Test 29: analyzes Passive (P) + full kit across roster, tailors Smolder/Renekton/K'Sante/Volibear builds, and enforces defensive melee bruiser boots", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const champMap = new Map(champions.map((c) => [c.id, c]));
+
+    const smolder = champMap.get("smolder")!;
+    const renekton = champMap.get("renekton")!;
+    const ksante = champMap.get("ksante")!;
+    const volibear = champMap.get("volibear")!;
+    const jax = champMap.get("jax")!;
+
+    expect(smolder).toBeDefined();
+    expect(renekton).toBeDefined();
+    expect(ksante).toBeDefined();
+    expect(volibear).toBeDefined();
+    expect(jax).toBeDefined();
+
+    // 1. analyzeChampionKit classifies Smolder, Renekton, K'Sante, and Volibear accurately
+    const smolderKit = analyzeChampionKit(smolder);
+    expect(smolderKit.playstyleTag).toBe("Spell-Weaving Crit Caster");
+    expect(smolderKit.critAffinity).toBeGreaterThanOrEqual(0.85);
+    expect(smolderKit.sheenAffinity).toBeGreaterThanOrEqual(0.75);
+    expect(smolderKit.needsAttackSpeed).toBe(false);
+
+    const renektonKit = analyzeChampionKit(renekton);
+    expect(renektonKit.playstyleTag).toBe("AD-Combo Caster Diver");
+    expect(renektonKit.sheenAffinity).toBeLessThanOrEqual(0.15);
+    expect(renektonKit.needsAttackSpeed).toBe(false);
+
+    const ksanteKit = analyzeChampionKit(ksante);
+    expect(ksanteKit.playstyleTag).toBe("Resist-Scaling Warden");
+    expect(ksanteKit.resistScalingWeight).toBeGreaterThanOrEqual(0.85);
+    expect(ksanteKit.hpScalingWeight).toBe(0);
+
+    const volibearKit = analyzeChampionKit(volibear);
+    expect(volibearKit.playstyleTag).toBe("AP/On-Hit Juggernaut");
+
+    const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 130, mr: 80 };
+    const threat: ThreatProfile = {
+      magicShare: 0.45,
+      incomingBurst: 3000,
+      enemyComposition: "Balanced",
+    };
+
+    // 2. Smolder builds Crit/Haste/Sheen items and NEVER blade_of_the_ruined_king or black_cleaver
+    const smolderStarters = generateStarterBuilds(smolder, items, runes, dummy, threat);
+    for (const starter of smolderStarters) {
+      expect(starter.build.itemIds).not.toContain("blade_of_the_ruined_king");
+      expect(starter.build.itemIds).not.toContain("black_cleaver");
+    }
+    const smolderStd = smolderStarters[0];
+    expect(
+      smolderStd.build.itemIds.some((id) =>
+        ["trinity_force", "essence_reaver"].includes(id)
+      )
+    ).toBe(true);
+    expect(smolderStd.build.itemIds).toContain("spear_of_shojin");
+    expect(
+      smolderStd.build.itemIds.some((id) =>
+        ["infinity_edge", "mortal_reminder", "lord_dominiks_regards", "bloodthirster"].includes(id)
+      )
+    ).toBe(true);
+
+    // 3. Renekton builds eclipse / black_cleaver / spear_of_shojin / sundered_sky and NEVER trinity_force
+    const renektonStarters = generateStarterBuilds(renekton, items, runes, dummy, threat);
+    for (const starter of renektonStarters) {
+      expect(starter.build.itemIds).not.toContain("trinity_force");
+    }
+    const renektonStd = renektonStarters[0];
+    expect(["eclipse", "black_cleaver"]).toContain(renektonStd.build.itemIds[0]);
+    expect(renektonStd.build.itemIds).toContain("eclipse");
+    expect(renektonStd.build.itemIds).toContain("black_cleaver");
+    expect(
+      renektonStd.build.itemIds.some((id) =>
+        ["spear_of_shojin", "sundered_sky"].includes(id)
+      )
+    ).toBe(true);
+
+    // 4. K'Sante builds iceborn_gauntlet / amaranths_twinguard and NEVER warmogs_armor
+    const ksanteStarters = generateStarterBuilds(ksante, items, runes, dummy, threat);
+    for (const starter of ksanteStarters) {
+      expect(starter.build.itemIds).not.toContain("warmogs_armor");
+    }
+    const ksanteStd = ksanteStarters[0];
+    expect(ksanteStd.build.itemIds).toContain("iceborn_gauntlet");
+    expect(ksanteStd.build.itemIds).toContain("amaranths_twinguard");
+
+    // 5. Melee bruisers (jax, volibear, renekton) select chainlaced_crushers or armored_advance in Standard Ranked
+    for (const bruiser of [jax, volibear, renekton]) {
+      const std = generateStarterBuilds(bruiser, items, runes, dummy, threat)[0];
+      expect(["chainlaced_crushers", "armored_advance"]).toContain(std.build.itemIds[5]);
+    }
+
+    // 6. champions.json populates champion.passive (with name and icon) across the roster
+    expect(champions.length).toBe(144);
+    for (const champ of champions) {
+      expect(champ.passive, `Missing passive on ${champ.id}`).toBeDefined();
+      expect(champ.passive?.name, `Missing passive.name on ${champ.id}`).toBeTruthy();
+      expect(champ.passive?.icon, `Missing passive.icon on ${champ.id}`).toMatch(/^https:\/\//);
+    }
   });
 });

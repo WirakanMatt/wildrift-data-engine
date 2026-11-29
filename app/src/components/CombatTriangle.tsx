@@ -60,12 +60,12 @@ const TERRITORY_META: Record<
     accent: "#f59e0b",
     fill: "rgba(245, 158, 11, 0.08)",
     stroke: "rgba(245, 158, 11, 0.45)",
-    x: 175,
-    y: 16,
-    w: 460,
-    h: 214,
-    labelX: 405,
-    labelY: 38,
+    x: 260,
+    y: 12,
+    w: 500,
+    h: 192,
+    labelX: 510,
+    labelY: 36,
   },
   rangedSustain: {
     title: "RANGED SUSTAINED DMG",
@@ -73,12 +73,12 @@ const TERRITORY_META: Record<
     accent: "#38bdf8",
     fill: "rgba(56, 189, 248, 0.08)",
     stroke: "rgba(56, 189, 248, 0.45)",
-    x: 10,
-    y: 396,
-    w: 396,
-    h: 262,
-    labelX: 208,
-    labelY: 420,
+    x: 16,
+    y: 348,
+    w: 432,
+    h: 202,
+    labelX: 232,
+    labelY: 372,
   },
   burstMobility: {
     title: "BURST MOBILITY",
@@ -86,12 +86,12 @@ const TERRITORY_META: Record<
     accent: "#f43f5e",
     fill: "rgba(244, 63, 94, 0.08)",
     stroke: "rgba(244, 63, 94, 0.45)",
-    x: 554,
-    y: 404,
-    w: 316,
-    h: 244,
-    labelX: 712,
-    labelY: 428,
+    x: 642,
+    y: 348,
+    w: 402,
+    h: 202,
+    labelX: 843,
+    labelY: 372,
   },
   forceMultiplier: {
     title: "FORCE MULTIPLIER",
@@ -99,12 +99,12 @@ const TERRITORY_META: Record<
     accent: "#a855f7",
     fill: "rgba(168, 85, 247, 0.09)",
     stroke: "rgba(168, 85, 247, 0.45)",
-    x: 256,
-    y: 256,
-    w: 368,
-    h: 128,
-    labelX: 440,
-    labelY: 278,
+    x: 315,
+    y: 224,
+    w: 390,
+    h: 110,
+    labelX: 510,
+    labelY: 248,
   },
   ruleBenders: {
     title: "RULE-BENDERS",
@@ -112,12 +112,12 @@ const TERRITORY_META: Record<
     accent: "#14b8a6",
     fill: "rgba(20, 184, 166, 0.09)",
     stroke: "rgba(20, 184, 166, 0.45)",
-    x: 686,
-    y: 102,
-    w: 222,
-    h: 142,
-    labelX: 797,
-    labelY: 126,
+    x: 794,
+    y: 58,
+    w: 250,
+    h: 146,
+    labelX: 919,
+    labelY: 84,
   },
 };
 
@@ -126,10 +126,10 @@ const SUBCLASS_DATA: Record<ChampionSubclass, SubclassMeta> = {
     id: "Juggernaut",
     territory: "frontline",
     tagline: "Heavy Brawl · Low Mobility",
-    x: 295,
-    y: 94,
-    w: 192,
-    h: 48,
+    x: 386,
+    y: 82,
+    w: 214,
+    h: 52,
     macroAdvantage:
       "Frontline Durability BEATS Burst Mobility: Juggernauts soak the initial Slayer burst rotation and win extended melee brawls through raw base stats, sustain, and HP-scaled damage.",
     intraClassNuance:
@@ -148,10 +148,10 @@ const SUBCLASS_DATA: Record<ChampionSubclass, SubclassMeta> = {
     id: "Diver",
     territory: "frontline",
     tagline: "Gap-Close & Lock Backline",
-    x: 515,
-    y: 94,
-    w: 192,
-    h: 48,
+    x: 634,
+    y: 82,
+    w: 214,
+    h: 52,
     macroAdvantage:
       "Frontline Durability BEATS Burst Mobility while also threatening backlines: Divers pack multi-dash engage plus enough bruiser EHP to survive focus fire long enough to lock down carries.",
     intraClassNuance:
@@ -169,10 +169,10 @@ const SUBCLASS_DATA: Record<ChampionSubclass, SubclassMeta> = {
     id: "Vanguard",
     territory: "frontline",
     tagline: "Hard Engage & Crowd Control",
-    x: 295,
-    y: 176,
-    w: 192,
-    h: 48,
+    x: 386,
+    y: 156,
+    w: 214,
+    h: 52,
     macroAdvantage:
       "Frontline Durability BEATS Burst Mobility: Vanguards dictate fight timing with hard CC chains that stop Assassins and Skirmishers before they can reset or kite.",
     intraClassNuance:
@@ -190,10 +190,10 @@ const SUBCLASS_DATA: Record<ChampionSubclass, SubclassMeta> = {
     id: "Warden",
     territory: "frontline",
     tagline: "Peel & Frontline Protection",
-    x: 515,
-    y: 176,
-    w: 192,
-    h: 48,
+    x: 634,
+    y: 156,
+    w: 214,
+    h: 52,
     macroAdvantage:
       "Frontline Durability BEATS Burst Mobility: Wardens are the ultimate anti-dive anchor, neutralizing Assassins, Divers, and Skirmishers trying to reach your backline.",
     intraClassNuance:
@@ -211,10 +211,10 @@ const SUBCLASS_DATA: Record<ChampionSubclass, SubclassMeta> = {
     id: "Skirmisher",
     territory: "burstMobility",
     tagline: "Sustained Duelist · Tank Shredder",
-    x: 712,
-    y: 488,
-    w: 222,
-    h: 50,
+    x: 843,
+    y: 424,
+    w: 266,
+    h: 52,
     macroAdvantage:
       "Burst Mobility BEATS Ranged Sustained Dmg on flanks while breaking the macro triangle against pure tanks via sustained true damage, % HP procs, and defensive parry tools.",
     intraClassNuance:
@@ -232,10 +232,10 @@ const SUBCLASS_DATA: Record<ChampionSubclass, SubclassMeta> = {
     id: "Assassin",
     territory: "burstMobility",
     tagline: "Infiltrate & Delete Squishies",
-    x: 712,
-    y: 582,
-    w: 222,
-    h: 50,
+    x: 843,
+    y: 498,
+    w: 266,
+    h: 52,
     macroAdvantage:
       "Burst Mobility BEATS Ranged Sustained Dmg: Assassins exploit fog, flanks, and mobility gaps to delete Marksmen, Artillery, Burst mages, and Enchanters in one rotation.",
     intraClassNuance:
@@ -253,10 +253,10 @@ const SUBCLASS_DATA: Record<ChampionSubclass, SubclassMeta> = {
     id: "Marksman",
     territory: "rangedSustain",
     tagline: "Sustained Physical Auto DPS",
-    x: 109,
-    y: 476,
-    w: 178,
-    h: 48,
+    x: 124,
+    y: 424,
+    w: 196,
+    h: 52,
     macroAdvantage:
       "Ranged Sustained Dmg BEATS Frontline Durability: Marksmen outrange melee frontliners and melt Vanguards, Juggernauts, Wardens, and Catchers with continuous crit and % armor pen DPS.",
     intraClassNuance:
@@ -274,10 +274,10 @@ const SUBCLASS_DATA: Record<ChampionSubclass, SubclassMeta> = {
     id: "Burst",
     territory: "rangedSustain",
     tagline: "One-Combo Magic Deletion",
-    x: 307,
-    y: 476,
-    w: 178,
-    h: 48,
+    x: 340,
+    y: 424,
+    w: 196,
+    h: 52,
     macroAdvantage:
       "Ranged Sustained Dmg threats punish immobile targets, while Burst mages bridge into pick power—deleting Marksmen, Enchanters, and fragile Artillery mages in one spell rotation.",
     intraClassNuance:
@@ -295,10 +295,10 @@ const SUBCLASS_DATA: Record<ChampionSubclass, SubclassMeta> = {
     id: "Battlemage",
     territory: "rangedSustain",
     tagline: "Zone Control & Sustain Shred",
-    x: 109,
-    y: 574,
-    w: 178,
-    h: 48,
+    x: 124,
+    y: 498,
+    w: 196,
+    h: 52,
     macroAdvantage:
       "Ranged Sustained Dmg BEATS Frontline Durability: Battlemages combine HP/sustain with continuous AoE magic DPS to shred Vanguards and Juggernauts who step into their zone.",
     intraClassNuance:
@@ -316,10 +316,10 @@ const SUBCLASS_DATA: Record<ChampionSubclass, SubclassMeta> = {
     id: "Artillery",
     territory: "rangedSustain",
     tagline: "Extreme-Range Poke & Siege",
-    x: 307,
-    y: 574,
-    w: 178,
-    h: 48,
+    x: 340,
+    y: 498,
+    w: 196,
+    h: 52,
     macroAdvantage:
       "Ranged Sustained Dmg BEATS Frontline Durability: Artillery mages chip down Juggernauts, Vanguards, Wardens, and Catchers from off-screen before an engage can ever start.",
     intraClassNuance:
@@ -337,10 +337,10 @@ const SUBCLASS_DATA: Record<ChampionSubclass, SubclassMeta> = {
     id: "Enchanter",
     territory: "forceMultiplier",
     tagline: "Shields, Heals & Carry Buffs",
-    x: 348,
-    y: 342,
-    w: 170,
-    h: 48,
+    x: 414,
+    y: 296,
+    w: 178,
+    h: 50,
     macroAdvantage:
       "Force Multiplier Hub: Enchanters bend the macro triangle by empowering your Ranged Sustained Dmg carries so Assassins, Divers, and Burst mages fail their one-shot thresholds.",
     intraClassNuance:
@@ -358,10 +358,10 @@ const SUBCLASS_DATA: Record<ChampionSubclass, SubclassMeta> = {
     id: "Catcher",
     territory: "forceMultiplier",
     tagline: "Long-Range Hooks & Pick Setup",
-    x: 532,
-    y: 342,
-    w: 170,
-    h: 48,
+    x: 606,
+    y: 296,
+    w: 178,
+    h: 50,
     macroAdvantage:
       "Force Multiplier Hub: Catchers create instant 5v4 picks on mispositioned Artillery mages, Marksmen, and Enchanters before full teamfights break out.",
     intraClassNuance:
@@ -379,10 +379,10 @@ const SUBCLASS_DATA: Record<ChampionSubclass, SubclassMeta> = {
     id: "Specialist",
     territory: "ruleBenders",
     tagline: "Unconventional / Hybrid Kits",
-    x: 797,
-    y: 192,
-    w: 194,
-    h: 50,
+    x: 919,
+    y: 152,
+    w: 222,
+    h: 56,
     macroAdvantage:
       "Rule-Benders Satellite: Specialists warp standard triangle rules with unconventional zone control, % max-HP scaling, or ranged-to-melee form swaps that punish Juggernauts, Vanguards, and Divers.",
     intraClassNuance:
@@ -471,37 +471,37 @@ const MACRO_TRIANGLE_EDGES: Array<{
 }> = [
   {
     id: "frontline-beats-mobility",
-    x1: 598,
-    y1: 230,
-    x2: 696,
-    y2: 404,
-    badgeX: 656,
-    badgeY: 314,
-    badgeWidth: 184,
+    x1: 720,
+    y1: 204,
+    x2: 830,
+    y2: 348,
+    badgeX: 826,
+    badgeY: 274,
+    badgeWidth: 216,
     label: "BEATS · OUTLASTS & LOCKS",
     color: "#f59e0b",
   },
   {
     id: "mobility-beats-ranged",
-    x1: 554,
-    y1: 526,
-    x2: 406,
-    y2: 526,
-    badgeX: 480,
-    badgeY: 492,
-    badgeWidth: 186,
+    x1: 642,
+    y1: 468,
+    x2: 448,
+    y2: 468,
+    badgeX: 545,
+    badgeY: 432,
+    badgeWidth: 220,
     label: "BEATS · BYPASSES & DELETES",
     color: "#f43f5e",
   },
   {
     id: "ranged-beats-frontline",
-    x1: 148,
-    y1: 396,
-    x2: 214,
-    y2: 230,
-    badgeX: 164,
-    badgeY: 314,
-    badgeWidth: 190,
+    x1: 185,
+    y1: 348,
+    x2: 285,
+    y2: 204,
+    badgeX: 196,
+    badgeY: 274,
+    badgeWidth: 220,
     label: "BEATS · OUTRANGES & SHREDS",
     color: "#38bdf8",
   },
@@ -627,10 +627,13 @@ export function CombatTriangle({
     <div className="combat-triangle-layout">
       <div
         style={{
+          width: "100%",
+          maxWidth: "100%",
           background: "#0f172a",
           border: "1px solid #334155",
           borderRadius: 10,
-          padding: 12,
+          padding: 14,
+          boxSizing: "border-box",
         }}
       >
         <div
@@ -640,10 +643,10 @@ export function CombatTriangle({
             alignItems: "center",
             gap: 10,
             flexWrap: "wrap",
-            marginBottom: 8,
+            marginBottom: 10,
           }}
         >
-          <div style={{ fontSize: 13, color: "#cbd5e1" }}>
+          <div style={{ fontSize: 13.5, color: "#cbd5e1" }}>
             Inspecting{" "}
             <strong style={{ color: activeTerritory.accent }}>{activeSubclass}</strong>
             {selectedChampion.subclass === activeSubclass ? (
@@ -672,7 +675,7 @@ export function CombatTriangle({
               </button>
             )}
           </div>
-          <div style={{ display: "flex", gap: 12, fontSize: 11.5, color: "#cbd5e1", flexWrap: "wrap" }}>
+          <div style={{ display: "flex", gap: 14, fontSize: 12, color: "#cbd5e1", flexWrap: "wrap" }}>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
               <span
                 style={{
@@ -700,12 +703,14 @@ export function CombatTriangle({
         </div>
 
         <svg
-          viewBox="0 0 920 672"
+          viewBox="0 0 1060 560"
+          preserveAspectRatio="xMidYMid meet"
           role="img"
           aria-label="Wild Rift Combat Triangle and 13 Subclass Draft Matchup Map"
           style={{
             width: "100%",
-            height: "auto",
+            maxWidth: "100%",
+            height: 540,
             display: "block",
             background: "radial-gradient(circle at 50% 44%, #162238 0%, #0b1220 100%)",
             borderRadius: 8,
@@ -766,12 +771,12 @@ export function CombatTriangle({
                   y={t.labelY}
                   textAnchor="middle"
                   fill={t.accent}
-                  fontSize={12.5}
+                  fontSize={13.5}
                   fontWeight={800}
                   letterSpacing="0.06em"
                 >
                   {t.title}{" "}
-                  <tspan fill="#cbd5e1" fontWeight={600} fontSize={11.5}>
+                  <tspan fill="#cbd5e1" fontWeight={600} fontSize={12}>
                     ({t.subtitle})
                   </tspan>
                 </text>
@@ -787,26 +792,26 @@ export function CombatTriangle({
                 x2={edge.x2}
                 y2={edge.y2}
                 stroke={edge.color}
-                strokeOpacity={0.78}
-                strokeWidth={3}
+                strokeOpacity={0.82}
+                strokeWidth={3.2}
                 markerEnd="url(#ct-arrow-macro)"
               />
               <rect
                 x={edge.badgeX - edge.badgeWidth / 2}
-                y={edge.badgeY - 12}
+                y={edge.badgeY - 13}
                 width={edge.badgeWidth}
-                height={24}
-                rx={12}
+                height={26}
+                rx={13}
                 fill="#0b1220"
                 stroke={edge.color}
-                strokeWidth={1.4}
+                strokeWidth={1.6}
               />
               <text
                 x={edge.badgeX}
                 y={edge.badgeY + 4}
                 textAnchor="middle"
                 fill="#f8fafc"
-                fontSize={10.5}
+                fontSize={11.5}
                 fontWeight={800}
                 letterSpacing="0.03em"
               >
@@ -831,7 +836,7 @@ export function CombatTriangle({
                 d={pathD}
                 fill="none"
                 stroke="#ef4444"
-                strokeWidth={2.3}
+                strokeWidth={2.4}
                 strokeDasharray="6 4"
                 strokeOpacity={0.9}
                 markerEnd="url(#ct-arrow-vulnerable)"
@@ -855,7 +860,7 @@ export function CombatTriangle({
                 d={pathD}
                 fill="none"
                 stroke="#22c55e"
-                strokeWidth={2.7}
+                strokeWidth={2.8}
                 strokeOpacity={0.95}
                 markerEnd="url(#ct-arrow-beats)"
               />
@@ -899,13 +904,13 @@ export function CombatTriangle({
 
             const badgeWidth = isActive
               ? isSelectedChampSub
-                ? 58
-                : 46
+                ? 64
+                : 50
               : isBeatTarget
-              ? 44
+              ? 48
               : isCounterSource
-              ? 52
-              : 24;
+              ? 56
+              : 26;
 
             const badgeBg = isActive
               ? "#0284c7"
@@ -936,37 +941,37 @@ export function CombatTriangle({
                   strokeWidth={isActive ? 2.6 : isBeatTarget || isCounterSource ? 2 : 1.3}
                 />
                 <text
-                  x={node.x - node.w / 2 + 10}
+                  x={node.x - node.w / 2 + 12}
                   y={node.y - 4}
                   fill="#f8fafc"
-                  fontSize={13}
+                  fontSize={14.5}
                   fontWeight={700}
                 >
                   {node.id}
                 </text>
                 <text
-                  x={node.x - node.w / 2 + 10}
-                  y={node.y + 13}
+                  x={node.x - node.w / 2 + 12}
+                  y={node.y + 14}
                   fill="#94a3b8"
-                  fontSize={10.2}
+                  fontSize={11}
                   fontWeight={500}
                 >
                   {node.tagline}
                 </text>
                 <rect
-                  x={node.x + node.w / 2 - badgeWidth - 6}
-                  y={node.y - node.h / 2 + 5}
+                  x={node.x + node.w / 2 - badgeWidth - 7}
+                  y={node.y - node.h / 2 + 6}
                   width={badgeWidth}
-                  height={15}
-                  rx={7}
+                  height={16}
+                  rx={8}
                   fill={badgeBg}
                 />
                 <text
-                  x={node.x + node.w / 2 - badgeWidth / 2 - 6}
-                  y={node.y - node.h / 2 + 15.5}
+                  x={node.x + node.w / 2 - badgeWidth / 2 - 7}
+                  y={node.y - node.h / 2 + 17}
                   textAnchor="middle"
                   fill="#f8fafc"
-                  fontSize={8.8}
+                  fontSize={9.5}
                   fontWeight={800}
                 >
                   {badgeText}
@@ -977,217 +982,225 @@ export function CombatTriangle({
         </svg>
       </div>
 
-      {/* Right Column: "Why Pick This Subclass?" Draft Insight & Itemization Advisor Panel */}
+      {/* Below Triangle: Full-Width "Why Pick This Subclass?" Draft Insight & Itemization Advisor */}
       <aside
         style={{
+          width: "100%",
+          marginTop: 20,
           background: "#0f172a",
           border: "1px solid #334155",
           borderRadius: 10,
-          padding: 14,
-          display: "flex",
-          flexDirection: "column",
-          gap: 12,
+          padding: 16,
+          boxSizing: "border-box",
         }}
       >
-        <div>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: 8,
-              flexWrap: "wrap",
-            }}
-          >
-            <h3 style={{ margin: 0, fontSize: 17, color: "#f8fafc" }}>
-              Why Pick {activeMeta.id}?
-            </h3>
-            <span
+        <div className="combat-triangle-advisor-grid">
+          {/* Left Column: Subclass Role Summary, Macro Triangle Advantage, Intra-Class & Subclass Nuance */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            <div>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: 8,
+                  flexWrap: "wrap",
+                }}
+              >
+                <h3 style={{ margin: 0, fontSize: 18, color: "#f8fafc" }}>
+                  Why Pick {activeMeta.id}?
+                </h3>
+                <span
+                  style={{
+                    fontSize: 11.5,
+                    fontWeight: 700,
+                    padding: "2px 10px",
+                    borderRadius: 999,
+                    background: activeTerritory.fill,
+                    border: `1px solid ${activeTerritory.accent}`,
+                    color: activeTerritory.accent,
+                  }}
+                >
+                  {activeTerritory.title}
+                </span>
+              </div>
+              <div style={{ fontSize: 13, color: "#94a3b8", marginTop: 4 }}>
+                {activeMeta.tagline} • {activeChampions.length} Wild Rift champions
+              </div>
+            </div>
+
+            {/* 1. Macro Triangle Advantage */}
+            <div
               style={{
-                fontSize: 11.5,
-                fontWeight: 700,
-                padding: "2px 9px",
-                borderRadius: 999,
-                background: activeTerritory.fill,
-                border: `1px solid ${activeTerritory.accent}`,
-                color: activeTerritory.accent,
+                background: "#1e293b",
+                border: "1px solid #334155",
+                borderRadius: 8,
+                padding: "11px 13px",
               }}
             >
-              {activeTerritory.title}
-            </span>
-          </div>
-          <div style={{ fontSize: 12.5, color: "#94a3b8", marginTop: 2 }}>
-            {activeMeta.tagline} • {activeChampions.length} Wild Rift champions
-          </div>
-        </div>
+              <div style={{ fontSize: 12.5, fontWeight: 700, color: "#38bdf8", marginBottom: 5 }}>
+                1. Macro Triangle Advantage
+              </div>
+              <div style={{ fontSize: 13, color: "#e2e8f0", lineHeight: 1.5 }}>
+                {activeMeta.macroAdvantage}
+              </div>
+            </div>
 
-        {/* 1. Macro Triangle Advantage */}
-        <div
-          style={{
-            background: "#1e293b",
-            border: "1px solid #334155",
-            borderRadius: 8,
-            padding: "9px 11px",
-          }}
-        >
-          <div style={{ fontSize: 12, fontWeight: 700, color: "#38bdf8", marginBottom: 4 }}>
-            1. Macro Triangle Advantage
+            {/* 2. Intra-Class & Subclass Nuance */}
+            <div
+              style={{
+                background: "#1e293b",
+                border: "1px solid #334155",
+                borderRadius: 8,
+                padding: "11px 13px",
+              }}
+            >
+              <div style={{ fontSize: 12.5, fontWeight: 700, color: "#a855f7", marginBottom: 5 }}>
+                2. Intra-Class & Subclass Nuance
+              </div>
+              <div style={{ fontSize: 13, color: "#e2e8f0", lineHeight: 1.5, marginBottom: 8 }}>
+                {activeMeta.intraClassNuance}
+              </div>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", fontSize: 12 }}>
+                <span style={{ color: "#4ade80", fontWeight: 700 }}>
+                  Beats: {beatsList.join(", ")}
+                </span>
+                <span style={{ color: "#64748b" }}>•</span>
+                <span style={{ color: "#f87171", fontWeight: 700 }}>
+                  Vulnerable to: {vulnerableToList.length > 0 ? vulnerableToList.join(", ") : "None"}
+                </span>
+              </div>
+            </div>
           </div>
-          <div style={{ fontSize: 12.5, color: "#e2e8f0", lineHeight: 1.45 }}>
-            {activeMeta.macroAdvantage}
-          </div>
-        </div>
 
-        {/* 2. Intra-Class & Subclass Nuance */}
-        <div
-          style={{
-            background: "#1e293b",
-            border: "1px solid #334155",
-            borderRadius: 8,
-            padding: "9px 11px",
-          }}
-        >
-          <div style={{ fontSize: 12, fontWeight: 700, color: "#a855f7", marginBottom: 4 }}>
-            2. Intra-Class & Subclass Nuance
-          </div>
-          <div style={{ fontSize: 12.5, color: "#e2e8f0", lineHeight: 1.45, marginBottom: 7 }}>
-            {activeMeta.intraClassNuance}
-          </div>
-          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", fontSize: 11.5 }}>
-            <span style={{ color: "#4ade80", fontWeight: 700 }}>
-              Beats: {beatsList.join(", ")}
-            </span>
-            <span style={{ color: "#64748b" }}>•</span>
-            <span style={{ color: "#f87171", fontWeight: 700 }}>
-              Vulnerable to: {vulnerableToList.length > 0 ? vulnerableToList.join(", ") : "None"}
-            </span>
-          </div>
-        </div>
+          {/* Right Column: Enemy Comp Threat Toggle, Slot 1-2 vs Slot 3+ Guidance, Trap Items, Champion Chips */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            {/* 3. Enemy Comp Threat Toggle */}
+            <div
+              style={{
+                background: "#1e293b",
+                border: "1px solid #334155",
+                borderRadius: 8,
+                padding: "11px 13px",
+              }}
+            >
+              <div style={{ fontSize: 12.5, fontWeight: 700, color: "#fbbf24", marginBottom: 7 }}>
+                3. Enemy Comp Threat Toggle (Live Optimizer Sync)
+              </div>
+              <div className="combat-triangle-comp-grid">
+                {ENEMY_COMP_OPTIONS.map((opt) => {
+                  const active = enemyComposition === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => onChangeEnemyComposition(opt.id)}
+                      title={opt.shortNote}
+                      style={{
+                        padding: "7px 10px",
+                        minHeight: 36,
+                        fontSize: 12.5,
+                        cursor: "pointer",
+                        textAlign: "left",
+                        borderRadius: 7,
+                        background: active ? "#0369a1" : "#0f172a",
+                        borderColor: active ? "#38bdf8" : "#475569",
+                        color: active ? "#f8fafc" : "#cbd5e1",
+                        fontWeight: active ? 700 : 500,
+                      }}
+                    >
+                      <div>{opt.label}</div>
+                      <div style={{ fontSize: 11, color: active ? "#bae6fd" : "#94a3b8", fontWeight: 400 }}>
+                        {opt.shortNote}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-        {/* 3. Enemy Comp Threat Toggle */}
-        <div
-          style={{
-            background: "#1e293b",
-            border: "1px solid #334155",
-            borderRadius: 8,
-            padding: "9px 11px",
-          }}
-        >
-          <div style={{ fontSize: 12, fontWeight: 700, color: "#fbbf24", marginBottom: 6 }}>
-            3. Enemy Comp Threat Toggle (Live Optimizer Sync)
-          </div>
-          <div className="combat-triangle-comp-grid">
-            {ENEMY_COMP_OPTIONS.map((opt) => {
-              const active = enemyComposition === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => onChangeEnemyComposition(opt.id)}
-                  title={opt.shortNote}
-                  style={{
-                    padding: "6px 9px",
-                    minHeight: 34,
-                    fontSize: 12,
-                    cursor: "pointer",
-                    textAlign: "left",
-                    borderRadius: 7,
-                    background: active ? "#0369a1" : "#0f172a",
-                    borderColor: active ? "#38bdf8" : "#475569",
-                    color: active ? "#f8fafc" : "#cbd5e1",
-                    fontWeight: active ? 700 : 500,
-                  }}
-                >
-                  <div>{opt.label}</div>
-                  <div style={{ fontSize: 10.5, color: active ? "#bae6fd" : "#94a3b8", fontWeight: 400 }}>
-                    {opt.shortNote}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+            {/* 4. Slot 1-2 Core Spike vs Slot 3+ Scaling + Trap Items */}
+            <div
+              style={{
+                background: "#1e293b",
+                border: "1px solid #334155",
+                borderRadius: 8,
+                padding: "11px 13px",
+                display: "flex",
+                flexDirection: "column",
+                gap: 7,
+              }}
+            >
+              <div style={{ fontSize: 12.5, fontWeight: 700, color: "#4ade80" }}>
+                4. Slot 1–2 Core Spike vs. Slot 3+ Scaling
+              </div>
+              <div style={{ fontSize: 13, color: "#e2e8f0", lineHeight: 1.45 }}>
+                <strong style={{ color: "#93c5fd" }}>Slot 1–2 Spike:</strong> {activeMeta.slot12Core}
+              </div>
+              <div style={{ fontSize: 13, color: "#e2e8f0", lineHeight: 1.45 }}>
+                <strong style={{ color: "#93c5fd" }}>Slot 3+ Scaling:</strong> {activeMeta.slot3PlusScaling}
+              </div>
+              <div style={{ fontSize: 12.5, color: "#fca5a5", lineHeight: 1.45, marginTop: 2 }}>
+                <strong>Trap Items to Avoid:</strong> {activeMeta.trapItems.join(" · ")}
+              </div>
+            </div>
 
-        {/* 4. Slot 1-2 Core Spike vs Slot 3+ Scaling + Trap Items */}
-        <div
-          style={{
-            background: "#1e293b",
-            border: "1px solid #334155",
-            borderRadius: 8,
-            padding: "9px 11px",
-            display: "flex",
-            flexDirection: "column",
-            gap: 6,
-          }}
-        >
-          <div style={{ fontSize: 12, fontWeight: 700, color: "#4ade80" }}>
-            4. Slot 1–2 Core Spike vs. Slot 3+ Scaling
-          </div>
-          <div style={{ fontSize: 12.5, color: "#e2e8f0", lineHeight: 1.4 }}>
-            <strong style={{ color: "#93c5fd" }}>Slot 1–2 Spike:</strong> {activeMeta.slot12Core}
-          </div>
-          <div style={{ fontSize: 12.5, color: "#e2e8f0", lineHeight: 1.4 }}>
-            <strong style={{ color: "#93c5fd" }}>Slot 3+ Scaling:</strong> {activeMeta.slot3PlusScaling}
-          </div>
-          <div style={{ fontSize: 12, color: "#fca5a5", lineHeight: 1.4, marginTop: 2 }}>
-            <strong>Trap Items to Avoid:</strong> {activeMeta.trapItems.join(" · ")}
-          </div>
-        </div>
-
-        {/* 5. Playable Wild Rift Champion Chips */}
-        <div
-          style={{
-            background: "#1e293b",
-            border: "1px solid #334155",
-            borderRadius: 8,
-            padding: "9px 11px",
-          }}
-        >
-          <div style={{ fontSize: 12, fontWeight: 700, color: "#e2e8f0", marginBottom: 7 }}>
-            5. Playable Wild Rift {activeMeta.id}s ({activeChampions.length})
-          </div>
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: 6,
-              maxHeight: 170,
-              overflowY: "auto",
-            }}
-          >
-            {activeChampions.map((champ) => {
-              const isSelected = champ.id === selectedChampion.id;
-              return (
-                <button
-                  key={champ.id}
-                  type="button"
-                  onClick={() => onSelectChampion(champ.id)}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    padding: "3px 9px 3px 4px",
-                    minHeight: 30,
-                    borderRadius: 999,
-                    fontSize: 12,
-                    cursor: "pointer",
-                    background: isSelected ? "#0369a1" : "#0f172a",
-                    borderColor: isSelected ? "#38bdf8" : "#475569",
-                    color: isSelected ? "#f8fafc" : "#cbd5e1",
-                    fontWeight: isSelected ? 700 : 500,
-                  }}
-                >
-                  <GameIcon
-                    src={champ.avatar}
-                    alt={champ.name}
-                    size={22}
-                    rounded="full"
-                    accent={isSelected ? "#38bdf8" : "#475569"}
-                  />
-                  <span>{champ.name}</span>
-                </button>
-              );
-            })}
+            {/* 5. Playable Wild Rift Champion Chips */}
+            <div
+              style={{
+                background: "#1e293b",
+                border: "1px solid #334155",
+                borderRadius: 8,
+                padding: "11px 13px",
+              }}
+            >
+              <div style={{ fontSize: 12.5, fontWeight: 700, color: "#e2e8f0", marginBottom: 8 }}>
+                5. Playable Wild Rift {activeMeta.id}s ({activeChampions.length})
+              </div>
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: 6,
+                  maxHeight: 185,
+                  overflowY: "auto",
+                }}
+              >
+                {activeChampions.map((champ) => {
+                  const isSelected = champ.id === selectedChampion.id;
+                  return (
+                    <button
+                      key={champ.id}
+                      type="button"
+                      onClick={() => onSelectChampion(champ.id)}
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 6,
+                        padding: "3px 10px 3px 4px",
+                        minHeight: 30,
+                        borderRadius: 999,
+                        fontSize: 12,
+                        cursor: "pointer",
+                        background: isSelected ? "#0369a1" : "#0f172a",
+                        borderColor: isSelected ? "#38bdf8" : "#475569",
+                        color: isSelected ? "#f8fafc" : "#cbd5e1",
+                        fontWeight: isSelected ? 700 : 500,
+                      }}
+                    >
+                      <GameIcon
+                        src={champ.avatar}
+                        alt={champ.name}
+                        size={22}
+                        rounded="full"
+                        accent={isSelected ? "#38bdf8" : "#475569"}
+                      />
+                      <span>{champ.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </aside>

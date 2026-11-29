@@ -48,6 +48,41 @@ export interface ChampionPassive {
   physicalAbilityVamp?: number;
 }
 
+export interface ChampionPassiveInfo extends ChampionPassive {
+  id: string;
+  name: string;
+  icon?: string;
+  description: string;
+  scalingSummary?: string;
+  mechanics?: {
+    critToAbilityDamageRatio?: number;    // e.g. Smolder Dragon Practice: 0.75 (+75% Q dmg at 100% crit)
+    doubleCritChance?: boolean;           // e.g. Yasuo / Yone
+    bonusHpToApRatio?: number;            // e.g. Vladimir
+    apToBonusHpRatio?: number;            // e.g. Vladimir
+    manaToApRatio?: number;               // e.g. Ryze
+    bonusHpToAdRatio?: number;            // e.g. Pyke
+    targetMaxHpProcPct?: number;          // e.g. K'Sante Dauntless Instinct / Vayne W
+    allOutBonusResistMaxHpRatio?: number; // e.g. K'Sante All Out bonus Armor+MR -> % target max HP
+    innateArmorPenPct?: number;           // e.g. Darius E / Pantheon R
+    innateMagicPenPct?: number;           // e.g. Mordekaiser E
+  };
+}
+
+export interface ChampionKitAnalysis {
+  playstyleTag: string;           // e.g. "Spell-Weaving Crit Caster", "Resist-Scaling Warden", "AP/On-Hit Juggernaut", "AD-Combo Caster Diver"
+  summary: string;                // Plain-English explanation of what the champion's Passive + Q/W/E/R scales with
+  abilityCasterWeight: number;    // 0..1
+  autoAttackWeight: number;       // 0..1
+  sheenAffinity: number;          // 0..1
+  critAffinity: number;           // 0..1
+  onHitAffinity: number;          // 0..1
+  resistScalingWeight: number;    // 0..1
+  hpScalingWeight: number;        // 0..1
+  needsAttackSpeed: boolean;
+  synergyTags: string[];          // e.g. ["Spellblade Weaving", "Crit-Scaling Q", "Bonus Armor/MR Ratios"]
+  trapTags: string[];             // e.g. ["Avoid Pure HP without Resists", "Avoid Attack Speed / On-Hit"]
+}
+
 export interface ChampionKitPassive {
   /** Bonus Attack Speed % per 100 AP (e.g. Volibear: 20% AS per 100 AP at 5 stacks) */
   apToAttackSpeedPer100AP?: number;
@@ -90,7 +125,7 @@ export interface Champion {
     };
   };
   growthCurve?: number[];
-  passive?: ChampionPassive;
+  passive?: ChampionPassiveInfo;
   kitPassive?: ChampionKitPassive;
   abilities: Ability[];
   rawSkills?: Array<{

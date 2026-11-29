@@ -1,4 +1,5 @@
 import {
+  analyzeChampionKit,
   computeCounterTriangleContext,
   evaluateBuild,
   inferChampionArchetype,
@@ -9,6 +10,7 @@ import type {
   BuildConfig,
   Champion,
   ChampionArchetype,
+  ChampionKitAnalysis,
   EvaluationResult,
   Item,
   Rune,
@@ -238,6 +240,83 @@ const JUGGERNAUT_FORBIDDEN_BOOT_IDS = new Set([
   "berserkers_greaves",
 ]);
 
+const DEFENSIVE_BOOT_IDS = new Set([
+  "chainlaced_crushers",
+  "mercurys_treads",
+  "armored_advance",
+  "plated_steelcaps",
+]);
+
+const MELEE_BRUISER_SUBCLASSES = new Set([
+  "Juggernaut",
+  "Diver",
+  "Warden",
+  "Vanguard",
+]);
+
+const MELEE_BRUISER_SKIRMISHER_IDS = new Set([
+  "jax",
+  "volibear",
+  "irelia",
+  "renekton",
+  "darius",
+  "garen",
+  "sett",
+  "camille",
+  "aatrox",
+  "ksante",
+  "k_sante",
+  "warwick",
+  "shyvana",
+  "mordekaiser",
+  "fiora",
+  "riven",
+  "gwen",
+  "viego",
+  "lillia",
+]);
+
+const MELEE_BRUISER_SNOWBALL_BOOT_IDS = new Set([
+  "immortal_treads",
+  "armorcrusher_boots",
+  "spellslingers_shoes",
+  "crimson_lucidity",
+]);
+
+function isSnowballBootMode(focus: StrategyFocus | string): boolean {
+  return focus === "Burst" || focus === "SustainedDPS" || focus === "DPS";
+}
+
+function isMeleeBruiserFighterOrTank(
+  archetype: ChampionArchetype | "ALL",
+  champion?: Champion
+): boolean {
+  if (champion?.isRanged) return false;
+  const cid = champion?.id.toLowerCase() ?? "";
+  if (
+    archetype === "CritMarksman" ||
+    CRIT_SKIRMISHER_IDS.has(cid) ||
+    cid === "master_yi"
+  ) {
+    return false;
+  }
+  if (
+    archetype === "ADFighter" ||
+    archetype === "APBruiser" ||
+    archetype === "VanguardTank"
+  ) {
+    return true;
+  }
+  const sub = champion?.subclass;
+  if (
+    (sub && (MELEE_BRUISER_SUBCLASSES.has(sub) || sub === "Skirmisher")) ||
+    MELEE_BRUISER_SKIRMISHER_IDS.has(cid)
+  ) {
+    return true;
+  }
+  return false;
+}
+
 const JUGGERNAUT_PRIORITY_IDS = new Set([
   "dusk_and_dawn",
   "riftmaker",
@@ -321,6 +400,40 @@ const RESIST_HASTE_TANK_PRIORITY_IDS = new Set([
   "randuins_omen",
   "kaenic_rookern",
   "force_of_nature",
+]);
+
+const SPELL_WEAVING_CRIT_PRIORITY_IDS = new Set([
+  "trinity_force",
+  "essence_reaver",
+  "spear_of_shojin",
+  "infinity_edge",
+  "mortal_reminder",
+  "lord_dominiks_regards",
+  "bloodthirster",
+]);
+
+const SMOLDER_FORBIDDEN_ITEM_IDS = new Set([
+  "blade_of_the_ruined_king",
+  "black_cleaver",
+  "guinsoos_rageblade",
+  "wits_end",
+  "nashors_tooth",
+  "runaans_hurricane",
+  "fiendhunter_bolts",
+]);
+
+const AD_COMBO_DIVER_CORE_IDS = new Set([
+  "eclipse",
+  "black_cleaver",
+  "spear_of_shojin",
+  "sundered_sky",
+  "steraks_gage",
+  "deaths_dance",
+]);
+
+const AD_COMBO_DIVER_SLOT1_IDS = new Set([
+  "eclipse",
+  "black_cleaver",
 ]);
 
 const GRIEVOUS_WOUNDS_IDS = new Set([
@@ -570,13 +683,31 @@ function isItemAllowedForArchetype(
   champion: Champion,
   archetype: ChampionArchetype,
   focus: StrategyFocus,
-  hasHeavyHealing = false
+  hasHeavyHealing = false,
+  kitAnalysis?: ChampionKitAnalysis
 ): boolean {
+  const cid = champion.id.toLowerCase();
+  const kit = kitAnalysis ?? analyzeChampionKit(champion);
   const cat = item.category ?? "";
   if (cat === "Untranslated CN" || item.englishVerified === false) return false;
   if (item.rangedOnly && !champion.isRanged) return false;
   if (item.meleeOnly && champion.isRanged) return false;
   if (item.meleePreferred && (champion.isRanged || archetype === "Enchanter")) {
+    return false;
+  }
+
+  if (cid === "smolder" && SMOLDER_FORBIDDEN_ITEM_IDS.has(item.id)) {
+    return false;
+  }
+
+  if (
+    kit.sheenAffinity < 0.3 &&
+    !kit.needsAttackSpeed &&
+    (champion.subclass === "Diver" ||
+      champion.subclass === "Skirmisher" ||
+      archetype === "ADFighter") &&
+    (item.id === "trinity_force" || item.id === "dusk_and_dawn")
+  ) {
     return false;
   }
 
@@ -732,14 +863,33 @@ function isItemAllowedForArchetype(
   }
 }
 
-function isBootAllowedForArchetype(
+export function isBootAllowedForArchetype(
   boot: Item,
   archetype: ChampionArchetype | "ALL",
-  focus: StrategyFocus,
+  focus: StrategyFocus | string,
   champion?: Champion
 ): boolean {
   if (champion?.subclass === "Juggernaut" && JUGGERNAUT_FORBIDDEN_BOOT_IDS.has(boot.id)) {
     return false;
+  }
+  if (isMeleeBruiserFighterOrTank(archetype, champion)) {
+    // Keep Gunmetal Greaves / Berserker's Greaves strictly on ranged marksmen / pure on-hit duelists
+    if (boot.id === "gunmetal_greaves" || boot.id === "berserkers_greaves") {
+      return false;
+    }
+    // In Standard / Balanced / Survive / TeamImpact modes, restrict melee bruisers/fighters/tanks to Armor/MR defensive boots
+    if (!isSnowballBootMode(focus)) {
+      return DEFENSIVE_BOOT_IDS.has(boot.id);
+    }
+    // Unlock snowball offensive boots only in Burst / SustainedDPS limit-testing modes
+    return (
+      DEFENSIVE_BOOT_IDS.has(boot.id) ||
+      MELEE_BRUISER_SNOWBALL_BOOT_IDS.has(boot.id) ||
+      boot.id === "ionian_boots" ||
+      boot.id === "boots_of_mana" ||
+      boot.id === "boots_of_dynamism" ||
+      boot.id === "gluttonous_greaves"
+    );
   }
   switch (archetype) {
     case "ALL":
@@ -786,11 +936,11 @@ function isBootAllowedForArchetype(
         boot.id === "chainlaced_crushers" ||
         boot.id === "plated_steelcaps" ||
         boot.id === "armored_advance" ||
-        boot.id === "immortal_treads" ||
-        boot.id === "berserkers_greaves" ||
-        boot.id === "gunmetal_greaves"
+        boot.id === "immortal_treads"
       );
-    case "CritMarksman":
+    case "CritMarksman": {
+      const casterNoAs =
+        champion && !analyzeChampionKit(champion).needsAttackSpeed;
       return (
         boot.id === "berserkers_greaves" ||
         boot.id === "gunmetal_greaves" ||
@@ -801,8 +951,11 @@ function isBootAllowedForArchetype(
         boot.id === "plated_steelcaps" ||
         boot.id === "armored_advance" ||
         boot.id === "boots_of_dynamism" ||
-        boot.id === "armorcrusher_boots"
+        boot.id === "armorcrusher_boots" ||
+        (Boolean(casterNoAs) &&
+          (boot.id === "crimson_lucidity" || boot.id === "ionian_boots"))
       );
+    }
     case "ADAssassin":
       return (
         boot.id === "boots_of_dynamism" ||
@@ -828,9 +981,7 @@ function isBootAllowedForArchetype(
         boot.id === "gluttonous_greaves" ||
         boot.id === "immortal_treads" ||
         boot.id === "ionian_boots" ||
-        boot.id === "crimson_lucidity" ||
-        boot.id === "berserkers_greaves" ||
-        boot.id === "gunmetal_greaves"
+        boot.id === "crimson_lucidity"
       );
   }
 }
@@ -888,24 +1039,69 @@ function scoreEvaluation(
   champion?: Champion,
   candItem?: Item,
   evalThreat?: ThreatProfile,
-  chosenItems: Item[] = []
+  chosenItems: Item[] = [],
+  kitAnalysis?: ChampionKitAnalysis
 ): number {
   const cid = champion?.id.toLowerCase() ?? "";
+  const kit = kitAnalysis ?? (champion ? analyzeChampionKit(champion) : undefined);
   const isKsante = cid === "ksante" || cid === "k_sante";
+  const isResistScalingWarden = Boolean(
+    kit && kit.resistScalingWeight > 0 && kit.hpScalingWeight === 0
+  );
   const isResistScalingTank = Boolean(
-    champion && hasBonusResistAbilityScaling(champion)
+    isResistScalingWarden ||
+      (champion && hasBonusResistAbilityScaling(champion))
   );
   let resistTankAdjustment = 0;
   if (isResistScalingTank) {
     const totalBonusResists =
       (ev.stats.bonusArmor ?? 0) + (ev.stats.bonusMR ?? 0);
     if (focus !== "Burst") {
-      resistTankAdjustment += totalBonusResists * (isKsante ? 4.5 : 2.5);
+      resistTankAdjustment +=
+        totalBonusResists * (isKsante || isResistScalingWarden ? 4.5 : 2.5);
     }
     if (candItem && ZERO_RESIST_PURE_HP_IDS.has(candItem.id)) {
-      resistTankAdjustment -= isKsante ? 2200 : 550;
+      resistTankAdjustment -= isKsante || isResistScalingWarden ? 4500 : 550;
     } else if (candItem && RESIST_HASTE_TANK_PRIORITY_IDS.has(candItem.id)) {
-      resistTankAdjustment += isKsante ? 280 : 200;
+      if (candItem.id !== "thornmail" || evalThreat?.hasHeavyHealing) {
+        resistTankAdjustment += isKsante || isResistScalingWarden ? 420 : 200;
+      }
+    }
+  }
+
+  let kitAdjustment = 0;
+  if (kit && candItem) {
+    if (kit.playstyleTag === "Spell-Weaving Crit Caster") {
+      if (SPELL_WEAVING_CRIT_PRIORITY_IDS.has(candItem.id)) {
+        kitAdjustment +=
+          slot === 0 && (candItem.id === "trinity_force" || candItem.id === "essence_reaver")
+            ? 680
+            : 520;
+      } else if (
+        !kit.needsAttackSpeed &&
+        (((candItem.stats.attackSpeedPct ?? 0) >= 25 &&
+          !SHEEN_CORE_IDS.has(candItem.id) &&
+          candItem.id !== "trinity_force") ||
+          SMOLDER_FORBIDDEN_ITEM_IDS.has(candItem.id))
+      ) {
+        kitAdjustment -= 650;
+      }
+    } else if (
+      kit.sheenAffinity < 0.3 &&
+      !kit.needsAttackSpeed &&
+      (archetype === "ADFighter" ||
+        champion?.subclass === "Diver" ||
+        champion?.subclass === "Skirmisher")
+    ) {
+      if (AD_COMBO_DIVER_CORE_IDS.has(candItem.id)) {
+        kitAdjustment +=
+          slot === 0 && AD_COMBO_DIVER_SLOT1_IDS.has(candItem.id) ? 680 : 520;
+      }
+      if (candItem.id === "trinity_force" || candItem.id === "dusk_and_dawn") {
+        kitAdjustment -= 2500;
+      } else if ((candItem.stats.attackSpeedPct ?? 0) >= 20) {
+        kitAdjustment -= 650;
+      }
     }
   }
 
@@ -969,6 +1165,7 @@ function scoreEvaluation(
       ev.autoDps * 0.25 +
       ev.weightedEHP * 0.015 +
       resistTankAdjustment +
+      kitAdjustment +
       assassinLethalityBonus
     );
   }
@@ -1012,7 +1209,15 @@ function scoreEvaluation(
     subclassItemBonus = 95;
   } else if (candItem && champion?.subclass === "Diver") {
     if (DIVER_PRIORITY_IDS.has(candItem.id)) {
-      subclassItemBonus = 450;
+      if (
+        kit &&
+        kit.sheenAffinity < 0.3 &&
+        (candItem.id === "trinity_force" || candItem.id === "dusk_and_dawn")
+      ) {
+        subclassItemBonus = -1200;
+      } else {
+        subclassItemBonus = 450;
+      }
     } else if (
       focus !== "SustainedDPS" &&
       (candItem.stats.attackSpeedPct ?? 0) >= 25 &&
@@ -1036,10 +1241,14 @@ function scoreEvaluation(
     champion &&
     isBruiserSkirmisherOrWarden(champion)
   ) {
-    if (BRUISER_SLOT_1_2_CORE_IDS.has(candItem.id)) {
+    const skipSheenBonus = kit && kit.sheenAffinity < 0.3;
+    if (
+      BRUISER_SLOT_1_2_CORE_IDS.has(candItem.id) &&
+      !(skipSheenBonus && SHEEN_CORE_IDS.has(candItem.id))
+    ) {
       bruiserSlotCoreBonus += slot === 0 ? 300 : 160;
     }
-    if (SHEEN_CORE_IDS.has(candItem.id)) {
+    if (!skipSheenBonus && SHEEN_CORE_IDS.has(candItem.id)) {
       bruiserSlotCoreBonus += slot === 0 ? 260 : 140;
     }
   }
@@ -1092,6 +1301,7 @@ function scoreEvaluation(
         subclassItemBonus +
         bruiserSlotCoreBonus +
         resistTankAdjustment +
+        kitAdjustment +
         antiHealBonus
       );
     }
@@ -1112,7 +1322,7 @@ function scoreEvaluation(
         ev.stats.tenacity * 450 * tenMult +
         (ev.survivesBurst ? 750 : 0);
     }
-    return base + subclassItemBonus + bruiserSlotCoreBonus + resistTankAdjustment + antiHealBonus;
+    return base + subclassItemBonus + bruiserSlotCoreBonus + resistTankAdjustment + kitAdjustment + antiHealBonus;
   }
 
   if (archetype === "ADFighter" || archetype === "APBruiser") {
@@ -1128,6 +1338,7 @@ function scoreEvaluation(
         subclassItemBonus +
         bruiserSlotCoreBonus +
         resistTankAdjustment +
+        kitAdjustment +
         antiHealBonus
       );
     }
@@ -1146,6 +1357,7 @@ function scoreEvaluation(
       subclassItemBonus +
       bruiserSlotCoreBonus +
       resistTankAdjustment +
+      kitAdjustment +
       antiHealBonus;
     if (focus === "Survivability") {
       return (
@@ -1160,7 +1372,7 @@ function scoreEvaluation(
         (tags.has("Self-Shield") ? 120 : 0) +
         (tags.has("Anti-Burst / Stasis") ? 120 : 0) +
         bruiserCore * 0.45 +
-        (resistTankAdjustment + antiHealBonus) * 0.55
+        (resistTankAdjustment + kitAdjustment + antiHealBonus) * 0.55
       );
     }
     return bruiserCore;
@@ -1177,6 +1389,7 @@ function scoreEvaluation(
       ev.comboBurst * 0.25 +
       subclassItemBonus +
       bruiserSlotCoreBonus +
+      kitAdjustment +
       antiHealBonus
     );
   }
@@ -1195,6 +1408,7 @@ function scoreEvaluation(
       penTriangleBonus +
       subclassItemBonus +
       bruiserSlotCoreBonus +
+      kitAdjustment +
       antiHealBonus
     );
   }
@@ -1212,6 +1426,7 @@ function scoreEvaluation(
     penTriangleBonus +
     subclassItemBonus +
     bruiserSlotCoreBonus +
+    kitAdjustment +
     antiHealBonus +
     assassinLethalityBonus
   );
@@ -1243,6 +1458,7 @@ function optimizeSingleBuild(
   options: OptimizeCustomOptions = {}
 ): BuildConfig {
   const isMeleeHybrid = !champion.isRanged && isHybridChampion(champion);
+  const kitAnalysis = analyzeChampionKit(champion);
   const counterCtx = computeCounterTriangleContext(champion, evalTarget, evalThreat);
   const { keystoneId, keystoneStacks, runePage } =
     options.runeOverride ??
@@ -1253,6 +1469,14 @@ function optimizeSingleBuild(
   const chosenNames = new Set<string>();
   const usedGroups = new Set<string>();
   const isBruiserWarden = isBruiserSkirmisherOrWarden(champion);
+  const isAdComboDiver =
+    kitAnalysis.sheenAffinity < 0.3 &&
+    !kitAnalysis.needsAttackSpeed &&
+    (champion.subclass === "Diver" ||
+      champion.subclass === "Skirmisher" ||
+      archetype === "ADFighter");
+  const isResistWarden =
+    kitAnalysis.resistScalingWeight > 0 && kitAnalysis.hpScalingWeight === 0;
   const isHeavyTankTarget = evalTarget.armor >= 150 || evalTarget.mr >= 130;
 
   for (let slot = 0; slot < 5; slot++) {
@@ -1291,13 +1515,29 @@ function optimizeSingleBuild(
     );
     let basePool = stagedPool.length > 0 ? stagedPool : available;
 
+    if (isResistWarden) {
+      const resistOnlyPool = basePool.filter(
+        (cand) => !ZERO_RESIST_PURE_HP_IDS.has(cand.id)
+      );
+      if (resistOnlyPool.length > 0) {
+        basePool = resistOnlyPool;
+      }
+    }
+
     // Slot 1 must be a true 1st-item spike when available in the pool
     if (slot === 0) {
       const spikePool = basePool.filter((cand) => TRUE_SLOT_1_SPIKE_IDS.has(cand.id));
       if (spikePool.length > 0) {
         basePool = spikePool;
       }
-      if (isBruiserWarden) {
+      if (isAdComboDiver) {
+        const diverSlot1 = basePool.filter((cand) =>
+          AD_COMBO_DIVER_SLOT1_IDS.has(cand.id)
+        );
+        if (diverSlot1.length > 0) {
+          basePool = diverSlot1;
+        }
+      } else if (isBruiserWarden && kitAnalysis.sheenAffinity >= 0.3) {
         const bruiserCorePool = basePool.filter((cand) =>
           BRUISER_SLOT_1_2_CORE_IDS.has(cand.id)
         );
@@ -1308,7 +1548,12 @@ function optimizeSingleBuild(
     }
 
     // Bruisers, Skirmishers & Wardens: lock in a Sheen core in Slot 1-2 against standard targets
-    if (isBruiserWarden && slot === 1 && !isHeavyTankTarget) {
+    if (
+      isBruiserWarden &&
+      kitAnalysis.sheenAffinity >= 0.3 &&
+      slot === 1 &&
+      !isHeavyTankTarget
+    ) {
       const hasSpellblade = chosenItems.some((it) =>
         it.uniqueGroups.includes("spellblade")
       );
@@ -1397,7 +1642,8 @@ function optimizeSingleBuild(
             champion,
             cand,
             evalThreat,
-            chosenItems
+            chosenItems,
+            kitAnalysis
           );
       if (score > bestScore) {
         bestScore = score;
@@ -1413,20 +1659,22 @@ function optimizeSingleBuild(
   }
 
   const bootFilterArch = options.bootFilterArchetype;
+  const isMeleeBruiser = isMeleeBruiserFighterOrTank(
+    bootFilterArch ?? archetype,
+    champion
+  );
   const juggernautBootSafe = (b: Item) =>
     !(champion.subclass === "Juggernaut" && JUGGERNAUT_FORBIDDEN_BOOT_IDS.has(b.id));
-  const filteredBoots = (
-    bootFilterArch === "ALL"
-      ? bootPool.filter(juggernautBootSafe)
-      : bootPool.filter((b) =>
-          isBootAllowedForArchetype(
-            b,
-            bootFilterArch ?? archetype,
-            focus,
-            champion
-          )
-        )
-  ).filter((b) => !hasSplitPenConflict(b, archetype, chosenItems));
+  const filteredBoots = bootPool
+    .filter((b) =>
+      isBootAllowedForArchetype(
+        b,
+        bootFilterArch ?? archetype,
+        focus,
+        champion
+      )
+    )
+    .filter((b) => !hasSplitPenConflict(b, archetype, chosenItems));
 
   const t3Filtered = filteredBoots.filter(isT3Boot);
   const t3All = bootPool.filter(
@@ -1446,23 +1694,32 @@ function optimizeSingleBuild(
 
   const bootThreatBonus = (boot: Item): number => {
     let bonus = isT3Boot(boot) ? 100 : 0;
-    const useDefBootTiebreak = focus === "Standard" || focus === "Survivability";
-    if (useDefBootTiebreak && boot.id === "chainlaced_crushers" && evalThreat.magicShare >= 0.55) bonus += 45;
-    if (useDefBootTiebreak && boot.id === "armored_advance" && evalThreat.magicShare <= 0.35) bonus += 45;
-    if (useDefBootTiebreak && boot.id === "immortal_treads" && (archetype === "ADFighter" || archetype === "APBruiser" || options.enforceBruiserFloors)) bonus += 30;
-    if (useDefBootTiebreak && champion.subclass === "Diver") {
-      if (boot.id === "armored_advance") {
-        bonus += evalThreat.magicShare <= 0.5 ? 160 : 110;
-      } else if (boot.id === "chainlaced_crushers") {
-        bonus += evalThreat.magicShare >= 0.5 ? 160 : 110;
-      } else if (boot.id === "immortal_treads") {
-        bonus += 90;
+    const useDefBootTiebreak = !isSnowballBootMode(focus);
+    if (useDefBootTiebreak && isMeleeBruiser) {
+      const highApOrCc =
+        evalThreat.magicShare >= 0.45 ||
+        counterCtx.tenacityWeightMultiplier > 1 ||
+        (evalThreat.enemyMagicPenPct ?? 0) >= 0.25;
+      if (highApOrCc) {
+        if (boot.id === "chainlaced_crushers") bonus += 400;
+        else if (boot.id === "mercurys_treads") bonus += 200;
+      } else {
+        if (boot.id === "armored_advance") bonus += 400;
+        else if (boot.id === "plated_steelcaps") bonus += 200;
       }
+    } else if (useDefBootTiebreak) {
+      if (boot.id === "chainlaced_crushers" && evalThreat.magicShare >= 0.45) bonus += 45;
+      if (boot.id === "armored_advance" && evalThreat.magicShare < 0.45) bonus += 45;
+      if (boot.id === "immortal_treads" && options.enforceBruiserFloors) bonus += 30;
     }
     if (boot.id === "spellslingers_shoes" && (archetype === "APMage" || archetype === "APBruiser")) bonus += 30;
     if (boot.id === "armorcrusher_boots" && archetype === "ADAssassin") bonus += 30;
-    if (boot.id === "gunmetal_greaves" && archetype === "CritMarksman") bonus += 30;
-    if (boot.id === "crimson_lucidity" && archetype === "Enchanter") bonus += 30;
+    if (boot.id === "gunmetal_greaves" && archetype === "CritMarksman") {
+      bonus += kitAnalysis.needsAttackSpeed ? 30 : -40;
+    }
+    if (boot.id === "crimson_lucidity" && (archetype === "Enchanter" || (archetype === "CritMarksman" && !kitAnalysis.needsAttackSpeed))) {
+      bonus += 30;
+    }
     if (useDefBootTiebreak && counterCtx.tenacityWeightMultiplier > 1 && (boot.stats.tenacity ?? 0) > 0) {
       bonus += 50 * (counterCtx.tenacityWeightMultiplier - 1);
     }
@@ -1499,7 +1756,8 @@ function optimizeSingleBuild(
           champion,
           boot,
           evalThreat,
-          chosenItems
+          chosenItems,
+          kitAnalysis
         );
     const score = baseScore + bootThreatBonus(boot);
     if (Number.isFinite(score) && score > bestBootScore) {
@@ -1537,7 +1795,8 @@ function optimizeSingleBuild(
             champion,
             boot,
             evalThreat,
-            chosenItems
+            chosenItems,
+            kitAnalysis
           );
       const t3Bonus = boot.name.includes("(T3)") ? 5 : 0;
       const score = baseScore + t3Bonus;
