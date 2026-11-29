@@ -1182,4 +1182,70 @@ describe("Wild Rift Combat Math Engine", () => {
     );
     expect(terminusVoidRes.stats.warnings.length).toBeGreaterThan(0);
   });
+
+  it("applies 30% Armor Reduction on Black Cleaver and blocks Black Cleaver + Terminus via cleaver group", () => {
+    const runes: Rune[] = [{ id: "none", name: "None", slot: "keystone", maxStacks: 0 }];
+    const dummy: TargetDummy = { maxHP: 2500, bonusHP: 800, armor: 100, mr: 60 };
+
+    const blackCleaver: Item = {
+      id: "black_cleaver",
+      name: "Black Cleaver",
+      cost: 3000,
+      category: "AD / Fighter",
+      englishVerified: true,
+      uniqueGroups: ["cleaver"],
+      stats: { ad: 40, hp: 400, abilityHaste: 20, percentArmorReduction: 0.3 },
+    };
+    const terminus: Item = {
+      id: "terminus",
+      name: "Terminus",
+      cost: 3200,
+      category: "AD / Fighter",
+      englishVerified: true,
+      uniqueGroups: ["last_whisper", "void_pen", "cleaver"],
+      stats: { ad: 40, attackSpeedPct: 30 },
+      passives: [{ type: "terminusStacks", armorMrBonus: 24, penPct: 0.3, onHitMagic: 35 }],
+    };
+
+    // Black Cleaver applies 30% Armor Reduction
+    const bcRes = evaluateBuild(
+      MOCK_JAYCE,
+      13,
+      { itemIds: ["black_cleaver"], keystoneId: "none", keystoneStacks: 0 },
+      [blackCleaver],
+      runes,
+      dummy
+    );
+    expect(bcRes.stats.percentArmorReduction).toBeCloseTo(0.3, 4);
+    expect(
+      computeEffectiveResist(
+        dummy.armor,
+        0,
+        bcRes.stats.percentArmorReduction,
+        bcRes.stats.percentArmorPen,
+        bcRes.stats.flatArmorPen
+      )
+    ).toBeCloseTo(70, 2);
+
+    // Mutually exclusive via "cleaver" unique group
+    expect(getItemRestrictionReason(terminus, MOCK_JAYCE, [blackCleaver])).toContain(
+      "Armor Shred (Black Cleaver / Terminus)"
+    );
+    expect(getItemRestrictionReason(blackCleaver, MOCK_JAYCE, [terminus])).toContain(
+      "Armor Shred (Black Cleaver / Terminus)"
+    );
+
+    // aggregateStats blocks Terminus's unique passives when Black Cleaver is already equipped
+    const bothRes = evaluateBuild(
+      MOCK_JAYCE,
+      13,
+      { itemIds: ["black_cleaver", "terminus"], keystoneId: "none", keystoneStacks: 0 },
+      [blackCleaver, terminus],
+      runes,
+      dummy
+    );
+    expect(bothRes.stats.warnings.some((w) => w.includes('"cleaver"'))).toBe(true);
+    expect(bothRes.stats.percentArmorReduction).toBeCloseTo(0.3, 4);
+    expect(bothRes.stats.percentArmorPen).toBeCloseTo(0, 4);
+  });
 });

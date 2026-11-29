@@ -986,6 +986,7 @@
     "category": "AD / Fighter",
     "cost": 3000,
     "uniqueGroups": [
+      "cleaver",
       "last_whisper",
       "void_pen"
     ],
@@ -1088,7 +1089,7 @@
       "ad": 40,
       "hp": 400,
       "abilityHaste": 20,
-      "percentArmorReduction": 0.24
+      "percentArmorReduction": 0.3
     },
     "cnEquipId": "2289",
     "cnName": "黑色切割者",
@@ -1096,7 +1097,7 @@
     "englishVerified": true,
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hsqgz.png",
     "description": "生命值 +400 最大生命值 攻击力 +40 攻击力 冷却 +20 技能急速 斩断：对敌方英雄造成物理伤害的同时，还会对目标施加斩断效果，减少其6%护甲，持续6秒。斩断效果最多叠加5次，最高减少30%护甲。 追击：造成物理伤害可获得20移动速度。在向拥有5层斩断效果的敌方英雄移动时可获得40移动速度。远程英雄所获得的加成效果减半。",
-    "englishDescription": "Carve: Physical damage shreds enemy Armor by 4% per stack (up to 24% Armor Reduction for your entire team) and grants Move Speed on hit.",
+    "englishDescription": "Carve: Physical damage shreds enemy Armor by 5% per stack (up to 30% Armor Reduction for your entire team) and grants Move Speed on hit.",
     "utilityTags": [
       "Team Shred"
     ],
@@ -1651,24 +1652,6 @@
       "mr": 45.0,
       "abilityHaste": 10.0
     }
-  },
-  {
-    "id": "crown_of_the_shattered_queen_alt_banshee",
-    "name": "Force of Nature (Anti-AP)",
-    "cost": 2850,
-    "uniqueGroups": [],
-    "stats": {
-      "hp": 350,
-      "mr": 55
-    },
-    "utilityTags": [
-      "Anti-Burst / Stasis"
-    ],
-    "category": "Tank / Survival",
-    "englishVerified": true,
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zrzl.png",
-    "englishDescription": "Core stats item providing +350 HP, +55 MR. Utility: Anti-Burst / Stasis.",
-    "tier": "completed"
   },
   {
     "id": "liandrys_torment",

@@ -525,7 +525,7 @@ const UNIQUE_GROUP_LABELS: Record<string, string> = {
   tear: "Tear of the Goddess",
   lifeline: "Lifeline",
   crit_amp: "Crit Modifier",
-  cleaver: "Armor Shred",
+  cleaver: "Armor Shred (Black Cleaver / Terminus)",
   deathcap: "Deathcap",
   immolate: "Immolate",
 };

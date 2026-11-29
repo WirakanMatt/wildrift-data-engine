@@ -489,7 +489,7 @@
         "ad": 40,
         "hp": 400,
         "abilityHaste": 20,
-        "percentArmorReduction": 0.24
+        "percentArmorReduction": 0.3
       }
     },
     {
@@ -761,19 +761,6 @@
       "utilityTags": []
     },
     {
-      "id": "crown_of_the_shattered_queen_alt_banshee",
-      "name": "Force of Nature (Anti-AP)",
-      "cost": 2850,
-      "uniqueGroups": [],
-      "stats": {
-        "hp": 350,
-        "mr": 55
-      },
-      "utilityTags": [
-        "Anti-Burst / Stasis"
-      ]
-    },
-    {
       "id": "mercurys_treads",
       "name": "Mercury's Treads",
       "cost": 1350,
@@ -830,7 +817,8 @@
       "cost": 3200,
       "uniqueGroups": [
         "last_whisper",
-        "void_pen"
+        "void_pen",
+        "cleaver"
       ],
       "stats": {
         "ad": 40,

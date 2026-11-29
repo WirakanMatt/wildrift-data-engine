@@ -170,6 +170,8 @@ def infer_unique_groups(
         )
     ):
         groups.append("void_pen")
+    if item_id in ("black_cleaver", "terminus"):
+        groups.append("cleaver")
     if any(k in combined for k in ("靴", "鞋", "胫甲", "boots", "greaves", "treads")):
         groups.append("boots")
     if any(k in combined for k in ("救主灵刃", "lifeline")):

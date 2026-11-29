@@ -209,7 +209,11 @@ export function ItemPickerModal({
                   borderColor: disabled ? "#6b7280" : "#334155",
                   display: "flex",
                   flexDirection: "column",
-                  gap: 8,
+                  justifyContent: "flex-start",
+                  gap: 6,
+                  height: "auto",
+                  minHeight: 112,
+                  overflow: "hidden",
                   position: "relative",
                 }}
               >
@@ -262,7 +266,17 @@ export function ItemPickerModal({
                   {formatItemStatsSummary(item)}
                 </div>
                 {item.englishDescription && (
-                  <div style={{ fontSize: 13.5, color: "#cbd5e1", lineHeight: 1.4 }}>
+                  <div
+                    style={{
+                      fontSize: 13.5,
+                      color: "#cbd5e1",
+                      lineHeight: 1.4,
+                      display: "-webkit-box",
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: "vertical",
+                      overflow: "hidden",
+                    }}
+                  >
                     {item.englishDescription}
                   </div>
                 )}

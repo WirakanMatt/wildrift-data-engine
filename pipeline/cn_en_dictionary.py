@@ -339,7 +339,7 @@ ITEM_ENGLISH_DESCRIPTIONS: dict[str, str] = {
     "seryldas_grudge": "Bitter Cold: Damaging abilities slow enemies by 30% for 1s. Stacks with flat armor pen.",
     "lord_dominiks_regards": "Giant Slayer: Deal up to +12% bonus damage to champions with up to 1,500 more bonus HP than you.",
     "mortal_reminder": "Sepsis: Physical damage applies 50% Grievous Wounds (anti-heal) for 3s.",
-    "black_cleaver": "Carve: Physical damage shreds enemy Armor by 4% per stack (up to 24% Armor Reduction for your entire team) and grants Move Speed on hit.",
+    "black_cleaver": "Carve: Physical damage shreds enemy Armor by 5% per stack (up to 30% Armor Reduction for your entire team) and grants Move Speed on hit.",
     "muramana": "Awe & Shock: Grants bonus AD equal to 1.5% of max Mana. Attacks and abilities consume mana to deal bonus physical on-hit/spell damage.",
     "riftmaker": "Void Corruption: Each second in combat grants +3% bonus damage (up to +9%). At max stacks, bonus damage is converted into True Damage.",
     "rabadons_deathcap": "Overkill: Increases total Ability Power by +40%.",
