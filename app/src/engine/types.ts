@@ -10,7 +10,12 @@ export interface AbilityScaling {
   bonusAD?: number;
   ap?: number;
   bonusHP?: number;
+  maxHP?: number;
+  bonusArmor?: number;
+  bonusMR?: number;
   targetMaxHP?: number;
+  targetBonusHP?: number;
+  targetMissingHP?: number;
 }
 
 export interface Ability {
@@ -22,6 +27,24 @@ export interface Ability {
   cooldown: number[];
   hits: number;
   canCrit: boolean;
+  triggersOnHit?: boolean;
+  selfShield?: {
+    flat?: number;
+    maxHpRatio?: number;
+    bonusHpRatio?: number;
+    ap?: number;
+    bonusAD?: number;
+  };
+}
+
+export interface ChampionPassive {
+  attackSpeedPerAp?: number;
+  bonusAttackSpeed?: number;
+  onHitMagicBase?: number;
+  onHitMagicPerLevel?: number;
+  onHitMagicApRatio?: number;
+  onHitEveryN?: number;
+  bonusPctMagicPen?: number;
 }
 
 export interface ChampionKitPassive {
@@ -40,6 +63,11 @@ export interface Champion {
   cnHeroId?: string;
   name: string;
   cnName?: string;
+  englishVerified?: boolean;
+  role?: string;
+  archetype?: string;
+  damageProfile?: { physical: number; magic: number; true: number };
+  rangeType?: "melee" | "ranged";
   isRanged: boolean;
   moveSpeed?: number;
   avatar?: string;
@@ -58,6 +86,7 @@ export interface Champion {
     };
   };
   growthCurve?: number[];
+  passive?: ChampionPassive;
   kitPassive?: ChampionKitPassive;
   abilities: Ability[];
   rawSkills?: Array<{
@@ -256,7 +285,9 @@ export interface ComputedStats {
   totalAD: number;
   ap: number;
   armor: number;
+  bonusArmor?: number;
   mr: number;
+  bonusMR?: number;
   attackSpeed: number;
   abilityHaste: number;
   cdrPct: number;

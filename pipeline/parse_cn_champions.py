@@ -171,7 +171,11 @@ def normalize_champion(
     is_ranged = (
         bool(existing_override["isRanged"])
         if existing_override and "isRanged" in existing_override
-        else is_ranged_guess
+        else (
+            existing_override.get("rangeType") == "ranged"
+            if existing_override and "rangeType" in existing_override
+            else is_ranged_guess
+        )
     )
 
     alias = str(list_meta.get("alias", hero_obj.get("alias", ""))).strip()
@@ -216,6 +220,36 @@ def normalize_champion(
             },
         },
         "growthCurve": extract_growth_curve(stat_bag),
+        **(
+            {"englishVerified": bool(existing_override["englishVerified"])}
+            if existing_override and "englishVerified" in existing_override
+            else {}
+        ),
+        **(
+            {"role": existing_override["role"]}
+            if existing_override and existing_override.get("role")
+            else {}
+        ),
+        **(
+            {"archetype": existing_override["archetype"]}
+            if existing_override and existing_override.get("archetype")
+            else {}
+        ),
+        **(
+            {"damageProfile": existing_override["damageProfile"]}
+            if existing_override and existing_override.get("damageProfile")
+            else {}
+        ),
+        **(
+            {"rangeType": existing_override["rangeType"]}
+            if existing_override and existing_override.get("rangeType")
+            else {}
+        ),
+        **(
+            {"passive": existing_override["passive"]}
+            if existing_override and existing_override.get("passive")
+            else {}
+        ),
         **(
             {"kitPassive": existing_override["kitPassive"]}
             if existing_override and existing_override.get("kitPassive")
@@ -264,6 +298,11 @@ async def run_parser(limit: int | None, use_cache: bool) -> None:
     override_by_id = {
         str(c.get("id", "")): c for c in overrides.get("champions", []) if c.get("id")
     }
+    override_by_id_compact = {
+        str(c.get("id", "")).replace("_", ""): c
+        for c in overrides.get("champions", [])
+        if c.get("id")
+    }
 
     async with httpx.AsyncClient(
         headers=TENCENT_HEADERS, follow_redirects=True
@@ -310,8 +349,11 @@ async def run_parser(limit: int | None, use_cache: bool) -> None:
         alias = str(list_meta.get("alias", hero_obj.get("alias", ""))).strip()
         cn_name = str(hero_obj.get("name", list_meta.get("name", f"Hero {hid}"))).strip()
         poster_en = english_name_from_poster(poster, alias or f"{cn_name} ({hid})")
-        existing_override = override_by_cn.get(hid) or override_by_id.get(
-            slugify(poster_en, fallback="")
+        slug_id = slugify(poster_en, fallback="")
+        existing_override = (
+            override_by_cn.get(hid)
+            or override_by_id.get(slug_id)
+            or override_by_id_compact.get(slug_id.replace("_", ""))
         )
         champions.append(
             normalize_champion(

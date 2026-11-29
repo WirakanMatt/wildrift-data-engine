@@ -1,5 +1,643 @@
 [
   {
+    "id": "ambessa",
+    "cnHeroId": "10082",
+    "name": "Ambessa",
+    "cnName": "安蓓萨",
+    "cnTitle": "铁血狼母",
+    "alias": "anbeisa",
+    "isRanged": false,
+    "moveSpeed": 3.55,
+    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10082.png",
+    "roles": [
+      "战士"
+    ],
+    "stats": {
+      "hp": {
+        "base": 660.0,
+        "perLevel": 120.0
+      },
+      "mana": {
+        "base": 0.0,
+        "perLevel": 0.0
+      },
+      "ad": {
+        "base": 58.0,
+        "perLevel": 4.5
+      },
+      "armor": {
+        "base": 43.0,
+        "perLevel": 4.5
+      },
+      "mr": {
+        "base": 36.0,
+        "perLevel": 2.0
+      },
+      "attackSpeed": {
+        "base": 0.658,
+        "ratio": 0.658,
+        "baseBonusPct": 28.0,
+        "perLevelPct": 1.2
+      }
+    },
+    "growthCurve": [
+      0.0,
+      7400.0,
+      7800.0,
+      8200.0,
+      8600.0,
+      9000.0,
+      9400.0,
+      9800.0,
+      10200.0,
+      10600.0,
+      11000.0,
+      11400.0,
+      11800.0,
+      12200.0,
+      12600.0
+    ],
+    "englishVerified": true,
+    "role": "Fighter",
+    "archetype": "ADFighter",
+    "damageProfile": {
+      "physical": 0.95,
+      "magic": 0.0,
+      "true": 0.05
+    },
+    "rangeType": "melee",
+    "abilities": [
+      {
+        "id": "ambessa_q",
+        "name": "Cunning Sweep / Sundering Slam",
+        "damageType": "physical",
+        "base": [
+          130,
+          180,
+          230,
+          280
+        ],
+        "scaling": {
+          "bonusAD": 1.5,
+          "targetMaxHP": 0.14
+        },
+        "cooldown": [
+          10,
+          9,
+          8,
+          7
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "ambessa_w",
+        "name": "Repudiation",
+        "damageType": "physical",
+        "base": [
+          105,
+          150,
+          195,
+          240
+        ],
+        "scaling": {
+          "bonusAD": 1.2
+        },
+        "cooldown": [
+          14,
+          13,
+          12,
+          11
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "selfShield": {
+          "flat": 50,
+          "bonusAD": 1.2
+        }
+      },
+      {
+        "id": "ambessa_e",
+        "name": "Lacerate",
+        "damageType": "physical",
+        "base": [
+          80,
+          160,
+          240,
+          320
+        ],
+        "scaling": {
+          "bonusAD": 1.3
+        },
+        "cooldown": [
+          12,
+          11,
+          10,
+          9
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "ambessa_r",
+        "name": "Public Execution",
+        "damageType": "physical",
+        "base": [
+          200,
+          300,
+          400
+        ],
+        "scaling": {
+          "targetMissingHP": 0.1
+        },
+        "cooldown": [
+          80,
+          70,
+          60
+        ],
+        "hits": 1,
+        "canCrit": false
+      }
+    ],
+    "rawSkills": [
+      {
+        "spellKey": "passive",
+        "name": "龙犬诡步",
+        "description": "诡步：在技能施法结束时，可通过移动左摇杆朝摇杆方向冲刺一小段距离。 龙犬诡步（最高可叠加3层）：触发诡步时会在4秒内提升下一次普攻的攻击距离与50%攻击速度，对目标造成额外5物理伤害，并回复50能量（随等级成长）（1/6/11级提升）。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10820001_Ambessa_Passive.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "暗袭",
+        "description": "暗袭：甩出链刃横扫前方半圆形区域，造成30外加2%目标最大生命值的物理伤害 ，被链刃边缘命中的敌人受到的伤害提升至60外加4%目标最大生命值 。 若此技能成功命中目标，短暂延迟后暗袭将变幻为裂斩，持续3.5秒。 裂斩：残忍地劈砍直线路径上的敌人，对首个命中目标造成70外加4%目标最大生命值的物理伤害 ，路径上的其他敌人受到 35外加2%目标最大生命值的物理伤害 。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10820201_Ambessa_Q1.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "铁令",
+        "description": "准备决战，获得一个可吸收50伤害的护盾，持续1.5秒，并在0.5秒内摆出防御架势，期间抵御所有控制效果。 随后对周围敌人发起冲击，造成70物理伤害。 如果防御架势成功抵御了定身类效果，自身的冲击伤害将提升至105。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10820301_Ambessa_W.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "血戮",
+        "description": "环绕自身挥舞链刃，对命中的敌人造成40物理伤害和在1秒内衰减的99%减速效果。 再次施放：若施放此技能后触发了诡步，则会在冲刺效果结束时额外施放一次此技能。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10820401_Ambessa_E.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "公开处刑",
+        "description": "被动： 获得10%的护甲穿透，并在主动技能造成伤害时回复相当于造成伤害的12.5%的生命值。 对小兵造成伤害的回复值为原回复值的25%；对野怪造成伤害的回复值为原回复值的40%。 龙犬诡步的强化攻击也可获得等量的回复效果。 主动：攫取前方直线路径距离最远的一名敌方英雄并瞬移至目标身旁，压制对方1秒，在此期间不可阻挡，并获得10%的伤害减免。随后将目标砸向地面，对其造成200加上10%目标已损失生命值的物理伤害和0.4秒的眩晕效果。 若此技能未命中敌方英雄，则返还35%冷却时间。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10820501_Ambessa_R.png"
+      }
+    ],
+    "cnVerified": true,
+    "cnRankStats": {
+      "winRate": 7.0,
+      "pickRate": 0.0,
+      "banRate": 1.0,
+      "statDate": "20261128"
+    }
+  },
+  {
+    "id": "chogath",
+    "cnHeroId": "10088",
+    "name": "Cho'Gath",
+    "cnName": "科加斯",
+    "cnTitle": "虚空恐惧",
+    "alias": "kejiasi",
+    "isRanged": false,
+    "moveSpeed": 3.5,
+    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10088.png",
+    "roles": [
+      "坦克"
+    ],
+    "stats": {
+      "hp": {
+        "base": 690.0,
+        "perLevel": 128.0
+      },
+      "mana": {
+        "base": 380.0,
+        "perLevel": 50.0
+      },
+      "ad": {
+        "base": 62.0,
+        "perLevel": 4.0
+      },
+      "armor": {
+        "base": 46.0,
+        "perLevel": 4.5
+      },
+      "mr": {
+        "base": 40.0,
+        "perLevel": 2.0
+      },
+      "attackSpeed": {
+        "base": 0.658,
+        "ratio": 0.658,
+        "baseBonusPct": 28.0,
+        "perLevelPct": 0.8
+      }
+    },
+    "growthCurve": [
+      0.0,
+      7400.0,
+      7800.0,
+      8200.0,
+      8600.0,
+      9000.0,
+      9400.0,
+      9800.0,
+      10200.0,
+      10600.0,
+      11000.0,
+      11400.0,
+      11800.0,
+      12200.0,
+      12600.0
+    ],
+    "englishVerified": true,
+    "role": "Tank",
+    "archetype": "Tank",
+    "damageProfile": {
+      "physical": 0.15,
+      "magic": 0.55,
+      "true": 0.3
+    },
+    "rangeType": "melee",
+    "abilities": [
+      {
+        "id": "cho_q",
+        "name": "Rupture",
+        "damageType": "magic",
+        "base": [
+          80,
+          135,
+          190,
+          245
+        ],
+        "scaling": {
+          "ap": 1.0
+        },
+        "cooldown": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "cho_w",
+        "name": "Feral Scream",
+        "damageType": "magic",
+        "base": [
+          80,
+          130,
+          180,
+          230
+        ],
+        "scaling": {
+          "ap": 0.7
+        },
+        "cooldown": [
+          11,
+          10,
+          9,
+          8
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "cho_e",
+        "name": "Vorpal Spikes (3 Hits)",
+        "damageType": "magic",
+        "base": [
+          60,
+          135,
+          210,
+          285
+        ],
+        "scaling": {
+          "ap": 0.9,
+          "targetMaxHP": 0.105
+        },
+        "cooldown": [
+          8,
+          7,
+          6,
+          5
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "cho_r",
+        "name": "Feast",
+        "damageType": "true",
+        "base": [
+          300,
+          450,
+          600
+        ],
+        "scaling": {
+          "ap": 0.5,
+          "bonusHP": 0.1
+        },
+        "cooldown": [
+          60,
+          50,
+          40
+        ],
+        "hits": 1,
+        "canCrit": false
+      }
+    ],
+    "rawSkills": [
+      {
+        "spellKey": "passive",
+        "name": "肉食者",
+        "description": "击败单位时，回复18生命值和4.35法力值（随等级成长）。 当敌人为英雄、防御塔或史诗级野怪时，获得双倍回复效果。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10880001_Chogath_Passive.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "破裂",
+        "description": "践踏地面，将目标击飞1秒，造成80魔法伤害，随后对其施加持续1.5秒的60%移速降低效果。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10880201_Chogath_Q.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "野性尖叫",
+        "description": "发出咆哮，使范围敌人沉默1.4秒，并造成80魔法伤害。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10880301_Chogath_W.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "恐惧之刺",
+        "description": "接下来三次普攻将发射尖刺： · 造成20魔法伤害，并附加基于目标最大生命值的额外魔法伤害； · 施加30%减速效果，效果在1.5秒内逐渐衰减； · 体型增大会提升尖刺宽度。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10880401_Chogath_E.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "盛宴",
+        "description": "吞噬一名敌人： · 对英雄造成300真实伤害； · 对小兵和野怪造成1200真实伤害。 若以此技能击败目标，获得1层盛宴效果，小兵和非史诗级野怪的叠加上限为6层。 盛宴- 每层效果： · 提供80最大生命值； · 体型增大6%，最多提升135%； · 增加自身的攻击距离4.7，最多增加75； · 此技能的施法范围增加2.5，最多增加25。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10880501_Chogath_R.png"
+      }
+    ],
+    "cnVerified": true,
+    "cnRankStats": {
+      "winRate": 0.0,
+      "pickRate": 0.0,
+      "banRate": 0.0,
+      "statDate": "20261128"
+    }
+  },
+  {
+    "id": "gnar",
+    "cnHeroId": "10078",
+    "name": "Gnar",
+    "cnName": "纳尔",
+    "cnTitle": "迷失之牙",
+    "alias": "naer",
+    "isRanged": true,
+    "moveSpeed": 3.35,
+    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10078.png",
+    "roles": [
+      "战士"
+    ],
+    "stats": {
+      "hp": {
+        "base": 600.0,
+        "perLevel": 88.0
+      },
+      "mana": {
+        "base": 0.0,
+        "perLevel": 0.0
+      },
+      "ad": {
+        "base": 62.0,
+        "perLevel": 3.5
+      },
+      "armor": {
+        "base": 43.0,
+        "perLevel": 3.5
+      },
+      "mr": {
+        "base": 32.0,
+        "perLevel": 2.0
+      },
+      "attackSpeed": {
+        "base": 0.658,
+        "ratio": 0.658,
+        "baseBonusPct": 20.0,
+        "perLevelPct": 1.5
+      }
+    },
+    "growthCurve": [
+      0.0,
+      7400.0,
+      7800.0,
+      8200.0,
+      8600.0,
+      9000.0,
+      9400.0,
+      9800.0,
+      10200.0,
+      10600.0,
+      11000.0,
+      11400.0,
+      11800.0,
+      12200.0,
+      12600.0
+    ],
+    "englishVerified": true,
+    "role": "Fighter",
+    "archetype": "ADFighter",
+    "damageProfile": {
+      "physical": 0.85,
+      "magic": 0.15,
+      "true": 0.0
+    },
+    "rangeType": "ranged",
+    "abilities": [
+      {
+        "id": "gnar_q",
+        "name": "Boomerang Throw / Boulder Toss",
+        "damageType": "physical",
+        "base": [
+          40,
+          95,
+          150,
+          205
+        ],
+        "scaling": {
+          "totalAD": 1.4
+        },
+        "cooldown": [
+          15,
+          13.5,
+          12,
+          10.5
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "gnar_w",
+        "name": "Wallop",
+        "damageType": "physical",
+        "base": [
+          45,
+          85,
+          125,
+          165
+        ],
+        "scaling": {
+          "totalAD": 1.0
+        },
+        "cooldown": [
+          7,
+          7,
+          7,
+          7
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "gnar_e",
+        "name": "Hop / Crunch",
+        "damageType": "physical",
+        "base": [
+          80,
+          125,
+          170,
+          215
+        ],
+        "scaling": {
+          "maxHP": 0.06
+        },
+        "cooldown": [
+          18,
+          16,
+          14,
+          12
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "gnar_r",
+        "name": "GNAR!",
+        "damageType": "physical",
+        "base": [
+          200,
+          300,
+          400
+        ],
+        "scaling": {
+          "bonusAD": 0.5,
+          "ap": 1.0
+        },
+        "cooldown": [
+          75,
+          60,
+          45
+        ],
+        "hits": 1,
+        "canCrit": false
+      }
+    ],
+    "rawSkills": [
+      {
+        "spellKey": "passive",
+        "name": "狂怒基因",
+        "description": "造成或受到伤害时会产生怒气。集满怒气后，改变自身技能，在下一次施放技能时使自身进入大大纳尔形态，持续15秒。 迷你纳尔：获得额外0移速加成（上限为20）（随等级成长）、0 攻击距离（上限为150）（随等级成长）和0%攻击速度（上限为90%）（随等级成长）。 大大纳尔：获得100基础生命值（上限为900）（随等级成长）、5基础护甲（上限为60）（随等级成长）、5基础魔抗（上限为70）（随等级成长）和8基础攻击力（上限为50）（随等级成长）加成。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10780001_Gnar_Passive.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "投掷回力标",
+        "description": "迷你纳尔：投掷一枚回力标，对目标造成83物理伤害和持续2秒的20%减速。命中目标后，回力标将飞回自身，对后续命中的敌人造成50%伤害，每个敌人只会被命中一次。如果接住了折返的回力标，此技能的冷却时间缩短40%。 大大纳尔：扔出一块巨石，对砸中的目标和其周围敌人造成127物理伤害和持续2秒的35%减速效果。在5秒内拾取巨石将缩短此技能70%的冷却时间。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10780301_Gnar_Q1.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "亢奋",
+        "description": "迷你纳尔 - 被动：对相同目标的每第三次普攻或技能造成10外加7%目标最大生命值的魔法伤害，并为自身提供在3秒内持续衰减的20%移速加成（基于 呐啊！等级）。 迷你纳尔 - 主动：获得持续6秒的35%攻击速度。 大大纳尔：猛锤前方区域，对范围内敌人造成107物理伤害和持续1.25秒的眩晕效果。 解除变身时也会获得此技能的被动移速加成效果。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10780401_Gnar_W1.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "轻跳",
+        "description": "迷你纳尔：跃向目标位置，在跳到首名目标身上后，将会向相同方向额外跳跃一段距离。如果该目标是敌人，还将对其造成86物理伤害和80%的短暂减速效果。 大大纳尔：跃向目标位置，落地时对当前位置的敌人造成80%的短暂减速效果并对其和其周围的敌人造成116物理伤害。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10780501_Gnar_E1.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "呐啊！",
+        "description": "迷你纳尔 - 被动：亢奋的移速加成效果提升至35%。 大大纳尔：把身边的目标朝技能方向击退，造成200物理伤害和持续1.25秒的45%减速效果。 如果被击退的目标撞到了墙体，此技能对其造成的伤害提升50%，造成300物理伤害，且减速效果将变为眩晕。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10780901_Gnar_R.png"
+      }
+    ],
+    "cnVerified": true,
+    "cnRankStats": {
+      "winRate": -1.0,
+      "pickRate": 0.0,
+      "banRate": 2.0,
+      "statDate": "20261128"
+    }
+  },
+  {
     "id": "jax",
     "cnHeroId": "10040",
     "name": "Jax",
@@ -57,93 +695,106 @@
       12200.0,
       12600.0
     ],
+    "englishVerified": true,
+    "role": "Fighter",
+    "archetype": "Hybrid",
+    "damageProfile": {
+      "physical": 0.55,
+      "magic": 0.4,
+      "true": 0.05
+    },
+    "rangeType": "melee",
+    "passive": {
+      "bonusAttackSpeed": 0.3,
+      "onHitMagicBase": 75,
+      "onHitMagicPerLevel": 7.8,
+      "onHitMagicApRatio": 0.7,
+      "onHitEveryN": 2
+    },
     "abilities": [
       {
         "id": "jax_q",
-        "name": "Leap Strike (Q)",
+        "name": "Leap Strike",
         "damageType": "physical",
         "base": [
-          65,
-          115,
-          165,
-          215
+          70,
+          125,
+          180,
+          235
         ],
         "scaling": {
-          "bonusAD": 1.0,
-          "ap": 0.6
+          "bonusAD": 1.0
         },
         "cooldown": [
-          8,
+          7.5,
           7,
-          6,
-          5
+          6.5,
+          6
         ],
         "hits": 1,
         "canCrit": false
       },
       {
         "id": "jax_w",
-        "name": "Empower (W)",
+        "name": "Empower",
         "damageType": "magic",
         "base": [
-          60,
-          105,
-          150,
-          195
+          55,
+          100,
+          145,
+          190
         ],
         "scaling": {
           "ap": 0.6
         },
         "cooldown": [
-          5.5,
-          4.5,
-          3.5,
-          2.5
+          6,
+          5,
+          4,
+          3
         ],
         "hits": 1,
         "canCrit": false
       },
       {
         "id": "jax_e",
-        "name": "Counter Strike (E)",
+        "name": "Counter Strike",
         "damageType": "magic",
         "base": [
-          55,
-          85,
+          35,
+          75,
           115,
-          145
+          155
         ],
         "scaling": {
           "ap": 0.7,
-          "targetMaxHP": 0.04
+          "targetMaxHP": 0.035
         },
         "cooldown": [
-          14,
           12.5,
           11,
-          9.5
+          9.5,
+          8
         ],
         "hits": 1,
         "canCrit": false
       },
       {
-        "id": "jax_r_active",
-        "name": "Grandmaster-At-Arms (R Slam + 3rd Hit)",
+        "id": "jax_r",
+        "name": "Grandmaster-At-Arms",
         "damageType": "magic",
         "base": [
-          250,
-          380,
-          510,
-          510
+          100,
+          200,
+          300
         ],
         "scaling": {
-          "ap": 1.4
+          "ap": 1.0
         },
         "cooldown": [
-          65,
           55,
-          45,
-          45
+          55,
+          55
         ],
         "hits": 1,
         "canCrit": false
@@ -211,7 +862,7 @@
     "cnName": "杰斯",
     "cnTitle": "未来守护者",
     "alias": "jiesi",
-    "isRanged": true,
+    "isRanged": false,
     "moveSpeed": 3.45,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10101.png",
     "roles": [
@@ -262,21 +913,56 @@
       12200.0,
       12600.0
     ],
+    "englishVerified": true,
+    "role": "Fighter",
+    "archetype": "ADFighter",
+    "damageProfile": {
+      "physical": 0.85,
+      "magic": 0.1,
+      "true": 0.05
+    },
+    "rangeType": "melee",
     "abilities": [
       {
-        "id": "cannon_q_emp",
-        "name": "Accelerated Shock Blast (Q+E)",
+        "id": "jayce_q_hammer",
+        "name": "To the Skies!",
         "damageType": "physical",
         "base": [
-          91,
-          182,
-          273,
-          364
+          70,
+          120,
+          170,
+          220,
+          270
         ],
         "scaling": {
-          "bonusAD": 1.96
+          "bonusAD": 1.4
         },
         "cooldown": [
+          14,
+          12,
+          10,
+          8,
+          6
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "jayce_q_cannon_accel",
+        "name": "Accelerated Shock Blast",
+        "damageType": "physical",
+        "base": [
+          94,
+          188,
+          283,
+          377,
+          471
+        ],
+        "scaling": {
+          "bonusAD": 2.03
+        },
+        "cooldown": [
+          8,
           8,
           8,
           8,
@@ -286,45 +972,50 @@
         "canCrit": false
       },
       {
-        "id": "cannon_w_autos",
-        "name": "Hyper Charge (3 Autos, Max Rank)",
-        "damageType": "physical",
+        "id": "jayce_w_hammer",
+        "name": "Lightning Field",
+        "damageType": "magic",
         "base": [
+          160,
+          230,
+          300,
+          370,
+          440
+        ],
+        "scaling": {
+          "ap": 1.0
+        },
+        "cooldown": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "jayce_e_hammer",
+        "name": "Thundering Blow",
+        "damageType": "magic",
+        "base": [
+          0,
           0,
           0,
           0,
           0
         ],
         "scaling": {
-          "totalAD": 1.1
+          "bonusAD": 1.0,
+          "targetMaxHP": 0.2
         },
         "cooldown": [
-          13,
-          10.33,
-          7.67,
-          5
-        ],
-        "hits": 3,
-        "canCrit": true
-      },
-      {
-        "id": "hammer_q",
-        "name": "To The Skies! (Hammer Q)",
-        "damageType": "physical",
-        "base": [
-          70,
-          136.67,
-          203.33,
-          270
-        ],
-        "scaling": {
-          "bonusAD": 1.4
-        },
-        "cooldown": [
+          18,
+          16,
           14,
-          11.33,
-          8.67,
-          6
+          12,
+          10
         ],
         "hits": 1,
         "canCrit": false
@@ -386,6 +1077,1506 @@
     }
   },
   {
+    "id": "ksante",
+    "cnHeroId": "10152",
+    "name": "K'Sante",
+    "cnName": "奎桑提",
+    "cnTitle": "纳祖芒荣耀",
+    "alias": "kuisangti",
+    "isRanged": false,
+    "moveSpeed": 3.5,
+    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10152.png",
+    "roles": [
+      "战士"
+    ],
+    "stats": {
+      "hp": {
+        "base": 660.0,
+        "perLevel": 146.0
+      },
+      "mana": {
+        "base": 380.0,
+        "perLevel": 50.0
+      },
+      "ad": {
+        "base": 62.0,
+        "perLevel": 4.0
+      },
+      "armor": {
+        "base": 46.0,
+        "perLevel": 4.5
+      },
+      "mr": {
+        "base": 40.0,
+        "perLevel": 2.0
+      },
+      "attackSpeed": {
+        "base": 0.658,
+        "ratio": 0.658,
+        "baseBonusPct": 28.0,
+        "perLevelPct": 2.1
+      }
+    },
+    "growthCurve": [
+      0.0,
+      7400.0,
+      7800.0,
+      8200.0,
+      8600.0,
+      9000.0,
+      9400.0,
+      9800.0,
+      10200.0,
+      10600.0,
+      11000.0,
+      11400.0,
+      11800.0,
+      12200.0,
+      12600.0
+    ],
+    "englishVerified": true,
+    "role": "Tank",
+    "archetype": "Tank",
+    "damageProfile": {
+      "physical": 0.7,
+      "magic": 0.05,
+      "true": 0.25
+    },
+    "rangeType": "melee",
+    "abilities": [
+      {
+        "id": "ksante_q",
+        "name": "Ntofo Strikes",
+        "damageType": "physical",
+        "base": [
+          80,
+          120,
+          160,
+          200
+        ],
+        "scaling": {
+          "bonusArmor": 0.35,
+          "bonusMR": 0.35
+        },
+        "cooldown": [
+          3.5,
+          3.5,
+          3.5,
+          3.5
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "ksante_w",
+        "name": "Path Maker",
+        "damageType": "physical",
+        "base": [
+          50,
+          80,
+          110,
+          140
+        ],
+        "scaling": {
+          "targetMaxHP": 0.08
+        },
+        "cooldown": [
+          13,
+          12,
+          11,
+          10
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "ksante_e",
+        "name": "Footwork",
+        "damageType": "physical",
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scaling": {},
+        "cooldown": [
+          11,
+          10,
+          9,
+          8
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "selfShield": {
+          "flat": 210,
+          "bonusHpRatio": 0.15
+        }
+      },
+      {
+        "id": "ksante_r",
+        "name": "All Out + Wall Slam",
+        "damageType": "physical",
+        "base": [
+          160,
+          230,
+          300
+        ],
+        "scaling": {
+          "bonusHP": 0.05
+        },
+        "cooldown": [
+          80,
+          70,
+          60
+        ],
+        "hits": 1,
+        "canCrit": false
+      }
+    ],
+    "rawSkills": [
+      {
+        "spellKey": "passive",
+        "name": "血性本能",
+        "description": "自身的伤害型技能会为命中目标施加血性本能标记。攻击被标记的目标将造成12外加1%目标最大生命值的物理伤害并消耗该标记。 全盛姿态：自身的普通攻击、主动与被动技能造成额外1%目标最大生命值的物理伤害。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11520001_Icons_K_sante_Passive.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "无双陀斧",
+        "description": "砸击巨斧，对敌人造成80物理伤害和持续0.5秒的80%移速降低效果。 无双陀斧： 若成功命中目标，获得一层无双陀斧效果，持续6秒。 当叠加至2层时，此技能将变为发射一道冲击波，将目标拉向自身并晕眩其0.75秒。 全盛姿态：此技能冷却时间缩减30%。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11520201_Icons_K_sante_Q1.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "辟路先锋",
+        "description": "架起武器，引导0.3 ~ 0.75秒： 期间进入不可阻挡状态，并使即将到来的伤害降低30%。 再次施放或引导结束后，向前冲撞，对命中目标造成： · 50+8%目标最大生命值的物理伤害； · 击退目标； · 造成持续0.5 ~ 1.65秒晕眩效果（时长随蓄力时间增加）。 全盛姿态： · 刷新此技能冷却时间； · 造成额外10% ~ 80%真实伤害（伤害随蓄力时间增加）； · 伤害减免提升至75%，冲撞速度提升； · 不再施加击退和晕眩效果。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11520301_Icons_K_sante_W.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "大步驰援",
+        "description": "进行冲刺，获得可抵挡0伤害的护盾，持续2秒。 朝我方英雄冲刺时： · 冲刺距离大幅增加； · 该我方英雄获得等量护盾。 全盛姿态： · 此技能冷却时间缩减50%； · 冲刺速度提升。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11520401_Icons_K_sante_E.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "傲岸雄姿",
+        "description": "猛力分开双斧，击退一名敌方英雄，对其造成80物理伤害，并冲刺至其身后，进入持续15秒的全盛姿态。 破壁猛击： 若被击退的目标即将撞击墙体，则会将其击退至墙体后方，并对其再次造成80物理伤害。 全盛姿态： · 强化自身所有基础技能； · 获得40%攻速加成； · 获得50%额外护甲穿透（仅作用于目标的额外护甲）； · 获得20%全能吸血； · 失去30%最大生命值； · 失去75%额外护甲； · 失去75%额外魔法抗性。 施放此技能时，自身处于不可阻挡状态，且会禁锢命中目标。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11520501_Icons_K_sante_R1.png"
+      }
+    ],
+    "cnVerified": true,
+    "cnRankStats": {
+      "winRate": 1.0,
+      "pickRate": 0.0,
+      "banRate": 0.0,
+      "statDate": "20261128"
+    }
+  },
+  {
+    "id": "mordekaiser",
+    "cnHeroId": "10035",
+    "name": "Mordekaiser",
+    "cnName": "莫德凯撒",
+    "cnTitle": "铁铠冥魂",
+    "alias": "modekaisa",
+    "isRanged": false,
+    "moveSpeed": 3.4,
+    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10035.png",
+    "roles": [
+      "战士"
+    ],
+    "stats": {
+      "hp": {
+        "base": 660.0,
+        "perLevel": 120.0
+      },
+      "mana": {
+        "base": 0.0,
+        "perLevel": 0.0
+      },
+      "ad": {
+        "base": 54.0,
+        "perLevel": 3.5
+      },
+      "armor": {
+        "base": 46.0,
+        "perLevel": 4.0
+      },
+      "mr": {
+        "base": 40.0,
+        "perLevel": 2.0
+      },
+      "attackSpeed": {
+        "base": 0.658,
+        "ratio": 0.658,
+        "baseBonusPct": 17.0,
+        "perLevelPct": 0.8
+      }
+    },
+    "growthCurve": [
+      0.0,
+      7400.0,
+      7800.0,
+      8200.0,
+      8600.0,
+      9000.0,
+      9400.0,
+      9800.0,
+      10200.0,
+      10600.0,
+      11000.0,
+      11400.0,
+      11800.0,
+      12200.0,
+      12600.0
+    ],
+    "englishVerified": true,
+    "role": "Fighter",
+    "archetype": "APBruiser",
+    "damageProfile": {
+      "physical": 0.15,
+      "magic": 0.8,
+      "true": 0.05
+    },
+    "rangeType": "melee",
+    "passive": {
+      "onHitMagicBase": 0,
+      "onHitMagicPerLevel": 0,
+      "onHitMagicApRatio": 0.3,
+      "bonusPctMagicPen": 0.15
+    },
+    "abilities": [
+      {
+        "id": "morde_q",
+        "name": "Obliterate — Isolated",
+        "damageType": "magic",
+        "base": [
+          116,
+          160,
+          203,
+          247
+        ],
+        "scaling": {
+          "ap": 1.015,
+          "bonusAD": 1.74
+        },
+        "cooldown": [
+          7,
+          6,
+          5,
+          4
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "morde_w",
+        "name": "Indestructible",
+        "damageType": "magic",
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scaling": {},
+        "cooldown": [
+          12,
+          11,
+          10,
+          9
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "selfShield": {
+          "maxHpRatio": 0.3
+        }
+      },
+      {
+        "id": "morde_e",
+        "name": "Death's Grasp",
+        "damageType": "magic",
+        "base": [
+          60,
+          80,
+          100,
+          120
+        ],
+        "scaling": {
+          "ap": 0.55
+        },
+        "cooldown": [
+          15,
+          13,
+          11,
+          9
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "morde_passive_aura",
+        "name": "Darkness Rise 3s Aura",
+        "damageType": "magic",
+        "base": [
+          15,
+          30,
+          45,
+          60
+        ],
+        "scaling": {
+          "ap": 0.9,
+          "targetMaxHP": 0.03
+        },
+        "cooldown": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "hits": 1,
+        "canCrit": false
+      }
+    ],
+    "rawSkills": [
+      {
+        "spellKey": "passive",
+        "name": "黑暗起兮",
+        "description": "获得3%法术穿透 （随等级成长），且普攻额外造成30%魔法伤害。 每击败一个敌人，或施放基础技能、普攻命中敌方英雄或大型野怪时，都会获得1层黑暗起兮效果，持续5秒。叠至3层时，自身将笼罩在负能量场中。 负能量场每秒造成5法术强度（随等级成长）加上1%目标最大生命值（随等级成长）的魔法伤害并为自身提供3%移动速度（随等级成长），持续5秒。 击败敌人，或施放基础技能、普攻命中敌方英雄或大型野怪时将刷新负能量场的持续时间。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10350001_Mordekaiser_P.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "破灭之锤",
+        "description": "用夜陨砸击地面，造成84魔法伤害。 如果此技能只命中了一个敌人，则伤害提升45%，造成122魔法伤害。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10350201_Mordekaiser_Q.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "不坏之身",
+        "description": "被动：将自身造成的35%伤害和受到的7%伤害储存起来。对非英雄单位的伤害储存率为25%。 主动：获得相当于已储存伤害值的护盾，持续4秒。可再次施放此技能为自身回复相当于35%剩余护盾值的生命值。 最小护盾值相当于5%的生命值； 最大护盾值相当于30%的生命值。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10350301_Mordekaiser_W.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "断魂一扼",
+        "description": "将敌人拉向自身，对其造成60魔法伤害以及持续1秒的30%减速效果。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10350401_Mordekaiser_E.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "轮回绝境",
+        "description": "将自身和一名敌方英雄放逐至亡者领域，持续7秒。在此期间： · 偷取目标8%的核心属性（法术强度，攻击力，攻击速度，护甲，魔法抗性，最大） · 若击败了目标，则保留已偷取的属性，直至对方复活。 · 若未击败目标，窃取的属性将在技能结束时归还。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10350501_Mordekaiser_R.png"
+      }
+    ],
+    "cnVerified": true,
+    "cnRankStats": {
+      "winRate": 0.0,
+      "pickRate": 0.0,
+      "banRate": 0.0,
+      "statDate": "20261128"
+    }
+  },
+  {
+    "id": "ornn",
+    "cnHeroId": "10136",
+    "name": "Ornn",
+    "cnName": "奥恩",
+    "cnTitle": "山隐之焰",
+    "alias": "aoen",
+    "isRanged": false,
+    "moveSpeed": 3.45,
+    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10136.png",
+    "roles": [
+      "坦克"
+    ],
+    "stats": {
+      "hp": {
+        "base": 690.0,
+        "perLevel": 132.0
+      },
+      "mana": {
+        "base": 380.0,
+        "perLevel": 60.0
+      },
+      "ad": {
+        "base": 62.0,
+        "perLevel": 4.0
+      },
+      "armor": {
+        "base": 46.0,
+        "perLevel": 5.0
+      },
+      "mr": {
+        "base": 40.0,
+        "perLevel": 2.0
+      },
+      "attackSpeed": {
+        "base": 0.658,
+        "ratio": 0.658,
+        "baseBonusPct": 17.0,
+        "perLevelPct": 1.2
+      }
+    },
+    "growthCurve": [
+      0.0,
+      7400.0,
+      7800.0,
+      8200.0,
+      8600.0,
+      9000.0,
+      9400.0,
+      9800.0,
+      10200.0,
+      10600.0,
+      11000.0,
+      11400.0,
+      11800.0,
+      12200.0,
+      12600.0
+    ],
+    "englishVerified": true,
+    "role": "Tank",
+    "archetype": "Tank",
+    "damageProfile": {
+      "physical": 0.4,
+      "magic": 0.6,
+      "true": 0.0
+    },
+    "rangeType": "melee",
+    "abilities": [
+      {
+        "id": "ornn_q",
+        "name": "Volcanic Rupture",
+        "damageType": "physical",
+        "base": [
+          25,
+          60,
+          95,
+          130
+        ],
+        "scaling": {
+          "totalAD": 1.1
+        },
+        "cooldown": [
+          9,
+          8.5,
+          8,
+          7.5
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "ornn_w",
+        "name": "Bellows Breath",
+        "damageType": "magic",
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scaling": {
+          "targetMaxHP": 0.25
+        },
+        "cooldown": [
+          12,
+          11,
+          10,
+          9
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "ornn_e",
+        "name": "Searing Charge",
+        "damageType": "physical",
+        "base": [
+          80,
+          140,
+          200,
+          260
+        ],
+        "scaling": {
+          "bonusArmor": 0.4,
+          "bonusMR": 0.4
+        },
+        "cooldown": [
+          14,
+          13,
+          12,
+          11
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "ornn_r",
+        "name": "Call of the Forge God",
+        "damageType": "magic",
+        "base": [
+          250,
+          350,
+          450
+        ],
+        "scaling": {
+          "ap": 0.4
+        },
+        "cooldown": [
+          90,
+          75,
+          60
+        ],
+        "hits": 1,
+        "canCrit": false
+      }
+    ],
+    "rawSkills": [
+      {
+        "spellKey": "passive",
+        "name": "活体锻炉",
+        "description": "奥恩可在地图的任意位置花费金钱锻造装备。 奥恩可以从所有来源处获得7%随等级成长额外生命值、护甲护甲和魔抗魔法抗性。 达到7级时，使用活体锻炉打造装备将为一名附近队友提供5层增益，使其可在地图的任意位置购买装备。此增益最多可叠加15层，每升3级（7级、10级、13级）可触发一次效果。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11360001_Ornn_Passive.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "火山突堑",
+        "description": "猛击地面砸出一条沟壑，造成94物理伤害并使敌人减速55%，持续2秒。在沟壑的终点或第一个命中的敌方英雄身后会生成一道阻碍地形的熔岩柱，持续4秒。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11360201_Ornn_Q.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "风箱炎息",
+        "description": "以不可阻挡的状态向前重踏，喷吐炎息，0.75秒间造成相当于10%最大生命值的魔法伤害。被最后一道炎息命中的敌人将进入易碎状态，持续3秒。 对易碎状态目标施加定身类效果的持续时间将提升30%，并额外造成相当于7%最大生命值的魔法伤害。普攻会击退处于易碎状态的目标，并对其造成额外伤害。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11360301_Ornn_W.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "炽烈冲锋",
+        "description": "进行冲锋，造成80物理伤害。如果撞到地形，则击飞敌人1.25秒，并对区域内的敌人造成相同伤害。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11360401_Ornn_E.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "熔铸之神的召唤",
+        "description": "召唤一个岩浆巨羊向自己疾奔而来，造成125魔法伤害，施加易碎效果，并造成40%的减速效果，持续2秒。 再次施放：可进行迎头猛冲。若猛冲时与巨羊相遇，则可重新为巨羊指定方向并进行强化，使其可以击飞敌方英雄。巨羊也将造成125魔法伤害，并施加易碎效果。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11360501_Ornn_R1.png"
+      }
+    ],
+    "cnVerified": true,
+    "cnRankStats": {
+      "winRate": 13.0,
+      "pickRate": 4.0,
+      "banRate": 0.0,
+      "statDate": "20261128"
+    }
+  },
+  {
+    "id": "renekton",
+    "cnHeroId": "10121",
+    "name": "Renekton",
+    "cnName": "雷克顿",
+    "cnTitle": "荒漠屠夫",
+    "alias": "leikedun",
+    "isRanged": false,
+    "moveSpeed": 3.55,
+    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10121.png",
+    "roles": [
+      "战士"
+    ],
+    "stats": {
+      "hp": {
+        "base": 690.0,
+        "perLevel": 128.0
+      },
+      "mana": {
+        "base": 0.0,
+        "perLevel": 0.0
+      },
+      "ad": {
+        "base": 66.0,
+        "perLevel": 4.55
+      },
+      "armor": {
+        "base": 46.0,
+        "perLevel": 4.7
+      },
+      "mr": {
+        "base": 38.0,
+        "perLevel": 2.0
+      },
+      "attackSpeed": {
+        "base": 0.658,
+        "ratio": 0.658,
+        "baseBonusPct": 20.0,
+        "perLevelPct": 2.4
+      }
+    },
+    "growthCurve": [
+      0.0,
+      7400.0,
+      7800.0,
+      8200.0,
+      8600.0,
+      9000.0,
+      9400.0,
+      9800.0,
+      10200.0,
+      10600.0,
+      11000.0,
+      11400.0,
+      11800.0,
+      12200.0,
+      12600.0
+    ],
+    "englishVerified": true,
+    "role": "Fighter",
+    "archetype": "ADFighter",
+    "damageProfile": {
+      "physical": 0.85,
+      "magic": 0.1,
+      "true": 0.05
+    },
+    "rangeType": "melee",
+    "abilities": [
+      {
+        "id": "renekton_q",
+        "name": "Cull the Meek — Empowered",
+        "damageType": "physical",
+        "base": [
+          120,
+          195,
+          270,
+          345
+        ],
+        "scaling": {
+          "bonusAD": 1.35
+        },
+        "cooldown": [
+          7,
+          7,
+          7,
+          7
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "renekton_w",
+        "name": "Ruthless Predator — Empowered",
+        "damageType": "physical",
+        "base": [
+          30,
+          90,
+          150,
+          210
+        ],
+        "scaling": {
+          "totalAD": 2.25
+        },
+        "cooldown": [
+          14,
+          12,
+          10,
+          8
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "triggersOnHit": true
+      },
+      {
+        "id": "renekton_e",
+        "name": "Slice and Dice — Empowered",
+        "damageType": "physical",
+        "base": [
+          70,
+          130,
+          190,
+          250
+        ],
+        "scaling": {
+          "bonusAD": 1.35
+        },
+        "cooldown": [
+          14.5,
+          13,
+          11.5,
+          10
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "renekton_r",
+        "name": "Dominus — 4s burst window",
+        "damageType": "magic",
+        "base": [
+          280,
+          480,
+          680
+        ],
+        "scaling": {
+          "ap": 0.8
+        },
+        "cooldown": [
+          75,
+          70,
+          65
+        ],
+        "hits": 1,
+        "canCrit": false
+      }
+    ],
+    "rawSkills": [
+      {
+        "spellKey": "passive",
+        "name": "怒之领域",
+        "description": "每次普攻都能产生怒气，若怒气值超过50，将会消耗怒气以强化技能效果。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11210001_Renekton_Passive.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "霸主狂击",
+        "description": "对附近敌人造成80物理伤害。 嗜血回复： · 每命中一个目标，回复4生命值，并获得5怒气； · 命中敌方英雄时，回复效果提升至16，并获得10怒气； · 单次施放最多回复50生命值。 此技能单次施放最多产生30怒气。 怒之领域： · 伤害提升至120物理伤害； · 每命中一个目标，回复12生命值； · 命中敌方英雄时，回复效果提升至48； · 单次施放最多回复200生命值。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11210201_Renekton_Q.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "冷酷捕猎",
+        "description": "强化下次普攻以造成2次连击，击晕目标0.75秒并造成119物理伤害。 命中敌方英雄时，额外获得10怒气。 怒之领域：连击3次，摧毁护盾，同时击晕目标1.5秒并造成179物理伤害。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11210301_Renekton_W.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "横冲直撞",
+        "description": "向前冲刺，对路径上敌人造成40物理伤害。 每穿过一个非英雄单位，获得5怒气； 每穿过一个敌方英雄，获得10怒气。 命中任意敌人后，可在4秒内再次施放此技能。 此技能单次施放最多产生30怒气。 怒之领域： · 第二段冲刺伤害提升至70物理伤害； · 对命中敌方英雄施加25%护甲削减，持续4秒； · 命中敌方英雄时，在2秒内额外获得20怒气。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11210401_Renekton_E.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "终极统治",
+        "description": "黑暗能量环绕自身，获得20怒气和300生命值。且每秒获得5怒气，并对附近敌人造成70魔法伤害，持续12秒。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11210501_Renekton_R.png"
+      }
+    ],
+    "cnVerified": true,
+    "cnRankStats": {
+      "winRate": 2.0,
+      "pickRate": 1.0,
+      "banRate": 1.0,
+      "statDate": "20261128"
+    }
+  },
+  {
+    "id": "rumble",
+    "cnHeroId": "10140",
+    "name": "Rumble",
+    "cnName": "兰博",
+    "cnTitle": "机械公敌",
+    "alias": "lanbo",
+    "isRanged": false,
+    "moveSpeed": 3.55,
+    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10140.png",
+    "roles": [
+      "战士"
+    ],
+    "stats": {
+      "hp": {
+        "base": 660.0,
+        "perLevel": 128.0
+      },
+      "mana": {
+        "base": 0.0,
+        "perLevel": 0.0
+      },
+      "ad": {
+        "base": 62.0,
+        "perLevel": 3.5
+      },
+      "armor": {
+        "base": 46.0,
+        "perLevel": 4.5
+      },
+      "mr": {
+        "base": 36.0,
+        "perLevel": 2.0
+      },
+      "attackSpeed": {
+        "base": 0.658,
+        "ratio": 0.658,
+        "baseBonusPct": 24.0,
+        "perLevelPct": 1.6
+      }
+    },
+    "growthCurve": [
+      0.0,
+      7400.0,
+      7800.0,
+      8200.0,
+      8600.0,
+      9000.0,
+      9400.0,
+      9800.0,
+      10200.0,
+      10600.0,
+      11000.0,
+      11400.0,
+      11800.0,
+      12200.0,
+      12600.0
+    ],
+    "englishVerified": true,
+    "role": "Fighter",
+    "archetype": "APBruiser",
+    "damageProfile": {
+      "physical": 0.1,
+      "magic": 0.9,
+      "true": 0.0
+    },
+    "rangeType": "melee",
+    "abilities": [
+      {
+        "id": "rumble_q",
+        "name": "Flamespitter",
+        "damageType": "magic",
+        "base": [
+          150,
+          210,
+          270,
+          330
+        ],
+        "scaling": {
+          "ap": 1.88,
+          "targetMaxHP": 0.11
+        },
+        "cooldown": [
+          9,
+          8,
+          7,
+          6
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "rumble_w",
+        "name": "Scrap Shield",
+        "damageType": "magic",
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scaling": {},
+        "cooldown": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "selfShield": {
+          "flat": 240,
+          "maxHpRatio": 0.06,
+          "ap": 0.525
+        }
+      },
+      {
+        "id": "rumble_e",
+        "name": "Electro Harpoon",
+        "damageType": "magic",
+        "base": [
+          90,
+          135,
+          180,
+          225
+        ],
+        "scaling": {
+          "ap": 0.75
+        },
+        "cooldown": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "rumble_r",
+        "name": "The Equalizer",
+        "damageType": "magic",
+        "base": [
+          800,
+          1200,
+          1600
+        ],
+        "scaling": {
+          "ap": 2.2
+        },
+        "cooldown": [
+          85,
+          75,
+          65
+        ],
+        "hits": 1,
+        "canCrit": false
+      }
+    ],
+    "rawSkills": [
+      {
+        "spellKey": "passive",
+        "name": "机械重组",
+        "description": "施放技能会产生热量。 积聚的热量达到50以上时，会进入危险温度状态，自身基础技能将获得额外效果。当热量达到150时，会进入持续4秒的过热状态。 过热：沉默自身，获得55%攻击速度加成（随等级成长）且普攻会造成额外5外加5%目标最大生命值的魔法伤害。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11400001_Rumble_Passive.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "纵火盛宴",
+        "description": "点燃火焰喷射器，在3秒内持续造成共100外加7%目标最大生命值的魔法伤害，对小兵造成的伤害为原伤害值的105%。 危险温度：转而造成150外加11%目标最大生命值的魔法伤害。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11400201_Rumble_Q.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "破碎护盾",
+        "description": "开启一道屏障，获得持续1.5秒，可吸收67伤害的护盾和持续1秒的20%移速加成。 危险温度：转而获得可吸收100伤害的护盾和30%移速加成。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11400301_Rumble_W.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "电击鱼叉",
+        "description": "发射一柄电击鱼叉，对命中目标造成60魔法伤害、持续1.5秒的30%减速和持续4秒的8%魔抗击碎效果。 若有敌人已被此技能减速，其受到的减速效果将提升至45%，魔抗击碎效果将提升至12%。 危险温度：鱼叉转而造成90魔法伤害，且减速和魔抗击碎效果提升50%。 充能：此技能有2层充能，充能时间为6秒。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11400401_Rumble_E.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "恒温灼烧",
+        "description": "发射一列火箭弹，砸落地面时形成一道燃烧小径，对范围内的敌人在5秒内持续造成700魔法伤害和45%的减速效果。 操作方式 快速点击施放：根据智能施法设置，自动搜索周围的目标进行攻击。 拖动施放：拖动技能键选定打击路径的起点，根据智能施法设置，自动搜索周围的目标进行攻击。 精确施法： 1. 拖动技能键选定打击轨迹的起点，在施放前不可松开技能键； 2. 点击左上方对勾键（点击左上方返回键可取消确认），或等待固定时间（当设置中指定了瞄准确认停留时长时）； 3. 拖动技能键选择打击轨迹的终点，松开施放。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11400501_Rumble_R.png"
+      }
+    ],
+    "cnVerified": true,
+    "cnRankStats": {
+      "winRate": -7.0,
+      "pickRate": 0.0,
+      "banRate": 2.0,
+      "statDate": "20261128"
+    }
+  },
+  {
+    "id": "sett",
+    "cnHeroId": "10068",
+    "name": "Sett",
+    "cnName": "瑟提",
+    "cnTitle": "腕豪",
+    "alias": "seti",
+    "isRanged": false,
+    "moveSpeed": 3.5,
+    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10068.png",
+    "roles": [
+      "战士"
+    ],
+    "stats": {
+      "hp": {
+        "base": 690.0,
+        "perLevel": 120.0
+      },
+      "mana": {
+        "base": 0.0,
+        "perLevel": 0.0
+      },
+      "ad": {
+        "base": 62.0,
+        "perLevel": 3.6
+      },
+      "armor": {
+        "base": 46.0,
+        "perLevel": 4.7
+      },
+      "mr": {
+        "base": 38.0,
+        "perLevel": 2.0
+      },
+      "attackSpeed": {
+        "base": 0.658,
+        "ratio": 0.658,
+        "baseBonusPct": 17.0,
+        "perLevelPct": 1.0
+      }
+    },
+    "growthCurve": [
+      0.0,
+      7400.0,
+      7800.0,
+      8200.0,
+      8600.0,
+      9000.0,
+      9400.0,
+      9800.0,
+      10200.0,
+      10600.0,
+      11000.0,
+      11400.0,
+      11800.0,
+      12200.0,
+      12600.0
+    ],
+    "englishVerified": true,
+    "role": "Fighter",
+    "archetype": "ADFighter",
+    "damageProfile": {
+      "physical": 0.7,
+      "magic": 0.0,
+      "true": 0.3
+    },
+    "rangeType": "melee",
+    "abilities": [
+      {
+        "id": "sett_q",
+        "name": "Knuckle Down",
+        "damageType": "physical",
+        "base": [
+          10,
+          40,
+          70,
+          100
+        ],
+        "scaling": {
+          "targetMaxHP": 0.032
+        },
+        "cooldown": [
+          8,
+          7,
+          6,
+          5
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "sett_w",
+        "name": "Haymaker",
+        "damageType": "true",
+        "base": [
+          80,
+          105,
+          130,
+          155
+        ],
+        "scaling": {
+          "maxHP": 0.125
+        },
+        "cooldown": [
+          14,
+          13,
+          12,
+          11
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "selfShield": {
+          "maxHpRatio": 0.5
+        }
+      },
+      {
+        "id": "sett_e",
+        "name": "Facebreaker",
+        "damageType": "physical",
+        "base": [
+          50,
+          75,
+          100,
+          125
+        ],
+        "scaling": {
+          "totalAD": 0.6
+        },
+        "cooldown": [
+          12,
+          11,
+          10,
+          9
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "sett_r",
+        "name": "The Show Stopper",
+        "damageType": "physical",
+        "base": [
+          200,
+          300,
+          400
+        ],
+        "scaling": {
+          "bonusAD": 1.0,
+          "targetBonusHP": 0.55
+        },
+        "cooldown": [
+          80,
+          70,
+          60
+        ],
+        "hits": 1,
+        "canCrit": false
+      }
+    ],
+    "rawSkills": [
+      {
+        "spellKey": "passive",
+        "name": "沙场豪情",
+        "description": "交替进行左右重拳攻击。右重拳会紧随着左重拳击出，并可额外造成9物理伤害。 每5%的已损失生命值，将提供0.25额外生命回复。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10680001_ui_Sett_p.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "屈人之威",
+        "description": "摩拳擦掌，向敌方英雄移动时获得35%移动速度，持续1.5秒。 此外，强化接下来的两次普攻，额外造成5加上相当于目标1.6%最大生命值的物理伤害。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10680201_ui_Sett_q.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "蓄意轰拳",
+        "description": "被动：将受到伤害的100%储存为豪意，最多储存345。豪意会在受到伤害4秒后快速衰减。 主动：消耗全部豪意，获得一道相当于100%所消耗豪意的护盾，该护盾会在3秒内衰减。随后打出强力一拳，对处于中心的敌人造成80加上相当于豪意消耗25%的真实伤害（最高167伤害）。未处于中心的敌人会转为受到物理伤害。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10680301_ui_Sett_w.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "强手裂颅",
+        "description": "将自己两侧的敌人抓起来猛撞到一起，对其造成88物理伤害，并令其减速50%，持续0.5秒。若在每侧都至少抓住了一名敌人，那么所有敌人还会被晕眩1秒。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10680401_ui_Sett_e.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "叹为观止",
+        "description": "冲向一名敌方英雄，顺势将其压制并带到空中然后猛砸到地上，并对着陆点附近的所有敌人造成200加上相当于被压制目标额外生命值35%的物理伤害，并使其减速99%，持续1秒。附近敌人距离着陆的位置越远，受到的伤害越低。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10680501_ui_Sett_r.png"
+      }
+    ],
+    "cnVerified": true,
+    "cnRankStats": {
+      "winRate": -7.0,
+      "pickRate": 0.0,
+      "banRate": 3.0,
+      "statDate": "20261128"
+    }
+  },
+  {
+    "id": "sion",
+    "cnHeroId": "10125",
+    "name": "Sion",
+    "cnName": "赛恩",
+    "cnTitle": "亡灵战神",
+    "alias": "saien",
+    "isRanged": false,
+    "moveSpeed": 3.55,
+    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10125.png",
+    "roles": [
+      "坦克"
+    ],
+    "stats": {
+      "hp": {
+        "base": 630.0,
+        "perLevel": 104.0
+      },
+      "mana": {
+        "base": 345.0,
+        "perLevel": 49.0
+      },
+      "ad": {
+        "base": 64.0,
+        "perLevel": 4.55
+      },
+      "armor": {
+        "base": 46.0,
+        "perLevel": 3.5
+      },
+      "mr": {
+        "base": 38.0,
+        "perLevel": 2.0
+      },
+      "attackSpeed": {
+        "base": 0.658,
+        "ratio": 0.658,
+        "baseBonusPct": 18.0,
+        "perLevelPct": 0.6
+      }
+    },
+    "growthCurve": [
+      0.0,
+      7400.0,
+      7800.0,
+      8200.0,
+      8600.0,
+      9000.0,
+      9400.0,
+      9800.0,
+      10200.0,
+      10600.0,
+      11000.0,
+      11400.0,
+      11800.0,
+      12200.0,
+      12600.0
+    ],
+    "englishVerified": true,
+    "role": "Tank",
+    "archetype": "Tank",
+    "damageProfile": {
+      "physical": 0.75,
+      "magic": 0.25,
+      "true": 0.0
+    },
+    "rangeType": "melee",
+    "abilities": [
+      {
+        "id": "sion_q",
+        "name": "Decimating Smash",
+        "damageType": "physical",
+        "base": [
+          100,
+          185,
+          270,
+          355
+        ],
+        "scaling": {
+          "totalAD": 2.25
+        },
+        "cooldown": [
+          10,
+          9,
+          8,
+          7
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "sion_w",
+        "name": "Soul Furnace",
+        "damageType": "magic",
+        "base": [
+          60,
+          90,
+          120,
+          150
+        ],
+        "scaling": {
+          "ap": 0.4,
+          "targetMaxHP": 0.13
+        },
+        "cooldown": [
+          13,
+          12,
+          11,
+          10
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "selfShield": {
+          "flat": 150,
+          "maxHpRatio": 0.16,
+          "ap": 0.4
+        }
+      },
+      {
+        "id": "sion_e",
+        "name": "Roar of the Slayer",
+        "damageType": "magic",
+        "base": [
+          75,
+          120,
+          165,
+          210
+        ],
+        "scaling": {
+          "ap": 0.55
+        },
+        "cooldown": [
+          11,
+          10,
+          9,
+          8
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "sion_r",
+        "name": "Unstoppable Onslaught",
+        "damageType": "physical",
+        "base": [
+          400,
+          800,
+          1200
+        ],
+        "scaling": {
+          "bonusAD": 0.8
+        },
+        "cooldown": [
+          75,
+          65,
+          55
+        ],
+        "hits": 1,
+        "canCrit": false
+      }
+    ],
+    "rawSkills": [
+      {
+        "spellKey": "passive",
+        "name": "死亡荣耀",
+        "description": "每次消灭一个普通单位，可永久获得5额外生命值。消灭大型单位或参与击败敌方英雄时，可永久获得20额外生命值。 受到致命伤害后，可原地复活，使附近敌人陷入恐惧，持续1秒，并使其移动速度降低90%。复活后，可继续移动和发起攻击，但复活期间生命值迅速衰减。复活时将拥有100%生命值，以每秒1.75次的频率发动普攻，并获得100%物理吸血物理吸血，且普攻将对目标额外造成相当于其最大生命值10%的魔法伤害，对野怪最多可造成75额外伤害，并可对建筑造成50%伤害。 所有技能将被替换为死亡冲动，可提供67%移动速度移动速度，效果在2.38秒内不断衰减。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11250001_Sion_Passive1.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "残虐猛击",
+        "description": "蓄力最多1.75秒，准备进行重击。 再次施放：使用战斧向下猛击，暂时令命中的敌人移动速度降低50%，持续0.25秒，并根据蓄力时间造成79至187的物理伤害。如果蓄力至少0.75秒，敌人将被击飞并晕眩，根据蓄力时间，持续1-2秒。 对小兵造成60%伤害，对野怪造成120%伤害。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11250201_Sion_Q.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "灵魂熔炉",
+        "description": "获得一道可吸收138伤害的护盾，持续6秒。若2秒后护盾仍然存在，即可再次施放并引爆护盾，对附近全体敌人造成60加上相当于其最大生命值10%的魔法伤害。 护盾会在6秒后自动引爆。对野怪最多可造成400额外伤害。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11250301_Sion_W_256.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "杀手怒吼",
+        "description": "射出一道冲击波，造成75魔法伤害。令敌人移动速度降低50%，持续2.5秒；同时移除其20%护甲护甲，持续4秒。命中的非英雄单位会被击退。被击退单位命中的敌人也会受到同样的伤害和效果。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11250401_Sion_E_256.png"
+      },
+      {
+        "spellKey": "active",
+        "name": "蛮横冲撞",
+        "description": "以无法阻止的状态向一个方向猛冲，期间可控制方向。撞击敌人、建筑、地形，或再次点击施放方可停下脚步。 撞击敌人、建筑、地形或再次点击施放时，将大力猛击地面，造成150至 400的物理伤害，并基于蓄力时间，将敌人击晕并击飞，持续0.5-1.5秒。",
+        "cooldown": "",
+        "cost": "",
+        "range": "",
+        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11250501_Sion_R1.png"
+      }
+    ],
+    "cnVerified": true,
+    "cnRankStats": {
+      "winRate": -16.0,
+      "pickRate": 0.0,
+      "banRate": 1.0,
+      "statDate": "20261128"
+    }
+  },
+  {
     "id": "sylas",
     "cnHeroId": "10120",
     "name": "Sylas",
@@ -443,6 +2634,15 @@
       12200.0,
       12600.0
     ],
+    "englishVerified": true,
+    "role": "Fighter",
+    "archetype": "APBruiser",
+    "damageProfile": {
+      "physical": 0.1,
+      "magic": 0.85,
+      "true": 0.05
+    },
+    "rangeType": "melee",
     "abilities": [
       {
         "id": "sylas_q",
@@ -522,7 +2722,7 @@
         ],
         "scaling": {
           "totalAD": 1.3,
-          "ap": 0.9
+          "ap": 0.3
         },
         "cooldown": [
           1,
@@ -530,7 +2730,7 @@
           1,
           1
         ],
-        "hits": 1,
+        "hits": 3,
         "canCrit": false
       }
     ],
@@ -647,33 +2847,35 @@
       12200.0,
       12600.0
     ],
-    "kitPassive": {
-      "baseStackedAttackSpeedPct": 25,
-      "apToAttackSpeedPer100AP": 20,
-      "onHitMagic": {
-        "min": 11,
-        "max": 60,
-        "apRatio": 0.45
-      },
-      "selfShield": {
-        "maxHpRatio": 0.14,
-        "apRatio": 0.75
-      }
+    "englishVerified": true,
+    "role": "Fighter",
+    "archetype": "Hybrid",
+    "damageProfile": {
+      "physical": 0.45,
+      "magic": 0.45,
+      "true": 0.1
+    },
+    "rangeType": "melee",
+    "passive": {
+      "attackSpeedPerAp": 0.002,
+      "bonusAttackSpeed": 0.25,
+      "onHitMagicBase": 12,
+      "onHitMagicPerLevel": 4,
+      "onHitMagicApRatio": 0.4
     },
     "abilities": [
       {
         "id": "voli_q",
-        "name": "Thundering Smash (Q)",
+        "name": "Thundering Smash",
         "damageType": "physical",
         "base": [
-          20,
-          45,
-          70,
-          95
+          15,
+          40,
+          65,
+          90
         ],
         "scaling": {
-          "bonusAD": 1.2,
-          "totalAD": 1.0
+          "bonusAD": 1.0
         },
         "cooldown": [
           13,
@@ -686,17 +2888,17 @@
       },
       {
         "id": "voli_w2",
-        "name": "Frenzied Maul (Empowered W2 Bite)",
+        "name": "Frenzied Maul — Empowered",
         "damageType": "physical",
         "base": [
-          22.5,
-          67.5,
-          112.5,
-          157.5
+          8,
+          48,
+          88,
+          128
         ],
         "scaling": {
-          "totalAD": 1.5,
-          "bonusHP": 0.09
+          "totalAD": 1.76,
+          "bonusHP": 0.104
         },
         "cooldown": [
           5,
@@ -705,50 +2907,53 @@
           5
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "triggersOnHit": true
       },
       {
         "id": "voli_e",
-        "name": "Sky Splitter (E)",
+        "name": "Sky Splitter",
         "damageType": "magic",
         "base": [
           80,
-          120,
-          160,
-          200
+          110,
+          140,
+          170
         ],
         "scaling": {
-          "ap": 0.8,
-          "targetMaxHP": 0.12
+          "ap": 0.5,
+          "targetMaxHP": 0.11
         },
         "cooldown": [
-          12,
-          12,
-          12,
-          12
+          13,
+          13,
+          13,
+          13
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "selfShield": {
+          "maxHpRatio": 0.14,
+          "ap": 0.75
+        }
       },
       {
         "id": "voli_r",
-        "name": "Stormbringer (R Slam)",
+        "name": "Stormbringer",
         "damageType": "physical",
         "base": [
           300,
           500,
-          700,
           700
         ],
         "scaling": {
-          "bonusAD": 2.5,
-          "ap": 1.25
+          "bonusAD": 2.1,
+          "ap": 1.0
         },
         "cooldown": [
-          110,
-          95,
+          90,
           80,
-          80
+          70
         ],
         "hits": 1,
         "canCrit": false
@@ -1376,120 +3581,6 @@
       "winRate": -1.0,
       "pickRate": -2.0,
       "banRate": -1.0,
-      "statDate": "20261128"
-    }
-  },
-  {
-    "id": "ambessa",
-    "cnHeroId": "10082",
-    "name": "Ambessa",
-    "cnName": "安蓓萨",
-    "cnTitle": "铁血狼母",
-    "alias": "anbeisa",
-    "isRanged": false,
-    "moveSpeed": 3.55,
-    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10082.png",
-    "roles": [
-      "战士"
-    ],
-    "stats": {
-      "hp": {
-        "base": 660.0,
-        "perLevel": 120.0
-      },
-      "mana": {
-        "base": 0.0,
-        "perLevel": 0.0
-      },
-      "ad": {
-        "base": 58.0,
-        "perLevel": 4.5
-      },
-      "armor": {
-        "base": 43.0,
-        "perLevel": 4.5
-      },
-      "mr": {
-        "base": 36.0,
-        "perLevel": 2.0
-      },
-      "attackSpeed": {
-        "base": 0.658,
-        "ratio": 0.658,
-        "baseBonusPct": 28.0,
-        "perLevelPct": 1.2
-      }
-    },
-    "growthCurve": [
-      0.0,
-      7400.0,
-      7800.0,
-      8200.0,
-      8600.0,
-      9000.0,
-      9400.0,
-      9800.0,
-      10200.0,
-      10600.0,
-      11000.0,
-      11400.0,
-      11800.0,
-      12200.0,
-      12600.0
-    ],
-    "abilities": [],
-    "rawSkills": [
-      {
-        "spellKey": "passive",
-        "name": "龙犬诡步",
-        "description": "诡步：在技能施法结束时，可通过移动左摇杆朝摇杆方向冲刺一小段距离。 龙犬诡步（最高可叠加3层）：触发诡步时会在4秒内提升下一次普攻的攻击距离与50%攻击速度，对目标造成额外5物理伤害，并回复50能量（随等级成长）（1/6/11级提升）。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10820001_Ambessa_Passive.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "暗袭",
-        "description": "暗袭：甩出链刃横扫前方半圆形区域，造成30外加2%目标最大生命值的物理伤害 ，被链刃边缘命中的敌人受到的伤害提升至60外加4%目标最大生命值 。 若此技能成功命中目标，短暂延迟后暗袭将变幻为裂斩，持续3.5秒。 裂斩：残忍地劈砍直线路径上的敌人，对首个命中目标造成70外加4%目标最大生命值的物理伤害 ，路径上的其他敌人受到 35外加2%目标最大生命值的物理伤害 。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10820201_Ambessa_Q1.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "铁令",
-        "description": "准备决战，获得一个可吸收50伤害的护盾，持续1.5秒，并在0.5秒内摆出防御架势，期间抵御所有控制效果。 随后对周围敌人发起冲击，造成70物理伤害。 如果防御架势成功抵御了定身类效果，自身的冲击伤害将提升至105。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10820301_Ambessa_W.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "血戮",
-        "description": "环绕自身挥舞链刃，对命中的敌人造成40物理伤害和在1秒内衰减的99%减速效果。 再次施放：若施放此技能后触发了诡步，则会在冲刺效果结束时额外施放一次此技能。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10820401_Ambessa_E.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "公开处刑",
-        "description": "被动： 获得10%的护甲穿透，并在主动技能造成伤害时回复相当于造成伤害的12.5%的生命值。 对小兵造成伤害的回复值为原回复值的25%；对野怪造成伤害的回复值为原回复值的40%。 龙犬诡步的强化攻击也可获得等量的回复效果。 主动：攫取前方直线路径距离最远的一名敌方英雄并瞬移至目标身旁，压制对方1秒，在此期间不可阻挡，并获得10%的伤害减免。随后将目标砸向地面，对其造成200加上10%目标已损失生命值的物理伤害和0.4秒的眩晕效果。 若此技能未命中敌方英雄，则返还35%冷却时间。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10820501_Ambessa_R.png"
-      }
-    ],
-    "cnVerified": true,
-    "cnRankStats": {
-      "winRate": 7.0,
-      "pickRate": 0.0,
-      "banRate": 1.0,
       "statDate": "20261128"
     }
   },
@@ -2744,120 +4835,6 @@
       "winRate": 10.0,
       "pickRate": 0.0,
       "banRate": 1.0,
-      "statDate": "20261128"
-    }
-  },
-  {
-    "id": "cho_gath",
-    "cnHeroId": "10088",
-    "name": "Cho'Gath",
-    "cnName": "科加斯",
-    "cnTitle": "虚空恐惧",
-    "alias": "kejiasi",
-    "isRanged": false,
-    "moveSpeed": 3.5,
-    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10088.png",
-    "roles": [
-      "坦克"
-    ],
-    "stats": {
-      "hp": {
-        "base": 690.0,
-        "perLevel": 128.0
-      },
-      "mana": {
-        "base": 380.0,
-        "perLevel": 50.0
-      },
-      "ad": {
-        "base": 62.0,
-        "perLevel": 4.0
-      },
-      "armor": {
-        "base": 46.0,
-        "perLevel": 4.5
-      },
-      "mr": {
-        "base": 40.0,
-        "perLevel": 2.0
-      },
-      "attackSpeed": {
-        "base": 0.658,
-        "ratio": 0.658,
-        "baseBonusPct": 28.0,
-        "perLevelPct": 0.8
-      }
-    },
-    "growthCurve": [
-      0.0,
-      7400.0,
-      7800.0,
-      8200.0,
-      8600.0,
-      9000.0,
-      9400.0,
-      9800.0,
-      10200.0,
-      10600.0,
-      11000.0,
-      11400.0,
-      11800.0,
-      12200.0,
-      12600.0
-    ],
-    "abilities": [],
-    "rawSkills": [
-      {
-        "spellKey": "passive",
-        "name": "肉食者",
-        "description": "击败单位时，回复18生命值和4.35法力值（随等级成长）。 当敌人为英雄、防御塔或史诗级野怪时，获得双倍回复效果。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10880001_Chogath_Passive.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "破裂",
-        "description": "践踏地面，将目标击飞1秒，造成80魔法伤害，随后对其施加持续1.5秒的60%移速降低效果。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10880201_Chogath_Q.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "野性尖叫",
-        "description": "发出咆哮，使范围敌人沉默1.4秒，并造成80魔法伤害。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10880301_Chogath_W.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "恐惧之刺",
-        "description": "接下来三次普攻将发射尖刺： · 造成20魔法伤害，并附加基于目标最大生命值的额外魔法伤害； · 施加30%减速效果，效果在1.5秒内逐渐衰减； · 体型增大会提升尖刺宽度。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10880401_Chogath_E.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "盛宴",
-        "description": "吞噬一名敌人： · 对英雄造成300真实伤害； · 对小兵和野怪造成1200真实伤害。 若以此技能击败目标，获得1层盛宴效果，小兵和非史诗级野怪的叠加上限为6层。 盛宴- 每层效果： · 提供80最大生命值； · 体型增大6%，最多提升135%； · 增加自身的攻击距离4.7，最多增加75； · 此技能的施法范围增加2.5，最多增加25。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10880501_Chogath_R.png"
-      }
-    ],
-    "cnVerified": true,
-    "cnRankStats": {
-      "winRate": 0.0,
-      "pickRate": 0.0,
-      "banRate": 0.0,
       "statDate": "20261128"
     }
   },
@@ -4340,120 +6317,6 @@
       "winRate": 3.0,
       "pickRate": 0.0,
       "banRate": 1.0,
-      "statDate": "20261128"
-    }
-  },
-  {
-    "id": "gnar",
-    "cnHeroId": "10078",
-    "name": "Gnar",
-    "cnName": "纳尔",
-    "cnTitle": "迷失之牙",
-    "alias": "naer",
-    "isRanged": false,
-    "moveSpeed": 3.35,
-    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10078.png",
-    "roles": [
-      "战士"
-    ],
-    "stats": {
-      "hp": {
-        "base": 600.0,
-        "perLevel": 88.0
-      },
-      "mana": {
-        "base": 0.0,
-        "perLevel": 0.0
-      },
-      "ad": {
-        "base": 62.0,
-        "perLevel": 3.5
-      },
-      "armor": {
-        "base": 43.0,
-        "perLevel": 3.5
-      },
-      "mr": {
-        "base": 32.0,
-        "perLevel": 2.0
-      },
-      "attackSpeed": {
-        "base": 0.658,
-        "ratio": 0.658,
-        "baseBonusPct": 20.0,
-        "perLevelPct": 1.5
-      }
-    },
-    "growthCurve": [
-      0.0,
-      7400.0,
-      7800.0,
-      8200.0,
-      8600.0,
-      9000.0,
-      9400.0,
-      9800.0,
-      10200.0,
-      10600.0,
-      11000.0,
-      11400.0,
-      11800.0,
-      12200.0,
-      12600.0
-    ],
-    "abilities": [],
-    "rawSkills": [
-      {
-        "spellKey": "passive",
-        "name": "狂怒基因",
-        "description": "造成或受到伤害时会产生怒气。集满怒气后，改变自身技能，在下一次施放技能时使自身进入大大纳尔形态，持续15秒。 迷你纳尔：获得额外0移速加成（上限为20）（随等级成长）、0 攻击距离（上限为150）（随等级成长）和0%攻击速度（上限为90%）（随等级成长）。 大大纳尔：获得100基础生命值（上限为900）（随等级成长）、5基础护甲（上限为60）（随等级成长）、5基础魔抗（上限为70）（随等级成长）和8基础攻击力（上限为50）（随等级成长）加成。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10780001_Gnar_Passive.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "投掷回力标",
-        "description": "迷你纳尔：投掷一枚回力标，对目标造成83物理伤害和持续2秒的20%减速。命中目标后，回力标将飞回自身，对后续命中的敌人造成50%伤害，每个敌人只会被命中一次。如果接住了折返的回力标，此技能的冷却时间缩短40%。 大大纳尔：扔出一块巨石，对砸中的目标和其周围敌人造成127物理伤害和持续2秒的35%减速效果。在5秒内拾取巨石将缩短此技能70%的冷却时间。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10780301_Gnar_Q1.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "亢奋",
-        "description": "迷你纳尔 - 被动：对相同目标的每第三次普攻或技能造成10外加7%目标最大生命值的魔法伤害，并为自身提供在3秒内持续衰减的20%移速加成（基于 呐啊！等级）。 迷你纳尔 - 主动：获得持续6秒的35%攻击速度。 大大纳尔：猛锤前方区域，对范围内敌人造成107物理伤害和持续1.25秒的眩晕效果。 解除变身时也会获得此技能的被动移速加成效果。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10780401_Gnar_W1.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "轻跳",
-        "description": "迷你纳尔：跃向目标位置，在跳到首名目标身上后，将会向相同方向额外跳跃一段距离。如果该目标是敌人，还将对其造成86物理伤害和80%的短暂减速效果。 大大纳尔：跃向目标位置，落地时对当前位置的敌人造成80%的短暂减速效果并对其和其周围的敌人造成116物理伤害。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10780501_Gnar_E1.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "呐啊！",
-        "description": "迷你纳尔 - 被动：亢奋的移速加成效果提升至35%。 大大纳尔：把身边的目标朝技能方向击退，造成200物理伤害和持续1.25秒的45%减速效果。 如果被击退的目标撞到了墙体，此技能对其造成的伤害提升50%，造成300物理伤害，且减速效果将变为眩晕。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10780901_Gnar_R.png"
-      }
-    ],
-    "cnVerified": true,
-    "cnRankStats": {
-      "winRate": -1.0,
-      "pickRate": 0.0,
-      "banRate": 2.0,
       "statDate": "20261128"
     }
   },
@@ -6966,120 +8829,6 @@
     }
   },
   {
-    "id": "ksante",
-    "cnHeroId": "10152",
-    "name": "Ksante",
-    "cnName": "奎桑提",
-    "cnTitle": "纳祖芒荣耀",
-    "alias": "kuisangti",
-    "isRanged": false,
-    "moveSpeed": 3.5,
-    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10152.png",
-    "roles": [
-      "战士"
-    ],
-    "stats": {
-      "hp": {
-        "base": 660.0,
-        "perLevel": 146.0
-      },
-      "mana": {
-        "base": 380.0,
-        "perLevel": 50.0
-      },
-      "ad": {
-        "base": 62.0,
-        "perLevel": 4.0
-      },
-      "armor": {
-        "base": 46.0,
-        "perLevel": 4.5
-      },
-      "mr": {
-        "base": 40.0,
-        "perLevel": 2.0
-      },
-      "attackSpeed": {
-        "base": 0.658,
-        "ratio": 0.658,
-        "baseBonusPct": 28.0,
-        "perLevelPct": 2.1
-      }
-    },
-    "growthCurve": [
-      0.0,
-      7400.0,
-      7800.0,
-      8200.0,
-      8600.0,
-      9000.0,
-      9400.0,
-      9800.0,
-      10200.0,
-      10600.0,
-      11000.0,
-      11400.0,
-      11800.0,
-      12200.0,
-      12600.0
-    ],
-    "abilities": [],
-    "rawSkills": [
-      {
-        "spellKey": "passive",
-        "name": "血性本能",
-        "description": "自身的伤害型技能会为命中目标施加血性本能标记。攻击被标记的目标将造成12外加1%目标最大生命值的物理伤害并消耗该标记。 全盛姿态：自身的普通攻击、主动与被动技能造成额外1%目标最大生命值的物理伤害。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11520001_Icons_K_sante_Passive.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "无双陀斧",
-        "description": "砸击巨斧，对敌人造成80物理伤害和持续0.5秒的80%移速降低效果。 无双陀斧： 若成功命中目标，获得一层无双陀斧效果，持续6秒。 当叠加至2层时，此技能将变为发射一道冲击波，将目标拉向自身并晕眩其0.75秒。 全盛姿态：此技能冷却时间缩减30%。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11520201_Icons_K_sante_Q1.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "辟路先锋",
-        "description": "架起武器，引导0.3 ~ 0.75秒： 期间进入不可阻挡状态，并使即将到来的伤害降低30%。 再次施放或引导结束后，向前冲撞，对命中目标造成： · 50+8%目标最大生命值的物理伤害； · 击退目标； · 造成持续0.5 ~ 1.65秒晕眩效果（时长随蓄力时间增加）。 全盛姿态： · 刷新此技能冷却时间； · 造成额外10% ~ 80%真实伤害（伤害随蓄力时间增加）； · 伤害减免提升至75%，冲撞速度提升； · 不再施加击退和晕眩效果。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11520301_Icons_K_sante_W.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "大步驰援",
-        "description": "进行冲刺，获得可抵挡0伤害的护盾，持续2秒。 朝我方英雄冲刺时： · 冲刺距离大幅增加； · 该我方英雄获得等量护盾。 全盛姿态： · 此技能冷却时间缩减50%； · 冲刺速度提升。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11520401_Icons_K_sante_E.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "傲岸雄姿",
-        "description": "猛力分开双斧，击退一名敌方英雄，对其造成80物理伤害，并冲刺至其身后，进入持续15秒的全盛姿态。 破壁猛击： 若被击退的目标即将撞击墙体，则会将其击退至墙体后方，并对其再次造成80物理伤害。 全盛姿态： · 强化自身所有基础技能； · 获得40%攻速加成； · 获得50%额外护甲穿透（仅作用于目标的额外护甲）； · 获得20%全能吸血； · 失去30%最大生命值； · 失去75%额外护甲； · 失去75%额外魔法抗性。 施放此技能时，自身处于不可阻挡状态，且会禁锢命中目标。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11520501_Icons_K_sante_R1.png"
-      }
-    ],
-    "cnVerified": true,
-    "cnRankStats": {
-      "winRate": 1.0,
-      "pickRate": 0.0,
-      "banRate": 0.0,
-      "statDate": "20261128"
-    }
-  },
-  {
     "id": "lee_sin",
     "cnHeroId": "10059",
     "name": "Lee Sin",
@@ -8562,120 +10311,6 @@
     }
   },
   {
-    "id": "mordekaiser",
-    "cnHeroId": "10035",
-    "name": "Mordekaiser",
-    "cnName": "莫德凯撒",
-    "cnTitle": "铁铠冥魂",
-    "alias": "modekaisa",
-    "isRanged": false,
-    "moveSpeed": 3.4,
-    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10035.png",
-    "roles": [
-      "战士"
-    ],
-    "stats": {
-      "hp": {
-        "base": 660.0,
-        "perLevel": 120.0
-      },
-      "mana": {
-        "base": 0.0,
-        "perLevel": 0.0
-      },
-      "ad": {
-        "base": 54.0,
-        "perLevel": 3.5
-      },
-      "armor": {
-        "base": 46.0,
-        "perLevel": 4.0
-      },
-      "mr": {
-        "base": 40.0,
-        "perLevel": 2.0
-      },
-      "attackSpeed": {
-        "base": 0.658,
-        "ratio": 0.658,
-        "baseBonusPct": 17.0,
-        "perLevelPct": 0.8
-      }
-    },
-    "growthCurve": [
-      0.0,
-      7400.0,
-      7800.0,
-      8200.0,
-      8600.0,
-      9000.0,
-      9400.0,
-      9800.0,
-      10200.0,
-      10600.0,
-      11000.0,
-      11400.0,
-      11800.0,
-      12200.0,
-      12600.0
-    ],
-    "abilities": [],
-    "rawSkills": [
-      {
-        "spellKey": "passive",
-        "name": "黑暗起兮",
-        "description": "获得3%法术穿透 （随等级成长），且普攻额外造成30%魔法伤害。 每击败一个敌人，或施放基础技能、普攻命中敌方英雄或大型野怪时，都会获得1层黑暗起兮效果，持续5秒。叠至3层时，自身将笼罩在负能量场中。 负能量场每秒造成5法术强度（随等级成长）加上1%目标最大生命值（随等级成长）的魔法伤害并为自身提供3%移动速度（随等级成长），持续5秒。 击败敌人，或施放基础技能、普攻命中敌方英雄或大型野怪时将刷新负能量场的持续时间。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10350001_Mordekaiser_P.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "破灭之锤",
-        "description": "用夜陨砸击地面，造成84魔法伤害。 如果此技能只命中了一个敌人，则伤害提升45%，造成122魔法伤害。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10350201_Mordekaiser_Q.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "不坏之身",
-        "description": "被动：将自身造成的35%伤害和受到的7%伤害储存起来。对非英雄单位的伤害储存率为25%。 主动：获得相当于已储存伤害值的护盾，持续4秒。可再次施放此技能为自身回复相当于35%剩余护盾值的生命值。 最小护盾值相当于5%的生命值； 最大护盾值相当于30%的生命值。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10350301_Mordekaiser_W.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "断魂一扼",
-        "description": "将敌人拉向自身，对其造成60魔法伤害以及持续1秒的30%减速效果。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10350401_Mordekaiser_E.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "轮回绝境",
-        "description": "将自身和一名敌方英雄放逐至亡者领域，持续7秒。在此期间： · 偷取目标8%的核心属性（法术强度，攻击力，攻击速度，护甲，魔法抗性，最大） · 若击败了目标，则保留已偷取的属性，直至对方复活。 · 若未击败目标，窃取的属性将在技能结束时归还。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10350501_Mordekaiser_R.png"
-      }
-    ],
-    "cnVerified": true,
-    "cnRankStats": {
-      "winRate": 0.0,
-      "pickRate": 0.0,
-      "banRate": 0.0,
-      "statDate": "20261128"
-    }
-  },
-  {
     "id": "morgana",
     "cnHeroId": "10028",
     "name": "Morgana",
@@ -9925,120 +11560,6 @@
     }
   },
   {
-    "id": "ornn",
-    "cnHeroId": "10136",
-    "name": "Ornn",
-    "cnName": "奥恩",
-    "cnTitle": "山隐之焰",
-    "alias": "aoen",
-    "isRanged": false,
-    "moveSpeed": 3.45,
-    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10136.png",
-    "roles": [
-      "坦克"
-    ],
-    "stats": {
-      "hp": {
-        "base": 690.0,
-        "perLevel": 132.0
-      },
-      "mana": {
-        "base": 380.0,
-        "perLevel": 60.0
-      },
-      "ad": {
-        "base": 62.0,
-        "perLevel": 4.0
-      },
-      "armor": {
-        "base": 46.0,
-        "perLevel": 5.0
-      },
-      "mr": {
-        "base": 40.0,
-        "perLevel": 2.0
-      },
-      "attackSpeed": {
-        "base": 0.658,
-        "ratio": 0.658,
-        "baseBonusPct": 17.0,
-        "perLevelPct": 1.2
-      }
-    },
-    "growthCurve": [
-      0.0,
-      7400.0,
-      7800.0,
-      8200.0,
-      8600.0,
-      9000.0,
-      9400.0,
-      9800.0,
-      10200.0,
-      10600.0,
-      11000.0,
-      11400.0,
-      11800.0,
-      12200.0,
-      12600.0
-    ],
-    "abilities": [],
-    "rawSkills": [
-      {
-        "spellKey": "passive",
-        "name": "活体锻炉",
-        "description": "奥恩可在地图的任意位置花费金钱锻造装备。 奥恩可以从所有来源处获得7%随等级成长额外生命值、护甲护甲和魔抗魔法抗性。 达到7级时，使用活体锻炉打造装备将为一名附近队友提供5层增益，使其可在地图的任意位置购买装备。此增益最多可叠加15层，每升3级（7级、10级、13级）可触发一次效果。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11360001_Ornn_Passive.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "火山突堑",
-        "description": "猛击地面砸出一条沟壑，造成94物理伤害并使敌人减速55%，持续2秒。在沟壑的终点或第一个命中的敌方英雄身后会生成一道阻碍地形的熔岩柱，持续4秒。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11360201_Ornn_Q.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "风箱炎息",
-        "description": "以不可阻挡的状态向前重踏，喷吐炎息，0.75秒间造成相当于10%最大生命值的魔法伤害。被最后一道炎息命中的敌人将进入易碎状态，持续3秒。 对易碎状态目标施加定身类效果的持续时间将提升30%，并额外造成相当于7%最大生命值的魔法伤害。普攻会击退处于易碎状态的目标，并对其造成额外伤害。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11360301_Ornn_W.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "炽烈冲锋",
-        "description": "进行冲锋，造成80物理伤害。如果撞到地形，则击飞敌人1.25秒，并对区域内的敌人造成相同伤害。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11360401_Ornn_E.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "熔铸之神的召唤",
-        "description": "召唤一个岩浆巨羊向自己疾奔而来，造成125魔法伤害，施加易碎效果，并造成40%的减速效果，持续2秒。 再次施放：可进行迎头猛冲。若猛冲时与巨羊相遇，则可重新为巨羊指定方向并进行强化，使其可以击飞敌方英雄。巨羊也将造成125魔法伤害，并施加易碎效果。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11360501_Ornn_R1.png"
-      }
-    ],
-    "cnVerified": true,
-    "cnRankStats": {
-      "winRate": 13.0,
-      "pickRate": 4.0,
-      "banRate": 0.0,
-      "statDate": "20261128"
-    }
-  },
-  {
     "id": "pantheon",
     "cnHeroId": "10030",
     "name": "Pantheon",
@@ -10723,120 +12244,6 @@
     }
   },
   {
-    "id": "renekton",
-    "cnHeroId": "10121",
-    "name": "Renekton",
-    "cnName": "雷克顿",
-    "cnTitle": "荒漠屠夫",
-    "alias": "leikedun",
-    "isRanged": false,
-    "moveSpeed": 3.55,
-    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10121.png",
-    "roles": [
-      "战士"
-    ],
-    "stats": {
-      "hp": {
-        "base": 690.0,
-        "perLevel": 128.0
-      },
-      "mana": {
-        "base": 0.0,
-        "perLevel": 0.0
-      },
-      "ad": {
-        "base": 66.0,
-        "perLevel": 4.55
-      },
-      "armor": {
-        "base": 46.0,
-        "perLevel": 4.7
-      },
-      "mr": {
-        "base": 38.0,
-        "perLevel": 2.0
-      },
-      "attackSpeed": {
-        "base": 0.658,
-        "ratio": 0.658,
-        "baseBonusPct": 20.0,
-        "perLevelPct": 2.4
-      }
-    },
-    "growthCurve": [
-      0.0,
-      7400.0,
-      7800.0,
-      8200.0,
-      8600.0,
-      9000.0,
-      9400.0,
-      9800.0,
-      10200.0,
-      10600.0,
-      11000.0,
-      11400.0,
-      11800.0,
-      12200.0,
-      12600.0
-    ],
-    "abilities": [],
-    "rawSkills": [
-      {
-        "spellKey": "passive",
-        "name": "怒之领域",
-        "description": "每次普攻都能产生怒气，若怒气值超过50，将会消耗怒气以强化技能效果。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11210001_Renekton_Passive.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "霸主狂击",
-        "description": "对附近敌人造成80物理伤害。 嗜血回复： · 每命中一个目标，回复4生命值，并获得5怒气； · 命中敌方英雄时，回复效果提升至16，并获得10怒气； · 单次施放最多回复50生命值。 此技能单次施放最多产生30怒气。 怒之领域： · 伤害提升至120物理伤害； · 每命中一个目标，回复12生命值； · 命中敌方英雄时，回复效果提升至48； · 单次施放最多回复200生命值。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11210201_Renekton_Q.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "冷酷捕猎",
-        "description": "强化下次普攻以造成2次连击，击晕目标0.75秒并造成119物理伤害。 命中敌方英雄时，额外获得10怒气。 怒之领域：连击3次，摧毁护盾，同时击晕目标1.5秒并造成179物理伤害。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11210301_Renekton_W.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "横冲直撞",
-        "description": "向前冲刺，对路径上敌人造成40物理伤害。 每穿过一个非英雄单位，获得5怒气； 每穿过一个敌方英雄，获得10怒气。 命中任意敌人后，可在4秒内再次施放此技能。 此技能单次施放最多产生30怒气。 怒之领域： · 第二段冲刺伤害提升至70物理伤害； · 对命中敌方英雄施加25%护甲削减，持续4秒； · 命中敌方英雄时，在2秒内额外获得20怒气。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11210401_Renekton_E.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "终极统治",
-        "description": "黑暗能量环绕自身，获得20怒气和300生命值。且每秒获得5怒气，并对附近敌人造成70魔法伤害，持续12秒。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11210501_Renekton_R.png"
-      }
-    ],
-    "cnVerified": true,
-    "cnRankStats": {
-      "winRate": 2.0,
-      "pickRate": 1.0,
-      "banRate": 1.0,
-      "statDate": "20261128"
-    }
-  },
-  {
     "id": "rengar",
     "cnHeroId": "10006",
     "name": "Rengar",
@@ -11061,120 +12468,6 @@
       "winRate": -1.0,
       "pickRate": 1.0,
       "banRate": 1.0,
-      "statDate": "20261128"
-    }
-  },
-  {
-    "id": "rumble",
-    "cnHeroId": "10140",
-    "name": "Rumble",
-    "cnName": "兰博",
-    "cnTitle": "机械公敌",
-    "alias": "lanbo",
-    "isRanged": false,
-    "moveSpeed": 3.55,
-    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10140.png",
-    "roles": [
-      "战士"
-    ],
-    "stats": {
-      "hp": {
-        "base": 660.0,
-        "perLevel": 128.0
-      },
-      "mana": {
-        "base": 0.0,
-        "perLevel": 0.0
-      },
-      "ad": {
-        "base": 62.0,
-        "perLevel": 3.5
-      },
-      "armor": {
-        "base": 46.0,
-        "perLevel": 4.5
-      },
-      "mr": {
-        "base": 36.0,
-        "perLevel": 2.0
-      },
-      "attackSpeed": {
-        "base": 0.658,
-        "ratio": 0.658,
-        "baseBonusPct": 24.0,
-        "perLevelPct": 1.6
-      }
-    },
-    "growthCurve": [
-      0.0,
-      7400.0,
-      7800.0,
-      8200.0,
-      8600.0,
-      9000.0,
-      9400.0,
-      9800.0,
-      10200.0,
-      10600.0,
-      11000.0,
-      11400.0,
-      11800.0,
-      12200.0,
-      12600.0
-    ],
-    "abilities": [],
-    "rawSkills": [
-      {
-        "spellKey": "passive",
-        "name": "机械重组",
-        "description": "施放技能会产生热量。 积聚的热量达到50以上时，会进入危险温度状态，自身基础技能将获得额外效果。当热量达到150时，会进入持续4秒的过热状态。 过热：沉默自身，获得55%攻击速度加成（随等级成长）且普攻会造成额外5外加5%目标最大生命值的魔法伤害。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11400001_Rumble_Passive.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "纵火盛宴",
-        "description": "点燃火焰喷射器，在3秒内持续造成共100外加7%目标最大生命值的魔法伤害，对小兵造成的伤害为原伤害值的105%。 危险温度：转而造成150外加11%目标最大生命值的魔法伤害。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11400201_Rumble_Q.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "破碎护盾",
-        "description": "开启一道屏障，获得持续1.5秒，可吸收67伤害的护盾和持续1秒的20%移速加成。 危险温度：转而获得可吸收100伤害的护盾和30%移速加成。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11400301_Rumble_W.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "电击鱼叉",
-        "description": "发射一柄电击鱼叉，对命中目标造成60魔法伤害、持续1.5秒的30%减速和持续4秒的8%魔抗击碎效果。 若有敌人已被此技能减速，其受到的减速效果将提升至45%，魔抗击碎效果将提升至12%。 危险温度：鱼叉转而造成90魔法伤害，且减速和魔抗击碎效果提升50%。 充能：此技能有2层充能，充能时间为6秒。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11400401_Rumble_E.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "恒温灼烧",
-        "description": "发射一列火箭弹，砸落地面时形成一道燃烧小径，对范围内的敌人在5秒内持续造成700魔法伤害和45%的减速效果。 操作方式 快速点击施放：根据智能施法设置，自动搜索周围的目标进行攻击。 拖动施放：拖动技能键选定打击路径的起点，根据智能施法设置，自动搜索周围的目标进行攻击。 精确施法： 1. 拖动技能键选定打击轨迹的起点，在施放前不可松开技能键； 2. 点击左上方对勾键（点击左上方返回键可取消确认），或等待固定时间（当设置中指定了瞄准确认停留时长时）； 3. 拖动技能键选择打击轨迹的终点，松开施放。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11400501_Rumble_R.png"
-      }
-    ],
-    "cnVerified": true,
-    "cnRankStats": {
-      "winRate": -7.0,
-      "pickRate": 0.0,
-      "banRate": 2.0,
       "statDate": "20261128"
     }
   },
@@ -11635,120 +12928,6 @@
     }
   },
   {
-    "id": "sett",
-    "cnHeroId": "10068",
-    "name": "Sett",
-    "cnName": "瑟提",
-    "cnTitle": "腕豪",
-    "alias": "seti",
-    "isRanged": false,
-    "moveSpeed": 3.5,
-    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10068.png",
-    "roles": [
-      "战士"
-    ],
-    "stats": {
-      "hp": {
-        "base": 690.0,
-        "perLevel": 120.0
-      },
-      "mana": {
-        "base": 0.0,
-        "perLevel": 0.0
-      },
-      "ad": {
-        "base": 62.0,
-        "perLevel": 3.6
-      },
-      "armor": {
-        "base": 46.0,
-        "perLevel": 4.7
-      },
-      "mr": {
-        "base": 38.0,
-        "perLevel": 2.0
-      },
-      "attackSpeed": {
-        "base": 0.658,
-        "ratio": 0.658,
-        "baseBonusPct": 17.0,
-        "perLevelPct": 1.0
-      }
-    },
-    "growthCurve": [
-      0.0,
-      7400.0,
-      7800.0,
-      8200.0,
-      8600.0,
-      9000.0,
-      9400.0,
-      9800.0,
-      10200.0,
-      10600.0,
-      11000.0,
-      11400.0,
-      11800.0,
-      12200.0,
-      12600.0
-    ],
-    "abilities": [],
-    "rawSkills": [
-      {
-        "spellKey": "passive",
-        "name": "沙场豪情",
-        "description": "交替进行左右重拳攻击。右重拳会紧随着左重拳击出，并可额外造成9物理伤害。 每5%的已损失生命值，将提供0.25额外生命回复。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10680001_ui_Sett_p.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "屈人之威",
-        "description": "摩拳擦掌，向敌方英雄移动时获得35%移动速度，持续1.5秒。 此外，强化接下来的两次普攻，额外造成5加上相当于目标1.6%最大生命值的物理伤害。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10680201_ui_Sett_q.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "蓄意轰拳",
-        "description": "被动：将受到伤害的100%储存为豪意，最多储存345。豪意会在受到伤害4秒后快速衰减。 主动：消耗全部豪意，获得一道相当于100%所消耗豪意的护盾，该护盾会在3秒内衰减。随后打出强力一拳，对处于中心的敌人造成80加上相当于豪意消耗25%的真实伤害（最高167伤害）。未处于中心的敌人会转为受到物理伤害。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10680301_ui_Sett_w.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "强手裂颅",
-        "description": "将自己两侧的敌人抓起来猛撞到一起，对其造成88物理伤害，并令其减速50%，持续0.5秒。若在每侧都至少抓住了一名敌人，那么所有敌人还会被晕眩1秒。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10680401_ui_Sett_e.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "叹为观止",
-        "description": "冲向一名敌方英雄，顺势将其压制并带到空中然后猛砸到地上，并对着陆点附近的所有敌人造成200加上相当于被压制目标额外生命值35%的物理伤害，并使其减速99%，持续1秒。附近敌人距离着陆的位置越远，受到的伤害越低。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10680501_ui_Sett_r.png"
-      }
-    ],
-    "cnVerified": true,
-    "cnRankStats": {
-      "winRate": -7.0,
-      "pickRate": 0.0,
-      "banRate": 3.0,
-      "statDate": "20261128"
-    }
-  },
-  {
     "id": "shen",
     "cnHeroId": "10118",
     "name": "Shen",
@@ -12087,120 +13266,6 @@
       "winRate": 8.0,
       "pickRate": 3.0,
       "banRate": 2.0,
-      "statDate": "20261128"
-    }
-  },
-  {
-    "id": "sion",
-    "cnHeroId": "10125",
-    "name": "Sion",
-    "cnName": "赛恩",
-    "cnTitle": "亡灵战神",
-    "alias": "saien",
-    "isRanged": false,
-    "moveSpeed": 3.55,
-    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10125.png",
-    "roles": [
-      "坦克"
-    ],
-    "stats": {
-      "hp": {
-        "base": 630.0,
-        "perLevel": 104.0
-      },
-      "mana": {
-        "base": 345.0,
-        "perLevel": 49.0
-      },
-      "ad": {
-        "base": 64.0,
-        "perLevel": 4.55
-      },
-      "armor": {
-        "base": 46.0,
-        "perLevel": 3.5
-      },
-      "mr": {
-        "base": 38.0,
-        "perLevel": 2.0
-      },
-      "attackSpeed": {
-        "base": 0.658,
-        "ratio": 0.658,
-        "baseBonusPct": 18.0,
-        "perLevelPct": 0.6
-      }
-    },
-    "growthCurve": [
-      0.0,
-      7400.0,
-      7800.0,
-      8200.0,
-      8600.0,
-      9000.0,
-      9400.0,
-      9800.0,
-      10200.0,
-      10600.0,
-      11000.0,
-      11400.0,
-      11800.0,
-      12200.0,
-      12600.0
-    ],
-    "abilities": [],
-    "rawSkills": [
-      {
-        "spellKey": "passive",
-        "name": "死亡荣耀",
-        "description": "每次消灭一个普通单位，可永久获得5额外生命值。消灭大型单位或参与击败敌方英雄时，可永久获得20额外生命值。 受到致命伤害后，可原地复活，使附近敌人陷入恐惧，持续1秒，并使其移动速度降低90%。复活后，可继续移动和发起攻击，但复活期间生命值迅速衰减。复活时将拥有100%生命值，以每秒1.75次的频率发动普攻，并获得100%物理吸血物理吸血，且普攻将对目标额外造成相当于其最大生命值10%的魔法伤害，对野怪最多可造成75额外伤害，并可对建筑造成50%伤害。 所有技能将被替换为死亡冲动，可提供67%移动速度移动速度，效果在2.38秒内不断衰减。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11250001_Sion_Passive1.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "残虐猛击",
-        "description": "蓄力最多1.75秒，准备进行重击。 再次施放：使用战斧向下猛击，暂时令命中的敌人移动速度降低50%，持续0.25秒，并根据蓄力时间造成79至187的物理伤害。如果蓄力至少0.75秒，敌人将被击飞并晕眩，根据蓄力时间，持续1-2秒。 对小兵造成60%伤害，对野怪造成120%伤害。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11250201_Sion_Q.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "灵魂熔炉",
-        "description": "获得一道可吸收138伤害的护盾，持续6秒。若2秒后护盾仍然存在，即可再次施放并引爆护盾，对附近全体敌人造成60加上相当于其最大生命值10%的魔法伤害。 护盾会在6秒后自动引爆。对野怪最多可造成400额外伤害。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11250301_Sion_W_256.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "杀手怒吼",
-        "description": "射出一道冲击波，造成75魔法伤害。令敌人移动速度降低50%，持续2.5秒；同时移除其20%护甲护甲，持续4秒。命中的非英雄单位会被击退。被击退单位命中的敌人也会受到同样的伤害和效果。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11250401_Sion_E_256.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "蛮横冲撞",
-        "description": "以无法阻止的状态向一个方向猛冲，期间可控制方向。撞击敌人、建筑、地形，或再次点击施放方可停下脚步。 撞击敌人、建筑、地形或再次点击施放时，将大力猛击地面，造成150至 400的物理伤害，并基于蓄力时间，将敌人击晕并击飞，持续0.5-1.5秒。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11250501_Sion_R1.png"
-      }
-    ],
-    "cnVerified": true,
-    "cnRankStats": {
-      "winRate": -16.0,
-      "pickRate": 0.0,
-      "banRate": 1.0,
       "statDate": "20261128"
     }
   },

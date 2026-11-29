@@ -15,7 +15,16 @@
       "id": "jayce",
       "cnHeroId": "10101",
       "name": "Jayce",
-      "isRanged": true,
+      "englishVerified": true,
+      "role": "Fighter",
+      "archetype": "ADFighter",
+      "damageProfile": {
+        "physical": 0.85,
+        "magic": 0.1,
+        "true": 0.05
+      },
+      "rangeType": "melee",
+      "isRanged": false,
       "stats": {
         "hp": {
           "base": 650.0,
@@ -46,19 +55,45 @@
       },
       "abilities": [
         {
-          "id": "cannon_q_emp",
-          "name": "Accelerated Shock Blast (Q+E)",
+          "id": "jayce_q_hammer",
+          "name": "To the Skies!",
           "damageType": "physical",
           "base": [
-            91,
-            182,
-            273,
-            364
+            70,
+            120,
+            170,
+            220,
+            270
           ],
           "scaling": {
-            "bonusAD": 1.96
+            "bonusAD": 1.4
           },
           "cooldown": [
+            14,
+            12,
+            10,
+            8,
+            6
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "jayce_q_cannon_accel",
+          "name": "Accelerated Shock Blast",
+          "damageType": "physical",
+          "base": [
+            94,
+            188,
+            283,
+            377,
+            471
+          ],
+          "scaling": {
+            "bonusAD": 2.03
+          },
+          "cooldown": [
+            8,
             8,
             8,
             8,
@@ -68,45 +103,50 @@
           "canCrit": false
         },
         {
-          "id": "cannon_w_autos",
-          "name": "Hyper Charge (3 Autos, Max Rank)",
-          "damageType": "physical",
+          "id": "jayce_w_hammer",
+          "name": "Lightning Field",
+          "damageType": "magic",
           "base": [
+            160,
+            230,
+            300,
+            370,
+            440
+          ],
+          "scaling": {
+            "ap": 1.0
+          },
+          "cooldown": [
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "jayce_e_hammer",
+          "name": "Thundering Blow",
+          "damageType": "magic",
+          "base": [
+            0,
             0,
             0,
             0,
             0
           ],
           "scaling": {
-            "totalAD": 1.1
+            "bonusAD": 1.0,
+            "targetMaxHP": 0.2
           },
           "cooldown": [
-            13,
-            10.33,
-            7.67,
-            5
-          ],
-          "hits": 3,
-          "canCrit": true
-        },
-        {
-          "id": "hammer_q",
-          "name": "To The Skies! (Hammer Q)",
-          "damageType": "physical",
-          "base": [
-            70,
-            136.67,
-            203.33,
-            270
-          ],
-          "scaling": {
-            "bonusAD": 1.4
-          },
-          "cooldown": [
+            18,
+            16,
             14,
-            11.33,
-            8.67,
-            6
+            12,
+            10
           ],
           "hits": 1,
           "canCrit": false
@@ -117,6 +157,15 @@
       "id": "volibear",
       "cnHeroId": "10058",
       "name": "Volibear",
+      "englishVerified": true,
+      "role": "Fighter",
+      "archetype": "Hybrid",
+      "damageProfile": {
+        "physical": 0.45,
+        "magic": 0.45,
+        "true": 0.1
+      },
+      "rangeType": "melee",
       "isRanged": false,
       "stats": {
         "hp": {
@@ -146,33 +195,26 @@
           "perLevelPct": 1.4
         }
       },
-      "kitPassive": {
-        "baseStackedAttackSpeedPct": 25,
-        "apToAttackSpeedPer100AP": 20,
-        "onHitMagic": {
-          "min": 11,
-          "max": 60,
-          "apRatio": 0.45
-        },
-        "selfShield": {
-          "maxHpRatio": 0.14,
-          "apRatio": 0.75
-        }
+      "passive": {
+        "attackSpeedPerAp": 0.002,
+        "bonusAttackSpeed": 0.25,
+        "onHitMagicBase": 12,
+        "onHitMagicPerLevel": 4,
+        "onHitMagicApRatio": 0.4
       },
       "abilities": [
         {
           "id": "voli_q",
-          "name": "Thundering Smash (Q)",
+          "name": "Thundering Smash",
           "damageType": "physical",
           "base": [
-            20,
-            45,
-            70,
-            95
+            15,
+            40,
+            65,
+            90
           ],
           "scaling": {
-            "bonusAD": 1.2,
-            "totalAD": 1.0
+            "bonusAD": 1.0
           },
           "cooldown": [
             13,
@@ -185,17 +227,17 @@
         },
         {
           "id": "voli_w2",
-          "name": "Frenzied Maul (Empowered W2 Bite)",
+          "name": "Frenzied Maul — Empowered",
           "damageType": "physical",
           "base": [
-            22.5,
-            67.5,
-            112.5,
-            157.5
+            8,
+            48,
+            88,
+            128
           ],
           "scaling": {
-            "totalAD": 1.5,
-            "bonusHP": 0.09
+            "totalAD": 1.76,
+            "bonusHP": 0.104
           },
           "cooldown": [
             5,
@@ -204,50 +246,53 @@
             5
           ],
           "hits": 1,
-          "canCrit": false
+          "canCrit": false,
+          "triggersOnHit": true
         },
         {
           "id": "voli_e",
-          "name": "Sky Splitter (E)",
+          "name": "Sky Splitter",
           "damageType": "magic",
           "base": [
             80,
-            120,
-            160,
-            200
+            110,
+            140,
+            170
           ],
           "scaling": {
-            "ap": 0.8,
-            "targetMaxHP": 0.12
+            "ap": 0.5,
+            "targetMaxHP": 0.11
           },
           "cooldown": [
-            12,
-            12,
-            12,
-            12
+            13,
+            13,
+            13,
+            13
           ],
           "hits": 1,
-          "canCrit": false
+          "canCrit": false,
+          "selfShield": {
+            "maxHpRatio": 0.14,
+            "ap": 0.75
+          }
         },
         {
           "id": "voli_r",
-          "name": "Stormbringer (R Slam)",
+          "name": "Stormbringer",
           "damageType": "physical",
           "base": [
             300,
             500,
-            700,
             700
           ],
           "scaling": {
-            "bonusAD": 2.5,
-            "ap": 1.25
+            "bonusAD": 2.1,
+            "ap": 1.0
           },
           "cooldown": [
-            110,
-            95,
+            90,
             80,
-            80
+            70
           ],
           "hits": 1,
           "canCrit": false
@@ -257,6 +302,15 @@
     {
       "id": "jax",
       "name": "Jax",
+      "englishVerified": true,
+      "role": "Fighter",
+      "archetype": "Hybrid",
+      "damageProfile": {
+        "physical": 0.55,
+        "magic": 0.4,
+        "true": 0.05
+      },
+      "rangeType": "melee",
       "isRanged": false,
       "stats": {
         "hp": {
@@ -286,93 +340,97 @@
           "perLevelPct": 2.8
         }
       },
+      "passive": {
+        "bonusAttackSpeed": 0.3,
+        "onHitMagicBase": 75,
+        "onHitMagicPerLevel": 7.8,
+        "onHitMagicApRatio": 0.7,
+        "onHitEveryN": 2
+      },
       "abilities": [
         {
           "id": "jax_q",
-          "name": "Leap Strike (Q)",
+          "name": "Leap Strike",
           "damageType": "physical",
           "base": [
-            65,
-            115,
-            165,
-            215
+            70,
+            125,
+            180,
+            235
           ],
           "scaling": {
-            "bonusAD": 1.0,
-            "ap": 0.6
+            "bonusAD": 1.0
           },
           "cooldown": [
-            8,
+            7.5,
             7,
-            6,
-            5
+            6.5,
+            6
           ],
           "hits": 1,
           "canCrit": false
         },
         {
           "id": "jax_w",
-          "name": "Empower (W)",
+          "name": "Empower",
           "damageType": "magic",
           "base": [
-            60,
-            105,
-            150,
-            195
+            55,
+            100,
+            145,
+            190
           ],
           "scaling": {
             "ap": 0.6
           },
           "cooldown": [
-            5.5,
-            4.5,
-            3.5,
-            2.5
+            6,
+            5,
+            4,
+            3
           ],
           "hits": 1,
           "canCrit": false
         },
         {
           "id": "jax_e",
-          "name": "Counter Strike (E)",
+          "name": "Counter Strike",
           "damageType": "magic",
           "base": [
-            55,
-            85,
+            35,
+            75,
             115,
-            145
+            155
           ],
           "scaling": {
             "ap": 0.7,
-            "targetMaxHP": 0.04
+            "targetMaxHP": 0.035
           },
           "cooldown": [
-            14,
             12.5,
             11,
-            9.5
+            9.5,
+            8
           ],
           "hits": 1,
           "canCrit": false
         },
         {
-          "id": "jax_r_active",
-          "name": "Grandmaster-At-Arms (R Slam + 3rd Hit)",
+          "id": "jax_r",
+          "name": "Grandmaster-At-Arms",
           "damageType": "magic",
           "base": [
-            250,
-            380,
-            510,
-            510
+            100,
+            200,
+            300
           ],
           "scaling": {
-            "ap": 1.4
+            "ap": 1.0
           },
           "cooldown": [
-            65,
             55,
-            45,
-            45
+            55,
+            55
           ],
           "hits": 1,
           "canCrit": false
@@ -382,6 +440,15 @@
     {
       "id": "sylas",
       "name": "Sylas",
+      "englishVerified": true,
+      "role": "Fighter",
+      "archetype": "APBruiser",
+      "damageProfile": {
+        "physical": 0.1,
+        "magic": 0.85,
+        "true": 0.05
+      },
+      "rangeType": "melee",
       "isRanged": false,
       "stats": {
         "hp": {
@@ -490,13 +557,1071 @@
           ],
           "scaling": {
             "totalAD": 1.3,
-            "ap": 0.9
+            "ap": 0.3
           },
           "cooldown": [
             1,
             1,
             1,
             1
+          ],
+          "hits": 3,
+          "canCrit": false
+        }
+      ]
+    },
+    {
+      "id": "renekton",
+      "name": "Renekton",
+      "englishVerified": true,
+      "role": "Fighter",
+      "archetype": "ADFighter",
+      "damageProfile": {
+        "physical": 0.85,
+        "magic": 0.1,
+        "true": 0.05
+      },
+      "rangeType": "melee",
+      "isRanged": false,
+      "abilities": [
+        {
+          "id": "renekton_q",
+          "name": "Cull the Meek — Empowered",
+          "damageType": "physical",
+          "base": [
+            120,
+            195,
+            270,
+            345
+          ],
+          "scaling": {
+            "bonusAD": 1.35
+          },
+          "cooldown": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "renekton_w",
+          "name": "Ruthless Predator — Empowered",
+          "damageType": "physical",
+          "base": [
+            30,
+            90,
+            150,
+            210
+          ],
+          "scaling": {
+            "totalAD": 2.25
+          },
+          "cooldown": [
+            14,
+            12,
+            10,
+            8
+          ],
+          "hits": 1,
+          "canCrit": false,
+          "triggersOnHit": true
+        },
+        {
+          "id": "renekton_e",
+          "name": "Slice and Dice — Empowered",
+          "damageType": "physical",
+          "base": [
+            70,
+            130,
+            190,
+            250
+          ],
+          "scaling": {
+            "bonusAD": 1.35
+          },
+          "cooldown": [
+            14.5,
+            13,
+            11.5,
+            10
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "renekton_r",
+          "name": "Dominus — 4s burst window",
+          "damageType": "magic",
+          "base": [
+            280,
+            480,
+            680
+          ],
+          "scaling": {
+            "ap": 0.8
+          },
+          "cooldown": [
+            75,
+            70,
+            65
+          ],
+          "hits": 1,
+          "canCrit": false
+        }
+      ]
+    },
+    {
+      "id": "ksante",
+      "name": "K'Sante",
+      "englishVerified": true,
+      "role": "Tank",
+      "archetype": "Tank",
+      "damageProfile": {
+        "physical": 0.7,
+        "magic": 0.05,
+        "true": 0.25
+      },
+      "rangeType": "melee",
+      "isRanged": false,
+      "abilities": [
+        {
+          "id": "ksante_q",
+          "name": "Ntofo Strikes",
+          "damageType": "physical",
+          "base": [
+            80,
+            120,
+            160,
+            200
+          ],
+          "scaling": {
+            "bonusArmor": 0.35,
+            "bonusMR": 0.35
+          },
+          "cooldown": [
+            3.5,
+            3.5,
+            3.5,
+            3.5
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "ksante_w",
+          "name": "Path Maker",
+          "damageType": "physical",
+          "base": [
+            50,
+            80,
+            110,
+            140
+          ],
+          "scaling": {
+            "targetMaxHP": 0.08
+          },
+          "cooldown": [
+            13,
+            12,
+            11,
+            10
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "ksante_e",
+          "name": "Footwork",
+          "damageType": "physical",
+          "base": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "scaling": {},
+          "cooldown": [
+            11,
+            10,
+            9,
+            8
+          ],
+          "hits": 1,
+          "canCrit": false,
+          "selfShield": {
+            "flat": 210,
+            "bonusHpRatio": 0.15
+          }
+        },
+        {
+          "id": "ksante_r",
+          "name": "All Out + Wall Slam",
+          "damageType": "physical",
+          "base": [
+            160,
+            230,
+            300
+          ],
+          "scaling": {
+            "bonusHP": 0.05
+          },
+          "cooldown": [
+            80,
+            70,
+            60
+          ],
+          "hits": 1,
+          "canCrit": false
+        }
+      ]
+    },
+    {
+      "id": "mordekaiser",
+      "name": "Mordekaiser",
+      "englishVerified": true,
+      "role": "Fighter",
+      "archetype": "APBruiser",
+      "damageProfile": {
+        "physical": 0.15,
+        "magic": 0.8,
+        "true": 0.05
+      },
+      "rangeType": "melee",
+      "isRanged": false,
+      "passive": {
+        "onHitMagicBase": 0,
+        "onHitMagicPerLevel": 0,
+        "onHitMagicApRatio": 0.3,
+        "bonusPctMagicPen": 0.15
+      },
+      "abilities": [
+        {
+          "id": "morde_q",
+          "name": "Obliterate — Isolated",
+          "damageType": "magic",
+          "base": [
+            116,
+            160,
+            203,
+            247
+          ],
+          "scaling": {
+            "ap": 1.015,
+            "bonusAD": 1.74
+          },
+          "cooldown": [
+            7,
+            6,
+            5,
+            4
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "morde_w",
+          "name": "Indestructible",
+          "damageType": "magic",
+          "base": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "scaling": {},
+          "cooldown": [
+            12,
+            11,
+            10,
+            9
+          ],
+          "hits": 1,
+          "canCrit": false,
+          "selfShield": {
+            "maxHpRatio": 0.3
+          }
+        },
+        {
+          "id": "morde_e",
+          "name": "Death's Grasp",
+          "damageType": "magic",
+          "base": [
+            60,
+            80,
+            100,
+            120
+          ],
+          "scaling": {
+            "ap": 0.55
+          },
+          "cooldown": [
+            15,
+            13,
+            11,
+            9
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "morde_passive_aura",
+          "name": "Darkness Rise 3s Aura",
+          "damageType": "magic",
+          "base": [
+            15,
+            30,
+            45,
+            60
+          ],
+          "scaling": {
+            "ap": 0.9,
+            "targetMaxHP": 0.03
+          },
+          "cooldown": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "hits": 1,
+          "canCrit": false
+        }
+      ]
+    },
+    {
+      "id": "chogath",
+      "name": "Cho'Gath",
+      "englishVerified": true,
+      "role": "Tank",
+      "archetype": "Tank",
+      "damageProfile": {
+        "physical": 0.15,
+        "magic": 0.55,
+        "true": 0.3
+      },
+      "rangeType": "melee",
+      "isRanged": false,
+      "abilities": [
+        {
+          "id": "cho_q",
+          "name": "Rupture",
+          "damageType": "magic",
+          "base": [
+            80,
+            135,
+            190,
+            245
+          ],
+          "scaling": {
+            "ap": 1.0
+          },
+          "cooldown": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "cho_w",
+          "name": "Feral Scream",
+          "damageType": "magic",
+          "base": [
+            80,
+            130,
+            180,
+            230
+          ],
+          "scaling": {
+            "ap": 0.7
+          },
+          "cooldown": [
+            11,
+            10,
+            9,
+            8
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "cho_e",
+          "name": "Vorpal Spikes (3 Hits)",
+          "damageType": "magic",
+          "base": [
+            60,
+            135,
+            210,
+            285
+          ],
+          "scaling": {
+            "ap": 0.9,
+            "targetMaxHP": 0.105
+          },
+          "cooldown": [
+            8,
+            7,
+            6,
+            5
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "cho_r",
+          "name": "Feast",
+          "damageType": "true",
+          "base": [
+            300,
+            450,
+            600
+          ],
+          "scaling": {
+            "ap": 0.5,
+            "bonusHP": 0.1
+          },
+          "cooldown": [
+            60,
+            50,
+            40
+          ],
+          "hits": 1,
+          "canCrit": false
+        }
+      ]
+    },
+    {
+      "id": "ornn",
+      "name": "Ornn",
+      "englishVerified": true,
+      "role": "Tank",
+      "archetype": "Tank",
+      "damageProfile": {
+        "physical": 0.4,
+        "magic": 0.6,
+        "true": 0.0
+      },
+      "rangeType": "melee",
+      "isRanged": false,
+      "abilities": [
+        {
+          "id": "ornn_q",
+          "name": "Volcanic Rupture",
+          "damageType": "physical",
+          "base": [
+            25,
+            60,
+            95,
+            130
+          ],
+          "scaling": {
+            "totalAD": 1.1
+          },
+          "cooldown": [
+            9,
+            8.5,
+            8,
+            7.5
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "ornn_w",
+          "name": "Bellows Breath",
+          "damageType": "magic",
+          "base": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "scaling": {
+            "targetMaxHP": 0.25
+          },
+          "cooldown": [
+            12,
+            11,
+            10,
+            9
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "ornn_e",
+          "name": "Searing Charge",
+          "damageType": "physical",
+          "base": [
+            80,
+            140,
+            200,
+            260
+          ],
+          "scaling": {
+            "bonusArmor": 0.4,
+            "bonusMR": 0.4
+          },
+          "cooldown": [
+            14,
+            13,
+            12,
+            11
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "ornn_r",
+          "name": "Call of the Forge God",
+          "damageType": "magic",
+          "base": [
+            250,
+            350,
+            450
+          ],
+          "scaling": {
+            "ap": 0.4
+          },
+          "cooldown": [
+            90,
+            75,
+            60
+          ],
+          "hits": 1,
+          "canCrit": false
+        }
+      ]
+    },
+    {
+      "id": "gnar",
+      "name": "Gnar",
+      "englishVerified": true,
+      "role": "Fighter",
+      "archetype": "ADFighter",
+      "damageProfile": {
+        "physical": 0.85,
+        "magic": 0.15,
+        "true": 0.0
+      },
+      "rangeType": "ranged",
+      "isRanged": true,
+      "abilities": [
+        {
+          "id": "gnar_q",
+          "name": "Boomerang Throw / Boulder Toss",
+          "damageType": "physical",
+          "base": [
+            40,
+            95,
+            150,
+            205
+          ],
+          "scaling": {
+            "totalAD": 1.4
+          },
+          "cooldown": [
+            15,
+            13.5,
+            12,
+            10.5
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "gnar_w",
+          "name": "Wallop",
+          "damageType": "physical",
+          "base": [
+            45,
+            85,
+            125,
+            165
+          ],
+          "scaling": {
+            "totalAD": 1.0
+          },
+          "cooldown": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "gnar_e",
+          "name": "Hop / Crunch",
+          "damageType": "physical",
+          "base": [
+            80,
+            125,
+            170,
+            215
+          ],
+          "scaling": {
+            "maxHP": 0.06
+          },
+          "cooldown": [
+            18,
+            16,
+            14,
+            12
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "gnar_r",
+          "name": "GNAR!",
+          "damageType": "physical",
+          "base": [
+            200,
+            300,
+            400
+          ],
+          "scaling": {
+            "bonusAD": 0.5,
+            "ap": 1.0
+          },
+          "cooldown": [
+            75,
+            60,
+            45
+          ],
+          "hits": 1,
+          "canCrit": false
+        }
+      ]
+    },
+    {
+      "id": "rumble",
+      "name": "Rumble",
+      "englishVerified": true,
+      "role": "Fighter",
+      "archetype": "APBruiser",
+      "damageProfile": {
+        "physical": 0.1,
+        "magic": 0.9,
+        "true": 0.0
+      },
+      "rangeType": "melee",
+      "isRanged": false,
+      "abilities": [
+        {
+          "id": "rumble_q",
+          "name": "Flamespitter",
+          "damageType": "magic",
+          "base": [
+            150,
+            210,
+            270,
+            330
+          ],
+          "scaling": {
+            "ap": 1.88,
+            "targetMaxHP": 0.11
+          },
+          "cooldown": [
+            9,
+            8,
+            7,
+            6
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "rumble_w",
+          "name": "Scrap Shield",
+          "damageType": "magic",
+          "base": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "scaling": {},
+          "cooldown": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "hits": 1,
+          "canCrit": false,
+          "selfShield": {
+            "flat": 240,
+            "maxHpRatio": 0.06,
+            "ap": 0.525
+          }
+        },
+        {
+          "id": "rumble_e",
+          "name": "Electro Harpoon",
+          "damageType": "magic",
+          "base": [
+            90,
+            135,
+            180,
+            225
+          ],
+          "scaling": {
+            "ap": 0.75
+          },
+          "cooldown": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "rumble_r",
+          "name": "The Equalizer",
+          "damageType": "magic",
+          "base": [
+            800,
+            1200,
+            1600
+          ],
+          "scaling": {
+            "ap": 2.2
+          },
+          "cooldown": [
+            85,
+            75,
+            65
+          ],
+          "hits": 1,
+          "canCrit": false
+        }
+      ]
+    },
+    {
+      "id": "sion",
+      "name": "Sion",
+      "englishVerified": true,
+      "role": "Tank",
+      "archetype": "Tank",
+      "damageProfile": {
+        "physical": 0.75,
+        "magic": 0.25,
+        "true": 0.0
+      },
+      "rangeType": "melee",
+      "isRanged": false,
+      "abilities": [
+        {
+          "id": "sion_q",
+          "name": "Decimating Smash",
+          "damageType": "physical",
+          "base": [
+            100,
+            185,
+            270,
+            355
+          ],
+          "scaling": {
+            "totalAD": 2.25
+          },
+          "cooldown": [
+            10,
+            9,
+            8,
+            7
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "sion_w",
+          "name": "Soul Furnace",
+          "damageType": "magic",
+          "base": [
+            60,
+            90,
+            120,
+            150
+          ],
+          "scaling": {
+            "ap": 0.4,
+            "targetMaxHP": 0.13
+          },
+          "cooldown": [
+            13,
+            12,
+            11,
+            10
+          ],
+          "hits": 1,
+          "canCrit": false,
+          "selfShield": {
+            "flat": 150,
+            "maxHpRatio": 0.16,
+            "ap": 0.4
+          }
+        },
+        {
+          "id": "sion_e",
+          "name": "Roar of the Slayer",
+          "damageType": "magic",
+          "base": [
+            75,
+            120,
+            165,
+            210
+          ],
+          "scaling": {
+            "ap": 0.55
+          },
+          "cooldown": [
+            11,
+            10,
+            9,
+            8
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "sion_r",
+          "name": "Unstoppable Onslaught",
+          "damageType": "physical",
+          "base": [
+            400,
+            800,
+            1200
+          ],
+          "scaling": {
+            "bonusAD": 0.8
+          },
+          "cooldown": [
+            75,
+            65,
+            55
+          ],
+          "hits": 1,
+          "canCrit": false
+        }
+      ]
+    },
+    {
+      "id": "sett",
+      "name": "Sett",
+      "englishVerified": true,
+      "role": "Fighter",
+      "archetype": "ADFighter",
+      "damageProfile": {
+        "physical": 0.7,
+        "magic": 0.0,
+        "true": 0.3
+      },
+      "rangeType": "melee",
+      "isRanged": false,
+      "abilities": [
+        {
+          "id": "sett_q",
+          "name": "Knuckle Down",
+          "damageType": "physical",
+          "base": [
+            10,
+            40,
+            70,
+            100
+          ],
+          "scaling": {
+            "targetMaxHP": 0.032
+          },
+          "cooldown": [
+            8,
+            7,
+            6,
+            5
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "sett_w",
+          "name": "Haymaker",
+          "damageType": "true",
+          "base": [
+            80,
+            105,
+            130,
+            155
+          ],
+          "scaling": {
+            "maxHP": 0.125
+          },
+          "cooldown": [
+            14,
+            13,
+            12,
+            11
+          ],
+          "hits": 1,
+          "canCrit": false,
+          "selfShield": {
+            "maxHpRatio": 0.5
+          }
+        },
+        {
+          "id": "sett_e",
+          "name": "Facebreaker",
+          "damageType": "physical",
+          "base": [
+            50,
+            75,
+            100,
+            125
+          ],
+          "scaling": {
+            "totalAD": 0.6
+          },
+          "cooldown": [
+            12,
+            11,
+            10,
+            9
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "sett_r",
+          "name": "The Show Stopper",
+          "damageType": "physical",
+          "base": [
+            200,
+            300,
+            400
+          ],
+          "scaling": {
+            "bonusAD": 1.0,
+            "targetBonusHP": 0.55
+          },
+          "cooldown": [
+            80,
+            70,
+            60
+          ],
+          "hits": 1,
+          "canCrit": false
+        }
+      ]
+    },
+    {
+      "id": "ambessa",
+      "name": "Ambessa",
+      "englishVerified": true,
+      "role": "Fighter",
+      "archetype": "ADFighter",
+      "damageProfile": {
+        "physical": 0.95,
+        "magic": 0.0,
+        "true": 0.05
+      },
+      "rangeType": "melee",
+      "isRanged": false,
+      "abilities": [
+        {
+          "id": "ambessa_q",
+          "name": "Cunning Sweep / Sundering Slam",
+          "damageType": "physical",
+          "base": [
+            130,
+            180,
+            230,
+            280
+          ],
+          "scaling": {
+            "bonusAD": 1.5,
+            "targetMaxHP": 0.14
+          },
+          "cooldown": [
+            10,
+            9,
+            8,
+            7
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "ambessa_w",
+          "name": "Repudiation",
+          "damageType": "physical",
+          "base": [
+            105,
+            150,
+            195,
+            240
+          ],
+          "scaling": {
+            "bonusAD": 1.2
+          },
+          "cooldown": [
+            14,
+            13,
+            12,
+            11
+          ],
+          "hits": 1,
+          "canCrit": false,
+          "selfShield": {
+            "flat": 50,
+            "bonusAD": 1.2
+          }
+        },
+        {
+          "id": "ambessa_e",
+          "name": "Lacerate",
+          "damageType": "physical",
+          "base": [
+            80,
+            160,
+            240,
+            320
+          ],
+          "scaling": {
+            "bonusAD": 1.3
+          },
+          "cooldown": [
+            12,
+            11,
+            10,
+            9
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "ambessa_r",
+          "name": "Public Execution",
+          "damageType": "physical",
+          "base": [
+            200,
+            300,
+            400
+          ],
+          "scaling": {
+            "targetMissingHP": 0.1
+          },
+          "cooldown": [
+            80,
+            70,
+            60
           ],
           "hits": 1,
           "canCrit": false

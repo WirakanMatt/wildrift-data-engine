@@ -56,6 +56,7 @@ const VANGUARD_TANK_IDS = new Set([
   "cho_gath",
   "chogath",
   "k_sante",
+  "ksante",
   "rammu",
   "rammus",
   "skarner",
@@ -168,6 +169,21 @@ export function isHybridChampion(champion: Champion): boolean {
 }
 
 export function inferChampionArchetype(champion: Champion): ChampionArchetype {
+  if (champion.archetype) {
+    if (champion.archetype === "Tank" || champion.archetype === "VanguardTank") {
+      return "VanguardTank";
+    }
+    if (
+      champion.archetype === "Enchanter" ||
+      champion.archetype === "ADFighter" ||
+      champion.archetype === "APBruiser" ||
+      champion.archetype === "ADAssassin" ||
+      champion.archetype === "CritMarksman" ||
+      champion.archetype === "APMage"
+    ) {
+      return champion.archetype;
+    }
+  }
   const cid = champion.id.toLowerCase();
   if (ENCHANTER_IDS.has(cid)) return "Enchanter";
   if (AD_ASSASSIN_IDS.has(cid)) return "ADAssassin";
@@ -858,6 +874,18 @@ export function aggregateStats(
     }
   }
 
+  if (champion.passive) {
+    if (champion.passive.bonusAttackSpeed) {
+      bonusASPct += champion.passive.bonusAttackSpeed * 100;
+    }
+    if (champion.passive.attackSpeedPerAp) {
+      bonusASPct += ap * champion.passive.attackSpeedPerAp * 100;
+    }
+    if (champion.passive.bonusPctMagicPen) {
+      mrPenRemain *= 1 - champion.passive.bonusPctMagicPen;
+    }
+  }
+
   const clampedCrit = Math.min(1, critChance);
   const attackSpeed = Math.min(
     2.5,
@@ -877,7 +905,9 @@ export function aggregateStats(
     totalAD: baseAD + bonusAD,
     ap,
     armor: totalArmor,
+    bonusArmor: totalArmor - baseArmor,
     mr: totalMR,
+    bonusMR: totalMR - baseMR,
     attackSpeed,
     abilityHaste,
     cdrPct,
@@ -1080,6 +1110,19 @@ export function evaluateBuild(
     const kitRaw = kp.min + (kp.max - kp.min) * levelRatio + kp.apRatio * stats.ap;
     onHitPerAuto += kitRaw * magicMult * damageAmp * firstStrikeMult;
   }
+  if (
+    champion.passive &&
+    (champion.passive.onHitMagicBase !== undefined ||
+      champion.passive.onHitMagicApRatio !== undefined)
+  ) {
+    const p = champion.passive;
+    const perHitRaw =
+      (p.onHitMagicBase ?? 0) +
+      (p.onHitMagicPerLevel ?? 0) * (level - 1) +
+      (p.onHitMagicApRatio ?? 0) * stats.ap;
+    const freq = p.onHitEveryN && p.onHitEveryN > 1 ? 1 / p.onHitEveryN : 1;
+    onHitPerAuto += perHitRaw * freq * magicMult * damageAmp * firstStrikeMult;
+  }
   const seenItemGroupsForOnHit = new Set<string>();
   for (const item of items) {
     const blocked = item.uniqueGroups.some((g) => seenItemGroupsForOnHit.has(g));
@@ -1196,6 +1239,8 @@ export function evaluateBuild(
       : synthesizeArchetypeAbilities(champion);
 
   const rankIdx = Math.min(3, Math.max(0, Math.floor((level - 1) / 3)));
+  const bonusArmor = stats.bonusArmor ?? 0;
+  const bonusMR = stats.bonusMR ?? 0;
   const abilityBreakdown = activeAbilities.map((ab) => {
     const base = ab.base[Math.min(rankIdx, ab.base.length - 1)] ?? 0;
     const rawPerHit =
@@ -1204,7 +1249,12 @@ export function evaluateBuild(
       (ab.scaling.bonusAD ?? 0) * stats.bonusAD +
       (ab.scaling.ap ?? 0) * stats.ap +
       (ab.scaling.bonusHP ?? 0) * stats.bonusHP +
-      (ab.scaling.targetMaxHP ?? 0) * target.maxHP;
+      (ab.scaling.maxHP ?? 0) * stats.maxHP +
+      (ab.scaling.bonusArmor ?? 0) * bonusArmor +
+      (ab.scaling.bonusMR ?? 0) * bonusMR +
+      (ab.scaling.targetMaxHP ?? 0) * target.maxHP +
+      (ab.scaling.targetBonusHP ?? 0) * target.bonusHP +
+      (ab.scaling.targetMissingHP ?? 0) * (target.maxHP * 0.5);
 
     const hitMultiplier = ab.canCrit ? critFactor : 1;
     const resistMult =
@@ -1255,12 +1305,24 @@ export function evaluateBuild(
   }
 
   const shieldDef = champion.kitPassive?.selfShield;
-  const rawSelfShield = shieldDef
-    ? (shieldDef.flat ?? 0) +
-      (shieldDef.maxHpRatio ?? 0) * stats.maxHP +
-      (shieldDef.bonusHpRatio ?? 0) * stats.bonusHP +
-      (shieldDef.apRatio ?? 0) * stats.ap
-    : 0;
+  let abilitySelfShieldRaw = 0;
+  for (const ab of activeAbilities) {
+    if (ab.selfShield) {
+      abilitySelfShieldRaw +=
+        (ab.selfShield.flat ?? 0) +
+        (ab.selfShield.maxHpRatio ?? 0) * stats.maxHP +
+        (ab.selfShield.bonusHpRatio ?? 0) * stats.bonusHP +
+        (ab.selfShield.ap ?? 0) * stats.ap +
+        (ab.selfShield.bonusAD ?? 0) * stats.bonusAD;
+    }
+  }
+  const rawSelfShield =
+    (shieldDef
+      ? (shieldDef.flat ?? 0) +
+        (shieldDef.maxHpRatio ?? 0) * stats.maxHP +
+        (shieldDef.bonusHpRatio ?? 0) * stats.bonusHP +
+        (shieldDef.apRatio ?? 0) * stats.ap
+      : 0) + abilitySelfShieldRaw;
   const selfShield = (rawSelfShield + stoneplateShieldRaw) * (1 + stats.healShieldPower);
 
   const enemyArPen = Math.max(0, Math.min(0.6, threat.enemyArmorPenPct ?? 0));

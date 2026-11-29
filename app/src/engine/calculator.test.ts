@@ -1,4 +1,6 @@
+import publishedChampionsRaw from "../../public/api/latest/champions.json";
 import publishedItemsRaw from "../../public/api/latest/items.json";
+import publishedRunesRaw from "../../public/api/latest/runes.json";
 import { describe, expect, it } from "vitest";
 import {
   computeEffectiveResist,
@@ -2134,5 +2136,104 @@ describe("Wild Rift Combat Math Engine", () => {
       dummy
     );
     expect(stoneRes.selfShield).toBeCloseTo(280, 2);
+  });
+
+  it("Test 24: verifies all 14 calibrated top-lane champions exist in champions.json with englishVerified: true and produce distinct, role-accurate builds with zero split-penetration violations", () => {
+    const calibratedIds = [
+      "volibear",
+      "jax",
+      "jayce",
+      "renekton",
+      "ksante",
+      "mordekaiser",
+      "sylas",
+      "chogath",
+      "ornn",
+      "gnar",
+      "rumble",
+      "sion",
+      "sett",
+      "ambessa",
+    ] as const;
+
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const champMap = new Map(champions.map((c) => [c.id, c]));
+    const itemMap = new Map(items.map((i) => [i.id, i]));
+    const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 130, mr: 80 };
+    const threat: ThreatProfile = { magicShare: 0.45, incomingBurst: 3000 };
+
+    const expectedArchetypes: Record<string, string> = {
+      ksante: "VanguardTank",
+      chogath: "VanguardTank",
+      ornn: "VanguardTank",
+      sion: "VanguardTank",
+      mordekaiser: "APBruiser",
+      sylas: "APBruiser",
+      rumble: "APBruiser",
+      jayce: "ADFighter",
+      renekton: "ADFighter",
+      gnar: "ADFighter",
+      sett: "ADFighter",
+      ambessa: "ADFighter",
+    };
+
+    const primaryBuildSignatures = new Map<string, string>();
+
+    for (const id of calibratedIds) {
+      const champ = champMap.get(id);
+      expect(champ, `Missing champion ${id} in champions.json`).toBeDefined();
+      expect(champ!.englishVerified, `${id} should have englishVerified: true`).toBe(true);
+      expect(champ!.abilities.length, `${id} should have calibrated abilities`).toBeGreaterThan(0);
+
+      const starters = generateStarterBuilds(champ!, items, runes, dummy, threat);
+      expect(starters.length, `${id} should generate starter builds`).toBeGreaterThan(0);
+
+      if (expectedArchetypes[id]) {
+        expect(starters[0].archetype).toBe(expectedArchetypes[id]);
+      }
+
+      for (const s of starters) {
+        const equipped = s.build.itemIds
+          .map((itemId) => itemMap.get(itemId))
+          .filter((it): it is Item => Boolean(it));
+        const lastWhisperCount = equipped.filter((it) =>
+          it.uniqueGroups.includes("last_whisper")
+        ).length;
+        const voidPenCount = equipped.filter((it) =>
+          it.uniqueGroups.includes("void_pen")
+        ).length;
+        expect(lastWhisperCount, `${id} split armor pen violation`).toBeLessThanOrEqual(1);
+        expect(voidPenCount, `${id} split magic pen violation`).toBeLessThanOrEqual(1);
+        expect(s.evaluation.stats.warnings).toEqual([]);
+      }
+
+      primaryBuildSignatures.set(id, starters[0].build.itemIds.slice().sort().join(","));
+    }
+
+    // Verify role-distinct builds across Tank, AP Bruiser, and AD Fighter representatives
+    expect(primaryBuildSignatures.get("ksante")).not.toBe(
+      primaryBuildSignatures.get("mordekaiser")
+    );
+    expect(primaryBuildSignatures.get("mordekaiser")).not.toBe(
+      primaryBuildSignatures.get("ambessa")
+    );
+    expect(primaryBuildSignatures.get("ksante")).not.toBe(
+      primaryBuildSignatures.get("ambessa")
+    );
+
+    // Verify Mordekaiser passive % magic pen is applied
+    const mordekaiser = champMap.get("mordekaiser")!;
+    const mordeEval = evaluateBuild(
+      mordekaiser,
+      15,
+      { itemIds: [], keystoneId: "none", keystoneStacks: 0 },
+      items,
+      runes,
+      dummy,
+      threat
+    );
+    expect(mordeEval.stats.percentMagicPen).toBeCloseTo(0.15, 4);
   });
 });
