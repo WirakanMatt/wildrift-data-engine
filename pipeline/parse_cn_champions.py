@@ -108,6 +108,7 @@ SPECIAL_POSTER_NAMES: dict[str, str] = {
 
 # Official Riot 7-Class / 13-Subclass taxonomy strictly scoped to the 143 playable Wild Rift champions.
 WILD_RIFT_TAXONOMY: dict[str, dict[str, Any]] = {
+    "taliyah": ("Mage", "Battlemage"),
     # Fighter — Juggernaut (11)
     "aatrox": {"championClass": "Fighter", "subclass": "Juggernaut"},
     "darius": {"championClass": "Fighter", "subclass": "Juggernaut"},
