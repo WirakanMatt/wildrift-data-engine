@@ -11,7 +11,11 @@ import {
   getItemRestrictionReason,
   inferChampionArchetype,
 } from "./calculator";
-import { generateHybridComparison, generateStarterBuilds } from "./optimizer";
+import {
+  generateHybridComparison,
+  generateStarterBuilds,
+  isCandidateAllowedAtSlot,
+} from "./optimizer";
 import type { Champion, Item, Rune, TargetDummy, ThreatProfile } from "./types";
 
 const MOCK_JAYCE: Champion = {
@@ -329,7 +333,7 @@ describe("Wild Rift Combat Math Engine", () => {
     expect(emp.avgAutoDamage / baseline.avgAutoDamage).toBeCloseTo(1.08, 3);
   });
 
-  it("generates 3 valid, unique-rule-compliant starter builds for uncalibrated champions", () => {
+  it("generates 4 valid, unique-rule-compliant Limit-Testing starter builds for uncalibrated champions", () => {
     const ahri: Champion = {
       id: "ahri",
       name: "Ahri",
@@ -370,7 +374,12 @@ describe("Wild Rift Combat Math Engine", () => {
     const threat = { magicShare: 0.75, incomingBurst: 4200 };
 
     const starters = generateStarterBuilds(ahri, items, runes, dummy, threat);
-    expect(starters.map((s) => s.focus)).toEqual(["Standard", "Anti-Tank", "Survivability"]);
+    expect(starters.map((s) => s.focus)).toEqual([
+      "Standard",
+      "Burst",
+      "SustainedDPS",
+      "Survivability",
+    ]);
 
     for (const s of starters) {
       expect(s.build.itemIds.length).toBe(6);
@@ -380,7 +389,11 @@ describe("Wild Rift Combat Math Engine", () => {
     }
 
     const standard = starters[0];
-    const survival = starters[2];
+    const pureBurst = starters[1];
+    const survival = starters[3];
+    expect(pureBurst.evaluation.comboBurst).toBeGreaterThanOrEqual(
+      standard.evaluation.comboBurst
+    );
     expect(survival.evaluation.weightedEHP).toBeGreaterThan(standard.evaluation.weightedEHP);
   });
 
@@ -1574,7 +1587,7 @@ describe("Wild Rift Combat Math Engine", () => {
 
     // 1. Volibear starter & 3-way hybrid builds always have 6 items with a valid boot in Slot 6
     const voliStarters = generateStarterBuilds(volibear, poolItems, runes, dummy, threat);
-    expect(voliStarters.length).toBe(3);
+    expect(voliStarters.length).toBe(4);
     for (const starter of voliStarters) {
       expect(starter.build.itemIds.length).toBe(6);
       expect(bootIdSet.has(starter.build.itemIds[5])).toBe(true);
@@ -1589,7 +1602,7 @@ describe("Wild Rift Combat Math Engine", () => {
 
     // 2. Sylas starter builds always have 6 items, Slot 6 boot, and never Iceborn Gauntlet in Slot 1
     const sylasStarters = generateStarterBuilds(sylas, poolItems, runes, dummy, threat);
-    expect(sylasStarters.length).toBe(3);
+    expect(sylasStarters.length).toBe(4);
     for (const starter of sylasStarters) {
       expect(starter.build.itemIds.length).toBe(6);
       expect(bootIdSet.has(starter.build.itemIds[5])).toBe(true);
@@ -2377,5 +2390,129 @@ describe("Wild Rift Combat Math Engine", () => {
     expect(pokeOnBalancedEval.weightedEHP).toBeGreaterThan(
       balancedStd.evaluation.weightedEHP
     );
+  });
+
+  it("Test 26: enforces Slot 1-2 Sheen/HP+Haste cores on Bruisers/Skirmishers/Wardens, gates % Pen by target resists, and validates all 4 Limit-Testing modes", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const champMap = new Map(champions.map((c) => [c.id, c]));
+    const itemMap = new Map(items.map((i) => [i.id, i]));
+
+    const sheenCores = new Set(["dusk_and_dawn", "trinity_force", "iceborn_gauntlet"]);
+    const pctPenIds = [
+      "terminus",
+      "lord_dominiks_regards",
+      "mortal_reminder",
+      "seryldas_grudge",
+      "void_staff",
+      "cryptbloom",
+    ];
+    const armorPenShredSet = new Set([
+      "terminus",
+      "lord_dominiks_regards",
+      "mortal_reminder",
+      "seryldas_grudge",
+      "black_cleaver",
+    ]);
+
+    const laneBruiserTarget: TargetDummy = {
+      maxHP: 2100,
+      bonusHP: 450,
+      armor: 95,
+      mr: 65,
+    };
+    const heavyArmorTarget: TargetDummy = {
+      maxHP: 3600,
+      bonusHP: 1400,
+      armor: 200,
+      mr: 85,
+    };
+    const threat: ThreatProfile = {
+      magicShare: 0.45,
+      incomingBurst: 2800,
+      enemyComposition: "Balanced",
+    };
+
+    // 1 & 3. Against armor < 150, Volibear, Jax, and K'Sante select a Sheen core in Slots 1-2,
+    // never rush Terminus/LDR in Slot 1, and satisfy all 4 Limit-Testing mode invariants.
+    for (const cid of ["volibear", "jax", "ksante"] as const) {
+      const champ = champMap.get(cid);
+      expect(champ, `Missing champion ${cid}`).toBeDefined();
+
+      const starters = generateStarterBuilds(
+        champ!,
+        items,
+        runes,
+        laneBruiserTarget,
+        threat
+      );
+      expect(starters).toHaveLength(4);
+      expect(starters.map((s) => s.label)).toEqual([
+        "Standard Ranked (Spike & Scale)",
+        "Pure Burst (Catch Off-Guard)",
+        "Max Sustained DPS (Shredder)",
+        "Survive Lane & Outscale",
+      ]);
+
+      for (const s of starters) {
+        expect(s.build.itemIds).toHaveLength(6);
+        expect(new Set(s.build.itemIds).size).toBe(6);
+        expect(s.evaluation.stats.warnings).toEqual([]);
+
+        const equipped = s.build.itemIds
+          .map((id) => itemMap.get(id))
+          .filter((it): it is Item => Boolean(it));
+        expect(
+          equipped.filter((it) => it.uniqueGroups.includes("last_whisper")).length
+        ).toBeLessThanOrEqual(1);
+        expect(
+          equipped.filter((it) => it.uniqueGroups.includes("void_pen")).length
+        ).toBeLessThanOrEqual(1);
+
+        // Slot 1-2 Sheen core check & never Terminus/LDR in Slot 1
+        expect(s.build.itemIds[0]).not.toBe("terminus");
+        expect(s.build.itemIds[0]).not.toBe("lord_dominiks_regards");
+        expect(
+          s.build.itemIds.slice(0, 2).some((id) => sheenCores.has(id)),
+          `${cid} (${s.label}) should include a Sheen core in Slots 1-2, got ${s.build.itemIds.slice(0, 2).join(", ")}`
+        ).toBe(true);
+      }
+
+      const [standard, pureBurst, , surviveLane] = starters;
+      expect(pureBurst.evaluation.comboBurst).toBeGreaterThanOrEqual(
+        standard.evaluation.comboBurst
+      );
+      expect(surviveLane.evaluation.weightedEHP).toBeGreaterThanOrEqual(
+        standard.evaluation.weightedEHP
+      );
+    }
+
+    // 2. Pure % Pen is gated out of Slots 1 & 2 against standard targets, and unlocked in Slot 2 at 200 Armor
+    for (const penId of pctPenIds) {
+      const penItem = itemMap.get(penId);
+      expect(penItem, `Missing item ${penId}`).toBeDefined();
+      expect(
+        isCandidateAllowedAtSlot(penItem!, 0, "ADFighter", "Standard", laneBruiserTarget)
+      ).toBe(false);
+      expect(
+        isCandidateAllowedAtSlot(penItem!, 1, "ADFighter", "Standard", laneBruiserTarget)
+      ).toBe(false);
+      expect(
+        isCandidateAllowedAtSlot(penItem!, 1, "ADFighter", "Standard", heavyArmorTarget)
+      ).toBe(true);
+      expect(
+        isCandidateAllowedAtSlot(penItem!, 2, "ADFighter", "Standard", laneBruiserTarget)
+      ).toBe(true);
+    }
+
+    const jax = champMap.get("jax")!;
+    const jaxVsTank = generateStarterBuilds(jax, items, runes, heavyArmorTarget, threat);
+    const jaxMaxDps = jaxVsTank[2];
+    expect(jaxMaxDps.build.itemIds[0]).not.toBe("terminus");
+    expect(jaxMaxDps.build.itemIds[0]).not.toBe("lord_dominiks_regards");
+    expect(
+      jaxMaxDps.build.itemIds.slice(1).some((id) => armorPenShredSet.has(id))
+    ).toBe(true);
   });
 });

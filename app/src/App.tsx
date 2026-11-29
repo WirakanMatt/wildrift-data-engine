@@ -1,5 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import "./App.css";
 import { ChampionScalingPanel } from "./components/ChampionScalingPanel";
+import { CombatTriangle } from "./components/CombatTriangle";
 import { ComparisonTable } from "./components/ComparisonTable";
 import { GameIcon } from "./components/GameIcon";
 import { ItemPickerModal } from "./components/ItemPickerModal";
@@ -39,6 +41,32 @@ const DUMMY_PRESETS: Record<string, TargetDummy> = {
   Tank: { maxHP: 3800, bonusHP: 1600, armor: 210, mr: 110 },
   "Practice Dummy": { maxHP: 10000, bonusHP: 0, armor: 100, mr: 100 },
 };
+
+const GAME_STAGE_PRESETS: Array<{
+  id: string;
+  label: string;
+  level: number;
+  dummy: TargetDummy;
+}> = [
+  {
+    id: "lane",
+    label: "Lane Phase (Lv 7 · 2 Items)",
+    level: 7,
+    dummy: { maxHP: 1350, bonusHP: 150, armor: 55, mr: 42 },
+  },
+  {
+    id: "mid",
+    label: "Mid Game (Lv 11 · 3.5 Items)",
+    level: 11,
+    dummy: { maxHP: 2100, bonusHP: 450, armor: 95, mr: 65 },
+  },
+  {
+    id: "late",
+    label: "Late Game (Lv 15 · Full Build)",
+    level: 15,
+    dummy: { maxHP: 2800, bonusHP: 800, armor: 130, mr: 85 },
+  },
+];
 
 const COOKED_STORAGE_KEY = "wr_cooked_builds_v1";
 
@@ -139,6 +167,7 @@ export default function App() {
   const [dummy, setDummy] = useState<TargetDummy>(DUMMY_PRESETS.Bruiser);
   const [threat, setThreat] = useState<ThreatProfile>(STANDARD_THREAT_PRESETS[0].value);
   const [cookedBuilds, setCookedBuilds] = useState<SavedCookedBuild[]>(() => loadCookedBuilds());
+  const [triangleOpen, setTriangleOpen] = useState<boolean>(true);
   const [activeTab, setActiveTab] = useState<"stats" | "spikes" | "verify" | "scaling">("stats");
   const [pickerTarget, setPickerTarget] = useState<{
     build: "A" | "B";
@@ -436,6 +465,41 @@ export default function App() {
         }}
       >
         <div>
+          <div style={{ marginBottom: 10 }}>
+            <strong>Game Stage: </strong>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 4 }}>
+              {GAME_STAGE_PRESETS.map((stage) => {
+                const active =
+                  level === stage.level &&
+                  dummy.maxHP === stage.dummy.maxHP &&
+                  dummy.armor === stage.dummy.armor &&
+                  dummy.mr === stage.dummy.mr;
+                return (
+                  <button
+                    key={stage.id}
+                    type="button"
+                    onClick={() => {
+                      setLevel(stage.level);
+                      setDummy(stage.dummy);
+                    }}
+                    style={{
+                      padding: "4px 10px",
+                      minHeight: 30,
+                      cursor: "pointer",
+                      fontSize: 12,
+                      borderRadius: 999,
+                      background: active ? "#0369a1" : "#0f172a",
+                      borderColor: active ? "#38bdf8" : "#475569",
+                      color: active ? "#f8fafc" : "#cbd5e1",
+                      fontWeight: active ? 700 : 500,
+                    }}
+                  >
+                    {stage.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
           <div style={{ marginBottom: 8 }}>
             <strong>Target Dummy: </strong>
             {Object.entries(DUMMY_PRESETS).map(([label, preset]) => (
@@ -472,7 +536,9 @@ export default function App() {
                 <button
                   key={p.button}
                   type="button"
-                  onClick={() => setThreat(p.value)}
+                  onClick={() =>
+                    setThreat({ ...p.value, enemyComposition: threat.enemyComposition })
+                  }
                   style={{
                     fontSize: 12.5,
                     padding: "4px 10px",
@@ -495,7 +561,9 @@ export default function App() {
                 <button
                   key={p.button}
                   type="button"
-                  onClick={() => setThreat(p.value)}
+                  onClick={() =>
+                    setThreat({ ...p.value, enemyComposition: threat.enemyComposition })
+                  }
                   style={{
                     fontSize: 12.5,
                     padding: "4px 10px",
@@ -589,8 +657,77 @@ export default function App() {
           marginBottom: 20,
         }}
       >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 12,
+            flexWrap: "wrap",
+            marginBottom: triangleOpen ? 12 : 0,
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+            <strong style={{ fontSize: 16, color: "#f8fafc" }}>
+              Combat Triangle &amp; Subclass Draft Map
+            </strong>
+            <span
+              style={{
+                fontSize: 12,
+                padding: "2px 9px",
+                borderRadius: 999,
+                background: "#0f172a",
+                border: "1px solid #475569",
+                color: "#38bdf8",
+                fontWeight: 600,
+              }}
+            >
+              Enemy Comp: {threat.enemyComposition ?? "Balanced"}
+            </span>
+          </div>
+          <button
+            type="button"
+            aria-expanded={triangleOpen}
+            onClick={() => setTriangleOpen((open) => !open)}
+            style={{
+              padding: "4px 12px",
+              minHeight: 30,
+              fontSize: 12.5,
+              cursor: "pointer",
+              background: "#0f172a",
+              borderColor: "#38bdf8",
+              color: "#38bdf8",
+              fontWeight: 600,
+            }}
+          >
+            {triangleOpen ? "Hide Draft Map" : "Show Draft Map"}
+          </button>
+        </div>
+
+        {triangleOpen && (
+          <CombatTriangle
+            champions={champions}
+            selectedChampion={champion}
+            onSelectChampion={setChampId}
+            enemyComposition={threat.enemyComposition ?? "Balanced"}
+            onChangeEnemyComposition={(comp) =>
+              setThreat((prev) => ({ ...prev, enemyComposition: comp }))
+            }
+          />
+        )}
+      </section>
+
+      <section
+        style={{
+          padding: 14,
+          background: "#1e293b",
+          border: "1px solid #334155",
+          borderRadius: 8,
+          marginBottom: 20,
+        }}
+      >
         <div style={{ fontWeight: 700, marginBottom: 8 }}>
-          Mathematical Starter Builds (Auto-Calculated for {champion.name})
+          Limit-Testing Strategy Builds (Auto-Calculated for {champion.name})
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 10 }}>
           {starterBuilds.map((sb) => (
@@ -633,13 +770,13 @@ export default function App() {
                     .join(" → ")}
                 </div>
               </div>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                 <span style={{ fontSize: 11, color: "#94a3b8" }}>
                   {sb.archetype === "Enchanter"
-                    ? `H&S/s ${sb.evaluation.healShieldPerSec.toFixed(0)} • Team Impact ${sb.evaluation.teamImpactScore.toFixed(0)} • Haste ${sb.evaluation.stats.abilityHaste.toFixed(0)}`
+                    ? `H&S/s ${sb.evaluation.healShieldPerSec.toFixed(0)} • Burst ${sb.evaluation.comboBurst.toFixed(0)} • EHP ${sb.evaluation.weightedEHP.toFixed(0)}`
                     : sb.archetype === "VanguardTank"
-                    ? `EHP ${sb.evaluation.weightedEHP.toFixed(0)} • Peel ${sb.evaluation.peelScore.toFixed(0)} • Team Impact ${sb.evaluation.teamImpactScore.toFixed(0)}`
-                    : `Burst ${sb.evaluation.comboBurst.toFixed(0)} • EHP ${sb.evaluation.weightedEHP.toFixed(0)} • Impact ${sb.evaluation.teamImpactScore.toFixed(0)}`}
+                    ? `Burst ${sb.evaluation.comboBurst.toFixed(0)} • DPS ${sb.evaluation.autoDps.toFixed(0)} • EHP ${sb.evaluation.weightedEHP.toFixed(0)} • Peel ${sb.evaluation.peelScore.toFixed(0)}`
+                    : `Burst ${sb.evaluation.comboBurst.toFixed(0)} • DPS ${sb.evaluation.autoDps.toFixed(0)} • EHP ${sb.evaluation.weightedEHP.toFixed(0)}`}
                 </span>
                 <div style={{ display: "flex", gap: 6 }}>
                   <button
@@ -647,14 +784,14 @@ export default function App() {
                     onClick={() => setBuildA(sb.build)}
                     style={{ padding: "3px 8px", fontSize: 12, cursor: "pointer" }}
                   >
-                    Load A
+                    Load → Build A
                   </button>
                   <button
                     type="button"
                     onClick={() => setBuildB(sb.build)}
                     style={{ padding: "3px 8px", fontSize: 12, cursor: "pointer" }}
                   >
-                    Load B
+                    Load → Build B
                   </button>
                 </div>
               </div>
@@ -781,14 +918,14 @@ export default function App() {
                       onClick={() => setBuildA(hb.build)}
                       style={{ padding: "4px 10px", fontSize: 12.5, minHeight: 32, cursor: "pointer" }}
                     >
-                      Load A
+                      Load → Build A
                     </button>
                     <button
                       type="button"
                       onClick={() => setBuildB(hb.build)}
                       style={{ padding: "4px 10px", fontSize: 12.5, minHeight: 32, cursor: "pointer" }}
                     >
-                      Load B
+                      Load → Build B
                     </button>
                   </div>
                 </div>
@@ -808,10 +945,13 @@ export default function App() {
         presets={presets}
       />
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(520px, 1fr))", gap: 22, marginBottom: 24 }}>
+      <div className="build-editors-row">
         <BuildEditor
+          championName={champion.name}
           config={buildA}
+          evalResult={evalA}
           itemMap={itemMap}
+          level={level}
           onChange={setBuildA}
           onPickSlot={(slot) => setPickerTarget({ build: "A", slot })}
           onSaveCooked={handleSaveCooked}
@@ -820,9 +960,33 @@ export default function App() {
           title="Build A"
           warnings={evalA.stats.warnings}
         />
+        <div className="swap-builds-col">
+          <button
+            type="button"
+            title="Swap Build A and Build B (including rune pages)"
+            onClick={() => {
+              setBuildA(buildB);
+              setBuildB(buildA);
+            }}
+            style={{
+              cursor: "pointer",
+              background: "#0f172a",
+              borderColor: "#38bdf8",
+              color: "#38bdf8",
+              fontWeight: 700,
+              whiteSpace: "nowrap",
+              padding: "8px 12px",
+            }}
+          >
+            Swap A ↔ B
+          </button>
+        </div>
         <BuildEditor
+          championName={champion.name}
           config={buildB}
+          evalResult={evalB}
           itemMap={itemMap}
+          level={level}
           onChange={setBuildB}
           onPickSlot={(slot) => setPickerTarget({ build: "B", slot })}
           onSaveCooked={handleSaveCooked}
@@ -946,6 +1110,9 @@ export default function App() {
 function BuildEditor({
   title,
   saveButtonLabel,
+  championName,
+  level,
+  evalResult,
   config,
   onChange,
   onPickSlot,
@@ -956,6 +1123,9 @@ function BuildEditor({
 }: {
   title: string;
   saveButtonLabel: string;
+  championName: string;
+  level: number;
+  evalResult: EvaluationResult;
   config: BuildConfig;
   onChange: (next: BuildConfig) => void;
   onPickSlot: (slot: number) => void;
@@ -965,6 +1135,16 @@ function BuildEditor({
   warnings: string[];
 }) {
   const [cookName, setCookName] = useState("");
+  const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   function clearSlot(index: number) {
     if (index >= config.itemIds.length) return;
@@ -973,17 +1153,94 @@ function BuildEditor({
     onChange({ ...config, itemIds: next });
   }
 
+  function handleClearAll() {
+    onChange({ ...config, itemIds: [] });
+  }
+
+  async function handleCopyBuild() {
+    const runeName = (id: string | undefined) =>
+      id ? runes.find((r) => r.id === id)?.name ?? id : "None";
+    const minorIds = config.runePage
+      ? [
+          config.runePage.primaryRow1,
+          config.runePage.primaryRow2,
+          config.runePage.primaryRow3,
+          config.runePage.secondaryRune,
+        ].filter(Boolean)
+      : config.minorRuneIds ?? [];
+    const minorNames = minorIds.map((id) => runeName(id)).join(", ") || "None";
+    const itemsLine = [0, 1, 2, 3, 4, 5]
+      .map((slot) => {
+        const id = config.itemIds[slot];
+        return `${slot + 1}. ${id ? itemMap.get(id)?.name ?? id : "(Empty)"}`;
+      })
+      .join(" → ");
+
+    const summary = [
+      `${championName} (Lv ${level}) — ${title}`,
+      `Keystone: ${runeName(config.keystoneId)} | Minor Runes: ${minorNames}`,
+      `Items: ${itemsLine}`,
+      `Combo Burst: ${evalResult.comboBurst.toFixed(0)} | Sustained DPS: ${evalResult.autoDps.toFixed(0)} | Weighted EHP: ${evalResult.weightedEHP.toFixed(0)}`,
+    ].join("\n");
+
+    try {
+      await navigator.clipboard?.writeText(summary);
+      setCopied(true);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopied(false);
+        copyTimerRef.current = null;
+      }, 2000);
+    } catch {
+      // Ignore clipboard permission errors
+    }
+  }
+
   return (
     <div style={{ border: "1px solid #334155", background: "#1e293b", borderRadius: 10, padding: 18 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 12 }}>
-        <h3 style={{ margin: 0 }}>{title}</h3>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          <h3 style={{ margin: 0 }}>{title}</h3>
+          <button
+            type="button"
+            onClick={handleCopyBuild}
+            style={{
+              cursor: "pointer",
+              fontSize: 12.5,
+              padding: "4px 10px",
+              minHeight: 30,
+              background: copied ? "#14532d" : "#0f172a",
+              borderColor: copied ? "#22c55e" : "#475569",
+              color: copied ? "#86efac" : "#e2e8f0",
+            }}
+          >
+            {copied ? "Copied!" : "Copy Build"}
+          </button>
+          <button
+            type="button"
+            onClick={handleClearAll}
+            style={{
+              cursor: "pointer",
+              fontSize: 12.5,
+              padding: "4px 10px",
+              minHeight: 30,
+              background: "#0f172a",
+              borderColor: "#7f1d1d",
+              color: "#fca5a5",
+            }}
+          >
+            Clear All
+          </button>
+        </div>
         <div style={{ display: "flex", gap: 6, alignItems: "center", flex: 1, justifyContent: "flex-end", minWidth: 230 }}>
           <input
             type="text"
             placeholder="Cooked build name..."
             value={cookName}
             onChange={(e) => setCookName(e.target.value)}
-            style={{ width: 190, fontSize: 13.5 }}
+            style={{ width: 170, fontSize: 13.5 }}
           />
           <button
             type="button"
