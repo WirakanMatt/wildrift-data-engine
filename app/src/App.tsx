@@ -341,12 +341,35 @@ export default function App() {
             accent="#38bdf8"
           />
           <div>
-            <h1 style={{ margin: 0 }}>Wild Rift Build Comparator</h1>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+              <h1 style={{ margin: 0 }}>Wild Rift Build Comparator</h1>
+              <span
+                style={{
+                  fontSize: 12,
+                  fontWeight: 600,
+                  padding: "3px 10px",
+                  borderRadius: 999,
+                  background: "#0f172a",
+                  border: "1px solid #38bdf8",
+                  color: "#38bdf8",
+                }}
+              >
+                {champion.name} ·{" "}
+                {champion.championClass && champion.subclass
+                  ? `${champion.championClass} (${champion.subclass})`
+                  : inferChampionArchetype(champion)}
+                {champion.upcoming ? " • Upcoming" : ""}
+              </span>
+            </div>
             <small style={{ color: "#94a3b8" }}>
               Patch {meta?.patch} • {champions.length} Champions • {items.length} English Items •{" "}
               {champion.abilities.length > 0
                 ? "Verified Ability Kit"
-                : `Archetype Rotation (${inferChampionArchetype(champion)})`}
+                : `Archetype Rotation (${
+                    champion.championClass && champion.subclass
+                      ? `${champion.championClass} · ${champion.subclass}`
+                      : inferChampionArchetype(champion)
+                  })`}
             </small>
           </div>
         </div>

@@ -1,7 +1,9 @@
 import {
+  computeCounterTriangleContext,
   evaluateBuild,
   inferChampionArchetype,
   isHybridChampion,
+  type CounterTriangleContext,
 } from "./calculator";
 import type {
   BuildConfig,
@@ -169,6 +171,95 @@ const ARMOR_PEN_SHRED_IDS = new Set([
   "lord_dominiks_regards",
   "seryldas_grudge",
   "terminus",
+]);
+
+const JUGGERNAUT_FORBIDDEN_ITEM_IDS = new Set([
+  "stormrazor",
+  "infinity_edge",
+  "rapid_firecannon",
+  "phantom_dancer",
+  "runaans_hurricane",
+  "navori_quickblades",
+  "yun_tal_wildarrows",
+  "hexoptics_c44",
+  "galeforce",
+  "immortal_shieldbow",
+  "essence_reaver",
+  "guinsoos_rageblade",
+  "duskblade_of_draktharr",
+  "youmuus_ghostblade",
+  "the_collector",
+  "edge_of_night",
+  "serpents_fang",
+  "hubris",
+]);
+
+const JUGGERNAUT_FORBIDDEN_BOOT_IDS = new Set([
+  "armorcrusher_boots",
+  "boots_of_dynamism",
+  "gunmetal_greaves",
+  "berserkers_greaves",
+]);
+
+const JUGGERNAUT_PRIORITY_IDS = new Set([
+  "dusk_and_dawn",
+  "riftmaker",
+  "trinity_force",
+  "black_cleaver",
+  "steraks_gage",
+  "overlords_bloodmail",
+  "warmogs_armor",
+  "amaranths_twinguard",
+  "spirit_visage",
+  "force_of_nature",
+  "randuins_omen",
+  "dead_mans_plate",
+  "immortal_treads",
+  "chainlaced_crushers",
+  "armored_advance",
+]);
+
+const DIVER_PRIORITY_IDS = new Set([
+  "eclipse",
+  "trinity_force",
+  "sundered_sky",
+  "black_cleaver",
+  "spear_of_shojin",
+  "deaths_dance",
+  "steraks_gage",
+  "maw_of_malmortius",
+]);
+
+const CRIT_SKIRMISHER_IDS = new Set([
+  "yasuo",
+  "yone",
+  "tryndamere",
+  "nilah",
+]);
+
+const CRIT_DUELIST_ITEM_IDS = new Set([
+  "infinity_edge",
+  "immortal_shieldbow",
+  "phantom_dancer",
+  "stormrazor",
+  "rapid_firecannon",
+  "runaans_hurricane",
+  "navori_quickblades",
+  "yun_tal_wildarrows",
+  "hexoptics_c44",
+  "galeforce",
+  "essence_reaver",
+  "bloodthirster",
+]);
+
+const ONHIT_SKIRMISHER_PRIORITY_IDS = new Set([
+  "trinity_force",
+  "dusk_and_dawn",
+  "blade_of_the_ruined_king",
+  "riftmaker",
+  "nashors_tooth",
+  "terminus",
+  "deaths_dance",
 ]);
 
 function defaultRuneTemplate(
@@ -376,6 +467,28 @@ function isItemAllowedForArchetype(
     return false;
   }
 
+  // Subclass-aware itemization guardrails
+  if (champion.subclass === "Juggernaut") {
+    if (JUGGERNAUT_FORBIDDEN_ITEM_IDS.has(item.id)) return false;
+    if (cat === "Crit / Marksman" || cat === "Lethality") return false;
+    if (JUGGERNAUT_PRIORITY_IDS.has(item.id)) return true;
+    if (
+      cat === "Tank / Survival" &&
+      ((item.stats.hp ?? 0) > 0 || (item.stats.armor ?? 0) + (item.stats.mr ?? 0) > 0)
+    ) {
+      return true;
+    }
+  } else if (champion.subclass === "Diver") {
+    if (cat === "Crit / Marksman") return false;
+  } else if (champion.subclass === "Skirmisher") {
+    if (
+      !CRIT_SKIRMISHER_IDS.has(champion.id.toLowerCase()) &&
+      CRIT_DUELIST_ITEM_IDS.has(item.id)
+    ) {
+      return false;
+    }
+  }
+
   switch (archetype) {
     case "Enchanter": {
       if (
@@ -459,8 +572,12 @@ function isItemAllowedForArchetype(
 function isBootAllowedForArchetype(
   boot: Item,
   archetype: ChampionArchetype | "ALL",
-  focus: "Standard" | "Anti-Tank" | "Survivability"
+  focus: "Standard" | "Anti-Tank" | "Survivability",
+  champion?: Champion
 ): boolean {
+  if (champion?.subclass === "Juggernaut" && JUGGERNAUT_FORBIDDEN_BOOT_IDS.has(boot.id)) {
+    return false;
+  }
   switch (archetype) {
     case "ALL":
       return true;
@@ -591,66 +708,103 @@ function scoreEvaluation(
   ev: EvaluationResult,
   archetype: ChampionArchetype,
   focus: "Standard" | "Anti-Tank" | "Survivability",
-  slot: number
+  slot: number,
+  counterCtx?: CounterTriangleContext,
+  champion?: Champion,
+  candItem?: Item
 ): number {
   const tags = new Set(ev.stats.utilityTags);
   const survBonus = ev.survivesBurst ? 350 : 0;
+  const ehpMult = counterCtx?.ehpWeightMultiplier ?? 1;
+  const tenMult = counterCtx?.tenacityWeightMultiplier ?? 1;
+  const burstMult = counterCtx?.burstWeightMultiplier ?? 1;
+  const dpsMult = counterCtx?.sustainedDpsWeightMultiplier ?? 1;
+  const peelMult = counterCtx?.peelWeightMultiplier ?? 1;
+  const hsMult = counterCtx?.healShieldWeightMultiplier ?? 1;
+  const hasPenOrShred =
+    ev.stats.percentArmorPen > 0 ||
+    ev.stats.percentArmorReduction > 0 ||
+    ev.stats.percentMagicPen > 0 ||
+    ev.stats.percentMagicReduction > 0 ||
+    ev.stats.flatArmorPen > 0 ||
+    ev.stats.flatMagicPen > 0;
+  const penTriangleBonus =
+    (counterCtx?.penShredBonusWeight ?? 0) > 0 && (hasPenOrShred || tags.has("Anti-Shield"))
+      ? counterCtx!.penShredBonusWeight
+      : 0;
+
+  let subclassItemBonus = 0;
+  if (candItem && champion?.subclass === "Juggernaut" && JUGGERNAUT_PRIORITY_IDS.has(candItem.id)) {
+    subclassItemBonus = 95;
+  } else if (candItem && champion?.subclass === "Diver" && DIVER_PRIORITY_IDS.has(candItem.id)) {
+    subclassItemBonus = 95;
+  } else if (
+    candItem &&
+    champion?.subclass === "Skirmisher" &&
+    !CRIT_SKIRMISHER_IDS.has(champion.id.toLowerCase()) &&
+    ONHIT_SKIRMISHER_PRIORITY_IDS.has(candItem.id)
+  ) {
+    subclassItemBonus = 95;
+  }
 
   if (archetype === "Enchanter") {
     let base =
-      ev.healShieldPerSec * 14 +
+      ev.healShieldPerSec * 14 * hsMult +
       ev.teamImpactScore * 8 +
-      ev.peelScore * 4 +
+      ev.peelScore * 4 * peelMult +
       ev.stats.abilityHaste * 6 +
-      ev.stats.maxHP * 0.12 +
+      ev.stats.maxHP * 0.12 * ehpMult +
       ev.comboBurst * 0.15;
     if (focus === "Anti-Tank") {
       base +=
-        ev.peelScore * 10 +
+        ev.peelScore * 10 * peelMult +
         (tags.has("Team Damage Amp") ? 180 : 0) +
         (tags.has("Anti-Heal") ? 140 : 0) +
         (tags.has("Peel / CC") || tags.has("Slow / Peel") ? 120 : 0);
     } else if (focus === "Survivability") {
-      base += ev.weightedEHP * 0.18 + ev.healShieldPerSec * 4 + survBonus;
+      base += ev.weightedEHP * 0.18 * ehpMult + ev.healShieldPerSec * 4 * hsMult + survBonus;
     }
-    return base;
+    return base + subclassItemBonus;
   }
 
   if (archetype === "VanguardTank") {
     let base =
-      ev.weightedEHP * 0.45 +
+      ev.weightedEHP * 0.45 * ehpMult +
       ev.teamImpactScore * 14 +
-      ev.peelScore * 12 +
+      ev.peelScore * 12 * peelMult +
       ev.stats.abilityHaste * 8 +
-      ev.stats.tenacity * 400 +
+      ev.stats.tenacity * 400 * tenMult +
       ev.comboBurst * 0.25;
     if (focus === "Anti-Tank") {
       base +=
-        ev.peelScore * 12 +
+        ev.peelScore * 12 * peelMult +
         ev.comboBurst * 0.35 +
         (tags.has("Peel / AS Slow") ? 180 : 0) +
         (tags.has("Team Damage Amp") ? 160 : 0) +
         (tags.has("Anti-Heal") ? 140 : 0);
     } else if (focus === "Survivability") {
       base +=
-        ev.weightedEHP * 0.4 +
-        ev.stats.tenacity * 400 +
+        ev.weightedEHP * 0.4 * ehpMult +
+        ev.stats.tenacity * 400 * tenMult +
         (ev.survivesBurst ? 500 : 0);
     }
-    return base;
+    return base + subclassItemBonus;
   }
 
   if (archetype === "ADFighter" || archetype === "APBruiser") {
-    const offense = ev.comboBurst + ev.autoDps * 2.2;
+    const offense = ev.comboBurst * burstMult + ev.autoDps * 2.2 * dpsMult;
     const bruiserCore =
-      offense * Math.pow(ev.weightedEHP / 2200, 0.55) +
+      offense * Math.pow((ev.weightedEHP * ehpMult) / 2200, 0.55) +
       ev.stats.abilityHaste * 14 +
-      ev.teamImpactScore * 5;
+      ev.stats.tenacity * 250 * (tenMult - 1) +
+      ev.teamImpactScore * 5 +
+      penTriangleBonus +
+      subclassItemBonus;
     if (focus === "Survivability") {
       return (
         bruiserCore +
-        ev.weightedEHP * 0.25 +
-        ev.stats.tenacity * 350 +
+        ev.weightedEHP * 0.25 * ehpMult +
+        ev.stats.tenacity * 350 * tenMult +
         (ev.survivesBurst ? 450 : 0)
       );
     }
@@ -660,12 +814,14 @@ function scoreEvaluation(
   // ADAssassin, CritMarksman, APMage
   if (focus === "Survivability") {
     return (
-      (ev.comboBurst + ev.autoDps * 2.0) *
-        Math.pow(ev.weightedEHP / 2200, 0.85) +
+      (ev.comboBurst * burstMult + ev.autoDps * 2.0 * dpsMult) *
+        Math.pow((ev.weightedEHP * ehpMult) / 2200, 0.85) +
       (ev.survivesBurst ? 500 : 0) +
-      ev.stats.tenacity * 450 +
-      ev.peelScore * 8 +
-      ev.teamImpactScore * 10
+      ev.stats.tenacity * 450 * tenMult +
+      ev.peelScore * 8 * peelMult +
+      ev.teamImpactScore * 10 +
+      penTriangleBonus +
+      subclassItemBonus
     );
   }
 
@@ -677,8 +833,10 @@ function scoreEvaluation(
         ev.teamImpactScore * 2
       : 0;
   return (
-    (ev.comboBurst + ev.autoDps * 2.2) / Math.pow(gold / 3000, 0.15) +
-    earlyImpact
+    (ev.comboBurst * burstMult + ev.autoDps * 2.2 * dpsMult) / Math.pow(gold / 3000, 0.15) +
+    earlyImpact +
+    penTriangleBonus +
+    subclassItemBonus
   );
 }
 
@@ -708,6 +866,7 @@ function optimizeSingleBuild(
   options: OptimizeCustomOptions = {}
 ): BuildConfig {
   const isMeleeHybrid = !champion.isRanged && isHybridChampion(champion);
+  const counterCtx = computeCounterTriangleContext(champion, evalTarget, evalThreat);
   const { keystoneId, keystoneStacks, runePage } =
     options.runeOverride ??
     defaultRuneTemplate(archetype, focus, isManaless, allRunes, isMeleeHybrid);
@@ -822,7 +981,7 @@ function optimizeSingleBuild(
       );
       const score = options.customScorer
         ? options.customScorer(ev, slot)
-        : scoreEvaluation(ev, archetype, focus, slot);
+        : scoreEvaluation(ev, archetype, focus, slot, counterCtx, champion, cand);
       if (score > bestScore) {
         bestScore = score;
         bestItem = cand;
@@ -837,21 +996,27 @@ function optimizeSingleBuild(
   }
 
   const bootFilterArch = options.bootFilterArchetype;
+  const juggernautBootSafe = (b: Item) =>
+    !(champion.subclass === "Juggernaut" && JUGGERNAUT_FORBIDDEN_BOOT_IDS.has(b.id));
   const filteredBoots = (
     bootFilterArch === "ALL"
-      ? bootPool
+      ? bootPool.filter(juggernautBootSafe)
       : bootPool.filter((b) =>
           isBootAllowedForArchetype(
             b,
             bootFilterArch ?? archetype,
-            focus
+            focus,
+            champion
           )
         )
   ).filter((b) => !hasSplitPenConflict(b, archetype, chosenItems));
 
   const t3Filtered = filteredBoots.filter(isT3Boot);
   const t3All = bootPool.filter(
-    (b) => isT3Boot(b) && !hasSplitPenConflict(b, archetype, chosenItems)
+    (b) =>
+      isT3Boot(b) &&
+      juggernautBootSafe(b) &&
+      !hasSplitPenConflict(b, archetype, chosenItems)
   );
   const bootCandidates =
     t3Filtered.length > 0
@@ -895,7 +1060,7 @@ function optimizeSingleBuild(
     );
     const baseScore = options.customScorer
       ? options.customScorer(ev, 5)
-      : scoreEvaluation(ev, archetype, focus, 5);
+      : scoreEvaluation(ev, archetype, focus, 5, counterCtx, champion, boot);
     const score = baseScore + bootThreatBonus(boot);
     if (Number.isFinite(score) && score > bestBootScore) {
       bestBootScore = score;
@@ -1167,6 +1332,17 @@ export function generateHybridComparison(
     if (isManaless && ((it.stats.mana ?? 0) > 0 || it.uniqueGroups.includes("tear"))) {
       return false;
     }
+    if (champion.subclass === "Juggernaut") {
+      if (JUGGERNAUT_FORBIDDEN_ITEM_IDS.has(it.id)) return false;
+      if (JUGGERNAUT_FORBIDDEN_BOOT_IDS.has(it.id)) return false;
+      if (it.category === "Crit / Marksman" || it.category === "Lethality") return false;
+    } else if (
+      champion.subclass === "Skirmisher" &&
+      !CRIT_SKIRMISHER_IDS.has(champion.id.toLowerCase()) &&
+      CRIT_DUELIST_ITEM_IDS.has(it.id)
+    ) {
+      return false;
+    }
     return true;
   });
 
@@ -1186,7 +1362,8 @@ export function generateHybridComparison(
     isBootAllowedForArchetype(
       b,
       champion.isRanged ? "CritMarksman" : "ADFighter",
-      "Standard"
+      "Standard",
+      champion
     )
   );
   const adRunes = resolveRuneOverride(
@@ -1237,7 +1414,7 @@ export function generateHybridComparison(
     return (cat === "AP / Mage" || cat === "Tank / Survival") && !isPureAdItem(it);
   });
   const apBoots = allBoots.filter((b) =>
-    isBootAllowedForArchetype(b, "APMage", "Standard")
+    isBootAllowedForArchetype(b, "APMage", "Standard", champion)
   );
   const apRunes = resolveRuneOverride(
     runes,

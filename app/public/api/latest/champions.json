@@ -59,6 +59,8 @@
     ],
     "englishVerified": true,
     "role": "Fighter",
+    "championClass": "Fighter",
+    "subclass": "Diver",
     "archetype": "ADFighter",
     "damageProfile": {
       "physical": 0.95,
@@ -274,6 +276,8 @@
     ],
     "englishVerified": true,
     "role": "Tank",
+    "championClass": "Specialist",
+    "subclass": "Specialist",
     "archetype": "Tank",
     "damageProfile": {
       "physical": 0.15,
@@ -486,6 +490,8 @@
     ],
     "englishVerified": true,
     "role": "Fighter",
+    "championClass": "Specialist",
+    "subclass": "Specialist",
     "archetype": "ADFighter",
     "damageProfile": {
       "physical": 0.85,
@@ -697,7 +703,9 @@
     ],
     "englishVerified": true,
     "role": "Fighter",
-    "archetype": "Hybrid",
+    "championClass": "Slayer",
+    "subclass": "Skirmisher",
+    "archetype": "ADFighter",
     "damageProfile": {
       "physical": 0.55,
       "magic": 0.4,
@@ -915,6 +923,8 @@
     ],
     "englishVerified": true,
     "role": "Fighter",
+    "championClass": "Fighter",
+    "subclass": "Artillery",
     "archetype": "ADFighter",
     "damageProfile": {
       "physical": 0.85,
@@ -1136,6 +1146,8 @@
     ],
     "englishVerified": true,
     "role": "Tank",
+    "championClass": "Tank",
+    "subclass": "Warden",
     "archetype": "Tank",
     "damageProfile": {
       "physical": 0.7,
@@ -1349,6 +1361,8 @@
     ],
     "englishVerified": true,
     "role": "Fighter",
+    "championClass": "Fighter",
+    "subclass": "Juggernaut",
     "archetype": "APBruiser",
     "damageProfile": {
       "physical": 0.15,
@@ -1570,6 +1584,8 @@
     ],
     "englishVerified": true,
     "role": "Tank",
+    "championClass": "Tank",
+    "subclass": "Vanguard",
     "archetype": "Tank",
     "damageProfile": {
       "physical": 0.4,
@@ -1781,6 +1797,8 @@
     ],
     "englishVerified": true,
     "role": "Fighter",
+    "championClass": "Fighter",
+    "subclass": "Diver",
     "archetype": "ADFighter",
     "damageProfile": {
       "physical": 0.85,
@@ -1992,6 +2010,8 @@
     ],
     "englishVerified": true,
     "role": "Fighter",
+    "championClass": "Mage",
+    "subclass": "Battlemage",
     "archetype": "APBruiser",
     "damageProfile": {
       "physical": 0.1,
@@ -2206,6 +2226,8 @@
     ],
     "englishVerified": true,
     "role": "Fighter",
+    "championClass": "Fighter",
+    "subclass": "Juggernaut",
     "archetype": "ADFighter",
     "damageProfile": {
       "physical": 0.7,
@@ -2420,6 +2442,8 @@
     ],
     "englishVerified": true,
     "role": "Tank",
+    "championClass": "Tank",
+    "subclass": "Vanguard",
     "archetype": "Tank",
     "damageProfile": {
       "physical": 0.75,
@@ -2636,6 +2660,8 @@
     ],
     "englishVerified": true,
     "role": "Fighter",
+    "championClass": "Mage",
+    "subclass": "Burst",
     "archetype": "APBruiser",
     "damageProfile": {
       "physical": 0.1,
@@ -2849,7 +2875,9 @@
     ],
     "englishVerified": true,
     "role": "Fighter",
-    "archetype": "Hybrid",
+    "championClass": "Fighter",
+    "subclass": "Juggernaut",
+    "archetype": "ADFighter",
     "damageProfile": {
       "physical": 0.45,
       "magic": 0.45,
@@ -3072,6 +3100,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Fighter",
+    "subclass": "Juggernaut",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -3186,6 +3217,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Burst",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -3300,6 +3334,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Assassin",
+    "archetype": "ADAssassin",
     "abilities": [],
     "rawSkills": [
       {
@@ -3414,6 +3451,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Assassin",
+    "archetype": "ADAssassin",
     "abilities": [],
     "rawSkills": [
       {
@@ -3528,6 +3568,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Tank",
+    "subclass": "Vanguard",
+    "archetype": "VanguardTank",
     "abilities": [],
     "rawSkills": [
       {
@@ -3642,6 +3685,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Tank",
+    "subclass": "Vanguard",
+    "archetype": "VanguardTank",
     "abilities": [],
     "rawSkills": [
       {
@@ -3756,6 +3802,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Burst",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -3870,6 +3919,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -3984,6 +4036,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Battlemage",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -4098,6 +4153,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Burst",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -4212,6 +4270,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Controller",
+    "subclass": "Catcher",
+    "archetype": "VanguardTank",
     "abilities": [],
     "rawSkills": [
       {
@@ -4326,6 +4387,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Controller",
+    "subclass": "Catcher",
+    "archetype": "VanguardTank",
     "abilities": [],
     "rawSkills": [
       {
@@ -4440,6 +4504,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Burst",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -4554,6 +4621,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Tank",
+    "subclass": "Warden",
+    "archetype": "VanguardTank",
     "abilities": [],
     "rawSkills": [
       {
@@ -4668,6 +4738,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -4782,6 +4855,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Fighter",
+    "subclass": "Diver",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -4896,6 +4972,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -5010,6 +5089,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Fighter",
+    "subclass": "Juggernaut",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -5124,6 +5206,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Fighter",
+    "subclass": "Diver",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -5238,6 +5323,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Fighter",
+    "subclass": "Juggernaut",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -5352,6 +5440,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -5466,6 +5557,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Assassin",
+    "archetype": "ADAssassin",
     "abilities": [],
     "rawSkills": [
       {
@@ -5580,6 +5674,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Assassin",
+    "archetype": "ADAssassin",
     "abilities": [],
     "rawSkills": [
       {
@@ -5694,6 +5791,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -5808,6 +5908,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Specialist",
+    "subclass": "Specialist",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -5922,6 +6025,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Skirmisher",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -6036,6 +6142,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Assassin",
+    "archetype": "ADAssassin",
     "abilities": [],
     "rawSkills": [
       {
@@ -6150,6 +6259,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Tank",
+    "subclass": "Warden",
+    "archetype": "VanguardTank",
     "abilities": [],
     "rawSkills": [
       {
@@ -6264,6 +6376,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Fighter",
+    "subclass": "Juggernaut",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -6378,6 +6493,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Tank",
+    "subclass": "Vanguard",
+    "archetype": "VanguardTank",
     "abilities": [],
     "rawSkills": [
       {
@@ -6492,6 +6610,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Specialist",
+    "subclass": "Specialist",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -6606,6 +6727,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Skirmisher",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -6720,6 +6844,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Fighter",
+    "subclass": "Diver",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -6834,6 +6961,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Specialist",
+    "subclass": "Specialist",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -6948,6 +7078,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Artillery",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -7062,6 +7195,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Fighter",
+    "subclass": "Diver",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -7176,6 +7312,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Controller",
+    "subclass": "Enchanter",
+    "archetype": "Enchanter",
     "abilities": [],
     "rawSkills": [
       {
@@ -7290,6 +7429,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Fighter",
+    "subclass": "Diver",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -7404,6 +7546,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -7518,6 +7663,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -7632,6 +7780,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -7746,6 +7897,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -7860,6 +8014,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Burst",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -7974,6 +8131,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Assassin",
+    "archetype": "ADAssassin",
     "abilities": [],
     "rawSkills": [
       {
@@ -8088,6 +8248,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Assassin",
+    "archetype": "ADAssassin",
     "abilities": [],
     "rawSkills": [
       {
@@ -8202,6 +8365,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Specialist",
+    "subclass": "Specialist",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -8316,6 +8482,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Skirmisher",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -8430,6 +8599,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Specialist",
+    "subclass": "Specialist",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -8544,6 +8716,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Assassin",
+    "archetype": "ADAssassin",
     "abilities": [],
     "rawSkills": [
       {
@@ -8658,6 +8833,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -8772,6 +8950,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -8886,6 +9067,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Fighter",
+    "subclass": "Diver",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -9000,6 +9184,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Tank",
+    "subclass": "Vanguard",
+    "archetype": "VanguardTank",
     "abilities": [],
     "rawSkills": [
       {
@@ -9114,6 +9301,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Skirmisher",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -9228,6 +9418,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Burst",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -9342,6 +9535,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -9456,6 +9652,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Controller",
+    "subclass": "Enchanter",
+    "archetype": "Enchanter",
     "abilities": [],
     "rawSkills": [
       {
@@ -9570,6 +9769,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Burst",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -9684,6 +9886,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Tank",
+    "subclass": "Vanguard",
+    "archetype": "VanguardTank",
     "abilities": [],
     "rawSkills": [
       {
@@ -9798,6 +10003,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Tank",
+    "subclass": "Vanguard",
+    "archetype": "VanguardTank",
     "abilities": [],
     "rawSkills": [
       {
@@ -9912,6 +10120,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Skirmisher",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -10026,6 +10237,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Artillery",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -10140,6 +10354,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Controller",
+    "subclass": "Enchanter",
+    "archetype": "Enchanter",
     "abilities": [],
     "rawSkills": [
       {
@@ -10254,6 +10471,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -10368,6 +10588,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Battlemage",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -10482,6 +10705,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Controller",
+    "subclass": "Enchanter",
+    "archetype": "Enchanter",
     "abilities": [],
     "rawSkills": [
       {
@@ -10596,6 +10822,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Fighter",
+    "subclass": "Juggernaut",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -10710,6 +10939,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Tank",
+    "subclass": "Vanguard",
+    "archetype": "VanguardTank",
     "abilities": [],
     "rawSkills": [
       {
@@ -10824,6 +11056,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Specialist",
+    "subclass": "Specialist",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -10938,6 +11173,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Skirmisher",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -11047,6 +11285,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Assassin",
+    "archetype": "ADAssassin",
     "abilities": [],
     "rawSkills": [
       {
@@ -11161,6 +11402,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Burst",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -11275,6 +11519,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Tank",
+    "subclass": "Vanguard",
+    "archetype": "VanguardTank",
     "abilities": [],
     "rawSkills": [
       {
@@ -11389,6 +11636,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Fighter",
+    "subclass": "Diver",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -11503,6 +11753,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Burst",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -11617,6 +11870,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Fighter",
+    "subclass": "Diver",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -11731,6 +11987,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Tank",
+    "subclass": "Warden",
+    "archetype": "VanguardTank",
     "abilities": [],
     "rawSkills": [
       {
@@ -11845,6 +12104,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Assassin",
+    "archetype": "ADAssassin",
     "abilities": [],
     "rawSkills": [
       {
@@ -11959,6 +12221,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Controller",
+    "subclass": "Catcher",
+    "archetype": "VanguardTank",
     "abilities": [],
     "rawSkills": [
       {
@@ -12073,6 +12338,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Tank",
+    "subclass": "Vanguard",
+    "archetype": "VanguardTank",
     "abilities": [],
     "rawSkills": [
       {
@@ -12187,6 +12455,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Tank",
+    "subclass": "Vanguard",
+    "archetype": "VanguardTank",
     "abilities": [],
     "rawSkills": [
       {
@@ -12301,6 +12572,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Fighter",
+    "subclass": "Diver",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -12415,6 +12689,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Skirmisher",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -12529,6 +12806,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Battlemage",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -12643,6 +12923,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -12757,6 +13040,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Controller",
+    "subclass": "Enchanter",
+    "archetype": "Enchanter",
     "abilities": [],
     "rawSkills": [
       {
@@ -12871,6 +13157,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Burst",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -12985,6 +13274,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Tank",
+    "subclass": "Warden",
+    "archetype": "VanguardTank",
     "abilities": [],
     "rawSkills": [
       {
@@ -13099,6 +13391,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Fighter",
+    "subclass": "Juggernaut",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -13213,6 +13508,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Specialist",
+    "subclass": "Specialist",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -13327,6 +13625,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -13441,6 +13742,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Fighter",
+    "subclass": "Juggernaut",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -13555,6 +13859,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -13669,6 +13976,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Controller",
+    "subclass": "Enchanter",
+    "archetype": "Enchanter",
     "abilities": [],
     "rawSkills": [
       {
@@ -13783,6 +14093,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Controller",
+    "subclass": "Enchanter",
+    "archetype": "Enchanter",
     "abilities": [],
     "rawSkills": [
       {
@@ -13897,6 +14210,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Battlemage",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -14011,6 +14327,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Burst",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -14064,120 +14383,6 @@
       "winRate": 9.0,
       "pickRate": 0.0,
       "banRate": 1.0,
-      "statDate": "20261128"
-    }
-  },
-  {
-    "id": "taliyah",
-    "cnHeroId": "10146",
-    "name": "Taliyah",
-    "cnName": "塔莉垭",
-    "cnTitle": "岩雀",
-    "alias": "taliya",
-    "isRanged": false,
-    "moveSpeed": 3.5,
-    "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10146.png",
-    "roles": [
-      "法师"
-    ],
-    "stats": {
-      "hp": {
-        "base": 630.0,
-        "perLevel": 120.0
-      },
-      "mana": {
-        "base": 460.0,
-        "perLevel": 50.0
-      },
-      "ad": {
-        "base": 54.0,
-        "perLevel": 3.5
-      },
-      "armor": {
-        "base": 34.0,
-        "perLevel": 4.5
-      },
-      "mr": {
-        "base": 36.0,
-        "perLevel": 1.2
-      },
-      "attackSpeed": {
-        "base": 0.658,
-        "ratio": 0.658,
-        "baseBonusPct": 20.0,
-        "perLevelPct": 1.0
-      }
-    },
-    "growthCurve": [
-      0.0,
-      7400.0,
-      7800.0,
-      8200.0,
-      8600.0,
-      9000.0,
-      9400.0,
-      9800.0,
-      10200.0,
-      10600.0,
-      11000.0,
-      11400.0,
-      11800.0,
-      12200.0,
-      12600.0
-    ],
-    "abilities": [],
-    "rawSkills": [
-      {
-        "spellKey": "passive",
-        "name": "浮石冲",
-        "description": "在非战斗状态下，靠近墙体时，获得5%移速加成（随等级成长）。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11460001_Taliyah_P.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "石穿",
-        "description": "朝目标方向掷出5块岩石。每块岩石在命中首名敌人时，会在其附近区域造成40魔法伤害，并在该区域生成掘石场。 对同一目标造成的后续伤害降低60%。 若在掘石场上施放此技能： · 消耗10法力值并清除该掘石场； · 冷却时间缩减30%； · 挥出一块巨石，对主目标造成100魔法伤害，并对命中目标施加持续1.5秒的25%移速降低效果。 · 被巨石命中的野怪会陷入晕眩3秒。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11460201_Taliyah_Q.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "岩突",
-        "description": "撼动目标区域的地面，短暂延迟后，将范围内敌人强制位移至所选方向。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11460301_Taliyah_W.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "撒石阵",
-        "description": "布下碎石阵，对命中目标造成65魔法伤害并施加持续0.5秒的20%移速降低效果。 若敌人使用冲刺技能或被强制位移经过碎石，会触发爆炸： · 造成20魔法伤害； · 对敌人施加晕眩效果，持续时间为剩余位移时长+0.75秒晕眩。 伤害与晕眩限制： · 单个目标最多受到5颗碎石爆炸的伤害，后续碎石不再造成伤害； · 单次施放对同一目标仅触发一次晕眩效果。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11460401_Taliyah_E.png"
-      },
-      {
-        "spellKey": "active",
-        "name": "墙幔",
-        "description": "创造一道持续4秒的巨型石墙： · 墙体生成时会击退周围的敌人； · 墙体完全形成后，可通过再次施放此技能来提前摧毁它。 若立刻再次施放此技能： · 自身将踏上石墙并沿其骑行； · 移动或陷入定身状态都将结束这段骑行。 若在3秒内受到过敌方英雄或建筑物的伤害，则无法施放此技能。",
-        "cooldown": "",
-        "cost": "",
-        "range": "",
-        "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11460501_Taliyah_R.png"
-      }
-    ],
-    "cnVerified": true,
-    "cnRankStats": {
-      "winRate": 16.0,
-      "pickRate": 2.0,
-      "banRate": 0.0,
       "statDate": "20261128"
     }
   },
@@ -14239,6 +14444,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Assassin",
+    "archetype": "ADAssassin",
     "abilities": [],
     "rawSkills": [
       {
@@ -14353,6 +14561,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Specialist",
+    "subclass": "Specialist",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -14467,6 +14678,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Controller",
+    "subclass": "Catcher",
+    "archetype": "VanguardTank",
     "abilities": [],
     "rawSkills": [
       {
@@ -14581,6 +14795,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -14695,6 +14912,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Skirmisher",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -14809,6 +15029,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Burst",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -14923,6 +15146,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -15037,6 +15263,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Fighter",
+    "subclass": "Juggernaut",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -15151,6 +15380,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -15265,6 +15497,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -15379,6 +15614,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Burst",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -15493,6 +15731,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Artillery",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -15607,6 +15848,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Burst",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -15721,6 +15965,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Fighter",
+    "subclass": "Diver",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -15835,6 +16082,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Skirmisher",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -15949,6 +16199,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Battlemage",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -16063,6 +16316,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Battlemage",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -16177,6 +16433,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Fighter",
+    "subclass": "Diver",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -16291,6 +16550,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Fighter",
+    "subclass": "Diver",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -16405,6 +16667,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -16519,6 +16784,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Fighter",
+    "subclass": "Diver",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -16633,6 +16901,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Skirmisher",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -16747,6 +17018,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Skirmisher",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -16861,6 +17135,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -16975,6 +17252,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Controller",
+    "subclass": "Enchanter",
+    "archetype": "Enchanter",
     "abilities": [],
     "rawSkills": [
       {
@@ -17089,6 +17369,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Slayer",
+    "subclass": "Assassin",
+    "archetype": "ADAssassin",
     "abilities": [],
     "rawSkills": [
       {
@@ -17203,6 +17486,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Marksman",
+    "subclass": "Marksman",
+    "archetype": "CritMarksman",
     "abilities": [],
     "rawSkills": [
       {
@@ -17317,6 +17603,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Artillery",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -17431,6 +17720,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Specialist",
+    "subclass": "Specialist",
+    "archetype": "ADFighter",
     "abilities": [],
     "rawSkills": [
       {
@@ -17545,6 +17837,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Mage",
+    "subclass": "Burst",
+    "archetype": "APMage",
     "abilities": [],
     "rawSkills": [
       {
@@ -17659,6 +17954,9 @@
       12200.0,
       12600.0
     ],
+    "championClass": "Controller",
+    "subclass": "Catcher",
+    "archetype": "VanguardTank",
     "abilities": [],
     "rawSkills": [
       {

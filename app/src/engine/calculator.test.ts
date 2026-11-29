@@ -3,11 +3,13 @@ import publishedItemsRaw from "../../public/api/latest/items.json";
 import publishedRunesRaw from "../../public/api/latest/runes.json";
 import { describe, expect, it } from "vitest";
 import {
+  computeCounterTriangleContext,
   computeEffectiveResist,
   cumulativeGrowthMultiplier,
   evaluateBuild,
   getChampionLevelTable,
   getItemRestrictionReason,
+  inferChampionArchetype,
 } from "./calculator";
 import { generateHybridComparison, generateStarterBuilds } from "./optimizer";
 import type { Champion, Item, Rune, TargetDummy, ThreatProfile } from "./types";
@@ -2235,5 +2237,136 @@ describe("Wild Rift Combat Math Engine", () => {
       threat
     );
     expect(mordeEval.stats.percentMagicPen).toBeCloseTo(0.15, 4);
+  });
+
+  it("Test 25: enforces 143-champion Wild Rift taxonomy (zero PC-only), Juggernaut Volibear guardrails, and Combat Counter Triangle threat shifts", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const champMap = new Map(champions.map((c) => [c.id, c]));
+
+    // 1. Only the 143 playable Wild Rift champions exist in champions.json (zero PC-only champions)
+    expect(champions).toHaveLength(143);
+    const pcOnlyIds = [
+      "gangplank",
+      "illaoi",
+      "kled",
+      "quinn",
+      "tahmkench",
+      "tahm_kench",
+      "yorick",
+      "zaahen",
+      "belveth",
+      "bel_veth",
+      "briar",
+      "elise",
+      "ivern",
+      "karthus",
+      "sejuani",
+      "shaco",
+      "trundle",
+      "udyr",
+      "zac",
+      "anivia",
+      "azir",
+      "cassiopeia",
+      "leblanc",
+      "malzahar",
+      "naafiri",
+      "neeko",
+      "qiyana",
+      "xerath",
+      "aphelios",
+      "renata",
+      "renata_glasc",
+      "taric",
+    ];
+    for (const pcId of pcOnlyIds) {
+      expect(champMap.has(pcId), `PC-only champion ${pcId} must not exist`).toBe(false);
+    }
+
+    // 2. Volibear is classified as Fighter / Juggernaut (never ADAssassin) with zero forbidden marksman/lethality items
+    const volibear = champMap.get("volibear")!;
+    expect(volibear).toBeDefined();
+    expect(volibear.championClass).toBe("Fighter");
+    expect(volibear.subclass).toBe("Juggernaut");
+    expect(inferChampionArchetype(volibear)).toBe("ADFighter");
+    expect(inferChampionArchetype(volibear)).not.toBe("ADAssassin");
+
+    const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 130, mr: 80 };
+    const balancedThreat: ThreatProfile = {
+      magicShare: 0.45,
+      incomingBurst: 2800,
+      enemyComposition: "Balanced",
+    };
+    const forbiddenVoliItems = [
+      "stormrazor",
+      "guinsoos_rageblade",
+      "infinity_edge",
+      "armorcrusher_boots",
+    ];
+
+    const voliStarters = generateStarterBuilds(volibear, items, runes, dummy, balancedThreat);
+    expect(voliStarters.length).toBeGreaterThan(0);
+    for (const sb of voliStarters) {
+      expect(sb.archetype).not.toBe("ADAssassin");
+      for (const badId of forbiddenVoliItems) {
+        expect(sb.build.itemIds, `Starter ${sb.id} must not include ${badId}`).not.toContain(badId);
+      }
+    }
+
+    const voliHybrid = generateHybridComparison(volibear, items, runes, dummy, balancedThreat);
+    expect(voliHybrid).not.toBeNull();
+    for (const variant of [voliHybrid!.adBuild, voliHybrid!.apBuild, voliHybrid!.hybridBuild]) {
+      expect(variant.archetype).not.toBe("ADAssassin");
+      for (const badId of forbiddenVoliItems) {
+        expect(variant.build.itemIds, `Hybrid ${variant.id} must not include ${badId}`).not.toContain(
+          badId
+        );
+      }
+    }
+
+    // 3. All 14 calibrated top-lane champions have accurate championClass and subclass metadata
+    const expectedTaxonomy: Record<string, { championClass: string; subclass: string }> = {
+      volibear: { championClass: "Fighter", subclass: "Juggernaut" },
+      mordekaiser: { championClass: "Fighter", subclass: "Juggernaut" },
+      sett: { championClass: "Fighter", subclass: "Juggernaut" },
+      renekton: { championClass: "Fighter", subclass: "Diver" },
+      ambessa: { championClass: "Fighter", subclass: "Diver" },
+      jax: { championClass: "Slayer", subclass: "Skirmisher" },
+      sylas: { championClass: "Mage", subclass: "Burst" },
+      ksante: { championClass: "Tank", subclass: "Warden" },
+      ornn: { championClass: "Tank", subclass: "Vanguard" },
+      sion: { championClass: "Tank", subclass: "Vanguard" },
+      jayce: { championClass: "Fighter", subclass: "Artillery" },
+      rumble: { championClass: "Mage", subclass: "Battlemage" },
+      chogath: { championClass: "Specialist", subclass: "Specialist" },
+      gnar: { championClass: "Specialist", subclass: "Specialist" },
+    };
+    for (const [id, expected] of Object.entries(expectedTaxonomy)) {
+      const champ = champMap.get(id);
+      expect(champ, `Missing calibrated champion ${id}`).toBeDefined();
+      expect(champ!.championClass).toBe(expected.championClass);
+      expect(champ!.subclass).toBe(expected.subclass);
+    }
+
+    // 4. Counter-triangle threat adjustments shift Juggernaut builds toward higher EHP/tenacity under heavy burst/poke
+    const pokeBurstThreat: ThreatProfile = {
+      magicShare: 0.5,
+      incomingBurst: 4600,
+      enemyArmorPenPct: 0.3,
+      enemyMagicPenPct: 0.3,
+      enemyComposition: "PokeKite",
+    };
+    const balancedCtx = computeCounterTriangleContext(volibear, dummy, balancedThreat);
+    const pokeCtx = computeCounterTriangleContext(volibear, dummy, pokeBurstThreat);
+    expect(pokeCtx.ehpWeightMultiplier).toBeGreaterThan(balancedCtx.ehpWeightMultiplier);
+    expect(pokeCtx.tenacityWeightMultiplier).toBeGreaterThan(balancedCtx.tenacityWeightMultiplier);
+
+    const balancedStd = generateStarterBuilds(volibear, items, runes, dummy, balancedThreat)[0];
+    const pokeStd = generateStarterBuilds(volibear, items, runes, dummy, pokeBurstThreat)[0];
+    expect(pokeStd.evaluation.weightedEHP).toBeGreaterThanOrEqual(
+      balancedStd.evaluation.weightedEHP
+    );
   });
 });

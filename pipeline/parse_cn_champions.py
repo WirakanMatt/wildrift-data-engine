@@ -106,6 +106,205 @@ SPECIAL_POSTER_NAMES: dict[str, str] = {
     "Tahmkench": "Tahm Kench",
 }
 
+# Official Riot 7-Class / 13-Subclass taxonomy strictly scoped to the 143 playable Wild Rift champions.
+WILD_RIFT_TAXONOMY: dict[str, dict[str, Any]] = {
+    # Fighter — Juggernaut (11)
+    "aatrox": {"championClass": "Fighter", "subclass": "Juggernaut"},
+    "darius": {"championClass": "Fighter", "subclass": "Juggernaut"},
+    "drmundo": {"championClass": "Fighter", "subclass": "Juggernaut"},
+    "garen": {"championClass": "Fighter", "subclass": "Juggernaut"},
+    "mordekaiser": {"championClass": "Fighter", "subclass": "Juggernaut"},
+    "nasus": {"championClass": "Fighter", "subclass": "Juggernaut"},
+    "sett": {"championClass": "Fighter", "subclass": "Juggernaut"},
+    "shyvana": {"championClass": "Fighter", "subclass": "Juggernaut"},
+    "skarner": {"championClass": "Fighter", "subclass": "Juggernaut"},
+    "urgot": {"championClass": "Fighter", "subclass": "Juggernaut"},
+    "volibear": {"championClass": "Fighter", "subclass": "Juggernaut"},
+    # Fighter — Diver (15 + Rek'Sai upcoming Dec 4, 2026)
+    "ambessa": {"championClass": "Fighter", "subclass": "Diver"},
+    "camille": {"championClass": "Fighter", "subclass": "Diver"},
+    "diana": {"championClass": "Fighter", "subclass": "Diver"},
+    "hecarim": {"championClass": "Fighter", "subclass": "Diver"},
+    "irelia": {"championClass": "Fighter", "subclass": "Diver"},
+    "jarvaniv": {"championClass": "Fighter", "subclass": "Diver"},
+    "leesin": {"championClass": "Fighter", "subclass": "Diver"},
+    "olaf": {"championClass": "Fighter", "subclass": "Diver"},
+    "pantheon": {"championClass": "Fighter", "subclass": "Diver"},
+    "reksai": {"championClass": "Fighter", "subclass": "Diver", "upcoming": True},
+    "rengar": {"championClass": "Fighter", "subclass": "Diver"},
+    "renekton": {"championClass": "Fighter", "subclass": "Diver"},
+    "vi": {"championClass": "Fighter", "subclass": "Diver"},
+    "warwick": {"championClass": "Fighter", "subclass": "Diver"},
+    "wukong": {"championClass": "Fighter", "subclass": "Diver"},
+    "xinzhao": {"championClass": "Fighter", "subclass": "Diver"},
+    # Slayer — Skirmisher (12)
+    "fiora": {"championClass": "Slayer", "subclass": "Skirmisher"},
+    "gwen": {"championClass": "Slayer", "subclass": "Skirmisher"},
+    "jax": {"championClass": "Slayer", "subclass": "Skirmisher"},
+    "kayn": {"championClass": "Slayer", "subclass": "Skirmisher"},
+    "lillia": {"championClass": "Slayer", "subclass": "Skirmisher"},
+    "masteryi": {"championClass": "Slayer", "subclass": "Skirmisher"},
+    "nilah": {"championClass": "Slayer", "subclass": "Skirmisher"},
+    "riven": {"championClass": "Slayer", "subclass": "Skirmisher"},
+    "tryndamere": {"championClass": "Slayer", "subclass": "Skirmisher"},
+    "viego": {"championClass": "Slayer", "subclass": "Skirmisher"},
+    "yasuo": {"championClass": "Slayer", "subclass": "Skirmisher"},
+    "yone": {"championClass": "Slayer", "subclass": "Skirmisher"},
+    # Slayer — Assassin (12)
+    "akali": {"championClass": "Slayer", "subclass": "Assassin"},
+    "akshan": {"championClass": "Slayer", "subclass": "Assassin"},
+    "ekko": {"championClass": "Slayer", "subclass": "Assassin"},
+    "evelynn": {"championClass": "Slayer", "subclass": "Assassin"},
+    "fizz": {"championClass": "Slayer", "subclass": "Assassin"},
+    "kassadin": {"championClass": "Slayer", "subclass": "Assassin"},
+    "katarina": {"championClass": "Slayer", "subclass": "Assassin"},
+    "khazix": {"championClass": "Slayer", "subclass": "Assassin"},
+    "nocturne": {"championClass": "Slayer", "subclass": "Assassin"},
+    "pyke": {"championClass": "Slayer", "subclass": "Assassin"},
+    "talon": {"championClass": "Slayer", "subclass": "Assassin"},
+    "zed": {"championClass": "Slayer", "subclass": "Assassin"},
+    # Tank — Vanguard (12)
+    "alistar": {"championClass": "Tank", "subclass": "Vanguard"},
+    "amumu": {"championClass": "Tank", "subclass": "Vanguard"},
+    "gragas": {"championClass": "Tank", "subclass": "Vanguard"},
+    "leona": {"championClass": "Tank", "subclass": "Vanguard"},
+    "malphite": {"championClass": "Tank", "subclass": "Vanguard"},
+    "maokai": {"championClass": "Tank", "subclass": "Vanguard"},
+    "nautilus": {"championClass": "Tank", "subclass": "Vanguard"},
+    "nunu": {"championClass": "Tank", "subclass": "Vanguard"},
+    "ornn": {"championClass": "Tank", "subclass": "Vanguard"},
+    "rammus": {"championClass": "Tank", "subclass": "Vanguard"},
+    "rell": {"championClass": "Tank", "subclass": "Vanguard"},
+    "sion": {"championClass": "Tank", "subclass": "Vanguard"},
+    # Tank — Warden (5)
+    "braum": {"championClass": "Tank", "subclass": "Warden"},
+    "galio": {"championClass": "Tank", "subclass": "Warden"},
+    "ksante": {"championClass": "Tank", "subclass": "Warden"},
+    "poppy": {"championClass": "Tank", "subclass": "Warden"},
+    "shen": {"championClass": "Tank", "subclass": "Warden"},
+    # Mage — Burst (16)
+    "ahri": {"championClass": "Mage", "subclass": "Burst"},
+    "annie": {"championClass": "Mage", "subclass": "Burst"},
+    "aurora": {"championClass": "Mage", "subclass": "Burst"},
+    "brand": {"championClass": "Mage", "subclass": "Burst"},
+    "karma": {"championClass": "Mage", "subclass": "Burst"},
+    "lissandra": {"championClass": "Mage", "subclass": "Burst"},
+    "lux": {"championClass": "Mage", "subclass": "Burst"},
+    "norra": {"championClass": "Mage", "subclass": "Burst"},
+    "orianna": {"championClass": "Mage", "subclass": "Burst"},
+    "seraphine": {"championClass": "Mage", "subclass": "Burst"},
+    "sylas": {"championClass": "Mage", "subclass": "Burst"},
+    "syndra": {"championClass": "Mage", "subclass": "Burst"},
+    "twistedfate": {"championClass": "Mage", "subclass": "Burst"},
+    "veigar": {"championClass": "Mage", "subclass": "Burst"},
+    "vex": {"championClass": "Mage", "subclass": "Burst"},
+    "zoe": {"championClass": "Mage", "subclass": "Burst"},
+    # Mage — Battlemage (7)
+    "aurelionsol": {"championClass": "Mage", "subclass": "Battlemage"},
+    "morgana": {"championClass": "Mage", "subclass": "Battlemage"},
+    "rumble": {"championClass": "Mage", "subclass": "Battlemage"},
+    "ryze": {"championClass": "Mage", "subclass": "Battlemage"},
+    "swain": {"championClass": "Mage", "subclass": "Battlemage"},
+    "viktor": {"championClass": "Mage", "subclass": "Battlemage"},
+    "vladimir": {"championClass": "Mage", "subclass": "Battlemage"},
+    # Mage — Artillery (4) + Jayce (Fighter — Artillery)
+    "hwei": {"championClass": "Mage", "subclass": "Artillery"},
+    "jayce": {"championClass": "Fighter", "subclass": "Artillery"},
+    "mel": {"championClass": "Mage", "subclass": "Artillery"},
+    "velkoz": {"championClass": "Mage", "subclass": "Artillery"},
+    "ziggs": {"championClass": "Mage", "subclass": "Artillery"},
+    # Controller — Enchanter (8)
+    "janna": {"championClass": "Controller", "subclass": "Enchanter"},
+    "lulu": {"championClass": "Controller", "subclass": "Enchanter"},
+    "milio": {"championClass": "Controller", "subclass": "Enchanter"},
+    "nami": {"championClass": "Controller", "subclass": "Enchanter"},
+    "senna": {"championClass": "Controller", "subclass": "Enchanter"},
+    "sona": {"championClass": "Controller", "subclass": "Enchanter"},
+    "soraka": {"championClass": "Controller", "subclass": "Enchanter"},
+    "yuumi": {"championClass": "Controller", "subclass": "Enchanter"},
+    # Controller — Catcher (5)
+    "bard": {"championClass": "Controller", "subclass": "Catcher"},
+    "blitzcrank": {"championClass": "Controller", "subclass": "Catcher"},
+    "rakan": {"championClass": "Controller", "subclass": "Catcher"},
+    "thresh": {"championClass": "Controller", "subclass": "Catcher"},
+    "zyra": {"championClass": "Controller", "subclass": "Catcher"},
+    # Marksman — Marksman (23)
+    "ashe": {"championClass": "Marksman", "subclass": "Marksman"},
+    "caitlyn": {"championClass": "Marksman", "subclass": "Marksman"},
+    "corki": {"championClass": "Marksman", "subclass": "Marksman"},
+    "draven": {"championClass": "Marksman", "subclass": "Marksman"},
+    "ezreal": {"championClass": "Marksman", "subclass": "Marksman"},
+    "jhin": {"championClass": "Marksman", "subclass": "Marksman"},
+    "jinx": {"championClass": "Marksman", "subclass": "Marksman"},
+    "kaisa": {"championClass": "Marksman", "subclass": "Marksman"},
+    "kalista": {"championClass": "Marksman", "subclass": "Marksman"},
+    "kindred": {"championClass": "Marksman", "subclass": "Marksman"},
+    "kogmaw": {"championClass": "Marksman", "subclass": "Marksman"},
+    "lucian": {"championClass": "Marksman", "subclass": "Marksman"},
+    "missfortune": {"championClass": "Marksman", "subclass": "Marksman"},
+    "samira": {"championClass": "Marksman", "subclass": "Marksman"},
+    "sivir": {"championClass": "Marksman", "subclass": "Marksman"},
+    "smolder": {"championClass": "Marksman", "subclass": "Marksman"},
+    "tristana": {"championClass": "Marksman", "subclass": "Marksman"},
+    "twitch": {"championClass": "Marksman", "subclass": "Marksman"},
+    "varus": {"championClass": "Marksman", "subclass": "Marksman"},
+    "vayne": {"championClass": "Marksman", "subclass": "Marksman"},
+    "xayah": {"championClass": "Marksman", "subclass": "Marksman"},
+    "yunara": {"championClass": "Marksman", "subclass": "Marksman"},
+    "zeri": {"championClass": "Marksman", "subclass": "Marksman"},
+    # Specialist — Specialist (11)
+    "chogath": {"championClass": "Specialist", "subclass": "Specialist"},
+    "fiddlesticks": {"championClass": "Specialist", "subclass": "Specialist"},
+    "gnar": {"championClass": "Specialist", "subclass": "Specialist"},
+    "graves": {"championClass": "Specialist", "subclass": "Specialist"},
+    "heimerdinger": {"championClass": "Specialist", "subclass": "Specialist"},
+    "kayle": {"championClass": "Specialist", "subclass": "Specialist"},
+    "kennen": {"championClass": "Specialist", "subclass": "Specialist"},
+    "nidalee": {"championClass": "Specialist", "subclass": "Specialist"},
+    "singed": {"championClass": "Specialist", "subclass": "Specialist"},
+    "teemo": {"championClass": "Specialist", "subclass": "Specialist"},
+    "zilean": {"championClass": "Specialist", "subclass": "Specialist"},
+}
+
+TAXONOMY_ALIASES: dict[str, str] = {
+    "nunuwillump": "nunu",
+    "monkeyking": "wukong",
+}
+
+
+def lookup_taxonomy(champ_id: str) -> dict[str, Any] | None:
+    compact = champ_id.lower().replace("_", "")
+    compact = TAXONOMY_ALIASES.get(compact, compact)
+    return WILD_RIFT_TAXONOMY.get(compact)
+
+
+def derive_archetype(
+    champion_class: str,
+    subclass: str,
+    damage_profile: dict[str, float] | None,
+    existing_archetype: str | None = None,
+) -> str:
+    if existing_archetype and existing_archetype != "Hybrid":
+        return existing_archetype
+    magic_share = float((damage_profile or {}).get("magic", 0.0))
+    if subclass == "Enchanter":
+        return "Enchanter"
+    if champion_class == "Tank" or subclass in ("Vanguard", "Warden"):
+        return "VanguardTank"
+    if subclass == "Catcher":
+        return "VanguardTank"
+    if champion_class == "Marksman" or subclass == "Marksman":
+        return "CritMarksman"
+    if subclass == "Assassin":
+        return "APMage" if magic_share >= 0.6 else "ADAssassin"
+    if subclass in ("Juggernaut", "Diver", "Skirmisher"):
+        return "APBruiser" if magic_share >= 0.6 else "ADFighter"
+    if champion_class == "Fighter":
+        return "APBruiser" if magic_share >= 0.6 else "ADFighter"
+    if champion_class == "Mage":
+        return "APBruiser" if subclass == "Battlemage" and magic_share >= 0.6 else "APMage"
+    return "APMage" if magic_share >= 0.6 else "ADFighter"
+
 
 def english_name_from_poster(poster_url: str, fallback: str) -> str:
     if not poster_url:
@@ -194,6 +393,34 @@ def normalize_champion(
         if existing_override and existing_override.get("id")
         else slugify(poster_en, fallback=f"hero_{hero_id}")
     )
+    taxonomy = lookup_taxonomy(champ_id) or {}
+    champion_class = (
+        existing_override.get("championClass")
+        if existing_override and existing_override.get("championClass")
+        else taxonomy.get("championClass")
+    )
+    subclass = (
+        existing_override.get("subclass")
+        if existing_override and existing_override.get("subclass")
+        else taxonomy.get("subclass")
+    )
+    is_upcoming = bool(
+        (existing_override and existing_override.get("upcoming"))
+        or taxonomy.get("upcoming")
+    )
+    damage_profile = (
+        existing_override.get("damageProfile") if existing_override else None
+    )
+    derived_archetype = (
+        derive_archetype(
+            champion_class,
+            subclass,
+            damage_profile,
+            existing_override.get("archetype") if existing_override else None,
+        )
+        if champion_class and subclass
+        else (existing_override.get("archetype") if existing_override else None)
+    )
 
     return {
         "id": champ_id,
@@ -230,11 +457,10 @@ def normalize_champion(
             if existing_override and existing_override.get("role")
             else {}
         ),
-        **(
-            {"archetype": existing_override["archetype"]}
-            if existing_override and existing_override.get("archetype")
-            else {}
-        ),
+        **({"championClass": champion_class} if champion_class else {}),
+        **({"subclass": subclass} if subclass else {}),
+        **({"upcoming": True} if is_upcoming else {}),
+        **({"archetype": derived_archetype} if derived_archetype else {}),
         **(
             {"damageProfile": existing_override["damageProfile"]}
             if existing_override and existing_override.get("damageProfile")
@@ -355,6 +581,10 @@ async def run_parser(limit: int | None, use_cache: bool) -> None:
             or override_by_id.get(slug_id)
             or override_by_id_compact.get(slug_id.replace("_", ""))
         )
+        effective_id = str(existing_override["id"]) if existing_override and existing_override.get("id") else slug_id
+        if lookup_taxonomy(effective_id) is None:
+            print(f"[SKIP] Ignoring non-Wild-Rift / PC-only champion: {effective_id} ({hid})")
+            continue
         champions.append(
             normalize_champion(
                 hid,

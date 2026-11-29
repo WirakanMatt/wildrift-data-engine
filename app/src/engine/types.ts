@@ -65,6 +65,9 @@ export interface Champion {
   cnName?: string;
   englishVerified?: boolean;
   role?: string;
+  championClass?: ChampionClass;
+  subclass?: ChampionSubclass;
+  upcoming?: boolean;
   archetype?: string;
   damageProfile?: { physical: number; magic: number; true: number };
   rangeType?: "melee" | "ranged";
@@ -126,6 +129,30 @@ export interface ItemStats {
   vamp?: number;
   healShieldPower?: number;
 }
+
+export type ChampionClass =
+  | "Controller"
+  | "Fighter"
+  | "Mage"
+  | "Marksman"
+  | "Slayer"
+  | "Tank"
+  | "Specialist";
+
+export type ChampionSubclass =
+  | "Enchanter"
+  | "Catcher"
+  | "Juggernaut"
+  | "Diver"
+  | "Burst"
+  | "Battlemage"
+  | "Artillery"
+  | "Marksman"
+  | "Assassin"
+  | "Skirmisher"
+  | "Vanguard"
+  | "Warden"
+  | "Specialist";
 
 export type ChampionArchetype =
   | "Enchanter"
@@ -265,6 +292,7 @@ export interface ThreatProfile {
   incomingBurst: number;
   enemyArmorPenPct?: number;
   enemyMagicPenPct?: number;
+  enemyComposition?: "Balanced" | "HeavyFrontline" | "DiveAssassin" | "PokeKite";
 }
 
 export interface BuildConfig {

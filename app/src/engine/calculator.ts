@@ -168,7 +168,128 @@ export function isHybridChampion(champion: Champion): boolean {
   return HYBRID_CHAMPION_IDS.has(champion.id.toLowerCase());
 }
 
+export interface CounterTriangleContext {
+  enemyComposition: "Balanced" | "HeavyFrontline" | "DiveAssassin" | "PokeKite";
+  ehpWeightMultiplier: number;
+  tenacityWeightMultiplier: number;
+  burstWeightMultiplier: number;
+  sustainedDpsWeightMultiplier: number;
+  penShredBonusWeight: number;
+  peelWeightMultiplier: number;
+  healShieldWeightMultiplier: number;
+}
+
+function resolveEnemyComposition(
+  threat?: ThreatProfile
+): "Balanced" | "HeavyFrontline" | "DiveAssassin" | "PokeKite" {
+  if (threat?.enemyComposition) return threat.enemyComposition;
+  const burst = threat?.incomingBurst ?? 0;
+  if (burst >= 4200) return "DiveAssassin";
+  if (burst >= 3500) return "PokeKite";
+  return "Balanced";
+}
+
+export function computeCounterTriangleContext(
+  champion: Champion,
+  target: TargetDummy,
+  threat?: ThreatProfile
+): CounterTriangleContext {
+  const comp = resolveEnemyComposition(threat);
+  const subclass = champion.subclass;
+  const burst = threat?.incomingBurst ?? 0;
+
+  let ehpWeightMultiplier = 1.0;
+  let tenacityWeightMultiplier = 1.0;
+  let burstWeightMultiplier = 1.0;
+  let sustainedDpsWeightMultiplier = 1.0;
+  let penShredBonusWeight = 0;
+  let peelWeightMultiplier = 1.0;
+  let healShieldWeightMultiplier = 1.0;
+
+  if (subclass === "Juggernaut" || subclass === "Vanguard") {
+    if (comp === "PokeKite" || burst >= 3500) {
+      ehpWeightMultiplier = burst >= 4200 ? 1.45 : 1.3;
+      tenacityWeightMultiplier = 1.5;
+    }
+  } else if (subclass === "Diver" || subclass === "Assassin") {
+    if (target.maxHP < 2600) {
+      burstWeightMultiplier = 1.3;
+      penShredBonusWeight = 120;
+    }
+  } else if (subclass === "Skirmisher" || subclass === "Battlemage") {
+    if (target.maxHP >= 3000 || comp === "HeavyFrontline") {
+      sustainedDpsWeightMultiplier = 1.35;
+      penShredBonusWeight = 160;
+    }
+  } else if (subclass === "Warden" || subclass === "Enchanter") {
+    if (comp === "DiveAssassin" || burst >= 3500) {
+      peelWeightMultiplier = 1.35;
+      healShieldWeightMultiplier = 1.35;
+      ehpWeightMultiplier = 1.25;
+    }
+  }
+
+  return {
+    enemyComposition: comp,
+    ehpWeightMultiplier,
+    tenacityWeightMultiplier,
+    burstWeightMultiplier,
+    sustainedDpsWeightMultiplier,
+    penShredBonusWeight,
+    peelWeightMultiplier,
+    healShieldWeightMultiplier,
+  };
+}
+
 export function inferChampionArchetype(champion: Champion): ChampionArchetype {
+  const cid = champion.id.toLowerCase();
+  const magicShare = champion.damageProfile?.magic ?? 0;
+
+  if (champion.subclass || champion.championClass) {
+    const sub = champion.subclass;
+    const cls = champion.championClass;
+    if (sub === "Enchanter") return "Enchanter";
+    if (sub === "Vanguard" || sub === "Warden" || cls === "Tank") {
+      return "VanguardTank";
+    }
+    if (sub === "Catcher") {
+      if (cid === "zyra") return "APMage";
+      if (cid === "bard") return "Enchanter";
+      return "VanguardTank";
+    }
+    if (sub === "Marksman" || cls === "Marksman") return "CritMarksman";
+    if (sub === "Juggernaut" || sub === "Diver") {
+      return magicShare >= 0.6 || AP_BRUISER_IDS.has(cid) ? "APBruiser" : "ADFighter";
+    }
+    if (sub === "Skirmisher") {
+      if (magicShare >= 0.6 || AP_BRUISER_IDS.has(cid)) return "APBruiser";
+      if (CRIT_MARKSMAN_IDS.has(cid)) return "CritMarksman";
+      return "ADFighter";
+    }
+    if (sub === "Assassin") {
+      return magicShare >= 0.6 || AP_ASSASSIN_IDS.has(cid) || AP_BRUISER_IDS.has(cid)
+        ? "APMage"
+        : "ADAssassin";
+    }
+    if (sub === "Artillery" || sub === "Burst") {
+      if (cls === "Fighter") return "ADFighter";
+      if (AP_BRUISER_IDS.has(cid)) return "APBruiser";
+      return "APMage";
+    }
+    if (sub === "Battlemage") {
+      return AP_BRUISER_IDS.has(cid) ? "APBruiser" : "APMage";
+    }
+    if (sub === "Specialist") {
+      if (champion.archetype === "Tank" || champion.archetype === "VanguardTank" || VANGUARD_TANK_IDS.has(cid)) {
+        return "VanguardTank";
+      }
+      if (AP_BRUISER_IDS.has(cid)) return "APBruiser";
+      if (CRIT_MARKSMAN_IDS.has(cid)) return "CritMarksman";
+      if (magicShare >= 0.6) return "APMage";
+      return "ADFighter";
+    }
+  }
+
   if (champion.archetype) {
     if (champion.archetype === "Tank" || champion.archetype === "VanguardTank") {
       return "VanguardTank";
@@ -184,7 +305,6 @@ export function inferChampionArchetype(champion: Champion): ChampionArchetype {
       return champion.archetype;
     }
   }
-  const cid = champion.id.toLowerCase();
   if (ENCHANTER_IDS.has(cid)) return "Enchanter";
   if (AD_ASSASSIN_IDS.has(cid)) return "ADAssassin";
   if (VANGUARD_TANK_IDS.has(cid)) return "VanguardTank";

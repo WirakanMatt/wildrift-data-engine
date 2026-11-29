@@ -17,6 +17,8 @@
       "name": "Jayce",
       "englishVerified": true,
       "role": "Fighter",
+      "championClass": "Fighter",
+      "subclass": "Artillery",
       "archetype": "ADFighter",
       "damageProfile": {
         "physical": 0.85,
@@ -159,7 +161,9 @@
       "name": "Volibear",
       "englishVerified": true,
       "role": "Fighter",
-      "archetype": "Hybrid",
+      "championClass": "Fighter",
+      "subclass": "Juggernaut",
+      "archetype": "ADFighter",
       "damageProfile": {
         "physical": 0.45,
         "magic": 0.45,
@@ -304,7 +308,9 @@
       "name": "Jax",
       "englishVerified": true,
       "role": "Fighter",
-      "archetype": "Hybrid",
+      "championClass": "Slayer",
+      "subclass": "Skirmisher",
+      "archetype": "ADFighter",
       "damageProfile": {
         "physical": 0.55,
         "magic": 0.4,
@@ -442,6 +448,8 @@
       "name": "Sylas",
       "englishVerified": true,
       "role": "Fighter",
+      "championClass": "Mage",
+      "subclass": "Burst",
       "archetype": "APBruiser",
       "damageProfile": {
         "physical": 0.1,
@@ -575,6 +583,8 @@
       "name": "Renekton",
       "englishVerified": true,
       "role": "Fighter",
+      "championClass": "Fighter",
+      "subclass": "Diver",
       "archetype": "ADFighter",
       "damageProfile": {
         "physical": 0.85,
@@ -678,6 +688,8 @@
       "name": "K'Sante",
       "englishVerified": true,
       "role": "Tank",
+      "championClass": "Tank",
+      "subclass": "Warden",
       "archetype": "Tank",
       "damageProfile": {
         "physical": 0.7,
@@ -783,6 +795,8 @@
       "name": "Mordekaiser",
       "englishVerified": true,
       "role": "Fighter",
+      "championClass": "Fighter",
+      "subclass": "Juggernaut",
       "archetype": "APBruiser",
       "damageProfile": {
         "physical": 0.15,
@@ -896,6 +910,8 @@
       "name": "Cho'Gath",
       "englishVerified": true,
       "role": "Tank",
+      "championClass": "Specialist",
+      "subclass": "Specialist",
       "archetype": "Tank",
       "damageProfile": {
         "physical": 0.15,
@@ -1000,6 +1016,8 @@
       "name": "Ornn",
       "englishVerified": true,
       "role": "Tank",
+      "championClass": "Tank",
+      "subclass": "Vanguard",
       "archetype": "Tank",
       "damageProfile": {
         "physical": 0.4,
@@ -1103,6 +1121,8 @@
       "name": "Gnar",
       "englishVerified": true,
       "role": "Fighter",
+      "championClass": "Specialist",
+      "subclass": "Specialist",
       "archetype": "ADFighter",
       "damageProfile": {
         "physical": 0.85,
@@ -1206,6 +1226,8 @@
       "name": "Rumble",
       "englishVerified": true,
       "role": "Fighter",
+      "championClass": "Mage",
+      "subclass": "Battlemage",
       "archetype": "APBruiser",
       "damageProfile": {
         "physical": 0.1,
@@ -1312,6 +1334,8 @@
       "name": "Sion",
       "englishVerified": true,
       "role": "Tank",
+      "championClass": "Tank",
+      "subclass": "Vanguard",
       "archetype": "Tank",
       "damageProfile": {
         "physical": 0.75,
@@ -1420,6 +1444,8 @@
       "name": "Sett",
       "englishVerified": true,
       "role": "Fighter",
+      "championClass": "Fighter",
+      "subclass": "Juggernaut",
       "archetype": "ADFighter",
       "damageProfile": {
         "physical": 0.7,
@@ -1526,6 +1552,8 @@
       "name": "Ambessa",
       "englishVerified": true,
       "role": "Fighter",
+      "championClass": "Fighter",
+      "subclass": "Diver",
       "archetype": "ADFighter",
       "damageProfile": {
         "physical": 0.95,
