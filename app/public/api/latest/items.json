@@ -1600,23 +1600,23 @@
   {
     "id": "armorcrusher_boots",
     "name": "Armorcrusher Boots (T3)",
+    "category": "Boots",
+    "englishVerified": true,
     "cost": 2200,
     "uniqueGroups": [
       "boots"
     ],
     "stats": {
-      "ad": 20,
-      "flatArmorPen": 10,
+      "ad": 25,
+      "flatArmorPen": 12,
       "percentArmorPen": 0.06
     },
+    "utilityTags": [],
     "cnEquipId": "2418",
     "cnName": "碎甲者之靴",
-    "category": "Boots",
-    "englishVerified": true,
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_pjzzx.png",
     "description": "攻击力 +20 攻击力 护甲穿透 +10 护甲穿透 护甲穿透 +6% 护甲穿透率 移动速度 +45 移动速度 步云踪：获得20点脱战移速。",
-    "englishDescription": "Tier 3 Upgraded Boots: Flat AD + Flat Armor Pen + 6% Armor Penetration (stacks multiplicatively with Serylda's / LDR).",
-    "utilityTags": [],
+    "englishDescription": "Tier 3 Upgraded Boots: +25 AD, +12 Flat Armor Pen, and +6% Armor Penetration (stacks multiplicatively with Serylda's / LDR).",
     "tier": "boots",
     "cnLiveStats": {
       "ad": 20.0,
@@ -1652,6 +1652,128 @@
       "mr": 45.0,
       "abilityHaste": 10.0
     }
+  },
+  {
+    "id": "chainlaced_crushers",
+    "name": "Chainlaced Crushers (T3)",
+    "category": "Boots",
+    "englishVerified": true,
+    "cost": 2200,
+    "uniqueGroups": [
+      "boots"
+    ],
+    "stats": {
+      "hp": 150,
+      "mr": 35,
+      "tenacity": 0.3
+    },
+    "utilityTags": [
+      "Tenacity",
+      "Anti-Burst / Stasis"
+    ],
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sycx.png",
+    "englishDescription": "Tier 3 Upgraded Boots: +150 HP, +35 MR, and +30% Tenacity; periodically grants an anti-magic burst shield.",
+    "tier": "boots"
+  },
+  {
+    "id": "armored_advance",
+    "name": "Armored Advance (T3)",
+    "category": "Boots",
+    "englishVerified": true,
+    "cost": 2200,
+    "uniqueGroups": [
+      "boots"
+    ],
+    "stats": {
+      "hp": 150,
+      "armor": 35
+    },
+    "utilityTags": [
+      "Frontline",
+      "Anti-Burst / Stasis"
+    ],
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rzzj.png",
+    "englishDescription": "Tier 3 Upgraded Boots: +150 HP, +35 Armor, and enhanced physical damage reduction + anti-burst frontline passive.",
+    "tier": "boots"
+  },
+  {
+    "id": "gunmetal_greaves",
+    "name": "Gunmetal Greaves (T3)",
+    "category": "Boots",
+    "englishVerified": true,
+    "cost": 2200,
+    "uniqueGroups": [
+      "boots"
+    ],
+    "stats": {
+      "attackSpeedPct": 50,
+      "vamp": 0.05
+    },
+    "utilityTags": [
+      "Sustain"
+    ],
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_gsx.png",
+    "englishDescription": "Tier 3 Upgraded Boots: +50% Attack Speed and +5% Vamp; empowers sustained basic-attack DPS and kiting.",
+    "tier": "boots"
+  },
+  {
+    "id": "immortal_treads",
+    "name": "Immortal Treads (T3)",
+    "category": "Boots",
+    "englishVerified": true,
+    "cost": 2000,
+    "uniqueGroups": [
+      "boots"
+    ],
+    "stats": {
+      "ad": 20,
+      "ap": 35,
+      "vamp": 0.1
+    },
+    "utilityTags": [
+      "Sustain"
+    ],
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tlzx.png",
+    "englishDescription": "Tier 3 Upgraded Boots: +20 AD, +35 AP, and +10% Omnivamp for hybrid/bruiser sustain in extended fights.",
+    "tier": "boots"
+  },
+  {
+    "id": "crimson_lucidity",
+    "name": "Crimson Lucidity (T3)",
+    "category": "Boots",
+    "englishVerified": true,
+    "cost": 2000,
+    "uniqueGroups": [
+      "boots"
+    ],
+    "stats": {
+      "abilityHaste": 25
+    },
+    "utilityTags": [
+      "Peel / CC"
+    ],
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mlzx.png",
+    "englishDescription": "Tier 3 Upgraded Boots: +25 Ability Haste plus Summoner Spell Haste and ability-cast Move Speed for frequent CC/peel rotations.",
+    "tier": "boots"
+  },
+  {
+    "id": "spellslingers_shoes",
+    "name": "Spellslinger's Shoes (T3)",
+    "category": "Boots",
+    "englishVerified": true,
+    "cost": 2200,
+    "uniqueGroups": [
+      "boots"
+    ],
+    "stats": {
+      "ap": 40,
+      "flatMagicPen": 18,
+      "percentMagicPen": 0.08
+    },
+    "utilityTags": [],
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fsx.png",
+    "englishDescription": "Tier 3 Upgraded Boots: +40 AP, +18 Flat Magic Pen, and +8% Magic Penetration for high-impact spell burst.",
+    "tier": "boots"
   },
   {
     "id": "liandrys_torment",

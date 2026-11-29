@@ -71,6 +71,16 @@ const PURE_PCT_PEN_SLOT_2_IDS = new Set([
   "seryldas_grudge",
 ]);
 
+const PURE_TANK_ARMOR_IDS = new Set([
+  "iceborn_gauntlet",
+  "thornmail",
+  "randuins_omen",
+  "frozen_heart",
+  "sunfire_aegis",
+  "heartsteel",
+  "dawnshroud",
+]);
+
 function defaultRuneTemplate(
   archetype: ChampionArchetype,
   focus: "Standard" | "Anti-Tank" | "Survivability",
@@ -320,49 +330,99 @@ function isItemAllowedForArchetype(
 
 function isBootAllowedForArchetype(
   boot: Item,
-  archetype: ChampionArchetype,
+  archetype: ChampionArchetype | "ALL",
   focus: "Standard" | "Anti-Tank" | "Survivability"
 ): boolean {
   switch (archetype) {
+    case "ALL":
+      return true;
     case "Enchanter":
       return (
         boot.id === "ionian_boots" ||
+        boot.id === "crimson_lucidity" ||
         boot.id === "mercurys_treads" ||
+        boot.id === "chainlaced_crushers" ||
         boot.id === "boots_of_mana" ||
-        boot.id === "plated_steelcaps"
+        boot.id === "spellslingers_shoes" ||
+        boot.id === "plated_steelcaps" ||
+        boot.id === "armored_advance"
       );
     case "VanguardTank":
       return (
         boot.id === "plated_steelcaps" ||
+        boot.id === "armored_advance" ||
         boot.id === "mercurys_treads" ||
-        boot.id === "ionian_boots"
+        boot.id === "chainlaced_crushers" ||
+        boot.id === "ionian_boots" ||
+        boot.id === "crimson_lucidity"
       );
     case "APMage":
+      return (
+        boot.id === "boots_of_mana" ||
+        boot.id === "spellslingers_shoes" ||
+        boot.id === "ionian_boots" ||
+        boot.id === "crimson_lucidity" ||
+        boot.id === "mercurys_treads" ||
+        boot.id === "chainlaced_crushers" ||
+        boot.id === "immortal_treads" ||
+        (focus === "Survivability" &&
+          (boot.id === "plated_steelcaps" || boot.id === "armored_advance"))
+      );
     case "APBruiser":
       return (
         boot.id === "boots_of_mana" ||
+        boot.id === "spellslingers_shoes" ||
         boot.id === "ionian_boots" ||
+        boot.id === "crimson_lucidity" ||
         boot.id === "mercurys_treads" ||
-        (focus === "Survivability" && boot.id === "plated_steelcaps")
+        boot.id === "chainlaced_crushers" ||
+        boot.id === "plated_steelcaps" ||
+        boot.id === "armored_advance" ||
+        boot.id === "immortal_treads" ||
+        boot.id === "berserkers_greaves" ||
+        boot.id === "gunmetal_greaves"
       );
     case "CritMarksman":
       return (
         boot.id === "berserkers_greaves" ||
+        boot.id === "gunmetal_greaves" ||
         boot.id === "gluttonous_greaves" ||
+        boot.id === "immortal_treads" ||
         boot.id === "mercurys_treads" ||
+        boot.id === "chainlaced_crushers" ||
         boot.id === "plated_steelcaps" ||
-        boot.id === "boots_of_dynamism"
+        boot.id === "armored_advance" ||
+        boot.id === "boots_of_dynamism" ||
+        boot.id === "armorcrusher_boots"
       );
     case "ADAssassin":
+      return (
+        boot.id === "boots_of_dynamism" ||
+        boot.id === "armorcrusher_boots" ||
+        boot.id === "plated_steelcaps" ||
+        boot.id === "armored_advance" ||
+        boot.id === "mercurys_treads" ||
+        boot.id === "chainlaced_crushers" ||
+        boot.id === "gluttonous_greaves" ||
+        boot.id === "immortal_treads" ||
+        boot.id === "ionian_boots" ||
+        boot.id === "crimson_lucidity"
+      );
     case "ADFighter":
     default:
       return (
         boot.id === "boots_of_dynamism" ||
         boot.id === "armorcrusher_boots" ||
         boot.id === "plated_steelcaps" ||
+        boot.id === "armored_advance" ||
         boot.id === "mercurys_treads" ||
+        boot.id === "chainlaced_crushers" ||
         boot.id === "gluttonous_greaves" ||
-        boot.id === "ionian_boots"
+        boot.id === "immortal_treads" ||
+        boot.id === "ionian_boots" ||
+        boot.id === "crimson_lucidity" ||
+        boot.id === "berserkers_greaves" ||
+        boot.id === "gunmetal_greaves"
       );
   }
 }
@@ -373,6 +433,13 @@ function isCandidateAllowedAtSlot(
   archetype: ChampionArchetype,
   focus: "Standard" | "Anti-Tank" | "Survivability"
 ): boolean {
+  if (
+    archetype === "APBruiser" &&
+    slot < 3 &&
+    PURE_TANK_ARMOR_IDS.has(cand.id)
+  ) {
+    return false;
+  }
   if (
     cand.id === "amaranths_twinguard" &&
     slot < 2 &&
@@ -606,12 +673,47 @@ function optimizeSingleBuild(
       evalTarget,
       evalThreat
     );
-    const score = options.customScorer
+    const baseScore = options.customScorer
       ? options.customScorer(ev, 5)
       : scoreEvaluation(ev, archetype, focus, 5);
-    if (score > bestBootScore) {
+    const t3Bonus = boot.name.includes("(T3)") ? 5 : 0;
+    const score = baseScore + t3Bonus;
+    if (Number.isFinite(score) && score > bestBootScore) {
       bestBootScore = score;
       bestBoot = boot;
+    }
+  }
+
+  if (!bestBoot && bootPool.length > 0) {
+    for (const boot of bootPool) {
+      if (chosenIds.includes(boot.id)) continue;
+      const candidateBuild: BuildConfig = {
+        itemIds: [...chosenIds, boot.id],
+        keystoneId,
+        keystoneStacks,
+        runePage,
+      };
+      const ev = evaluateBuild(
+        champion,
+        15,
+        candidateBuild,
+        allItems,
+        allRunes,
+        evalTarget,
+        evalThreat
+      );
+      const baseScore = options.customScorer
+        ? options.customScorer(ev, 5)
+        : scoreEvaluation(ev, archetype, focus, 5);
+      const t3Bonus = boot.name.includes("(T3)") ? 5 : 0;
+      const score = baseScore + t3Bonus;
+      if (!bestBoot || (Number.isFinite(score) && score > bestBootScore)) {
+        bestBootScore = Number.isFinite(score) ? score : bestBootScore;
+        bestBoot = boot;
+      }
+    }
+    if (!bestBoot) {
+      bestBoot = bootPool.find((b) => !chosenIds.includes(b.id)) ?? bootPool[0];
     }
   }
 

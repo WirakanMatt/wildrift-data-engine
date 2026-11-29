@@ -16,7 +16,12 @@
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1,
-      "minorRuneIds": ["sudden_impact", "chain_assault", "eyeball_collector", "cut_down"]
+      "minorRuneIds": [
+        "sudden_impact",
+        "chain_assault",
+        "eyeball_collector",
+        "cut_down"
+      ]
     }
   },
   {
@@ -36,7 +41,12 @@
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1,
-      "minorRuneIds": ["sudden_impact", "chain_assault", "eyeball_collector", "cut_down"]
+      "minorRuneIds": [
+        "sudden_impact",
+        "chain_assault",
+        "eyeball_collector",
+        "cut_down"
+      ]
     }
   },
   {
@@ -56,7 +66,11 @@
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6,
-      "minorRuneIds": ["sudden_impact", "chain_assault", "eyeball_collector"]
+      "minorRuneIds": [
+        "sudden_impact",
+        "chain_assault",
+        "eyeball_collector"
+      ]
     }
   },
   {
@@ -76,7 +90,11 @@
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6,
-      "minorRuneIds": ["brutal", "coup_de_grace", "sudden_impact"]
+      "minorRuneIds": [
+        "brutal",
+        "coup_de_grace",
+        "sudden_impact"
+      ]
     }
   },
   {
@@ -96,7 +114,11 @@
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6,
-      "minorRuneIds": ["brutal", "coup_de_grace", "sudden_impact"]
+      "minorRuneIds": [
+        "brutal",
+        "coup_de_grace",
+        "sudden_impact"
+      ]
     }
   },
   {
@@ -116,7 +138,10 @@
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6,
-      "minorRuneIds": ["brutal", "cut_down"]
+      "minorRuneIds": [
+        "brutal",
+        "cut_down"
+      ]
     }
   },
   {
@@ -135,7 +160,10 @@
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6,
-      "minorRuneIds": ["brutal", "cut_down"]
+      "minorRuneIds": [
+        "brutal",
+        "cut_down"
+      ]
     }
   }
 ]

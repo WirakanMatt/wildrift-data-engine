@@ -1248,4 +1248,403 @@ describe("Wild Rift Combat Math Engine", () => {
     expect(bothRes.stats.percentArmorReduction).toBeCloseTo(0.3, 4);
     expect(bothRes.stats.percentArmorPen).toBeCloseTo(0, 4);
   });
+
+  it("guarantees 6-item builds with Slot 6 boots for Volibear & Sylas, blocks Iceborn Slot 1 on Sylas, and validates all 7 Tier 3 boots", () => {
+    const volibear: Champion = {
+      id: "volibear",
+      name: "Volibear",
+      isRanged: false,
+      stats: {
+        hp: { base: 690, perLevel: 128 },
+        mana: { base: 390, perLevel: 65 },
+        ad: { base: 62, perLevel: 4.0 },
+        armor: { base: 46, perLevel: 4.7 },
+        mr: { base: 38, perLevel: 2.0 },
+        attackSpeed: { base: 0.66, ratio: 0.66, baseBonusPct: 5.0, perLevelPct: 1.4 },
+      },
+      kitPassive: {
+        baseStackedAttackSpeedPct: 25,
+        apToAttackSpeedPer100AP: 20,
+        onHitMagic: { min: 11, max: 60, apRatio: 0.45 },
+        selfShield: { maxHpRatio: 0.14, apRatio: 0.75 },
+      },
+      abilities: [
+        {
+          id: "voli_w2",
+          name: "Frenzied Maul",
+          damageType: "physical",
+          base: [22.5, 67.5, 112.5, 157.5],
+          scaling: { totalAD: 1.5, bonusHP: 0.09 },
+          cooldown: [5, 5, 5, 5],
+          hits: 1,
+        },
+        {
+          id: "voli_e",
+          name: "Sky Splitter",
+          damageType: "magic",
+          base: [80, 120, 160, 200],
+          scaling: { ap: 0.8, targetMaxHP: 0.12 },
+          cooldown: [12, 12, 12, 12],
+          hits: 1,
+        },
+      ],
+    };
+
+    const sylas: Champion = {
+      id: "sylas",
+      name: "Sylas",
+      isRanged: false,
+      stats: {
+        hp: { base: 630, perLevel: 115 },
+        mana: { base: 480, perLevel: 50 },
+        ad: { base: 62, perLevel: 3.5 },
+        armor: { base: 40, perLevel: 4.5 },
+        mr: { base: 38, perLevel: 1.8 },
+        attackSpeed: { base: 0.8, ratio: 0.8, baseBonusPct: 0, perLevelPct: 2.0 },
+      },
+      abilities: [
+        {
+          id: "sylas_q",
+          name: "Chain Lash (Q1 + Explosion)",
+          damageType: "magic",
+          base: [120, 210, 300, 390],
+          scaling: { ap: 1.2 },
+          cooldown: [9, 8, 7, 6],
+          hits: 1,
+        },
+        {
+          id: "sylas_w",
+          name: "Kingslayer (W)",
+          damageType: "magic",
+          base: [75, 125, 175, 225],
+          scaling: { ap: 0.6 },
+          cooldown: [12, 10, 8, 6],
+          hits: 1,
+        },
+        {
+          id: "sylas_e",
+          name: "Abscond / Abduct (E2)",
+          damageType: "magic",
+          base: [80, 150, 220, 290],
+          scaling: { ap: 0.8 },
+          cooldown: [12, 11, 10, 9],
+          hits: 1,
+        },
+        {
+          id: "sylas_passive",
+          name: "Petricite Burst (3 Passive Autos)",
+          damageType: "magic",
+          base: [60, 105, 150, 195],
+          scaling: { totalAD: 1.3, ap: 0.9 },
+          cooldown: [1, 1, 1, 1],
+          hits: 1,
+        },
+      ],
+    };
+
+    const t3Boots: Item[] = [
+      {
+        id: "chainlaced_crushers",
+        name: "Chainlaced Crushers (T3)",
+        category: "Boots",
+        englishVerified: true,
+        cost: 2200,
+        uniqueGroups: ["boots"],
+        stats: { hp: 150, mr: 35, tenacity: 0.3 },
+        utilityTags: ["Tenacity", "Anti-Burst / Stasis"],
+      },
+      {
+        id: "armored_advance",
+        name: "Armored Advance (T3)",
+        category: "Boots",
+        englishVerified: true,
+        cost: 2200,
+        uniqueGroups: ["boots"],
+        stats: { hp: 150, armor: 35 },
+        utilityTags: ["Frontline", "Anti-Burst / Stasis"],
+      },
+      {
+        id: "gunmetal_greaves",
+        name: "Gunmetal Greaves (T3)",
+        category: "Boots",
+        englishVerified: true,
+        cost: 2200,
+        uniqueGroups: ["boots"],
+        stats: { attackSpeedPct: 50, vamp: 0.05 },
+        utilityTags: ["Sustain"],
+      },
+      {
+        id: "armorcrusher_boots",
+        name: "Armorcrusher Boots (T3)",
+        category: "Boots",
+        englishVerified: true,
+        cost: 2200,
+        uniqueGroups: ["boots"],
+        stats: { ad: 25, flatArmorPen: 12, percentArmorPen: 0.06 },
+        utilityTags: [],
+      },
+      {
+        id: "immortal_treads",
+        name: "Immortal Treads (T3)",
+        category: "Boots",
+        englishVerified: true,
+        cost: 2000,
+        uniqueGroups: ["boots"],
+        stats: { ad: 20, ap: 35, vamp: 0.1 },
+        utilityTags: ["Sustain"],
+      },
+      {
+        id: "crimson_lucidity",
+        name: "Crimson Lucidity (T3)",
+        category: "Boots",
+        englishVerified: true,
+        cost: 2000,
+        uniqueGroups: ["boots"],
+        stats: { abilityHaste: 25 },
+        utilityTags: ["Peel / CC"],
+      },
+      {
+        id: "spellslingers_shoes",
+        name: "Spellslinger's Shoes (T3)",
+        category: "Boots",
+        englishVerified: true,
+        cost: 2200,
+        uniqueGroups: ["boots"],
+        stats: { ap: 40, flatMagicPen: 18, percentMagicPen: 0.08 },
+        utilityTags: [],
+      },
+    ];
+
+    const poolItems: Item[] = [
+      ...t3Boots,
+      {
+        id: "lich_bane",
+        name: "Lich Bane",
+        category: "AP / Mage",
+        englishVerified: true,
+        cost: 3000,
+        uniqueGroups: ["spellblade"],
+        stats: { ap: 80, abilityHaste: 15 },
+        passives: [{ type: "spellbladeAp", baseAdMult: 0.75, apRatio: 0.5 }],
+      },
+      {
+        id: "dusk_and_dawn",
+        name: "Dusk and Dawn",
+        category: "AP / Mage",
+        englishVerified: true,
+        cost: 3100,
+        uniqueGroups: ["spellblade"],
+        stats: { ap: 60, hp: 300, abilityHaste: 20, attackSpeedPct: 20 },
+        utilityTags: ["Sustain"],
+        passives: [{ type: "spellbladeAp", baseAdMult: 0.75, apRatio: 0.1 }],
+        meleePreferred: true,
+      },
+      {
+        id: "riftmaker",
+        name: "Riftmaker",
+        category: "AP / Mage",
+        englishVerified: true,
+        cost: 3200,
+        uniqueGroups: [],
+        stats: { ap: 80, hp: 150, abilityHaste: 15, percentMagicPen: 0.07, vamp: 0.12 },
+        utilityTags: ["Sustain"],
+        passives: [{ type: "damageAmp", pct: 0.09 }],
+      },
+      {
+        id: "cosmic_drive",
+        name: "Cosmic Drive",
+        category: "AP / Mage",
+        englishVerified: true,
+        cost: 2900,
+        uniqueGroups: [],
+        stats: { ap: 75, hp: 200, abilityHaste: 30 },
+      },
+      {
+        id: "rabadons_deathcap",
+        name: "Rabadon's Deathcap",
+        category: "AP / Mage",
+        englishVerified: true,
+        cost: 3400,
+        uniqueGroups: ["deathcap"],
+        stats: { ap: 100, percentMagicPen: 0.07 },
+        passives: [{ type: "apMultiplier", pct: 0.4 }],
+      },
+      {
+        id: "infinity_orb",
+        name: "Infinity Orb",
+        category: "AP / Mage",
+        englishVerified: true,
+        cost: 2900,
+        uniqueGroups: [],
+        stats: { ap: 85, flatMagicPen: 15, percentMagicPen: 0.07 },
+      },
+      {
+        id: "iceborn_gauntlet",
+        name: "Iceborn Gauntlet",
+        category: "Tank / Survival",
+        englishVerified: true,
+        cost: 2700,
+        uniqueGroups: ["spellblade"],
+        stats: { hp: 250, armor: 50, mana: 250, abilityHaste: 25 },
+      },
+      {
+        id: "thornmail",
+        name: "Thornmail",
+        category: "Tank / Survival",
+        englishVerified: true,
+        cost: 2700,
+        uniqueGroups: [],
+        stats: { hp: 200, armor: 75 },
+      },
+      {
+        id: "amaranths_twinguard",
+        name: "Amaranth's Twinguard",
+        category: "Tank / Survival",
+        englishVerified: true,
+        cost: 3200,
+        uniqueGroups: [],
+        stats: { hp: 300, armor: 50, mr: 50 },
+        passives: [{ type: "resistMultiplier", pct: 0.3, bonusTenacity: 0.2 }],
+      },
+      {
+        id: "trinity_force",
+        name: "Trinity Force",
+        category: "AD / Fighter",
+        englishVerified: true,
+        cost: 3333,
+        uniqueGroups: ["spellblade"],
+        stats: { ad: 30, hp: 250, attackSpeedPct: 30, abilityHaste: 25 },
+      },
+      {
+        id: "sundered_sky",
+        name: "Sundered Sky",
+        category: "AD / Fighter",
+        englishVerified: true,
+        cost: 2900,
+        uniqueGroups: [],
+        stats: { ad: 40, hp: 350, abilityHaste: 15 },
+      },
+      {
+        id: "black_cleaver",
+        name: "Black Cleaver",
+        category: "AD / Fighter",
+        englishVerified: true,
+        cost: 3000,
+        uniqueGroups: ["cleaver"],
+        stats: { ad: 40, hp: 400, abilityHaste: 20, percentArmorReduction: 0.3 },
+      },
+      {
+        id: "blade_of_the_ruined_king",
+        name: "Blade of the Ruined King",
+        category: "AD / Fighter",
+        englishVerified: true,
+        cost: 3200,
+        uniqueGroups: [],
+        stats: { ad: 25, attackSpeedPct: 35, vamp: 0.1 },
+      },
+      {
+        id: "terminus",
+        name: "Terminus",
+        category: "AD / Fighter",
+        englishVerified: true,
+        cost: 3200,
+        uniqueGroups: ["last_whisper", "void_pen", "cleaver"],
+        stats: { ad: 40, attackSpeedPct: 30 },
+      },
+    ];
+
+    const runes: Rune[] = [
+      { id: "conqueror", name: "Conqueror", slot: "keystone", maxStacks: 6 },
+      { id: "none", name: "None", slot: "keystone", maxStacks: 0 },
+    ];
+    const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 125, mr: 70 };
+    const threat: ThreatProfile = { magicShare: 0.4, incomingBurst: 2500 };
+    const bootIdSet = new Set(t3Boots.map((b) => b.id));
+
+    // 1. Volibear starter & 3-way hybrid builds always have 6 items with a valid boot in Slot 6
+    const voliStarters = generateStarterBuilds(volibear, poolItems, runes, dummy, threat);
+    expect(voliStarters.length).toBe(3);
+    for (const starter of voliStarters) {
+      expect(starter.build.itemIds.length).toBe(6);
+      expect(bootIdSet.has(starter.build.itemIds[5])).toBe(true);
+    }
+
+    const voliHybrid = generateHybridComparison(volibear, poolItems, runes, dummy, threat);
+    expect(voliHybrid).not.toBeNull();
+    for (const variant of [voliHybrid!.adBuild, voliHybrid!.apBuild, voliHybrid!.hybridBuild]) {
+      expect(variant.build.itemIds.length).toBe(6);
+      expect(bootIdSet.has(variant.build.itemIds[5])).toBe(true);
+    }
+
+    // 2. Sylas starter builds always have 6 items, Slot 6 boot, and never Iceborn Gauntlet in Slot 1
+    const sylasStarters = generateStarterBuilds(sylas, poolItems, runes, dummy, threat);
+    expect(sylasStarters.length).toBe(3);
+    for (const starter of sylasStarters) {
+      expect(starter.build.itemIds.length).toBe(6);
+      expect(bootIdSet.has(starter.build.itemIds[5])).toBe(true);
+      expect(starter.build.itemIds[0]).not.toBe("iceborn_gauntlet");
+      const slot1Item = poolItems.find((it) => it.id === starter.build.itemIds[0]);
+      expect(slot1Item?.category).toBe("AP / Mage");
+    }
+
+    // 3. All 7 Tier 3 boots apply exact stats & enforce boot exclusivity
+    const baseEval = evaluateBuild(
+      sylas,
+      15,
+      { itemIds: [], keystoneId: "none", keystoneStacks: 0 },
+      poolItems,
+      runes,
+      dummy
+    );
+
+    const expectedDeltas: Record<string, { hp?: number; mr?: number; armor?: number; ad?: number; ap?: number; tenacity?: number; vamp?: number; ah?: number; flatArmorPen?: number; pctArmorPen?: number; flatMagicPen?: number; pctMagicPen?: number; asPct?: number }> = {
+      chainlaced_crushers: { hp: 150, mr: 35, tenacity: 0.3 },
+      armored_advance: { hp: 150, armor: 35 },
+      gunmetal_greaves: { asPct: 50, vamp: 0.05 },
+      armorcrusher_boots: { ad: 25, flatArmorPen: 12, pctArmorPen: 0.06 },
+      immortal_treads: { ad: 20, ap: 35, vamp: 0.1 },
+      crimson_lucidity: { ah: 25 },
+      spellslingers_shoes: { ap: 40, flatMagicPen: 18, pctMagicPen: 0.08 },
+    };
+
+    for (const boot of t3Boots) {
+      const ev = evaluateBuild(
+        sylas,
+        15,
+        { itemIds: [boot.id], keystoneId: "none", keystoneStacks: 0 },
+        poolItems,
+        runes,
+        dummy
+      );
+      const d = expectedDeltas[boot.id];
+      expect(ev.stats.maxHP - baseEval.stats.maxHP).toBeCloseTo(d.hp ?? 0, 2);
+      expect(ev.stats.mr - baseEval.stats.mr).toBeCloseTo(d.mr ?? 0, 2);
+      expect(ev.stats.armor - baseEval.stats.armor).toBeCloseTo(d.armor ?? 0, 2);
+      expect(ev.stats.ad - baseEval.stats.ad).toBeCloseTo(d.ad ?? 0, 2);
+      expect(ev.stats.ap - baseEval.stats.ap).toBeCloseTo(d.ap ?? 0, 2);
+      expect(ev.stats.tenacity).toBeCloseTo(d.tenacity ?? 0, 4);
+      expect(ev.stats.vamp).toBeCloseTo(d.vamp ?? 0, 4);
+      expect(ev.stats.abilityHaste - baseEval.stats.abilityHaste).toBeCloseTo(d.ah ?? 0, 2);
+      expect(ev.stats.flatArmorPen).toBeCloseTo(d.flatArmorPen ?? 0, 2);
+      expect(ev.stats.percentArmorPen).toBeCloseTo(d.pctArmorPen ?? 0, 4);
+      expect(ev.stats.flatMagicPen).toBeCloseTo(d.flatMagicPen ?? 0, 2);
+      expect(ev.stats.percentMagicPen).toBeCloseTo(d.pctMagicPen ?? 0, 4);
+      if (d.asPct) {
+        expect(ev.stats.attackSpeed).toBeGreaterThan(baseEval.stats.attackSpeed);
+      }
+
+      // Boot exclusivity check against another Tier 3 boot
+      const otherBoot = t3Boots.find((b) => b.id !== boot.id)!;
+      expect(getItemRestrictionReason(otherBoot, sylas, [boot])).not.toBeNull();
+      const dupBootEval = evaluateBuild(
+        sylas,
+        15,
+        { itemIds: [boot.id, otherBoot.id], keystoneId: "none", keystoneStacks: 0 },
+        poolItems,
+        runes,
+        dummy
+      );
+      expect(dupBootEval.stats.warnings.some((w) => w.includes('"boots"'))).toBe(true);
+    }
+  });
 });

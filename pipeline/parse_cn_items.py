@@ -41,6 +41,12 @@ OVERRIDE_CATEGORY_MAP: dict[str, str] = {
     "riftmaker": "AP / Mage",
     "boots_of_dynamism": "Boots",
     "armorcrusher_boots": "Boots",
+    "chainlaced_crushers": "Boots",
+    "armored_advance": "Boots",
+    "gunmetal_greaves": "Boots",
+    "immortal_treads": "Boots",
+    "crimson_lucidity": "Boots",
+    "spellslingers_shoes": "Boots",
     "ionian_boots": "Boots",
     "essence_reaver": "Crit / Marksman",
     "bloodthirster": "Crit / Marksman",
@@ -83,6 +89,12 @@ OVERRIDE_CATEGORY_MAP: dict[str, str] = {
 CN_ICON_FALLBACK_NAMES: dict[str, list[str]] = {
     "crown_of_the_shattered_queen_alt_banshee": ["自然之力", "女妖面纱"],
     "armorcrusher_boots": ["碎甲者之靴", "破甲之靴", "爆发之靴", "动感之靴"],
+    "chainlaced_crushers": ["链带碾压者", "锁链碾压者", "水银之靴"],
+    "armored_advance": ["装甲先锋", "铁板靴"],
+    "gunmetal_greaves": ["枪械金属胫甲", "狂战士胫甲"],
+    "immortal_treads": ["不朽胫甲", "不朽之靴", "贪婪之靴"],
+    "crimson_lucidity": ["猩红明朗之靴", "明朗之靴"],
+    "spellslingers_shoes": ["法术投掷者之鞋", "法穿之靴", "法力之靴"],
 }
 
 

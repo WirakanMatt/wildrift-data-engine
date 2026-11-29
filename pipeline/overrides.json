@@ -378,6 +378,130 @@
           "canCrit": false
         }
       ]
+    },
+    {
+      "id": "sylas",
+      "name": "Sylas",
+      "isRanged": false,
+      "stats": {
+        "hp": {
+          "base": 630,
+          "perLevel": 115
+        },
+        "mana": {
+          "base": 480,
+          "perLevel": 50
+        },
+        "ad": {
+          "base": 62,
+          "perLevel": 3.5
+        },
+        "armor": {
+          "base": 40,
+          "perLevel": 4.5
+        },
+        "mr": {
+          "base": 38,
+          "perLevel": 1.8
+        },
+        "attackSpeed": {
+          "base": 0.8,
+          "ratio": 0.8,
+          "baseBonusPct": 0,
+          "perLevelPct": 2.0
+        }
+      },
+      "abilities": [
+        {
+          "id": "sylas_q",
+          "name": "Chain Lash (Q1 + Explosion)",
+          "damageType": "magic",
+          "base": [
+            120,
+            210,
+            300,
+            390
+          ],
+          "scaling": {
+            "ap": 1.2
+          },
+          "cooldown": [
+            9,
+            8,
+            7,
+            6
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "sylas_w",
+          "name": "Kingslayer (W)",
+          "damageType": "magic",
+          "base": [
+            75,
+            125,
+            175,
+            225
+          ],
+          "scaling": {
+            "ap": 0.6
+          },
+          "cooldown": [
+            12,
+            10,
+            8,
+            6
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "sylas_e",
+          "name": "Abscond / Abduct (E2)",
+          "damageType": "magic",
+          "base": [
+            80,
+            150,
+            220,
+            290
+          ],
+          "scaling": {
+            "ap": 0.8
+          },
+          "cooldown": [
+            12,
+            11,
+            10,
+            9
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "sylas_passive",
+          "name": "Petricite Burst (3 Passive Autos)",
+          "damageType": "magic",
+          "base": [
+            60,
+            105,
+            150,
+            195
+          ],
+          "scaling": {
+            "totalAD": 1.3,
+            "ap": 0.9
+          },
+          "cooldown": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "hits": 1,
+          "canCrit": false
+        }
+      ]
     }
   ],
   "items": [
@@ -549,15 +673,122 @@
     {
       "id": "armorcrusher_boots",
       "name": "Armorcrusher Boots (T3)",
+      "category": "Boots",
+      "englishVerified": true,
       "cost": 2200,
       "uniqueGroups": [
         "boots"
       ],
       "stats": {
-        "ad": 20,
-        "flatArmorPen": 10,
+        "ad": 25,
+        "flatArmorPen": 12,
         "percentArmorPen": 0.06
-      }
+      },
+      "utilityTags": []
+    },
+    {
+      "id": "chainlaced_crushers",
+      "name": "Chainlaced Crushers (T3)",
+      "category": "Boots",
+      "englishVerified": true,
+      "cost": 2200,
+      "uniqueGroups": [
+        "boots"
+      ],
+      "stats": {
+        "hp": 150,
+        "mr": 35,
+        "tenacity": 0.3
+      },
+      "utilityTags": [
+        "Tenacity",
+        "Anti-Burst / Stasis"
+      ]
+    },
+    {
+      "id": "armored_advance",
+      "name": "Armored Advance (T3)",
+      "category": "Boots",
+      "englishVerified": true,
+      "cost": 2200,
+      "uniqueGroups": [
+        "boots"
+      ],
+      "stats": {
+        "hp": 150,
+        "armor": 35
+      },
+      "utilityTags": [
+        "Frontline",
+        "Anti-Burst / Stasis"
+      ]
+    },
+    {
+      "id": "gunmetal_greaves",
+      "name": "Gunmetal Greaves (T3)",
+      "category": "Boots",
+      "englishVerified": true,
+      "cost": 2200,
+      "uniqueGroups": [
+        "boots"
+      ],
+      "stats": {
+        "attackSpeedPct": 50,
+        "vamp": 0.05
+      },
+      "utilityTags": [
+        "Sustain"
+      ]
+    },
+    {
+      "id": "immortal_treads",
+      "name": "Immortal Treads (T3)",
+      "category": "Boots",
+      "englishVerified": true,
+      "cost": 2000,
+      "uniqueGroups": [
+        "boots"
+      ],
+      "stats": {
+        "ad": 20,
+        "ap": 35,
+        "vamp": 0.1
+      },
+      "utilityTags": [
+        "Sustain"
+      ]
+    },
+    {
+      "id": "crimson_lucidity",
+      "name": "Crimson Lucidity (T3)",
+      "category": "Boots",
+      "englishVerified": true,
+      "cost": 2000,
+      "uniqueGroups": [
+        "boots"
+      ],
+      "stats": {
+        "abilityHaste": 25
+      },
+      "utilityTags": [
+        "Peel / CC"
+      ]
+    },
+    {
+      "id": "spellslingers_shoes",
+      "name": "Spellslinger's Shoes (T3)",
+      "category": "Boots",
+      "englishVerified": true,
+      "cost": 2200,
+      "uniqueGroups": [
+        "boots"
+      ],
+      "stats": {
+        "ap": 40,
+        "flatMagicPen": 18,
+        "percentMagicPen": 0.08
+      },
+      "utilityTags": []
     },
     {
       "id": "ionian_boots",
