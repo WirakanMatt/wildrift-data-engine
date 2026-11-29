@@ -1,0 +1,992 @@
+import { describe, expect, it } from "vitest";
+import {
+  computeEffectiveResist,
+  cumulativeGrowthMultiplier,
+  evaluateBuild,
+  getChampionLevelTable,
+} from "./calculator";
+import { generateHybridComparison, generateStarterBuilds } from "./optimizer";
+import type { Champion, Item, Rune, TargetDummy, ThreatProfile } from "./types";
+
+const MOCK_JAYCE: Champion = {
+  id: "jayce",
+  name: "Jayce",
+  isRanged: true,
+  stats: {
+    hp: { base: 600, perLevel: 105 },
+    mana: { base: 420, perLevel: 45 },
+    ad: { base: 58, perLevel: 4.25 },
+    armor: { base: 35, perLevel: 4.3 },
+    mr: { base: 32, perLevel: 1.2 },
+    attackSpeed: { base: 0.658, ratio: 0.658, perLevelPct: 3 },
+  },
+  abilities: [],
+};
+
+describe("Wild Rift Combat Math Engine", () => {
+  it("applies % reduction, % pen, then flat pen in strict order", () => {
+    // 180 armor vs 24% Black Cleaver shred, 35% pen, 15 flat pen
+    // 180 * 0.76 = 136.8 -> 136.8 * 0.65 = 88.92 -> 88.92 - 15 = 73.92
+    const eff = computeEffectiveResist(180, 0, 0.24, 0.35, 15);
+    expect(eff).toBeCloseTo(73.92, 2);
+  });
+
+  it("blocks duplicate Last Whisper unique passives", () => {
+    const items: Item[] = [
+      {
+        id: "seryldas",
+        name: "Serylda's",
+        cost: 3000,
+        uniqueGroups: ["last_whisper"],
+        stats: { ad: 45, percentArmorPen: 0.35 },
+      },
+      {
+        id: "ldr",
+        name: "LDR",
+        cost: 3300,
+        uniqueGroups: ["last_whisper"],
+        stats: { ad: 35, percentArmorPen: 0.35 },
+      },
+    ];
+    const runes: Rune[] = [{ id: "none", name: "None", slot: "keystone", maxStacks: 0 }];
+    const dummy: TargetDummy = { maxHP: 2500, bonusHP: 800, armor: 120, mr: 60 };
+
+    const res = evaluateBuild(
+      MOCK_JAYCE,
+      12,
+      { itemIds: ["seryldas", "ldr"], keystoneId: "none", keystoneStacks: 0 },
+      items,
+      runes,
+      dummy
+    );
+
+    expect(res.stats.percentArmorPen).toBeCloseTo(0.35, 4);
+    expect(res.stats.warnings.length).toBe(1);
+  });
+
+  it("stacks Armorcrusher Boots 6% pen multiplicatively with Serylda's 35% pen", () => {
+    const items: Item[] = [
+      {
+        id: "seryldas",
+        name: "Serylda's",
+        cost: 3000,
+        uniqueGroups: ["last_whisper"],
+        stats: { ad: 45, percentArmorPen: 0.35 },
+      },
+      {
+        id: "armorcrusher",
+        name: "Armorcrusher Boots",
+        cost: 2200,
+        uniqueGroups: ["boots"],
+        stats: { ad: 20, flatArmorPen: 10, percentArmorPen: 0.06 },
+      },
+    ];
+    const runes: Rune[] = [{ id: "none", name: "None", slot: "keystone", maxStacks: 0 }];
+    const dummy: TargetDummy = { maxHP: 2500, bonusHP: 800, armor: 120, mr: 60 };
+
+    const res = evaluateBuild(
+      MOCK_JAYCE,
+      13,
+      { itemIds: ["seryldas", "armorcrusher"], keystoneId: "none", keystoneStacks: 0 },
+      items,
+      runes,
+      dummy
+    );
+
+    // 1 - (0.65 * 0.94) = 0.389
+    expect(res.stats.percentArmorPen).toBeCloseTo(0.389, 4);
+    expect(res.stats.warnings.length).toBe(0);
+  });
+
+  it("calculates Patch 7.3 Attack Speed with baseBonusPct and perLevelPct", () => {
+    const jayce73: Champion = {
+      ...MOCK_JAYCE,
+      stats: {
+        ...MOCK_JAYCE.stats,
+        attackSpeed: {
+          base: 0.658,
+          ratio: 0.658,
+          baseBonusPct: 22,
+          perLevelPct: 2.1,
+        },
+      },
+    };
+    const runes: Rune[] = [{ id: "none", name: "None", slot: "keystone", maxStacks: 0 }];
+    const dummy: TargetDummy = { maxHP: 2000, bonusHP: 0, armor: 100, mr: 100 };
+
+    // Lv 1: 0.658 * (1 + 0.22) = 0.80276
+    const lv1 = evaluateBuild(
+      jayce73,
+      1,
+      { itemIds: [], keystoneId: "none", keystoneStacks: 0 },
+      [],
+      runes,
+      dummy
+    );
+    expect(lv1.stats.attackSpeed).toBeCloseTo(0.8028, 3);
+
+    // Lv 15: 0.658 * (1 + 0.22 + 0.021 * 14) = 0.658 * 1.514 = 0.996212
+    const lv15 = evaluateBuild(
+      jayce73,
+      15,
+      { itemIds: [], keystoneId: "none", keystoneStacks: 0 },
+      [],
+      runes,
+      dummy
+    );
+    expect(lv15.stats.attackSpeed).toBeCloseTo(0.9962, 3);
+  });
+
+  it("applies Wild Rift non-linear growthCurve accurately across levels 1, 7, and 15", () => {
+    const curve = [
+      0, 7400, 7800, 8200, 8600, 9000, 9400, 9800, 10200, 10600, 11000, 11400,
+      11800, 12200, 12600,
+    ];
+    expect(cumulativeGrowthMultiplier(1, curve)).toBeCloseTo(0, 4);
+    expect(cumulativeGrowthMultiplier(2, curve)).toBeCloseTo(0.74, 4);
+    expect(cumulativeGrowthMultiplier(7, curve)).toBeCloseTo(5.04, 4);
+    expect(cumulativeGrowthMultiplier(15, curve)).toBeCloseTo(14.0, 4);
+  });
+
+  it("applies Rabadon % AP and Amaranth's Twinguard % Armor/MR + multiplicative Tenacity", () => {
+    const jax: Champion = {
+      id: "jax",
+      name: "Jax",
+      isRanged: false,
+      stats: {
+        hp: { base: 660, perLevel: 112 },
+        mana: { base: 390, perLevel: 52 },
+        ad: { base: 66, perLevel: 4.25 },
+        armor: { base: 40, perLevel: 4.5 },
+        mr: { base: 38, perLevel: 1.6 },
+        attackSpeed: { base: 0.66, ratio: 0.66, baseBonusPct: 10, perLevelPct: 2.8 },
+      },
+      abilities: [],
+    };
+    const items: Item[] = [
+      {
+        id: "rabadons_deathcap",
+        name: "Rabadon's Deathcap",
+        cost: 3400,
+        uniqueGroups: ["deathcap"],
+        stats: { ap: 100 },
+        passives: [{ type: "apMultiplier", pct: 0.4 }],
+      },
+      {
+        id: "amaranths_twinguard",
+        name: "Amaranth's Twinguard",
+        cost: 3200,
+        uniqueGroups: [],
+        stats: { armor: 55, mr: 55 },
+        utilityTags: ["Tenacity", "Anti-Burst / Stasis"],
+        passives: [{ type: "resistMultiplier", pct: 0.3, bonusTenacity: 0.2 }],
+      },
+      {
+        id: "mercurys_treads",
+        name: "Mercury's Treads",
+        cost: 1350,
+        uniqueGroups: ["boots"],
+        stats: { hp: 150, mr: 35, tenacity: 0.2 },
+        utilityTags: ["Tenacity"],
+      },
+    ];
+    const runes: Rune[] = [{ id: "none", name: "None", slot: "keystone", maxStacks: 0 }];
+    const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 125, mr: 70 };
+
+    const res = evaluateBuild(
+      jax,
+      15,
+      {
+        itemIds: ["rabadons_deathcap", "amaranths_twinguard", "mercurys_treads"],
+        keystoneId: "none",
+        keystoneStacks: 0,
+      },
+      items,
+      runes,
+      dummy
+    );
+
+    // 100 * 1.4 = 140 AP
+    expect(res.stats.ap).toBeCloseTo(140, 2);
+    // Armor: (40 + 4.5*14 + 55) * 1.3 = 158 * 1.3 = 205.4
+    expect(res.stats.armor).toBeCloseTo(205.4, 2);
+    // MR: (38 + 1.6*14 + 55 + 35) * 1.3 = 150.4 * 1.3 = 195.52
+    expect(res.stats.mr).toBeCloseTo(195.52, 2);
+    // Tenacity: 1 - (0.8 * 0.8) = 0.36
+    expect(res.stats.tenacity).toBeCloseTo(0.36, 4);
+    expect(res.stats.utilityTags).toEqual(["Anti-Burst / Stasis", "Tenacity"]);
+  });
+
+  it("calculates Threat-Weighted EHP and Burst Survival accurately for heavy magic threat", () => {
+    const items: Item[] = [
+      {
+        id: "amaranths_twinguard",
+        name: "Amaranth's Twinguard",
+        cost: 3200,
+        uniqueGroups: [],
+        stats: { armor: 55, mr: 55 },
+        passives: [{ type: "resistMultiplier", pct: 0.3, bonusTenacity: 0.2 }],
+      },
+    ];
+    const runes: Rune[] = [{ id: "none", name: "None", slot: "keystone", maxStacks: 0 }];
+    const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 125, mr: 70 };
+
+    const glass = evaluateBuild(
+      MOCK_JAYCE,
+      13,
+      { itemIds: [], keystoneId: "none", keystoneStacks: 0 },
+      items,
+      runes,
+      dummy,
+      { magicShare: 0.75, incomingBurst: 4200 }
+    );
+    const tanky = evaluateBuild(
+      MOCK_JAYCE,
+      13,
+      { itemIds: ["amaranths_twinguard"], keystoneId: "none", keystoneStacks: 0 },
+      items,
+      runes,
+      dummy,
+      { magicShare: 0.75, incomingBurst: 4200 }
+    );
+
+    expect(tanky.effectiveMagicHP).toBeGreaterThan(glass.effectiveMagicHP);
+    expect(tanky.weightedEHP).toBeGreaterThan(glass.weightedEHP);
+    expect(tanky.hpAfterEnemyBurst).toBeGreaterThan(glass.hpAfterEnemyBurst);
+    expect(glass.survivesBurst).toBe(false);
+    expect(tanky.survivesBurst).toBe(true);
+  });
+
+  it("evaluates Dark Harvest, Empowerment, and full RunePage (3 Primary + 1 Secondary)", () => {
+    const runes: Rune[] = [
+      {
+        id: "dark_harvest",
+        name: "Dark Harvest",
+        slot: "keystone",
+        tree: "Domination",
+        maxStacks: 15,
+        procDamage: { min: 35, max: 35, perStack: 11, bonusAD: 0.1, ap: 0.05 },
+      },
+      {
+        id: "empowerment",
+        name: "Empowerment",
+        slot: "keystone",
+        tree: "Precision",
+        maxStacks: 3,
+        procDamage: { min: 40, max: 165 },
+        atMaxStacksDamageAmp: { melee: 0.08, ranged: 0.08 },
+      },
+      { id: "none", name: "No Keystone", slot: "keystone", maxStacks: 0 },
+    ];
+    const dummy: TargetDummy = { maxHP: 2500, bonusHP: 500, armor: 100, mr: 60 };
+    const runePage = {
+      primaryTree: "Sorcery" as const,
+      primaryRow1: "manaflow_band",
+      primaryRow2: "transcendence",
+      primaryRow3: "gathering_storm",
+      secondaryTree: "Precision" as const,
+      secondaryRune: "legend_alacrity",
+    };
+
+    const baseline = evaluateBuild(
+      MOCK_JAYCE,
+      15,
+      { itemIds: [], keystoneId: "none", keystoneStacks: 0, runePage },
+      [],
+      runes,
+      dummy
+    );
+    const dh = evaluateBuild(
+      MOCK_JAYCE,
+      15,
+      { itemIds: [], keystoneId: "dark_harvest", keystoneStacks: 10, runePage },
+      [],
+      runes,
+      dummy
+    );
+    const emp = evaluateBuild(
+      MOCK_JAYCE,
+      15,
+      { itemIds: [], keystoneId: "empowerment", keystoneStacks: 3, runePage },
+      [],
+      runes,
+      dummy
+    );
+
+    // Manaflow (+300 mana), Transcendence (+12 AH), Gathering Storm (+20 AD at Lv15)
+    expect(baseline.stats.maxMana).toBeCloseTo(420 + 45 * 14 + 300, 1);
+    expect(baseline.stats.abilityHaste).toBe(12);
+    expect(baseline.stats.bonusAD).toBeCloseTo(20, 2);
+    // Dark Harvest adds 35 + 10*11 + 0.1*20 = 147 raw physical -> 73.5 post-100-armor dmg
+    expect(dh.comboBurst - baseline.comboBurst).toBeCloseTo(73.5, 1);
+    // Empowerment adds 8% damage amp to autos
+    expect(emp.avgAutoDamage / baseline.avgAutoDamage).toBeCloseTo(1.08, 3);
+  });
+
+  it("generates 3 valid, unique-rule-compliant starter builds for uncalibrated champions", () => {
+    const ahri: Champion = {
+      id: "ahri",
+      name: "Ahri",
+      isRanged: true,
+      roles: ["法师"],
+      stats: {
+        hp: { base: 570, perLevel: 105 },
+        mana: { base: 435, perLevel: 49 },
+        ad: { base: 54, perLevel: 3.0 },
+        armor: { base: 30, perLevel: 4.0 },
+        mr: { base: 30, perLevel: 1.2 },
+        attackSpeed: { base: 0.625, ratio: 0.625, baseBonusPct: 10, perLevelPct: 2.0 },
+      },
+      abilities: [],
+    };
+    const items: Item[] = [
+      { id: "rabadons_deathcap", name: "Rabadon's Deathcap", cost: 3400, category: "AP / Mage", englishVerified: true, uniqueGroups: ["deathcap"], stats: { ap: 100, percentMagicPen: 0.07 }, passives: [{ type: "apMultiplier", pct: 0.4 }] },
+      { id: "infinity_orb", name: "Infinity Orb", cost: 2900, category: "AP / Mage", englishVerified: true, uniqueGroups: [], stats: { ap: 85, flatMagicPen: 15, percentMagicPen: 0.07 } },
+      { id: "riftmaker", name: "Riftmaker", cost: 3200, category: "AP / Mage", englishVerified: true, uniqueGroups: [], stats: { ap: 80, hp: 150, abilityHaste: 15, percentMagicPen: 0.07, vamp: 0.12 }, passives: [{ type: "damageAmp", pct: 0.09 }] },
+      { id: "liandrys_torment", name: "Liandry's Torment", cost: 3000, category: "AP / Mage", englishVerified: true, uniqueGroups: [], stats: { ap: 70, hp: 300 } },
+      { id: "ludens_echo", name: "Luden's Echo", cost: 3000, category: "AP / Mage", englishVerified: true, uniqueGroups: [], stats: { ap: 85, mana: 300, abilityHaste: 20 } },
+      { id: "void_staff", name: "Void Staff", cost: 2900, category: "AP / Mage", englishVerified: true, uniqueGroups: [], stats: { ap: 75, percentMagicPen: 0.45 } },
+      { id: "amaranths_twinguard", name: "Amaranth's Twinguard", cost: 3200, category: "Tank / Survival", englishVerified: true, uniqueGroups: [], stats: { armor: 55, mr: 55 }, passives: [{ type: "resistMultiplier", pct: 0.3, bonusTenacity: 0.2 }] },
+      { id: "boots_of_mana", name: "Boots of Mana", cost: 1400, category: "Boots", englishVerified: true, uniqueGroups: ["boots"], stats: { ap: 55, flatMagicPen: 8 } },
+      { id: "mercurys_treads", name: "Mercury's Treads", cost: 1350, category: "Boots", englishVerified: true, uniqueGroups: ["boots"], stats: { hp: 150, mr: 35, tenacity: 0.2 } },
+      { id: "youmuus_ghostblade", name: "Youmuu's Ghostblade", cost: 2900, category: "Lethality", englishVerified: true, uniqueGroups: [], stats: { ad: 55, flatArmorPen: 15 } },
+    ];
+    const runes: Rune[] = [
+      { id: "first_strike", name: "First Strike", slot: "keystone", tree: "Sorcery", maxStacks: 1, bonusTrueDamagePct: 0.07 },
+      { id: "conqueror", name: "Conqueror", slot: "keystone", tree: "Precision", maxStacks: 6, perStackAdaptiveAD: { min: 3, max: 5 }, perStackAdaptiveAP: { min: 5, max: 8 } },
+      { id: "manaflow_band", name: "Manaflow Band", slot: "minor", tree: "Sorcery", row: 1, maxStacks: 1 },
+      { id: "transcendence", name: "Transcendence", slot: "minor", tree: "Sorcery", row: 2, maxStacks: 1 },
+      { id: "gathering_storm", name: "Gathering Storm", slot: "minor", tree: "Sorcery", row: 3, maxStacks: 1 },
+      { id: "cut_down", name: "Cut Down", slot: "minor", tree: "Precision", row: 2, maxStacks: 1 },
+      { id: "perseverance", name: "Perseverance", slot: "minor", tree: "Resolve", row: 3, maxStacks: 1 },
+    ];
+    const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 125, mr: 70 };
+    const threat = { magicShare: 0.75, incomingBurst: 4200 };
+
+    const starters = generateStarterBuilds(ahri, items, runes, dummy, threat);
+    expect(starters.map((s) => s.focus)).toEqual(["Standard", "Anti-Tank", "Survivability"]);
+
+    for (const s of starters) {
+      expect(s.build.itemIds.length).toBe(6);
+      expect(new Set(s.build.itemIds).size).toBe(6);
+      expect(s.evaluation.stats.warnings.length).toBe(0);
+      expect(s.evaluation.comboBurst).toBeGreaterThan(0);
+    }
+
+    const standard = starters[0];
+    const survival = starters[2];
+    expect(survival.evaluation.weightedEHP).toBeGreaterThan(standard.evaluation.weightedEHP);
+  });
+
+  it("computes the 15-level base stat scaling table using non-linear growthCurve", () => {
+    const curveChamp: Champion = {
+      ...MOCK_JAYCE,
+      growthCurve: [
+        0, 0.8, 0.9, 1.0, 1.0, 1.1, 1.2, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+      ],
+    };
+    const table = getChampionLevelTable(curveChamp);
+    expect(table).toHaveLength(15);
+
+    // Lv 1: cumulative multiplier = 0 -> exact base stats
+    expect(table[0].level).toBe(1);
+    expect(table[0].growthStep).toBe(0);
+    expect(table[0].hp).toBeCloseTo(600, 4);
+    expect(table[0].mana).toBeCloseTo(420, 4);
+    expect(table[0].baseAD).toBeCloseTo(58, 4);
+    expect(table[0].armor).toBeCloseTo(35, 4);
+    expect(table[0].mr).toBeCloseTo(32, 4);
+    expect(table[0].attackSpeed).toBeCloseTo(0.658, 4);
+
+    // Lv 7: sum(curve[1..6]) = 0.8 + 0.9 + 1.0 + 1.0 + 1.1 + 1.2 = 6.0
+    expect(table[6].level).toBe(7);
+    expect(table[6].growthStep).toBeCloseTo(1.2, 4);
+    expect(table[6].hp).toBeCloseTo(600 + 105 * 6.0, 4);
+    expect(table[6].mana).toBeCloseTo(420 + 45 * 6.0, 4);
+    expect(table[6].baseAD).toBeCloseTo(58 + 4.25 * 6.0, 4);
+    expect(table[6].armor).toBeCloseTo(35 + 4.3 * 6.0, 4);
+    expect(table[6].mr).toBeCloseTo(32 + 1.2 * 6.0, 4);
+    expect(table[6].attackSpeed).toBeCloseTo(0.658 * 1.18, 4);
+
+    // Lv 15: sum(curve[1..14]) = 6.0 + 8 * 1.0 = 14.0
+    expect(table[14].level).toBe(15);
+    expect(table[14].growthStep).toBeCloseTo(1.0, 4);
+    expect(table[14].hp).toBeCloseTo(600 + 105 * 14.0, 4);
+    expect(table[14].mana).toBeCloseTo(420 + 45 * 14.0, 4);
+    expect(table[14].baseAD).toBeCloseTo(58 + 4.25 * 14.0, 4);
+    expect(table[14].armor).toBeCloseTo(35 + 4.3 * 14.0, 4);
+    expect(table[14].mr).toBeCloseTo(32 + 1.2 * 14.0, 4);
+    expect(table[14].attackSpeed).toBeCloseTo(0.658 * 1.42, 4);
+  });
+
+  it("builds real Enchanter support items and Sorcery/Resolve runes for Yuumi (never Dusk and Dawn or Void Staff)", () => {
+    const yuumi: Champion = {
+      id: "yuumi",
+      name: "Yuumi",
+      isRanged: true,
+      roles: ["辅助", "法师"],
+      stats: {
+        hp: { base: 540, perLevel: 95 },
+        mana: { base: 440, perLevel: 45 },
+        ad: { base: 49, perLevel: 3.1 },
+        armor: { base: 28, perLevel: 3.8 },
+        mr: { base: 30, perLevel: 1.2 },
+        attackSpeed: { base: 0.625, ratio: 0.625, baseBonusPct: 0, perLevelPct: 2.0 },
+      },
+      abilities: [],
+    };
+    const items: Item[] = [
+      {
+        id: "diadem_of_songs",
+        name: "Diadem of Songs (Stacked)",
+        cost: 2400,
+        category: "Support",
+        englishVerified: true,
+        uniqueGroups: ["tear"],
+        stats: { hp: 200, mana: 1200, healShieldPower: 0.06 },
+        utilityTags: ["Ally Heal / Shield", "Aura Heal", "Mana Sustain"],
+        conversions: [{ from: "maxMana", to: "healShieldPower", ratio: 0.000025 }],
+        passives: [{ type: "auraHealMaxManaPct", pctPerSec: 0.008 }],
+        teamImpactBonus: 32,
+      },
+      {
+        id: "harmonic_echo",
+        name: "Harmonic Echo",
+        cost: 2500,
+        category: "Support",
+        englishVerified: true,
+        uniqueGroups: [],
+        stats: { hp: 200, ap: 25, abilityHaste: 20 },
+        utilityTags: ["Ally Heal / Shield", "Mana Sustain"],
+        passives: [{ type: "linkedHealShieldPct", pct: 0.35 }],
+        teamImpactBonus: 28,
+      },
+      {
+        id: "echoes_of_helia",
+        name: "Echoes of Helia",
+        cost: 2400,
+        category: "Support",
+        englishVerified: true,
+        uniqueGroups: [],
+        stats: { hp: 200, ap: 40, abilityHaste: 20 },
+        utilityTags: ["Ally Heal / Shield", "Mana Sustain"],
+        passives: [{ type: "bonusAllyHealFlat", amount: 165 }],
+        teamImpactBonus: 26,
+      },
+      {
+        id: "ardent_censer",
+        name: "Ardent Censer",
+        cost: 2400,
+        category: "Support",
+        englishVerified: true,
+        uniqueGroups: [],
+        stats: { ap: 50, healShieldPower: 0.08 },
+        utilityTags: ["Ally Buff", "Ally Heal / Shield"],
+        teamImpactBonus: 30,
+      },
+      {
+        id: "staff_of_flowing_waters",
+        name: "Staff of Flowing Waters",
+        cost: 2400,
+        category: "Support",
+        englishVerified: true,
+        uniqueGroups: [],
+        stats: { ap: 40, abilityHaste: 10, healShieldPower: 0.08 },
+        utilityTags: ["Ally Buff", "Ally Heal / Shield"],
+        teamImpactBonus: 30,
+      },
+      {
+        id: "redemption",
+        name: "Redemption",
+        cost: 2600,
+        category: "Support",
+        englishVerified: true,
+        uniqueGroups: [],
+        stats: { hp: 300, abilityHaste: 15, healShieldPower: 0.08 },
+        utilityTags: ["Ally Heal / Shield", "AoE Team Heal"],
+        passives: [{ type: "bonusAllyHealFlat", amount: 220 }],
+        teamImpactBonus: 32,
+      },
+      {
+        id: "imperial_mandate",
+        name: "Imperial Mandate",
+        cost: 2600,
+        category: "Support",
+        englishVerified: true,
+        uniqueGroups: [],
+        stats: { ap: 60, abilityHaste: 20 },
+        utilityTags: ["Team Damage Amp", "Peel / CC"],
+        teamImpactBonus: 28,
+      },
+      {
+        id: "dusk_and_dawn",
+        name: "Dusk and Dawn",
+        cost: 3100,
+        category: "AP / Mage",
+        englishVerified: true,
+        meleePreferred: true,
+        uniqueGroups: ["spellblade"],
+        stats: { ap: 60, hp: 300, abilityHaste: 20, attackSpeedPct: 20 },
+        passives: [{ type: "spellbladeAp", baseAdMult: 0.75, apRatio: 0.1 }],
+      },
+      {
+        id: "void_staff",
+        name: "Void Staff",
+        cost: 2900,
+        category: "AP / Mage",
+        englishVerified: true,
+        uniqueGroups: [],
+        stats: { ap: 75, percentMagicPen: 0.45 },
+      },
+      {
+        id: "ionian_boots",
+        name: "Ionian Boots of Lucidity",
+        cost: 1000,
+        category: "Boots",
+        englishVerified: true,
+        uniqueGroups: ["boots"],
+        stats: { abilityHaste: 30 },
+      },
+    ];
+    const runes: Rune[] = [
+      { id: "aery", name: "Summon Aery", slot: "keystone", tree: "Sorcery", maxStacks: 1 },
+      { id: "guardian", name: "Guardian", slot: "keystone", tree: "Resolve", maxStacks: 1 },
+      { id: "manaflow_band", name: "Manaflow Band", slot: "minor", tree: "Sorcery", row: 1, maxStacks: 1 },
+      { id: "transcendence", name: "Transcendence", slot: "minor", tree: "Sorcery", row: 2, maxStacks: 1 },
+      { id: "gathering_storm", name: "Gathering Storm", slot: "minor", tree: "Sorcery", row: 3, maxStacks: 1 },
+      { id: "revitalize", name: "Revitalize", slot: "minor", tree: "Resolve", row: 3, maxStacks: 1 },
+    ];
+    const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 125, mr: 70 };
+    const threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 3000 };
+
+    const starters = generateStarterBuilds(yuumi, items, runes, dummy, threat);
+    expect(starters[0].archetype).toBe("Enchanter");
+    for (const s of starters) {
+      expect(s.build.itemIds).not.toContain("dusk_and_dawn");
+      expect(s.build.itemIds).not.toContain("void_staff");
+      expect(s.build.runePage?.primaryTree).toBe("Sorcery");
+      expect(s.build.runePage?.secondaryTree).toBe("Resolve");
+      expect(s.evaluation.healShieldPerSec).toBeGreaterThan(50);
+      expect(s.evaluation.teamImpactScore).toBeGreaterThan(150);
+    }
+    expect(["aery", "guardian"]).toContain(starters[0].build.keystoneId);
+  });
+
+  it("builds Tank/Peel items with high EHP, Peel Score, and Team Impact for Alistar/Leona (never glass-cannon DPS)", () => {
+    const alistar: Champion = {
+      id: "alistar",
+      name: "Alistar",
+      isRanged: false,
+      roles: ["坦克", "辅助"],
+      stats: {
+        hp: { base: 685, perLevel: 120 },
+        mana: { base: 350, perLevel: 40 },
+        ad: { base: 62, perLevel: 3.75 },
+        armor: { base: 44, perLevel: 5.0 },
+        mr: { base: 38, perLevel: 2.0 },
+        attackSpeed: { base: 0.625, ratio: 0.625, baseBonusPct: 0, perLevelPct: 2.1 },
+      },
+      abilities: [],
+    };
+    const items: Item[] = [
+      {
+        id: "heartsteel",
+        name: "Heartsteel",
+        cost: 3000,
+        category: "Tank / Survival",
+        englishVerified: true,
+        uniqueGroups: [],
+        stats: { hp: 700, abilityHaste: 20 },
+        utilityTags: ["Frontline"],
+        teamImpactBonus: 18,
+      },
+      {
+        id: "frozen_heart",
+        name: "Frozen Heart",
+        cost: 2700,
+        category: "Tank / Survival",
+        englishVerified: true,
+        uniqueGroups: [],
+        stats: { armor: 80, mana: 300, abilityHaste: 25 },
+        utilityTags: ["Peel / AS Slow", "Frontline"],
+        teamImpactBonus: 28,
+      },
+      {
+        id: "abyssal_mask",
+        name: "Abyssal Mask",
+        cost: 2400,
+        category: "Tank / Survival",
+        englishVerified: true,
+        uniqueGroups: [],
+        stats: { hp: 350, mr: 55, abilityHaste: 15 },
+        utilityTags: ["Team Damage Amp", "Frontline"],
+        teamImpactBonus: 26,
+      },
+      {
+        id: "amaranths_twinguard",
+        name: "Amaranth's Twinguard",
+        cost: 3200,
+        category: "Tank / Survival",
+        englishVerified: true,
+        uniqueGroups: [],
+        stats: { hp: 300, armor: 50, mr: 50 },
+        utilityTags: ["Tenacity", "Frontline"],
+        passives: [{ type: "resistMultiplier", pct: 0.3, bonusTenacity: 0.2 }],
+      },
+      {
+        id: "zekes_convergence",
+        name: "Zeke's Convergence",
+        cost: 2700,
+        category: "Support",
+        englishVerified: true,
+        uniqueGroups: [],
+        stats: { hp: 350, armor: 40, mr: 40, abilityHaste: 15 },
+        utilityTags: ["Slow / Peel", "Ally Buff", "Frontline"],
+        teamImpactBonus: 30,
+      },
+      {
+        id: "locket_of_the_iron_solari",
+        name: "Locket of the Iron Solari",
+        cost: 2500,
+        category: "Support",
+        englishVerified: true,
+        uniqueGroups: [],
+        stats: { hp: 300, armor: 30, mr: 30, abilityHaste: 10 },
+        utilityTags: ["Ally Heal / Shield", "Frontline"],
+        passives: [{ type: "bonusAllyHealFlat", amount: 260 }],
+        teamImpactBonus: 28,
+      },
+      {
+        id: "infinity_edge",
+        name: "Infinity Edge",
+        cost: 3400,
+        category: "Crit / Marksman",
+        englishVerified: true,
+        uniqueGroups: ["crit_amp"],
+        stats: { ad: 55, critChance: 0.25, bonusCritMultiplier: 0.3 },
+      },
+      {
+        id: "youmuus_ghostblade",
+        name: "Youmuu's Ghostblade",
+        cost: 3000,
+        category: "Lethality",
+        englishVerified: true,
+        uniqueGroups: [],
+        stats: { ad: 55, abilityHaste: 15, flatArmorPen: 15 },
+      },
+      {
+        id: "void_staff",
+        name: "Void Staff",
+        cost: 2900,
+        category: "AP / Mage",
+        englishVerified: true,
+        uniqueGroups: [],
+        stats: { ap: 75, percentMagicPen: 0.45 },
+      },
+      {
+        id: "plated_steelcaps",
+        name: "Plated Steelcaps",
+        cost: 1350,
+        category: "Boots",
+        englishVerified: true,
+        uniqueGroups: ["boots"],
+        stats: { hp: 150, armor: 35 },
+        utilityTags: ["Frontline"],
+        teamImpactBonus: 10,
+      },
+      {
+        id: "mercurys_treads",
+        name: "Mercury's Treads",
+        cost: 1350,
+        category: "Boots",
+        englishVerified: true,
+        uniqueGroups: ["boots"],
+        stats: { hp: 150, mr: 35, tenacity: 0.2 },
+        utilityTags: ["Tenacity"],
+      },
+    ];
+    const runes: Rune[] = [
+      { id: "ice_overlord", name: "Ice Overlord", slot: "keystone", tree: "Resolve", maxStacks: 1, bonusResistFlat: 35 },
+      { id: "grasp_of_the_undying", name: "Grasp of the Undying", slot: "keystone", tree: "Resolve", maxStacks: 1, graspMaxHpPct: 0.03 },
+      { id: "unshakeable", name: "Unshakeable", slot: "minor", tree: "Resolve", row: 1, maxStacks: 1 },
+      { id: "bone_plating", name: "Bone Plating", slot: "minor", tree: "Resolve", row: 2, maxStacks: 1 },
+      { id: "overgrowth", name: "Overgrowth", slot: "minor", tree: "Resolve", row: 3, maxStacks: 1 },
+      { id: "transcendence", name: "Transcendence", slot: "minor", tree: "Sorcery", row: 2, maxStacks: 1 },
+      { id: "legend_haste", name: "Legend: Haste", slot: "minor", tree: "Precision", row: 3, maxStacks: 1 },
+    ];
+    const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 125, mr: 70 };
+    const threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 3000 };
+
+    const starters = generateStarterBuilds(alistar, items, runes, dummy, threat);
+    expect(starters[0].archetype).toBe("VanguardTank");
+    for (const s of starters) {
+      expect(s.build.itemIds).not.toContain("infinity_edge");
+      expect(s.build.itemIds).not.toContain("youmuus_ghostblade");
+      expect(s.build.itemIds).not.toContain("void_staff");
+      expect(s.build.runePage?.primaryTree).toBe("Resolve");
+      expect(s.evaluation.weightedEHP).toBeGreaterThan(8000);
+      expect(s.evaluation.peelScore).toBeGreaterThan(70);
+      expect(s.evaluation.teamImpactScore).toBeGreaterThan(150);
+    }
+  });
+
+  it("applies Enemy Armor/Magic Pen inside ThreatProfile (Menacing 2-3 Threats reduce effective resists & EHP)", () => {
+    const items: Item[] = [
+      {
+        id: "amaranths_twinguard",
+        name: "Amaranth's Twinguard",
+        cost: 3200,
+        uniqueGroups: [],
+        stats: { hp: 300, armor: 50, mr: 50 },
+        passives: [{ type: "resistMultiplier", pct: 0.3, bonusTenacity: 0.2 }],
+      },
+    ];
+    const runes: Rune[] = [{ id: "none", name: "No Keystone", slot: "keystone", maxStacks: 0 }];
+    const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 125, mr: 70 };
+
+    const standardThreat: ThreatProfile = {
+      label: "Standard Balanced",
+      physicalShare: 0.5,
+      magicShare: 0.5,
+      incomingBurst: 2800,
+      enemyArmorPenPct: 0,
+      enemyMagicPenPct: 0,
+    };
+    const menacingThreat: ThreatProfile = {
+      label: "2-3 Fed Mixed Carries",
+      physicalShare: 0.5,
+      magicShare: 0.5,
+      incomingBurst: 4600,
+      enemyArmorPenPct: 0.35,
+      enemyMagicPenPct: 0.35,
+    };
+
+    const resStandard = evaluateBuild(
+      MOCK_JAYCE,
+      13,
+      { itemIds: ["amaranths_twinguard"], keystoneId: "none", keystoneStacks: 0 },
+      items,
+      runes,
+      dummy,
+      standardThreat
+    );
+    const resMenacing = evaluateBuild(
+      MOCK_JAYCE,
+      13,
+      { itemIds: ["amaranths_twinguard"], keystoneId: "none", keystoneStacks: 0 },
+      items,
+      runes,
+      dummy,
+      menacingThreat
+    );
+
+    expect(resMenacing.effectivePhysicalHP).toBeLessThan(resStandard.effectivePhysicalHP);
+    expect(resMenacing.effectiveMagicHP).toBeLessThan(resStandard.effectiveMagicHP);
+    expect(resMenacing.weightedEHP).toBeLessThan(resStandard.weightedEHP * 0.8);
+    expect(resMenacing.hpAfterEnemyBurst).toBeLessThan(resStandard.hpAfterEnemyBurst);
+  });
+
+  it("models Volibear Passive AP->AS conversion, On-Hit Magic lightning, E Self-Shield, and Nashor's/Terminus on-hit DPS", () => {
+    const volibear: Champion = {
+      id: "volibear",
+      name: "Volibear",
+      isRanged: false,
+      stats: {
+        hp: { base: 690, perLevel: 128 },
+        mana: { base: 390, perLevel: 65 },
+        ad: { base: 62, perLevel: 4.0 },
+        armor: { base: 46, perLevel: 4.7 },
+        mr: { base: 38, perLevel: 2.0 },
+        attackSpeed: { base: 0.66, ratio: 0.66, baseBonusPct: 5.0, perLevelPct: 1.4 },
+      },
+      kitPassive: {
+        baseStackedAttackSpeedPct: 25,
+        apToAttackSpeedPer100AP: 20,
+        onHitMagic: { min: 11, max: 60, apRatio: 0.45 },
+        selfShield: { maxHpRatio: 0.14, apRatio: 0.75 },
+      },
+      abilities: [
+        { id: "voli_q", name: "Q", damageType: "physical", base: [20, 45, 70, 95], scaling: { bonusAD: 1.2, totalAD: 1.0 }, cooldown: [13, 12, 11, 10], hits: 1, canCrit: false },
+      ],
+    };
+    const items: Item[] = [
+      {
+        id: "nashors_tooth",
+        name: "Nashor's Tooth",
+        cost: 3000,
+        uniqueGroups: [],
+        stats: { ap: 60, attackSpeedPct: 45, abilityHaste: 20 },
+        passives: [{ type: "onHitAdaptive", flat: 15, adRatio: 0.25, apRatio: 0.25 }],
+      },
+      {
+        id: "rabadons_deathcap",
+        name: "Rabadon's Deathcap",
+        cost: 3400,
+        uniqueGroups: ["deathcap"],
+        stats: { ap: 100 },
+        passives: [{ type: "apMultiplier", pct: 0.4 }],
+      },
+      {
+        id: "terminus",
+        name: "Terminus",
+        cost: 3200,
+        uniqueGroups: ["last_whisper"],
+        stats: { ad: 40, attackSpeedPct: 30 },
+        passives: [{ type: "terminusStacks", armorMrBonus: 24, penPct: 0.3, onHitMagic: 35 }],
+      },
+    ];
+    const runes: Rune[] = [{ id: "none", name: "No Keystone", slot: "keystone", maxStacks: 0 }];
+    const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 100, mr: 100 };
+
+    const bare = evaluateBuild(
+      volibear,
+      15,
+      { itemIds: [], keystoneId: "none", keystoneStacks: 0 },
+      items,
+      runes,
+      dummy
+    );
+    const apOnHit = evaluateBuild(
+      volibear,
+      15,
+      { itemIds: ["nashors_tooth", "rabadons_deathcap"], keystoneId: "none", keystoneStacks: 0 },
+      items,
+      runes,
+      dummy
+    );
+    const withTerminus = evaluateBuild(
+      volibear,
+      15,
+      { itemIds: ["nashors_tooth", "terminus"], keystoneId: "none", keystoneStacks: 0 },
+      items,
+      runes,
+      dummy
+    );
+
+    // Bare Lv15 HP = 2482 -> Shield = 14% * 2482 = 347.48
+    expect(bare.selfShield).toBeCloseTo(2482 * 0.14, 2);
+    // AP build: AP = 160 * 1.4 = 224 -> Shield = 347.48 + 0.75 * 224 = 515.48
+    expect(apOnHit.stats.ap).toBeCloseTo(224, 2);
+    expect(apOnHit.selfShield).toBeCloseTo(515.48, 2);
+    // AS includes +25% kit base + 2.24 * 20% = 44.8% from Rabadon AP
+    expect(apOnHit.stats.attackSpeed).toBeCloseTo(0.66 * (1 + (5 + 19.6 + 45 + 25 + 44.8) / 100), 3);
+    // On-Hit: (60 + 0.45*224) + (15 + 0.25*224) = 160.8 + 71 = 231.8 raw magic -> 115.9 post-100-MR
+    expect(apOnHit.onHitPerAuto).toBeCloseTo(115.9, 1);
+    expect(apOnHit.autoDps).toBeGreaterThan(bare.autoDps * 1.5);
+    // Terminus adds +24 Armor & MR, 30% Pen, and +35 magic on-hit
+    expect(withTerminus.stats.armor).toBeCloseTo(bare.stats.armor + 24, 2);
+    expect(withTerminus.stats.mr).toBeCloseTo(bare.stats.mr + 24, 2);
+    expect(withTerminus.stats.percentArmorPen).toBeCloseTo(0.3, 4);
+    expect(withTerminus.stats.percentMagicPen).toBeCloseTo(0.3, 4);
+  });
+
+  it("generateHybridComparison creates 3 distinct builds (Optimal AD, Optimal AP, Optimal Hybrid) for Volibear and Jax, and returns null for pure non-hybrids (Jinx)", () => {
+    const volibear: Champion = {
+      id: "volibear",
+      name: "Volibear",
+      isRanged: false,
+      roles: ["战士", "坦克"],
+      stats: {
+        hp: { base: 690, perLevel: 128 },
+        mana: { base: 390, perLevel: 65 },
+        ad: { base: 62, perLevel: 4.0 },
+        armor: { base: 46, perLevel: 4.7 },
+        mr: { base: 38, perLevel: 2.0 },
+        attackSpeed: { base: 0.66, ratio: 0.66, baseBonusPct: 5.0, perLevelPct: 1.4 },
+      },
+      kitPassive: {
+        baseStackedAttackSpeedPct: 25,
+        apToAttackSpeedPer100AP: 20,
+        onHitMagic: { min: 11, max: 60, apRatio: 0.45 },
+        selfShield: { maxHpRatio: 0.14, apRatio: 0.75 },
+      },
+      abilities: [],
+    };
+    const jax: Champion = {
+      id: "jax",
+      name: "Jax",
+      isRanged: false,
+      roles: ["战士"],
+      stats: {
+        hp: { base: 660, perLevel: 112 },
+        mana: { base: 390, perLevel: 52 },
+        ad: { base: 66, perLevel: 4.25 },
+        armor: { base: 40, perLevel: 4.5 },
+        mr: { base: 38, perLevel: 1.6 },
+        attackSpeed: { base: 0.66, ratio: 0.66, baseBonusPct: 10, perLevelPct: 2.8 },
+      },
+      abilities: [],
+    };
+    const jinx: Champion = {
+      id: "jinx",
+      name: "Jinx",
+      isRanged: true,
+      roles: ["射手"],
+      stats: {
+        hp: { base: 570, perLevel: 105 },
+        mana: { base: 345, perLevel: 45 },
+        ad: { base: 58, perLevel: 3.6 },
+        armor: { base: 32, perLevel: 4.0 },
+        mr: { base: 30, perLevel: 1.2 },
+        attackSpeed: { base: 0.625, ratio: 0.625, baseBonusPct: 10, perLevelPct: 2.5 },
+      },
+      abilities: [],
+    };
+
+    const items: Item[] = [
+      { id: "trinity_force", name: "Trinity Force", cost: 3333, category: "AD / Fighter", englishVerified: true, uniqueGroups: ["spellblade"], stats: { ad: 30, hp: 250, attackSpeedPct: 30, abilityHaste: 25 }, passives: [{ type: "spellbladeAp", baseAdMult: 2.0, apRatio: 0 }] },
+      { id: "sundered_sky", name: "Sundered Sky", cost: 2900, category: "AD / Fighter", englishVerified: true, uniqueGroups: [], stats: { ad: 40, hp: 350, abilityHaste: 15 }, passives: [{ type: "guaranteedFirstAutoCrit" }] },
+      { id: "black_cleaver", name: "Black Cleaver", cost: 3000, category: "AD / Fighter", englishVerified: true, uniqueGroups: ["cleaver"], stats: { ad: 40, hp: 400, abilityHaste: 20, percentArmorReduction: 0.24 } },
+      { id: "terminus", name: "Terminus", cost: 3200, category: "AD / Fighter", englishVerified: true, uniqueGroups: ["last_whisper"], stats: { ad: 40, attackSpeedPct: 30 }, passives: [{ type: "terminusStacks", armorMrBonus: 24, penPct: 0.3, onHitMagic: 35 }] },
+      { id: "wits_end", name: "Wit's End", cost: 2700, category: "AD / Fighter", englishVerified: true, uniqueGroups: [], stats: { mr: 50, attackSpeedPct: 45 }, passives: [{ type: "onHitMagic", flat: 50 }] },
+      { id: "blade_of_the_ruined_king", name: "Blade of the Ruined King", cost: 3200, category: "AD / Fighter", englishVerified: true, uniqueGroups: [], stats: { ad: 25, attackSpeedPct: 35, vamp: 0.1 }, passives: [{ type: "onHitTargetCurrentHpPhysical", meleePct: 0.09, rangedPct: 0.06 }] },
+      { id: "nashors_tooth", name: "Nashor's Tooth", cost: 3000, category: "AP / Mage", englishVerified: true, uniqueGroups: [], stats: { ap: 60, attackSpeedPct: 45, abilityHaste: 20 }, passives: [{ type: "onHitAdaptive", flat: 15, adRatio: 0.25, apRatio: 0.25 }] },
+      { id: "riftmaker", name: "Riftmaker", cost: 3200, category: "AP / Mage", englishVerified: true, uniqueGroups: [], stats: { ap: 80, hp: 150, abilityHaste: 15, percentMagicPen: 0.07, vamp: 0.12 }, passives: [{ type: "damageAmp", pct: 0.09 }] },
+      { id: "cosmic_drive", name: "Cosmic Drive", cost: 2900, category: "AP / Mage", englishVerified: true, uniqueGroups: [], stats: { ap: 75, hp: 200, abilityHaste: 30 } },
+      { id: "rod_of_ages", name: "Rod of Ages", cost: 2800, category: "AP / Mage", englishVerified: true, uniqueGroups: [], stats: { ap: 120, hp: 450, mana: 600 } },
+      { id: "rabadons_deathcap", name: "Rabadon's Deathcap", cost: 3400, category: "AP / Mage", englishVerified: true, uniqueGroups: ["deathcap"], stats: { ap: 100, percentMagicPen: 0.07 }, passives: [{ type: "apMultiplier", pct: 0.4 }] },
+      { id: "amaranths_twinguard", name: "Amaranth's Twinguard", cost: 3200, category: "Tank / Survival", englishVerified: true, uniqueGroups: [], stats: { hp: 300, armor: 50, mr: 50 }, passives: [{ type: "resistMultiplier", pct: 0.3, bonusTenacity: 0.2 }] },
+      { id: "boots_of_mana", name: "Boots of Mana", cost: 1400, category: "Boots", englishVerified: true, uniqueGroups: ["boots"], stats: { ap: 55, flatMagicPen: 8 } },
+      { id: "plated_steelcaps", name: "Plated Steelcaps", cost: 1350, category: "Boots", englishVerified: true, uniqueGroups: ["boots"], stats: { hp: 150, armor: 35 } },
+      { id: "ionian_boots", name: "Ionian Boots of Lucidity", cost: 1000, category: "Boots", englishVerified: true, uniqueGroups: ["boots"], stats: { abilityHaste: 30 } },
+    ];
+    const runes: Rune[] = [
+      { id: "conqueror", name: "Conqueror", slot: "keystone", tree: "Precision", maxStacks: 6, perStackAdaptiveAD: { min: 3, max: 5 }, perStackAdaptiveAP: { min: 5, max: 8 }, atMaxStacksOmnivamp: { melee: 0.09, ranged: 0.05 } },
+      { id: "lethal_tempo", name: "Lethal Tempo", slot: "keystone", tree: "Precision", maxStacks: 6, perStackAttackSpeedPct: { melee: 6, ranged: 4.8 } },
+      { id: "first_strike", name: "First Strike", slot: "keystone", tree: "Sorcery", maxStacks: 1, bonusTrueDamagePct: 0.07 },
+      { id: "brutal", name: "Brutal", slot: "minor", tree: "Precision", row: 1, maxStacks: 1 },
+      { id: "battle_zeal", name: "Battle Zeal", slot: "minor", tree: "Precision", row: 1, maxStacks: 1 },
+      { id: "last_stand", name: "Last Stand", slot: "minor", tree: "Precision", row: 2, maxStacks: 1 },
+      { id: "cut_down", name: "Cut Down", slot: "minor", tree: "Precision", row: 2, maxStacks: 1 },
+      { id: "legend_haste", name: "Legend: Haste", slot: "minor", tree: "Precision", row: 3, maxStacks: 1 },
+      { id: "overgrowth", name: "Overgrowth", slot: "minor", tree: "Resolve", row: 3, maxStacks: 1 },
+    ];
+    const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 125, mr: 70 };
+    const threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 3000 };
+
+    const itemMap = new Map(items.map((i) => [i.id, i]));
+    for (const champ of [volibear, jax]) {
+      const cmp = generateHybridComparison(champ, items, runes, dummy, threat);
+      expect(cmp).not.toBeNull();
+      const { adBuild, apBuild, hybridBuild } = cmp!;
+      expect(adBuild.build.itemIds.length).toBe(6);
+      expect(apBuild.build.itemIds.length).toBe(6);
+      expect(hybridBuild.build.itemIds.length).toBe(6);
+      expect(adBuild.build.itemIds[0]).not.toBe("amaranths_twinguard");
+      expect(adBuild.build.itemIds[1]).not.toBe("amaranths_twinguard");
+      expect(apBuild.build.itemIds[0]).not.toBe("amaranths_twinguard");
+      expect(apBuild.build.itemIds[1]).not.toBe("amaranths_twinguard");
+      expect(hybridBuild.build.itemIds[0]).not.toBe("amaranths_twinguard");
+      expect(hybridBuild.build.itemIds[1]).not.toBe("amaranths_twinguard");
+
+      const firstFour = hybridBuild.build.itemIds.slice(0, 4).map((id) => itemMap.get(id)!);
+      expect(firstFour.some((it) => (it.stats.ap ?? 0) >= 40)).toBe(true);
+      expect(firstFour.some((it) => (it.stats.ad ?? 0) >= 20 || it.id === "terminus")).toBe(true);
+      expect(adBuild.build.itemIds).not.toEqual(apBuild.build.itemIds);
+      expect(hybridBuild.build.itemIds).not.toEqual(adBuild.build.itemIds);
+      expect(hybridBuild.build.itemIds).not.toEqual(apBuild.build.itemIds);
+    }
+
+    expect(generateHybridComparison(jinx, items, runes, dummy, threat)).toBeNull();
+  });
+});

@@ -1,0 +1,493 @@
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+import httpx
+
+from cn_en_dictionary import (
+    CN_ITEM_TRANSLATIONS,
+    ITEM_ENGLISH_DESCRIPTIONS,
+    SUPPORT_AND_TANK_ITEM_OVERRIDES,
+)
+from cn_utils import (
+    TENCENT_HEADERS,
+    extract_stats_from_cn_text,
+    first_float,
+    parse_tencent_js,
+    slugify,
+    strip_html,
+)
+
+EQUIP_URL = "https://game.gtimg.cn/images/lgamem/act/lrlib/js/equip/equip.js"
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+OVERRIDES_PATH = ROOT_DIR / "pipeline" / "overrides.json"
+RAW_DUMP_DIR = ROOT_DIR / "pipeline" / "raw_cn_dump"
+GENERATED_DIR = ROOT_DIR / "pipeline" / "generated"
+
+OVERRIDE_CATEGORY_MAP: dict[str, str] = {
+    "youmuus_ghostblade": "Lethality",
+    "eclipse": "AD / Fighter",
+    "the_collector": "Crit / Marksman",
+    "infinity_edge": "Crit / Marksman",
+    "seryldas_grudge": "Lethality",
+    "lord_dominiks_regards": "Crit / Marksman",
+    "mortal_reminder": "Crit / Marksman",
+    "black_cleaver": "AD / Fighter",
+    "muramana": "AD / Fighter",
+    "riftmaker": "AP / Mage",
+    "boots_of_dynamism": "Boots",
+    "armorcrusher_boots": "Boots",
+    "ionian_boots": "Boots",
+    "essence_reaver": "Crit / Marksman",
+    "bloodthirster": "Crit / Marksman",
+    "sundered_sky": "AD / Fighter",
+    "divine_sunderer": "AD / Fighter",
+    "serpents_fang": "Lethality",
+    "edge_of_night": "Lethality",
+    "duskblade_of_draktharr": "Lethality",
+    "hullbreaker": "AD / Fighter",
+    "guardian_angel": "AD / Fighter",
+    "dusk_and_dawn": "AP / Mage",
+    "amaranths_twinguard": "Tank / Survival",
+    "rabadons_deathcap": "AP / Mage",
+    "infinity_orb": "AP / Mage",
+    "crown_of_the_shattered_queen_alt_banshee": "Tank / Survival",
+    "mercurys_treads": "Boots",
+    "boots_of_mana": "Boots",
+    "plated_steelcaps": "Boots",
+    "whispering_circlet": "Support",
+    "diadem_of_songs": "Support",
+    "echoes_of_helia": "Support",
+    "harmonic_echo": "Support",
+    "ardent_censer": "Support",
+    "staff_of_flowing_waters": "Support",
+    "imperial_mandate": "Support",
+    "redemption": "Support",
+    "locket_of_the_iron_solari": "Support",
+    "zekes_convergence": "Support",
+    "abyssal_mask": "Tank / Survival",
+    "frozen_heart": "Tank / Survival",
+    "iceborn_gauntlet": "Tank / Survival",
+    "thornmail": "Tank / Survival",
+    "randuins_omen": "Tank / Survival",
+    "heartsteel": "Tank / Survival",
+    "sunfire_aegis": "Tank / Survival",
+    "dawnshroud": "Tank / Survival",
+}
+
+
+CN_ICON_FALLBACK_NAMES: dict[str, list[str]] = {
+    "crown_of_the_shattered_queen_alt_banshee": ["自然之力", "女妖面纱"],
+    "armorcrusher_boots": ["碎甲者之靴", "破甲之靴", "爆发之靴", "动感之靴"],
+}
+
+
+def infer_override_category(ov: dict[str, Any]) -> str:
+    if ov.get("category"):
+        return str(ov["category"])
+    if ov["id"] in OVERRIDE_CATEGORY_MAP:
+        return OVERRIDE_CATEGORY_MAP[ov["id"]]
+    if "boots" in ov.get("uniqueGroups", []):
+        return "Boots"
+    stats = ov.get("stats", {})
+    if stats.get("ap", 0) > 0:
+        return "AP / Mage"
+    if stats.get("critChance", 0) > 0:
+        return "Crit / Marksman"
+    if stats.get("flatArmorPen", 0) > 0:
+        return "Lethality"
+    if stats.get("armor", 0) > 0 or stats.get("mr", 0) > 0:
+        return "Tank / Survival"
+    return "AD / Fighter"
+
+
+def unscale_equip_flat(val: float) -> float:
+    """Tencent equip.js scales flat stats (ad, magicAttack, hp, mp, armor, etc.) by 10,000."""
+    if val <= 0:
+        return 0.0
+    if val >= 1000.0:
+        return round(val / 10000.0, 4)
+    return round(val, 4)
+
+
+def normalize_decimal_rate(val: float) -> float:
+    """Normalize percentage rates (critRate, armorPeneRate, ductRate, vamp) to 0.0-1.0."""
+    if val <= 0:
+        return 0.0
+    if val <= 1.0:
+        return round(val, 4)
+    if val <= 100.0:
+        return round(val / 100.0, 4)
+    return round(val / 10000.0, 4)
+
+
+def normalize_pct_points(val: float) -> float:
+    """Normalize attackSpeed to percentage points (e.g. 35.0 for 35% AS)."""
+    if val <= 0:
+        return 0.0
+    if val <= 1.0:
+        return round(val * 100.0, 2)
+    if val <= 200.0:
+        return round(val, 2)
+    return round(val / 100.0, 2)
+
+
+def infer_unique_groups(name: str, desc: str, stats: dict[str, float]) -> list[str]:
+    groups: list[str] = []
+    combined = f"{name} {desc}".lower()
+    if any(k in combined for k in ("咒刃", "spellblade", "耀光")):
+        groups.append("spellblade")
+    if any(k in combined for k in ("最后的轻语", "last whisper", "穿甲弓")) or (
+        stats.get("percentArmorPen", 0) >= 0.25 and "靴" not in combined and "鞋" not in combined
+    ):
+        groups.append("last_whisper")
+    if any(k in combined for k in ("靴", "鞋", "胫甲", "boots", "greaves", "treads")):
+        groups.append("boots")
+    if any(k in combined for k in ("救主灵刃", "lifeline")):
+        groups.append("lifeline")
+    if any(k in combined for k in ("魔宗", "魔切", "大天使", "炽天使", "凛冬")):
+        groups.append("tear")
+    return groups
+
+
+def infer_utility_tags(name: str, desc: str, stats: dict[str, float]) -> list[str]:
+    tags: list[str] = []
+    combined = f"{name} {desc}".lower()
+    if stats.get("tenacity", 0) > 0 or any(k in combined for k in ("韧性", "tenacity")):
+        tags.append("Tenacity")
+    if stats.get("vamp", 0) > 0 or any(
+        k in combined for k in ("全能吸血", "物理吸血", "法术吸血", "生命偷取", "omnivamp", "lifesteal")
+    ):
+        tags.append("Sustain")
+    if any(k in combined for k in ("减速", "slow", "冰霜", "冰杖")):
+        tags.append("Slow / Peel")
+    if any(k in combined for k in ("重伤", "grievous")):
+        tags.append("Anti-Heal")
+    if any(k in combined for k in ("护盾削减", "降低其护盾", "巨蛇之牙", "anti-shield")):
+        tags.append("Anti-Shield")
+    if any(k in combined for k in ("法术护盾", "抵挡下一次敌方技能", "spellshield")):
+        tags.append("Spellshield")
+    if any(k in combined for k in ("削减护甲", "降低护甲", "降低魔法抗性", "切割", "shred")):
+        tags.append("Team Shred")
+    if any(k in combined for k in ("复活", "凝滞", "无法被选取", "守护天使", "stasis", "revive")):
+        tags.append("Anti-Burst / Stasis")
+    if any(k in combined for k in ("提供护盾", "获得护盾", "救主灵刃", "shield")):
+        tags.append("Self-Shield")
+    return sorted(set(tags))
+
+
+def extract_structured_stats(raw: dict[str, Any], full_desc: str) -> dict[str, float]:
+    stats: dict[str, float] = {}
+
+    scaled_flat_fields: list[tuple[str, str]] = [
+        ("ad", "ad"),
+        ("ap", "magicAttack"),
+        ("hp", "hp"),
+        ("mana", "mp"),
+        ("armor", "armor"),
+        ("mr", "magicBlock"),
+        ("flatArmorPen", "armorPene"),
+        ("flatMagicPen", "magicPene"),
+    ]
+    for target_key, cn_key in scaled_flat_fields:
+        val = unscale_equip_flat(first_float(raw, [cn_key], default=0.0))
+        if val > 0:
+            stats[target_key] = val
+
+    cd_val = first_float(raw, ["cd"], default=0.0)
+    if cd_val > 0:
+        stats["abilityHaste"] = unscale_equip_flat(cd_val)
+
+    as_val = normalize_pct_points(first_float(raw, ["attackSpeed"], default=0.0))
+    if as_val > 0:
+        stats["attackSpeedPct"] = as_val
+
+    rate_fields: list[tuple[str, str]] = [
+        ("critChance", "critRate"),
+        ("bonusCritMultiplier", "critDamage"),
+        ("percentArmorPen", "armorPeneRate"),
+        ("percentMagicPen", "magicPeneRate"),
+        ("tenacity", "ductRate"),
+    ]
+    for target_key, cn_key in rate_fields:
+        val = normalize_decimal_rate(first_float(raw, [cn_key], default=0.0))
+        if val > 0:
+            stats[target_key] = val
+
+    vamp_phys = normalize_decimal_rate(first_float(raw, ["healthPerAttack"], default=0.0))
+    vamp_magic = normalize_decimal_rate(first_float(raw, ["healthPerMagic"], default=0.0))
+    vamp_total = round(max(vamp_phys, vamp_magic), 4)
+    if vamp_total > 0:
+        stats["vamp"] = vamp_total
+
+    text_stats = extract_stats_from_cn_text(full_desc)
+    for k, v in text_stats.items():
+        if k not in stats and v > 0:
+            stats[k] = v
+
+    return stats
+
+
+def build_english_item_description(
+    item_id: str, stats: dict[str, float], utility_tags: list[str]
+) -> str:
+    if item_id in ITEM_ENGLISH_DESCRIPTIONS:
+        return ITEM_ENGLISH_DESCRIPTIONS[item_id]
+
+    stat_labels: list[tuple[str, str, float]] = [
+        ("ad", "AD", 1),
+        ("ap", "AP", 1),
+        ("hp", "HP", 1),
+        ("mana", "Mana", 1),
+        ("armor", "Armor", 1),
+        ("mr", "MR", 1),
+        ("attackSpeedPct", "% AS", 1),
+        ("abilityHaste", "Ability Haste", 1),
+        ("critChance", "% Crit", 100),
+        ("flatArmorPen", "Flat Armor Pen", 1),
+        ("percentArmorPen", "% Armor Pen", 100),
+        ("percentArmorReduction", "% Armor Shred", 100),
+        ("flatMagicPen", "Flat Magic Pen", 1),
+        ("percentMagicPen", "% Magic Pen", 100),
+        ("healShieldPower", "% Heal/Shield Power", 100),
+        ("tenacity", "% Tenacity", 100),
+        ("vamp", "% Vamp", 100),
+    ]
+    parts: list[str] = []
+    for key, label, mult in stat_labels:
+        val = stats.get(key, 0)
+        if val > 0:
+            num = round(val * mult, 1)
+            formatted = str(int(num)) if num == int(num) else str(num)
+            parts.append(f"+{formatted}{' ' if not label.startswith('%') else ''}{label}")
+
+    summary = f"Core stats item providing {', '.join(parts)}." if parts else "Patch 7.3g utility/combat item."
+    if utility_tags:
+        summary += f" Utility: {', '.join(utility_tags)}."
+    return summary
+
+
+def parse_cn_items() -> None:
+    RAW_DUMP_DIR.mkdir(parents=True, exist_ok=True)
+    GENERATED_DIR.mkdir(parents=True, exist_ok=True)
+
+    overrides = json.loads(OVERRIDES_PATH.read_text(encoding="utf-8"))
+    override_by_id: dict[str, dict[str, Any]] = {
+        it["id"]: dict(it) for it in overrides.get("items", [])
+    }
+    support_tank_ids: set[str] = set()
+    for ov in SUPPORT_AND_TANK_ITEM_OVERRIDES:
+        support_tank_ids.add(ov["id"])
+        existing = override_by_id.get(ov["id"], {})
+        merged = {**existing, **ov}
+        override_by_id[ov["id"]] = merged
+    override_items: list[dict[str, Any]] = list(override_by_id.values())
+    override_by_cn_id = {
+        str(it["cnEquipId"]): it for it in override_items if it.get("cnEquipId")
+    }
+
+    with httpx.Client(headers=TENCENT_HEADERS, follow_redirects=True, timeout=20.0) as client:
+        resp = client.get(EQUIP_URL)
+        resp.raise_for_status()
+        payload = parse_tencent_js(resp.text)
+
+    (RAW_DUMP_DIR / "equip.json").write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+
+    raw_items = payload.get("equipList", []) if isinstance(payload, dict) else []
+    print(f"[INFO] Found {len(raw_items)} raw entries in equip.js (version={payload.get('version', 'unknown')})")
+
+    raw_icon_by_cn_name: dict[str, str] = {}
+    raw_icon_by_norm_stem: dict[str, str] = {}
+    for raw in raw_items:
+        if not isinstance(raw, dict):
+            continue
+        icon_url = str(raw.get("iconPath", "")).strip()
+        if not icon_url:
+            continue
+        cname = str(raw.get("name", "")).strip()
+        if cname and cname not in raw_icon_by_cn_name:
+            raw_icon_by_cn_name[cname] = icon_url
+        stem_norm = re.sub(r"[^a-z0-9]", "", Path(icon_url).stem.lower())
+        if stem_norm and stem_norm not in raw_icon_by_norm_stem:
+            raw_icon_by_norm_stem[stem_norm] = icon_url
+
+    def fallback_icon_for(item_id: str) -> str:
+        for alt_cn in CN_ICON_FALLBACK_NAMES.get(item_id, []):
+            if alt_cn in raw_icon_by_cn_name:
+                return raw_icon_by_cn_name[alt_cn]
+        id_norm = re.sub(r"[^a-z0-9]", "", item_id.lower())
+        if id_norm in raw_icon_by_norm_stem:
+            return raw_icon_by_norm_stem[id_norm]
+        for stem_norm, url in raw_icon_by_norm_stem.items():
+            if len(stem_norm) >= 5 and (stem_norm in id_norm or id_norm in stem_norm):
+                return url
+        return ""
+
+    matched_overrides: list[dict[str, Any]] = []
+    translated_cn: list[dict[str, Any]] = []
+    untranslated_cn: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    matched_override_ids: set[str] = set()
+
+    for raw in raw_items:
+        if not isinstance(raw, dict):
+            continue
+        eid = str(raw.get("equipId", "")).strip()
+        if not eid:
+            continue
+
+        cn_name = str(raw.get("name", "")).strip()
+        price = int(first_float(raw, ["price"], default=0))
+        raw_desc = raw.get("description", [])
+        full_desc = strip_html(
+            " ".join(str(x) for x in raw_desc) if isinstance(raw_desc, list) else str(raw_desc)
+        )
+        stats = extract_structured_stats(raw, full_desc)
+        utility_tags = infer_utility_tags(cn_name, full_desc, stats)
+
+        level_label = str(raw.get("level", "")).strip()
+        into_list = raw.get("into", []) or []
+        from_list = raw.get("from", []) or []
+        item_type = str(raw.get("type", "")).strip()
+
+        is_boots = item_type.lower() == "boots" or any(k in cn_name for k in ("靴", "鞋", "胫甲"))
+        if is_boots:
+            tier = "boots"
+        elif level_label in ("高级", "成装") or (price >= 2400 and not into_list):
+            tier = "completed"
+        else:
+            tier = "component"
+
+        translation = CN_ITEM_TRANSLATIONS.get(cn_name)
+        ov = override_by_cn_id.get(eid)
+        if ov is None and translation is not None:
+            ov = override_by_id.get(translation[0])
+
+        if ov is not None and ov["id"] not in seen_ids:
+            seen_ids.add(ov["id"])
+            matched_override_ids.add(ov["id"])
+            combined_tags = sorted(set(ov.get("utilityTags", []) + utility_tags))
+            category = str(ov.get("category") or (translation[2] if translation else infer_override_category(ov)))
+            item_cost = ov["cost"] if ov["id"] in support_tank_ids else (price if price > 0 else ov["cost"])
+            matched_overrides.append(
+                {
+                    **ov,
+                    "cnEquipId": eid,
+                    "cnName": cn_name,
+                    "cost": item_cost,
+                    "category": category,
+                    "englishVerified": True,
+                    "icon": str(raw.get("iconPath", "")).strip() or fallback_icon_for(ov["id"]),
+                    "description": full_desc,
+                    "englishDescription": build_english_item_description(
+                        ov["id"], ov.get("stats", stats), combined_tags
+                    ),
+                    "utilityTags": combined_tags,
+                    "tier": tier,
+                    "cnLiveStats": stats,
+                }
+            )
+            continue
+
+        if translation is not None:
+            tr_id, tr_name, tr_category = translation
+            if tr_id in seen_ids:
+                # Skip duplicate arena/variant equip.js rows that map to an already-seen ID
+                continue
+            seen_ids.add(tr_id)
+            translated_cn.append(
+                {
+                    "id": tr_id,
+                    "cnEquipId": eid,
+                    "name": tr_name,
+                    "cnName": cn_name,
+                    "cost": price,
+                    "category": tr_category,
+                    "englishVerified": True,
+                    "uniqueGroups": infer_unique_groups(cn_name, full_desc, stats),
+                    "stats": stats,
+                    "utilityTags": utility_tags,
+                    "icon": raw.get("iconPath", ""),
+                    "description": full_desc,
+                    "englishDescription": build_english_item_description(
+                        tr_id, stats, utility_tags
+                    ),
+                    "from": from_list,
+                    "into": into_list,
+                    "tags": raw.get("tags", ""),
+                    "itemType": item_type,
+                    "tier": tier,
+                }
+            )
+            continue
+
+        raw_id = slugify(str(raw.get("unName", "")), fallback=f"cn_item_{eid}")
+        if raw_id in seen_ids:
+            raw_id = f"{raw_id}_{eid}"
+        seen_ids.add(raw_id)
+        untranslated_cn.append(
+            {
+                "id": raw_id,
+                "cnEquipId": eid,
+                "name": f"{cn_name} [{eid}]" if cn_name else f"Item {eid}",
+                "cnName": cn_name,
+                "cost": price,
+                "category": "Untranslated CN",
+                "englishVerified": False,
+                "uniqueGroups": infer_unique_groups(cn_name, full_desc, stats),
+                "stats": stats,
+                "utilityTags": utility_tags,
+                "icon": raw.get("iconPath", ""),
+                "description": full_desc,
+                "englishDescription": build_english_item_description(
+                    raw_id, stats, utility_tags
+                ),
+                "from": from_list,
+                "into": into_list,
+                "tags": raw.get("tags", ""),
+                "itemType": item_type,
+                "tier": tier,
+            }
+        )
+
+    manual_only_overrides: list[dict[str, Any]] = []
+    for ov in override_items:
+        if ov["id"] not in matched_override_ids and ov["id"] not in seen_ids:
+            seen_ids.add(ov["id"])
+            ov_tags = ov.get("utilityTags", [])
+            manual_only_overrides.append(
+                {
+                    **ov,
+                    "category": infer_override_category(ov),
+                    "englishVerified": True,
+                    "icon": str(ov.get("icon", "")).strip() or fallback_icon_for(ov["id"]),
+                    "utilityTags": ov_tags,
+                    "englishDescription": build_english_item_description(
+                        ov["id"], ov.get("stats", {}), ov_tags
+                    ),
+                    "tier": "boots" if "boots" in ov.get("uniqueGroups", []) else "completed",
+                }
+            )
+
+    final_items = matched_overrides + manual_only_overrides + translated_cn + untranslated_cn
+
+    out_path = GENERATED_DIR / "items_full.json"
+    out_path.write_text(
+        json.dumps(final_items, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    en_count = len(matched_overrides) + len(manual_only_overrides) + len(translated_cn)
+    print(
+        f"[OK] Saved {len(final_items)} items ({en_count} English-verified: "
+        f"{len(matched_overrides)} CN-linked overrides, {len(manual_only_overrides)} manual overrides, "
+        f"{len(translated_cn)} CN dictionary | {len(untranslated_cn)} untranslated CN) -> {out_path}"
+    )
+
+
+if __name__ == "__main__":
+    parse_cn_items()

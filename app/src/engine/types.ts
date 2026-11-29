@@ -1,0 +1,283 @@
+export type DamageType = "physical" | "magic" | "true";
+
+export interface StatGrowth {
+  base: number;
+  perLevel: number;
+}
+
+export interface AbilityScaling {
+  totalAD?: number;
+  bonusAD?: number;
+  ap?: number;
+  bonusHP?: number;
+  targetMaxHP?: number;
+}
+
+export interface Ability {
+  id: string;
+  name: string;
+  damageType: DamageType;
+  base: number[];
+  scaling: AbilityScaling;
+  cooldown: number[];
+  hits: number;
+  canCrit: boolean;
+}
+
+export interface ChampionKitPassive {
+  /** Bonus Attack Speed % per 100 AP (e.g. Volibear: 20% AS per 100 AP at 5 stacks) */
+  apToAttackSpeedPer100AP?: number;
+  /** Flat Bonus Attack Speed % when kit passive is stacked (e.g. Volibear: 25%) */
+  baseStackedAttackSpeedPct?: number;
+  /** On-hit magic damage per auto at max passive stacks */
+  onHitMagic?: { min: number; max: number; apRatio: number };
+  /** Combat self-shield (e.g. Volibear E: 14% maxHP + 75% AP) */
+  selfShield?: { maxHpRatio?: number; bonusHpRatio?: number; apRatio?: number; flat?: number };
+}
+
+export interface Champion {
+  id: string;
+  cnHeroId?: string;
+  name: string;
+  cnName?: string;
+  isRanged: boolean;
+  moveSpeed?: number;
+  avatar?: string;
+  roles?: string[];
+  stats: {
+    hp: StatGrowth;
+    mana: StatGrowth;
+    ad: StatGrowth;
+    armor: StatGrowth;
+    mr: StatGrowth;
+    attackSpeed: {
+      base: number;
+      ratio: number;
+      baseBonusPct?: number;
+      perLevelPct: number;
+    };
+  };
+  growthCurve?: number[];
+  kitPassive?: ChampionKitPassive;
+  abilities: Ability[];
+  rawSkills?: Array<{
+    spellKey: string;
+    name: string;
+    description: string;
+    cooldown: string | number[];
+    cost: string | number[];
+    icon?: string;
+  }>;
+  cnRankStats?: {
+    winRate: number;
+    pickRate: number;
+    banRate: number;
+    statDate: string;
+  } | null;
+}
+
+export interface ItemStats {
+  ad?: number;
+  ap?: number;
+  hp?: number;
+  mana?: number;
+  armor?: number;
+  mr?: number;
+  attackSpeedPct?: number;
+  abilityHaste?: number;
+  critChance?: number;
+  bonusCritMultiplier?: number;
+  flatArmorPen?: number;
+  percentArmorPen?: number;
+  percentArmorReduction?: number;
+  flatMagicPen?: number;
+  percentMagicPen?: number;
+  percentMagicReduction?: number;
+  tenacity?: number;
+  vamp?: number;
+  healShieldPower?: number;
+}
+
+export type ChampionArchetype =
+  | "Enchanter"
+  | "VanguardTank"
+  | "ADFighter"
+  | "APBruiser"
+  | "ADAssassin"
+  | "CritMarksman"
+  | "APMage";
+
+export type ItemPassive =
+  | { type: "giantSlayer"; maxBonusPct: number; capBonusHP: number }
+  | { type: "damageAmp"; pct: number }
+  | { type: "targetMaxHpPhysicalProc"; pct: number }
+  | { type: "spellbladeMaxHp"; meleePct: number; rangedPct: number }
+  | { type: "guaranteedFirstAutoCrit" }
+  | { type: "apMultiplier"; pct: number }
+  | { type: "resistMultiplier"; pct: number; bonusTenacity?: number }
+  | { type: "spellbladeAp"; baseAdMult: number; apRatio: number }
+  | { type: "auraHealMaxManaPct"; pctPerSec: number }
+  | { type: "bonusAllyHealFlat"; amount: number }
+  | { type: "linkedHealShieldPct"; pct: number }
+  | { type: "onHitMagic"; flat: number; apRatio?: number; adRatio?: number }
+  | { type: "onHitAdaptive"; flat: number; adRatio: number; apRatio: number }
+  | { type: "onHitTargetCurrentHpPhysical"; meleePct: number; rangedPct: number }
+  | { type: "terminusStacks"; armorMrBonus: number; penPct: number; onHitMagic: number };
+
+export interface StatConversion {
+  from: "maxMana" | "bonusHP";
+  to: "ad" | "ap" | "healShieldPower";
+  ratio: number;
+}
+
+export interface Item {
+  id: string;
+  name: string;
+  cost: number;
+  category?: string;
+  englishVerified?: boolean;
+  icon?: string;
+  description?: string;
+  englishDescription?: string;
+  uniqueGroups: string[];
+  stats: ItemStats;
+  utilityTags?: string[];
+  passives?: ItemPassive[];
+  conversions?: StatConversion[];
+  meleePreferred?: boolean;
+  teamImpactBonus?: number;
+}
+
+export type RuneTree = "Domination" | "Precision" | "Resolve" | "Sorcery";
+
+export interface RunePage {
+  primaryTree: RuneTree;
+  primaryRow1: string;
+  primaryRow2: string;
+  primaryRow3: string;
+  secondaryTree: RuneTree;
+  secondaryRune: string;
+}
+
+export interface Rune {
+  id: string;
+  cnRuneId?: string;
+  name: string;
+  slot: "keystone" | "minor";
+  tree?: string;
+  row?: 1 | 2 | 3;
+  icon?: string;
+  description?: string;
+  maxStacks: number;
+  perStackAdaptiveAD?: { min: number; max: number };
+  perStackAdaptiveAP?: { min: number; max: number };
+  atMaxStacksDamageAmp?: { melee: number; ranged: number };
+  atMaxStacksOmnivamp?: { melee: number; ranged: number };
+  bonusTrueDamagePct?: number;
+  perStackAttackSpeedPct?: { melee: number; ranged: number };
+  onHitMaxStackDamage?: {
+    meleeMin: number;
+    meleeMax: number;
+    rangedMin: number;
+    rangedMax: number;
+  };
+  energizedAttackSpeedPct?: number;
+  procDamage?: {
+    min: number;
+    max: number;
+    perStack?: number;
+    bonusAD?: number;
+    ap?: number;
+    bonusHP?: number;
+    damageType?: DamageType;
+  };
+  bonusAbilityHaste?: number;
+  graspMaxHpPct?: number;
+  bonusResistFlat?: number;
+}
+
+export interface TargetDummy {
+  maxHP: number;
+  bonusHP: number;
+  armor: number;
+  mr: number;
+}
+
+export interface ThreatProfile {
+  label?: string;
+  physicalShare?: number;
+  magicShare: number;
+  incomingBurst: number;
+  enemyArmorPenPct?: number;
+  enemyMagicPenPct?: number;
+}
+
+export interface BuildConfig {
+  itemIds: string[];
+  keystoneId: string;
+  keystoneStacks: number;
+  minorRuneIds?: string[];
+  runePage?: RunePage;
+}
+
+export interface ComputedStats {
+  totalGold: number;
+  maxHP: number;
+  bonusHP: number;
+  maxMana: number;
+  baseAD: number;
+  bonusAD: number;
+  totalAD: number;
+  ap: number;
+  armor: number;
+  mr: number;
+  attackSpeed: number;
+  abilityHaste: number;
+  cdrPct: number;
+  critChance: number;
+  critMultiplier: number;
+  flatArmorPen: number;
+  percentArmorPen: number;
+  percentArmorReduction: number;
+  flatMagicPen: number;
+  percentMagicPen: number;
+  percentMagicReduction: number;
+  tenacity: number;
+  vamp: number;
+  healShieldPower: number;
+  utilityTags: string[];
+  warnings: string[];
+}
+
+export interface EvaluationResult {
+  stats: ComputedStats;
+  archetype: ChampionArchetype;
+  avgAutoDamage: number;
+  autoDps: number;
+  onHitPerAuto: number;
+  comboBurst: number;
+  effectivePhysicalHP: number;
+  effectiveMagicHP: number;
+  weightedEHP: number;
+  selfShield: number;
+  hpAfterEnemyBurst: number;
+  survivesBurst: boolean;
+  burstPer1kGold: number;
+  ehpPer1kGold: number;
+  healShieldRotation: number;
+  healShieldPerSec: number;
+  peelScore: number;
+  teamImpactScore: number;
+  abilityBreakdown: Array<{ name: string; damage: number; cooldown: number }>;
+}
+
+export interface LevelStatRow {
+  level: number;
+  growthStep: number;
+  hp: number;
+  mana: number;
+  baseAD: number;
+  armor: number;
+  mr: number;
+  attackSpeed: number;
+}

@@ -1,0 +1,141 @@
+[
+  {
+    "id": "jayce_custom_crit",
+    "championId": "jayce",
+    "source": "Custom",
+    "label": "My Full Crit Build (Armorcrusher)",
+    "patch": "7.3g",
+    "build": {
+      "itemIds": [
+        "essence_reaver",
+        "the_collector",
+        "lord_dominiks_regards",
+        "infinity_edge",
+        "bloodthirster",
+        "armorcrusher_boots"
+      ],
+      "keystoneId": "first_strike",
+      "keystoneStacks": 1,
+      "minorRuneIds": ["sudden_impact", "chain_assault", "eyeball_collector", "cut_down"]
+    }
+  },
+  {
+    "id": "jayce_custom_spellcaster",
+    "championId": "jayce",
+    "source": "Custom",
+    "label": "My Spellcaster Build (Armorcrusher)",
+    "patch": "7.3g",
+    "build": {
+      "itemIds": [
+        "muramana",
+        "youmuus_ghostblade",
+        "seryldas_grudge",
+        "sundered_sky",
+        "divine_sunderer",
+        "armorcrusher_boots"
+      ],
+      "keystoneId": "first_strike",
+      "keystoneStacks": 1,
+      "minorRuneIds": ["sudden_impact", "chain_assault", "eyeball_collector", "cut_down"]
+    }
+  },
+  {
+    "id": "jayce_wrf_solo",
+    "championId": "jayce",
+    "source": "WildRiftFire",
+    "label": "Solo Core (Eclipse + Serpent's + Serylda's)",
+    "patch": "7.3g",
+    "build": {
+      "itemIds": [
+        "eclipse",
+        "serpents_fang",
+        "seryldas_grudge",
+        "hullbreaker",
+        "guardian_angel",
+        "boots_of_dynamism"
+      ],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6,
+      "minorRuneIds": ["sudden_impact", "chain_assault", "eyeball_collector"]
+    }
+  },
+  {
+    "id": "jayce_wrc_standard",
+    "championId": "jayce",
+    "source": "WildRiftCore",
+    "label": "Standard Lethality (CN Calc)",
+    "patch": "7.3g",
+    "build": {
+      "itemIds": [
+        "youmuus_ghostblade",
+        "muramana",
+        "seryldas_grudge",
+        "duskblade_of_draktharr",
+        "serpents_fang",
+        "ionian_boots"
+      ],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6,
+      "minorRuneIds": ["brutal", "coup_de_grace", "sudden_impact"]
+    }
+  },
+  {
+    "id": "jayce_wrmeta_solo",
+    "championId": "jayce",
+    "source": "WR-META",
+    "label": "Solo Baron (Youmuu's + Muramana + Serylda's)",
+    "patch": "7.3g",
+    "build": {
+      "itemIds": [
+        "youmuus_ghostblade",
+        "muramana",
+        "seryldas_grudge",
+        "serpents_fang",
+        "edge_of_night",
+        "boots_of_dynamism"
+      ],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6,
+      "minorRuneIds": ["brutal", "coup_de_grace", "sudden_impact"]
+    }
+  },
+  {
+    "id": "jax_custom_ap_twinguard",
+    "championId": "jax",
+    "source": "Custom",
+    "label": "My AP Jax + Twinguard (Balanced vs Akali)",
+    "patch": "7.3g",
+    "build": {
+      "itemIds": [
+        "dusk_and_dawn",
+        "riftmaker",
+        "amaranths_twinguard",
+        "rabadons_deathcap",
+        "infinity_orb",
+        "mercurys_treads"
+      ],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6,
+      "minorRuneIds": ["brutal", "cut_down"]
+    }
+  },
+  {
+    "id": "jax_glass_ap",
+    "championId": "jax",
+    "source": "Custom",
+    "label": "Glass-Cannon AP Jax (No Twinguard)",
+    "patch": "7.3g",
+    "build": {
+      "itemIds": [
+        "dusk_and_dawn",
+        "riftmaker",
+        "rabadons_deathcap",
+        "infinity_orb",
+        "boots_of_mana"
+      ],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6,
+      "minorRuneIds": ["brutal", "cut_down"]
+    }
+  }
+]

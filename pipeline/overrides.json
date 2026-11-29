@@ -1,0 +1,716 @@
+{
+  "patch": "7.3g",
+  "rules": {
+    "maxLevel": 15,
+    "baseCritMultiplier": 1.75,
+    "penetrationOrder": [
+      "flatReduction",
+      "percentReduction",
+      "percentPen",
+      "flatPen"
+    ]
+  },
+  "champions": [
+    {
+      "id": "jayce",
+      "cnHeroId": "10101",
+      "name": "Jayce",
+      "isRanged": true,
+      "stats": {
+        "hp": {
+          "base": 650.0,
+          "perLevel": 128.0
+        },
+        "mana": {
+          "base": 420.0,
+          "perLevel": 57.0
+        },
+        "ad": {
+          "base": 62.0,
+          "perLevel": 4.55
+        },
+        "armor": {
+          "base": 37.0,
+          "perLevel": 5.0
+        },
+        "mr": {
+          "base": 30.0,
+          "perLevel": 1.4
+        },
+        "attackSpeed": {
+          "base": 0.658,
+          "ratio": 0.658,
+          "baseBonusPct": 22.0,
+          "perLevelPct": 2.1
+        }
+      },
+      "abilities": [
+        {
+          "id": "cannon_q_emp",
+          "name": "Accelerated Shock Blast (Q+E)",
+          "damageType": "physical",
+          "base": [
+            91,
+            182,
+            273,
+            364
+          ],
+          "scaling": {
+            "bonusAD": 1.96
+          },
+          "cooldown": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "cannon_w_autos",
+          "name": "Hyper Charge (3 Autos, Max Rank)",
+          "damageType": "physical",
+          "base": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "scaling": {
+            "totalAD": 1.1
+          },
+          "cooldown": [
+            13,
+            10.33,
+            7.67,
+            5
+          ],
+          "hits": 3,
+          "canCrit": true
+        },
+        {
+          "id": "hammer_q",
+          "name": "To The Skies! (Hammer Q)",
+          "damageType": "physical",
+          "base": [
+            70,
+            136.67,
+            203.33,
+            270
+          ],
+          "scaling": {
+            "bonusAD": 1.4
+          },
+          "cooldown": [
+            14,
+            11.33,
+            8.67,
+            6
+          ],
+          "hits": 1,
+          "canCrit": false
+        }
+      ]
+    },
+    {
+      "id": "volibear",
+      "cnHeroId": "10058",
+      "name": "Volibear",
+      "isRanged": false,
+      "stats": {
+        "hp": { "base": 690, "perLevel": 128 },
+        "mana": { "base": 390, "perLevel": 65 },
+        "ad": { "base": 62, "perLevel": 4.0 },
+        "armor": { "base": 46, "perLevel": 4.7 },
+        "mr": { "base": 38, "perLevel": 2.0 },
+        "attackSpeed": { "base": 0.66, "ratio": 0.66, "baseBonusPct": 5.0, "perLevelPct": 1.4 }
+      },
+      "kitPassive": {
+        "baseStackedAttackSpeedPct": 25,
+        "apToAttackSpeedPer100AP": 20,
+        "onHitMagic": { "min": 11, "max": 60, "apRatio": 0.45 },
+        "selfShield": { "maxHpRatio": 0.14, "apRatio": 0.75 }
+      },
+      "abilities": [
+        {
+          "id": "voli_q",
+          "name": "Thundering Smash (Q)",
+          "damageType": "physical",
+          "base": [20, 45, 70, 95],
+          "scaling": { "bonusAD": 1.2, "totalAD": 1.0 },
+          "cooldown": [13, 12, 11, 10],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "voli_w2",
+          "name": "Frenzied Maul (Empowered W2 Bite)",
+          "damageType": "physical",
+          "base": [22.5, 67.5, 112.5, 157.5],
+          "scaling": { "totalAD": 1.5, "bonusHP": 0.09 },
+          "cooldown": [5, 5, 5, 5],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "voli_e",
+          "name": "Sky Splitter (E)",
+          "damageType": "magic",
+          "base": [80, 120, 160, 200],
+          "scaling": { "ap": 0.8, "targetMaxHP": 0.12 },
+          "cooldown": [12, 12, 12, 12],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "voli_r",
+          "name": "Stormbringer (R Slam)",
+          "damageType": "physical",
+          "base": [300, 500, 700, 700],
+          "scaling": { "bonusAD": 2.5, "ap": 1.25 },
+          "cooldown": [110, 95, 80, 80],
+          "hits": 1,
+          "canCrit": false
+        }
+      ]
+    },
+    {
+      "id": "jax",
+      "name": "Jax",
+      "isRanged": false,
+      "stats": {
+        "hp": { "base": 660, "perLevel": 112 },
+        "mana": { "base": 390, "perLevel": 52 },
+        "ad": { "base": 66, "perLevel": 4.25 },
+        "armor": { "base": 40, "perLevel": 4.5 },
+        "mr": { "base": 38, "perLevel": 1.6 },
+        "attackSpeed": { "base": 0.66, "ratio": 0.66, "baseBonusPct": 10.0, "perLevelPct": 2.8 }
+      },
+      "abilities": [
+        {
+          "id": "jax_q",
+          "name": "Leap Strike (Q)",
+          "damageType": "physical",
+          "base": [65, 115, 165, 215],
+          "scaling": { "bonusAD": 1.0, "ap": 0.6 },
+          "cooldown": [8, 7, 6, 5],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "jax_w",
+          "name": "Empower (W)",
+          "damageType": "magic",
+          "base": [60, 105, 150, 195],
+          "scaling": { "ap": 0.6 },
+          "cooldown": [5.5, 4.5, 3.5, 2.5],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "jax_e",
+          "name": "Counter Strike (E)",
+          "damageType": "magic",
+          "base": [55, 85, 115, 145],
+          "scaling": { "ap": 0.7, "targetMaxHP": 0.04 },
+          "cooldown": [14, 12.5, 11, 9.5],
+          "hits": 1,
+          "canCrit": false
+        },
+        {
+          "id": "jax_r_active",
+          "name": "Grandmaster-At-Arms (R Slam + 3rd Hit)",
+          "damageType": "magic",
+          "base": [250, 380, 510, 510],
+          "scaling": { "ap": 1.4 },
+          "cooldown": [65, 55, 45, 45],
+          "hits": 1,
+          "canCrit": false
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "youmuus_ghostblade",
+      "name": "Youmuu's Ghostblade",
+      "cost": 3000,
+      "uniqueGroups": [],
+      "stats": {
+        "ad": 55,
+        "abilityHaste": 15,
+        "flatArmorPen": 15
+      }
+    },
+    {
+      "id": "eclipse",
+      "name": "Eclipse",
+      "cost": 2900,
+      "uniqueGroups": [],
+      "stats": {
+        "ad": 55,
+        "abilityHaste": 20
+      },
+      "passives": [
+        {
+          "type": "targetMaxHpPhysicalProc",
+          "pct": 0.06
+        }
+      ]
+    },
+    {
+      "id": "the_collector",
+      "name": "The Collector",
+      "cost": 2900,
+      "uniqueGroups": [],
+      "stats": {
+        "ad": 40,
+        "critChance": 0.25,
+        "flatArmorPen": 10
+      }
+    },
+    {
+      "id": "infinity_edge",
+      "name": "Infinity Edge",
+      "cost": 3400,
+      "uniqueGroups": [
+        "crit_amp"
+      ],
+      "stats": {
+        "ad": 55,
+        "critChance": 0.25,
+        "bonusCritMultiplier": 0.3
+      }
+    },
+    {
+      "id": "seryldas_grudge",
+      "name": "Serylda's Grudge",
+      "cost": 3000,
+      "uniqueGroups": [
+        "last_whisper"
+      ],
+      "stats": {
+        "ad": 45,
+        "abilityHaste": 15,
+        "percentArmorPen": 0.35
+      }
+    },
+    {
+      "id": "lord_dominiks_regards",
+      "name": "Lord Dominik's Regards",
+      "cost": 3300,
+      "uniqueGroups": [
+        "last_whisper"
+      ],
+      "stats": {
+        "ad": 35,
+        "critChance": 0.15,
+        "percentArmorPen": 0.35
+      },
+      "passives": [
+        {
+          "type": "giantSlayer",
+          "maxBonusPct": 0.12,
+          "capBonusHP": 1500
+        }
+      ]
+    },
+    {
+      "id": "mortal_reminder",
+      "name": "Mortal Reminder",
+      "cost": 3000,
+      "uniqueGroups": [
+        "last_whisper"
+      ],
+      "stats": {
+        "ad": 35,
+        "critChance": 0.25,
+        "percentArmorPen": 0.3
+      }
+    },
+    {
+      "id": "black_cleaver",
+      "name": "Black Cleaver",
+      "cost": 3000,
+      "uniqueGroups": [
+        "cleaver"
+      ],
+      "stats": {
+        "ad": 40,
+        "hp": 400,
+        "abilityHaste": 20,
+        "percentArmorReduction": 0.24
+      }
+    },
+    {
+      "id": "muramana",
+      "name": "Muramana (Stacked)",
+      "cost": 2800,
+      "uniqueGroups": [
+        "tear"
+      ],
+      "stats": {
+        "ad": 25,
+        "mana": 1000,
+        "abilityHaste": 20
+      },
+      "conversions": [
+        {
+          "from": "maxMana",
+          "to": "ad",
+          "ratio": 0.015
+        }
+      ]
+    },
+    {
+      "id": "riftmaker",
+      "name": "Riftmaker",
+      "cost": 3200,
+      "uniqueGroups": [],
+      "stats": {
+        "ap": 80,
+        "hp": 150,
+        "abilityHaste": 15,
+        "percentMagicPen": 0.07,
+        "vamp": 0.12
+      },
+      "utilityTags": ["Sustain"],
+      "passives": [
+        {
+          "type": "damageAmp",
+          "pct": 0.09
+        }
+      ]
+    },
+    {
+      "id": "boots_of_dynamism",
+      "name": "Boots of Dynamism",
+      "cost": 1200,
+      "uniqueGroups": [
+        "boots"
+      ],
+      "stats": {
+        "ad": 15,
+        "flatArmorPen": 10
+      }
+    },
+    {
+      "id": "armorcrusher_boots",
+      "name": "Armorcrusher Boots (T3)",
+      "cost": 2200,
+      "uniqueGroups": [
+        "boots"
+      ],
+      "stats": {
+        "ad": 20,
+        "flatArmorPen": 10,
+        "percentArmorPen": 0.06
+      }
+    },
+    {
+      "id": "ionian_boots",
+      "name": "Ionian Boots of Lucidity",
+      "cost": 1000,
+      "uniqueGroups": [
+        "boots"
+      ],
+      "stats": {
+        "abilityHaste": 30
+      }
+    },
+    {
+      "id": "essence_reaver",
+      "name": "Essence Reaver",
+      "cost": 3000,
+      "uniqueGroups": [],
+      "stats": {
+        "ad": 40,
+        "critChance": 0.25,
+        "abilityHaste": 20
+      }
+    },
+    {
+      "id": "bloodthirster",
+      "name": "Bloodthirster",
+      "cost": 3200,
+      "uniqueGroups": [],
+      "stats": {
+        "ad": 50,
+        "critChance": 0.25
+      }
+    },
+    {
+      "id": "sundered_sky",
+      "name": "Sundered Sky",
+      "cost": 2900,
+      "uniqueGroups": [],
+      "stats": {
+        "ad": 40,
+        "hp": 350,
+        "abilityHaste": 15
+      },
+      "passives": [
+        {
+          "type": "guaranteedFirstAutoCrit"
+        }
+      ]
+    },
+    {
+      "id": "divine_sunderer",
+      "name": "Divine Sunderer",
+      "cost": 3300,
+      "uniqueGroups": [
+        "spellblade"
+      ],
+      "stats": {
+        "ad": 25,
+        "hp": 425,
+        "abilityHaste": 25
+      },
+      "passives": [
+        {
+          "type": "spellbladeMaxHp",
+          "meleePct": 0.1,
+          "rangedPct": 0.07
+        }
+      ]
+    },
+    {
+      "id": "serpents_fang",
+      "name": "Serpent's Fang",
+      "cost": 2800,
+      "uniqueGroups": [],
+      "stats": {
+        "ad": 50,
+        "abilityHaste": 10,
+        "flatArmorPen": 15
+      }
+    },
+    {
+      "id": "edge_of_night",
+      "name": "Edge of Night",
+      "cost": 3000,
+      "uniqueGroups": [],
+      "stats": {
+        "ad": 50,
+        "hp": 250,
+        "flatArmorPen": 12
+      }
+    },
+    {
+      "id": "duskblade_of_draktharr",
+      "name": "Duskblade of Draktharr",
+      "cost": 3000,
+      "uniqueGroups": [],
+      "stats": {
+        "ad": 55,
+        "abilityHaste": 15,
+        "flatArmorPen": 18
+      }
+    },
+    {
+      "id": "hullbreaker",
+      "name": "Hullbreaker",
+      "cost": 3100,
+      "uniqueGroups": [],
+      "stats": {
+        "ad": 55,
+        "hp": 400
+      }
+    },
+    {
+      "id": "guardian_angel",
+      "name": "Guardian Angel",
+      "cost": 3200,
+      "uniqueGroups": [],
+      "stats": {
+        "ad": 40,
+        "armor": 40
+      }
+    },
+    {
+      "id": "dusk_and_dawn",
+      "name": "Dusk and Dawn",
+      "category": "AP / Mage",
+      "cost": 3100,
+      "uniqueGroups": ["spellblade"],
+      "stats": { "ap": 60, "hp": 300, "abilityHaste": 20, "attackSpeedPct": 20 },
+      "utilityTags": ["Sustain"],
+      "passives": [{ "type": "spellbladeAp", "baseAdMult": 0.75, "apRatio": 0.1 }],
+      "meleePreferred": true
+    },
+    {
+      "id": "amaranths_twinguard",
+      "name": "Amaranth's Twinguard",
+      "category": "Tank / Survival",
+      "cost": 3200,
+      "uniqueGroups": [],
+      "stats": { "hp": 300, "armor": 50, "mr": 50 },
+      "utilityTags": ["Tenacity", "Frontline"],
+      "passives": [{ "type": "resistMultiplier", "pct": 0.3, "bonusTenacity": 0.2 }]
+    },
+    {
+      "id": "rabadons_deathcap",
+      "name": "Rabadon's Deathcap",
+      "cost": 3400,
+      "uniqueGroups": ["deathcap"],
+      "stats": { "ap": 100, "percentMagicPen": 0.07 },
+      "utilityTags": [],
+      "passives": [{ "type": "apMultiplier", "pct": 0.4 }]
+    },
+    {
+      "id": "infinity_orb",
+      "name": "Infinity Orb",
+      "cost": 2900,
+      "uniqueGroups": [],
+      "stats": { "ap": 85, "flatMagicPen": 15, "percentMagicPen": 0.07 },
+      "utilityTags": []
+    },
+    {
+      "id": "crown_of_the_shattered_queen_alt_banshee",
+      "name": "Force of Nature (Anti-AP)",
+      "cost": 2850,
+      "uniqueGroups": [],
+      "stats": { "hp": 350, "mr": 55 },
+      "utilityTags": ["Anti-Burst / Stasis"]
+    },
+    {
+      "id": "mercurys_treads",
+      "name": "Mercury's Treads",
+      "cost": 1350,
+      "uniqueGroups": ["boots"],
+      "stats": { "hp": 150, "mr": 35, "tenacity": 0.2 },
+      "utilityTags": ["Tenacity"]
+    },
+    {
+      "id": "boots_of_mana",
+      "name": "Boots of Mana",
+      "cost": 1400,
+      "uniqueGroups": ["boots"],
+      "stats": { "ap": 55, "flatMagicPen": 8 },
+      "utilityTags": []
+    },
+    {
+      "id": "nashors_tooth",
+      "name": "Nashor's Tooth",
+      "category": "AP / Mage",
+      "cost": 3000,
+      "uniqueGroups": [],
+      "stats": { "ap": 60, "attackSpeedPct": 45, "abilityHaste": 20 },
+      "utilityTags": [],
+      "passives": [{ "type": "onHitAdaptive", "flat": 15, "adRatio": 0.25, "apRatio": 0.25 }]
+    },
+    {
+      "id": "terminus",
+      "name": "Terminus",
+      "category": "AD / Fighter",
+      "cost": 3200,
+      "uniqueGroups": ["last_whisper"],
+      "stats": { "ad": 40, "attackSpeedPct": 30 },
+      "utilityTags": ["Frontline"],
+      "passives": [{ "type": "terminusStacks", "armorMrBonus": 24, "penPct": 0.3, "onHitMagic": 35 }]
+    },
+    {
+      "id": "wits_end",
+      "name": "Wit's End",
+      "category": "AD / Fighter",
+      "cost": 2700,
+      "uniqueGroups": [],
+      "stats": { "mr": 50, "attackSpeedPct": 45 },
+      "utilityTags": ["Sustain"],
+      "passives": [{ "type": "onHitMagic", "flat": 50 }]
+    },
+    {
+      "id": "blade_of_the_ruined_king",
+      "name": "Blade of the Ruined King",
+      "category": "AD / Fighter",
+      "cost": 3200,
+      "uniqueGroups": [],
+      "stats": { "ad": 25, "attackSpeedPct": 35, "vamp": 0.1 },
+      "utilityTags": ["Sustain", "Slow / Peel"],
+      "passives": [{ "type": "onHitTargetCurrentHpPhysical", "meleePct": 0.09, "rangedPct": 0.06 }]
+    },
+    {
+      "id": "trinity_force",
+      "name": "Trinity Force",
+      "category": "AD / Fighter",
+      "cost": 3333,
+      "uniqueGroups": ["spellblade"],
+      "stats": { "ad": 30, "hp": 250, "attackSpeedPct": 30, "abilityHaste": 25 },
+      "utilityTags": [],
+      "passives": [{ "type": "spellbladeAp", "baseAdMult": 2.0, "apRatio": 0.0 }]
+    },
+    {
+      "id": "titanic_hydra",
+      "name": "Titanic Hydra",
+      "category": "AD / Fighter",
+      "cost": 3000,
+      "uniqueGroups": [],
+      "stats": { "hp": 550 },
+      "utilityTags": ["Frontline"],
+      "conversions": [{ "from": "bonusHP", "to": "ad", "ratio": 0.025 }]
+    },
+    {
+      "id": "cosmic_drive",
+      "name": "Cosmic Drive",
+      "category": "AP / Mage",
+      "cost": 2900,
+      "uniqueGroups": [],
+      "stats": { "ap": 75, "hp": 200, "abilityHaste": 30 },
+      "utilityTags": []
+    },
+    {
+      "id": "rod_of_ages",
+      "name": "Rod of Ages",
+      "category": "AP / Mage",
+      "cost": 2800,
+      "uniqueGroups": [],
+      "stats": { "ap": 120, "hp": 450, "mana": 600 },
+      "utilityTags": ["Sustain", "Frontline"]
+    }
+  ],
+  "runes": [
+    {
+      "id": "conqueror",
+      "name": "Conqueror",
+      "slot": "keystone",
+      "maxStacks": 6,
+      "perStackAdaptiveAD": {
+        "min": 3,
+        "max": 5
+      },
+      "perStackAdaptiveAP": {
+        "min": 5,
+        "max": 8
+      },
+      "atMaxStacksOmnivamp": {
+        "melee": 0.09,
+        "ranged": 0.05
+      }
+    },
+    {
+      "id": "first_strike",
+      "name": "First Strike",
+      "slot": "keystone",
+      "maxStacks": 1,
+      "bonusTrueDamagePct": 0.07
+    },
+    {
+      "id": "lethal_tempo",
+      "name": "Lethal Tempo",
+      "slot": "keystone",
+      "maxStacks": 6,
+      "perStackAttackSpeedPct": {
+        "melee": 10,
+        "ranged": 7
+      }
+    },
+    {
+      "id": "none",
+      "name": "No Keystone",
+      "slot": "keystone",
+      "maxStacks": 0
+    }
+  ]
+}

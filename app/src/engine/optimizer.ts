@@ -1,0 +1,1050 @@
+import {
+  evaluateBuild,
+  inferChampionArchetype,
+  isHybridChampion,
+} from "./calculator";
+import type {
+  BuildConfig,
+  Champion,
+  ChampionArchetype,
+  EvaluationResult,
+  Item,
+  Rune,
+  RunePage,
+  TargetDummy,
+  ThreatProfile,
+} from "./types";
+
+export interface GeneratedStarterBuild {
+  id: string;
+  label: string;
+  focus: "Standard" | "Anti-Tank" | "Survivability";
+  archetype: ChampionArchetype;
+  description: string;
+  build: BuildConfig;
+  evaluation: EvaluationResult;
+}
+
+export interface HybridThreeWayComparison {
+  adBuild: GeneratedStarterBuild;
+  apBuild: GeneratedStarterBuild;
+  hybridBuild: GeneratedStarterBuild;
+}
+
+const TANK_DUMMY: TargetDummy = {
+  maxHP: 3800,
+  bonusHP: 1600,
+  armor: 210,
+  mr: 110,
+};
+
+const ENCHANTER_SUPPORT_IDS = new Set([
+  "ardent_censer",
+  "staff_of_flowing_waters",
+  "harmonic_echo",
+  "echoes_of_helia",
+  "diadem_of_songs",
+  "whispering_circlet",
+]);
+
+const PURE_AP_GLASS_CANNON_IDS = new Set([
+  "void_staff",
+  "infinity_orb",
+  "rabadons_deathcap",
+  "riftmaker",
+]);
+
+const EARLY_TRAP_SLOT_1_IDS = new Set([
+  "rabadons_deathcap",
+  "void_staff",
+  "cryptbloom",
+  "lord_dominiks_regards",
+  "mortal_reminder",
+  "seryldas_grudge",
+  "infinity_edge",
+]);
+
+const PURE_PCT_PEN_SLOT_2_IDS = new Set([
+  "void_staff",
+  "lord_dominiks_regards",
+  "mortal_reminder",
+  "seryldas_grudge",
+]);
+
+function defaultRuneTemplate(
+  archetype: ChampionArchetype,
+  focus: "Standard" | "Anti-Tank" | "Survivability",
+  isManaless: boolean,
+  allRunes: Rune[]
+): { keystoneId: string; keystoneStacks: number; runePage: RunePage } {
+  const runeIds = new Set(allRunes.map((r) => r.id));
+  const pick = (preferred: string, fallback: string) =>
+    runeIds.has(preferred) ? preferred : fallback;
+
+  let keystoneId = "conqueror";
+  let runePage: RunePage;
+
+  if (archetype === "Enchanter") {
+    keystoneId =
+      focus === "Survivability"
+        ? pick("guardian", pick("aery", "conqueror"))
+        : pick("aery", pick("arcane_comet", "first_strike"));
+    runePage = {
+      primaryTree: "Sorcery",
+      primaryRow1: isManaless
+        ? pick("axiom_arcanist", "botanist")
+        : pick("manaflow_band", "axiom_arcanist"),
+      primaryRow2: pick("transcendence", "celerity"),
+      primaryRow3: pick("gathering_storm", "scorch"),
+      secondaryTree: "Resolve",
+      secondaryRune: pick("revitalize", "bone_plating"),
+    };
+  } else if (archetype === "VanguardTank") {
+    keystoneId =
+      focus === "Anti-Tank"
+        ? pick("grasp_of_the_undying", pick("ice_overlord", "conqueror"))
+        : focus === "Survivability"
+        ? pick("ice_overlord", pick("guardian", "grasp_of_the_undying"))
+        : pick("ice_overlord", pick("grasp_of_the_undying", "conqueror"));
+    const usePrecisionSec = focus === "Anti-Tank" && runeIds.has("legend_haste");
+    runePage = {
+      primaryTree: "Resolve",
+      primaryRow1: pick("unshakeable", "courage_of_the_colossus"),
+      primaryRow2: pick("bone_plating", "second_wind"),
+      primaryRow3: pick("overgrowth", "perseverance"),
+      secondaryTree: usePrecisionSec ? "Precision" : "Sorcery",
+      secondaryRune: usePrecisionSec
+        ? pick("legend_haste", "triumph")
+        : pick("transcendence", "gathering_storm"),
+    };
+  } else if (archetype === "APBruiser") {
+    keystoneId = pick("conqueror", "electrocute");
+    runePage = {
+      primaryTree: "Precision",
+      primaryRow1: pick("battle_zeal", "brutal"),
+      primaryRow2: pick("cut_down", "last_stand"),
+      primaryRow3: pick("legend_haste", "legend_bloodline"),
+      secondaryTree: "Resolve",
+      secondaryRune: pick("overgrowth", "unshakeable"),
+    };
+  } else if (archetype === "ADAssassin") {
+    keystoneId =
+      focus === "Survivability"
+        ? pick("conqueror", pick("first_strike", "electrocute"))
+        : pick("first_strike", pick("electrocute", "conqueror"));
+    runePage = {
+      primaryTree: "Domination",
+      primaryRow1: pick("sudden_impact", "cheap_shot"),
+      primaryRow2: pick("chain_assault", "tyrant"),
+      primaryRow3: pick("eyeball_collector", "relentless_hunter"),
+      secondaryTree: "Precision",
+      secondaryRune: pick("cut_down", "coup_de_grace"),
+    };
+  } else if (archetype === "CritMarksman") {
+    keystoneId =
+      focus === "Survivability"
+        ? pick("fleet_footwork", "lethal_tempo")
+        : focus === "Anti-Tank"
+        ? pick("lethal_tempo", "empowerment")
+        : pick("lethal_tempo", "empowerment");
+    runePage = {
+      primaryTree: "Precision",
+      primaryRow1: pick("brutal", "triumph"),
+      primaryRow2: pick("cut_down", "coup_de_grace"),
+      primaryRow3: pick("legend_alacrity", "legend_bloodline"),
+      secondaryTree: focus === "Survivability" ? "Resolve" : "Domination",
+      secondaryRune:
+        focus === "Survivability"
+          ? pick("bone_plating", "overgrowth")
+          : pick("eyeball_collector", "sudden_impact"),
+    };
+  } else if (archetype === "APMage") {
+    keystoneId =
+      focus === "Survivability"
+        ? pick("first_strike", pick("arcane_comet", "conqueror"))
+        : pick("arcane_comet", pick("first_strike", "conqueror"));
+    const useResolveSec =
+      focus === "Survivability" &&
+      (runeIds.has("perseverance") || runeIds.has("overgrowth"));
+    const useDomSec = !useResolveSec && runeIds.has("cheap_shot");
+    runePage = {
+      primaryTree: "Sorcery",
+      primaryRow1: isManaless
+        ? pick("axiom_arcanist", "botanist")
+        : pick("manaflow_band", "axiom_arcanist"),
+      primaryRow2: pick("transcendence", "absolute_focus"),
+      primaryRow3: pick("gathering_storm", "scorch"),
+      secondaryTree: useResolveSec
+        ? "Resolve"
+        : useDomSec
+        ? "Domination"
+        : "Precision",
+      secondaryRune: useResolveSec
+        ? pick("perseverance", "overgrowth")
+        : useDomSec
+        ? pick("cheap_shot", "eyeball_collector")
+        : pick("cut_down", "coup_de_grace"),
+    };
+  } else {
+    // ADFighter
+    keystoneId = pick("conqueror", "empowerment");
+    runePage = {
+      primaryTree: "Precision",
+      primaryRow1: pick("brutal", "triumph"),
+      primaryRow2:
+        focus === "Anti-Tank"
+          ? pick("cut_down", "last_stand")
+          : pick("last_stand", "cut_down"),
+      primaryRow3: pick("legend_haste", "legend_alacrity"),
+      secondaryTree: "Resolve",
+      secondaryRune:
+        focus === "Survivability"
+          ? pick("bone_plating", "overgrowth")
+          : pick("overgrowth", "bone_plating"),
+    };
+  }
+
+  const finalKeystone = runeIds.has(keystoneId)
+    ? keystoneId
+    : allRunes.find((r) => r.slot === "keystone")?.id ?? "none";
+  const keystoneObj = allRunes.find((r) => r.id === finalKeystone);
+
+  return {
+    keystoneId: finalKeystone,
+    keystoneStacks: keystoneObj?.maxStacks ?? 0,
+    runePage,
+  };
+}
+
+function isBootItem(item: Item): boolean {
+  return item.uniqueGroups.includes("boots") || item.category === "Boots";
+}
+
+function isItemAllowedForArchetype(
+  item: Item,
+  champion: Champion,
+  archetype: ChampionArchetype,
+  focus: "Standard" | "Anti-Tank" | "Survivability"
+): boolean {
+  const cat = item.category ?? "";
+  if (cat === "Untranslated CN" || item.englishVerified === false) return false;
+  if (item.meleePreferred && (champion.isRanged || archetype === "Enchanter")) {
+    return false;
+  }
+
+  if (ENCHANTER_SUPPORT_IDS.has(item.id) && archetype !== "Enchanter") {
+    return false;
+  }
+
+  switch (archetype) {
+    case "Enchanter": {
+      if (
+        item.id === "void_staff" ||
+        item.id === "infinity_orb" ||
+        item.id === "riftmaker"
+      ) {
+        return false;
+      }
+      if (cat === "Support" || (item.stats.healShieldPower ?? 0) > 0) return true;
+      if (cat === "AP / Mage") {
+        return (
+          (item.stats.abilityHaste ?? 0) > 0 ||
+          (item.stats.mana ?? 0) > 0 ||
+          item.id === "rabadons_deathcap" ||
+          item.id === "morellonomicon" ||
+          item.id === "rylais_crystal_scepter"
+        );
+      }
+      if (focus !== "Standard" && cat === "Tank / Survival") {
+        return (
+          (item.teamImpactBonus ?? 0) > 0 ||
+          (item.utilityTags ?? []).some((t) =>
+            t.includes("Peel") || t.includes("Heal") || t.includes("Buff")
+          )
+        );
+      }
+      return false;
+    }
+    case "VanguardTank": {
+      if (PURE_AP_GLASS_CANNON_IDS.has(item.id)) return false;
+      if (cat === "Tank / Survival") return true;
+      if (cat === "Support") return true;
+      return false;
+    }
+    case "APBruiser": {
+      if (cat === "AP / Mage") return true;
+      if (cat === "Tank / Survival") {
+        return focus === "Survivability" || (item.stats.hp ?? 0) >= 250;
+      }
+      return false;
+    }
+    case "APMage": {
+      if (cat === "AP / Mage") return true;
+      if (focus === "Survivability" && cat === "Tank / Survival") return true;
+      return (item.stats.ap ?? 0) > 0 && cat !== "Support";
+    }
+    case "CritMarksman": {
+      if (cat === "Crit / Marksman" || cat === "AD / Fighter" || cat === "Lethality") {
+        return true;
+      }
+      if (focus === "Survivability" && cat === "Tank / Survival") {
+        return (item.stats.armor ?? 0) + (item.stats.mr ?? 0) > 0;
+      }
+      return (item.stats.critChance ?? 0) > 0;
+    }
+    case "ADAssassin": {
+      if (cat === "Lethality" || cat === "AD / Fighter" || cat === "Crit / Marksman") {
+        return true;
+      }
+      if (focus === "Survivability" && cat === "Tank / Survival") return true;
+      return false;
+    }
+    case "ADFighter":
+    default: {
+      if (cat === "AD / Fighter" || cat === "Crit / Marksman" || cat === "Lethality") {
+        return true;
+      }
+      if (cat === "Tank / Survival") {
+        return (
+          focus === "Survivability" ||
+          item.id === "amaranths_twinguard" ||
+          item.id === "iceborn_gauntlet"
+        );
+      }
+      return false;
+    }
+  }
+}
+
+function isBootAllowedForArchetype(
+  boot: Item,
+  archetype: ChampionArchetype,
+  focus: "Standard" | "Anti-Tank" | "Survivability"
+): boolean {
+  switch (archetype) {
+    case "Enchanter":
+      return (
+        boot.id === "ionian_boots" ||
+        boot.id === "mercurys_treads" ||
+        boot.id === "boots_of_mana" ||
+        boot.id === "plated_steelcaps"
+      );
+    case "VanguardTank":
+      return (
+        boot.id === "plated_steelcaps" ||
+        boot.id === "mercurys_treads" ||
+        boot.id === "ionian_boots"
+      );
+    case "APMage":
+    case "APBruiser":
+      return (
+        boot.id === "boots_of_mana" ||
+        boot.id === "ionian_boots" ||
+        boot.id === "mercurys_treads" ||
+        (focus === "Survivability" && boot.id === "plated_steelcaps")
+      );
+    case "CritMarksman":
+      return (
+        boot.id === "berserkers_greaves" ||
+        boot.id === "gluttonous_greaves" ||
+        boot.id === "mercurys_treads" ||
+        boot.id === "plated_steelcaps" ||
+        boot.id === "boots_of_dynamism"
+      );
+    case "ADAssassin":
+    case "ADFighter":
+    default:
+      return (
+        boot.id === "boots_of_dynamism" ||
+        boot.id === "armorcrusher_boots" ||
+        boot.id === "plated_steelcaps" ||
+        boot.id === "mercurys_treads" ||
+        boot.id === "gluttonous_greaves" ||
+        boot.id === "ionian_boots"
+      );
+  }
+}
+
+function isCandidateAllowedAtSlot(
+  cand: Item,
+  slot: number,
+  archetype: ChampionArchetype,
+  focus: "Standard" | "Anti-Tank" | "Survivability"
+): boolean {
+  if (
+    cand.id === "amaranths_twinguard" &&
+    slot < 2 &&
+    archetype !== "VanguardTank"
+  ) {
+    return false;
+  }
+  if (slot === 0 && EARLY_TRAP_SLOT_1_IDS.has(cand.id)) {
+    return false;
+  }
+  if (slot === 1 && focus !== "Anti-Tank" && PURE_PCT_PEN_SLOT_2_IDS.has(cand.id)) {
+    return false;
+  }
+  if (archetype === "Enchanter" && cand.id === "rabadons_deathcap" && slot < 4) {
+    return false;
+  }
+  return true;
+}
+
+function scoreEvaluation(
+  ev: EvaluationResult,
+  archetype: ChampionArchetype,
+  focus: "Standard" | "Anti-Tank" | "Survivability",
+  slot: number
+): number {
+  const tags = new Set(ev.stats.utilityTags);
+  const survBonus = ev.survivesBurst ? 350 : 0;
+
+  if (archetype === "Enchanter") {
+    let base =
+      ev.healShieldPerSec * 14 +
+      ev.teamImpactScore * 8 +
+      ev.peelScore * 4 +
+      ev.stats.abilityHaste * 6 +
+      ev.stats.maxHP * 0.12 +
+      ev.comboBurst * 0.15;
+    if (focus === "Anti-Tank") {
+      base +=
+        ev.peelScore * 10 +
+        (tags.has("Team Damage Amp") ? 180 : 0) +
+        (tags.has("Anti-Heal") ? 140 : 0) +
+        (tags.has("Peel / CC") || tags.has("Slow / Peel") ? 120 : 0);
+    } else if (focus === "Survivability") {
+      base += ev.weightedEHP * 0.18 + ev.healShieldPerSec * 4 + survBonus;
+    }
+    return base;
+  }
+
+  if (archetype === "VanguardTank") {
+    let base =
+      ev.weightedEHP * 0.45 +
+      ev.teamImpactScore * 14 +
+      ev.peelScore * 12 +
+      ev.stats.abilityHaste * 8 +
+      ev.stats.tenacity * 400 +
+      ev.comboBurst * 0.25;
+    if (focus === "Anti-Tank") {
+      base +=
+        ev.peelScore * 12 +
+        ev.comboBurst * 0.35 +
+        (tags.has("Peel / AS Slow") ? 180 : 0) +
+        (tags.has("Team Damage Amp") ? 160 : 0) +
+        (tags.has("Anti-Heal") ? 140 : 0);
+    } else if (focus === "Survivability") {
+      base +=
+        ev.weightedEHP * 0.4 +
+        ev.stats.tenacity * 400 +
+        (ev.survivesBurst ? 500 : 0);
+    }
+    return base;
+  }
+
+  if (archetype === "ADFighter" || archetype === "APBruiser") {
+    const offense = ev.comboBurst + ev.autoDps * 2.2;
+    const bruiserCore =
+      offense * Math.pow(ev.weightedEHP / 2200, 0.55) +
+      ev.stats.abilityHaste * 14 +
+      ev.teamImpactScore * 5;
+    if (focus === "Survivability") {
+      return (
+        bruiserCore +
+        ev.weightedEHP * 0.25 +
+        ev.stats.tenacity * 350 +
+        (ev.survivesBurst ? 450 : 0)
+      );
+    }
+    return bruiserCore;
+  }
+
+  // ADAssassin, CritMarksman, APMage
+  if (focus === "Survivability") {
+    return (
+      (ev.comboBurst + ev.autoDps * 2.0) *
+        Math.pow(ev.weightedEHP / 2200, 0.85) +
+      (ev.survivesBurst ? 500 : 0) +
+      ev.stats.tenacity * 450 +
+      ev.peelScore * 8 +
+      ev.teamImpactScore * 10
+    );
+  }
+
+  const gold = Math.max(1000, ev.stats.totalGold);
+  const earlyImpact =
+    slot <= 2
+      ? ev.stats.abilityHaste * 6 +
+        (ev.survivesBurst ? 250 : 0) +
+        ev.teamImpactScore * 2
+      : 0;
+  return (
+    (ev.comboBurst + ev.autoDps * 2.2) / Math.pow(gold / 3000, 0.15) +
+    earlyImpact
+  );
+}
+
+interface OptimizeCustomOptions {
+  runeOverride?: { keystoneId: string; keystoneStacks: number; runePage: RunePage };
+  customScorer?: (ev: EvaluationResult, slot: number) => number;
+  slotConstraint?: (
+    cand: Item,
+    slot: number,
+    chosenItems: Item[]
+  ) => boolean;
+  bootFilterArchetype?: ChampionArchetype | "ALL";
+}
+
+function optimizeSingleBuild(
+  champion: Champion,
+  archetype: ChampionArchetype,
+  focus: "Standard" | "Anti-Tank" | "Survivability",
+  corePool: Item[],
+  bootPool: Item[],
+  allItems: Item[],
+  allRunes: Rune[],
+  evalTarget: TargetDummy,
+  evalThreat: ThreatProfile,
+  isManaless: boolean,
+  options: OptimizeCustomOptions = {}
+): BuildConfig {
+  const { keystoneId, keystoneStacks, runePage } =
+    options.runeOverride ??
+    defaultRuneTemplate(archetype, focus, isManaless, allRunes);
+
+  const chosenIds: string[] = [];
+  const chosenItems: Item[] = [];
+  const chosenNames = new Set<string>();
+  const usedGroups = new Set<string>();
+
+  for (let slot = 0; slot < 5; slot++) {
+    const evalLevel = slot === 0 ? 7 : slot === 1 ? 10 : slot === 2 ? 13 : 15;
+    let bestItem: Item | null = null;
+    let bestScore = -Infinity;
+
+    const available = corePool.filter(
+      (cand) =>
+        !chosenIds.includes(cand.id) &&
+        !chosenNames.has(cand.name) &&
+        !cand.uniqueGroups.some((g) => usedGroups.has(g))
+    );
+    const stagedPool = available.filter((cand) =>
+      isCandidateAllowedAtSlot(cand, slot, archetype, focus)
+    );
+    const basePool = stagedPool.length > 0 ? stagedPool : available;
+    const constrainedPool = options.slotConstraint
+      ? basePool.filter((cand) =>
+          options.slotConstraint!(cand, slot, chosenItems)
+        )
+      : basePool;
+    const candidates = constrainedPool.length > 0 ? constrainedPool : basePool;
+
+    for (const cand of candidates) {
+      const candidateBuild: BuildConfig = {
+        itemIds: [...chosenIds, cand.id],
+        keystoneId,
+        keystoneStacks,
+        runePage,
+      };
+      const ev = evaluateBuild(
+        champion,
+        evalLevel,
+        candidateBuild,
+        allItems,
+        allRunes,
+        evalTarget,
+        evalThreat
+      );
+      const score = options.customScorer
+        ? options.customScorer(ev, slot)
+        : scoreEvaluation(ev, archetype, focus, slot);
+      if (score > bestScore) {
+        bestScore = score;
+        bestItem = cand;
+      }
+    }
+
+    if (!bestItem) break;
+    chosenIds.push(bestItem.id);
+    chosenItems.push(bestItem);
+    chosenNames.add(bestItem.name);
+    for (const g of bestItem.uniqueGroups) usedGroups.add(g);
+  }
+
+  const filteredBoots =
+    options.bootFilterArchetype === "ALL"
+      ? bootPool
+      : bootPool.filter((b) =>
+          isBootAllowedForArchetype(
+            b,
+            options.bootFilterArchetype ?? archetype,
+            focus
+          )
+        );
+  const bootCandidates = filteredBoots.length > 0 ? filteredBoots : bootPool;
+
+  let bestBoot: Item | null = null;
+  let bestBootScore = -Infinity;
+  for (const boot of bootCandidates) {
+    if (chosenIds.includes(boot.id)) continue;
+    const candidateBuild: BuildConfig = {
+      itemIds: [...chosenIds, boot.id],
+      keystoneId,
+      keystoneStacks,
+      runePage,
+    };
+    const ev = evaluateBuild(
+      champion,
+      15,
+      candidateBuild,
+      allItems,
+      allRunes,
+      evalTarget,
+      evalThreat
+    );
+    const score = options.customScorer
+      ? options.customScorer(ev, 5)
+      : scoreEvaluation(ev, archetype, focus, 5);
+    if (score > bestBootScore) {
+      bestBootScore = score;
+      bestBoot = boot;
+    }
+  }
+
+  if (bestBoot) {
+    chosenIds.push(bestBoot.id);
+  }
+
+  return {
+    itemIds: chosenIds,
+    keystoneId,
+    keystoneStacks,
+    runePage,
+  };
+}
+
+function getVariantSpecs(
+  champion: Champion,
+  archetype: ChampionArchetype,
+  target: TargetDummy,
+  threat: ThreatProfile
+): Array<{
+  id: string;
+  label: string;
+  focus: "Standard" | "Anti-Tank" | "Survivability";
+  description: string;
+  evalTarget: TargetDummy;
+}> {
+  if (archetype === "Enchanter") {
+    return [
+      {
+        id: `${champion.id}_starter_standard`,
+        label: "Enchanter Core (Heal/Shield & Buffs)",
+        focus: "Standard",
+        description: "Maximizes Ally Heal/Shield Output, Haste & Team Impact in Slots 1–3.",
+        evalTarget: target,
+      },
+      {
+        id: `${champion.id}_starter_antitank`,
+        label: "Peel & Anti-Tank Utility",
+        focus: "Anti-Tank",
+        description: "Prioritizes Imperial Mandate, Anti-Heal & team amplification vs tanks.",
+        evalTarget: TANK_DUMMY,
+      },
+      {
+        id: `${champion.id}_starter_survival`,
+        label: "Anti-Burst / Team Protection",
+        focus: "Survivability",
+        description: `Balances ally shields & burst survival (${Math.round(threat.magicShare * 100)}% Magic, ${threat.incomingBurst} Burst).`,
+        evalTarget: target,
+      },
+    ];
+  }
+
+  if (archetype === "VanguardTank") {
+    return [
+      {
+        id: `${champion.id}_starter_standard`,
+        label: "Vanguard Core (Frontline & Peel)",
+        focus: "Standard",
+        description: "Balances Threat-Weighted EHP, CC/Peel Uptime & Team Impact.",
+        evalTarget: target,
+      },
+      {
+        id: `${champion.id}_starter_antitank`,
+        label: "Anti-Carry / Shred Tank",
+        focus: "Anti-Tank",
+        description: "Optimizes AS slow, Abyssal shred, Anti-Heal & peel utility vs tanks.",
+        evalTarget: TANK_DUMMY,
+      },
+      {
+        id: `${champion.id}_starter_survival`,
+        label: "Max EHP & Tenacity Wall",
+        focus: "Survivability",
+        description: `Maximizes frontline EHP & Tenacity vs ${Math.round(threat.magicShare * 100)}% Magic / ${threat.incomingBurst} Burst.`,
+        evalTarget: target,
+      },
+    ];
+  }
+
+  return [
+    {
+      id: `${champion.id}_starter_standard`,
+      label: "Core Impact (Balanced 1–3 Spike)",
+      focus: "Standard",
+      description: `Stage-aware 1–3 item core + full build vs target (${target.armor} AR / ${target.mr} MR).`,
+      evalTarget: target,
+    },
+    {
+      id: `${champion.id}_starter_antitank`,
+      label: "Anti-Tank / Shred",
+      focus: "Anti-Tank",
+      description: "Optimizes penetration, shred & % HP damage vs 210 AR / 110 MR Tank.",
+      evalTarget: TANK_DUMMY,
+    },
+    {
+      id: `${champion.id}_starter_survival`,
+      label: "Survivability & Team Impact",
+      focus: "Survivability",
+      description: `Balances output with EHP & Team Impact (${Math.round(threat.magicShare * 100)}% Magic, ${threat.incomingBurst} Burst).`,
+      evalTarget: target,
+    },
+  ];
+}
+
+export function generateStarterBuilds(
+  champion: Champion,
+  items: Item[],
+  runes: Rune[],
+  target: TargetDummy,
+  threat: ThreatProfile
+): GeneratedStarterBuild[] {
+  const archetype = inferChampionArchetype(champion);
+  const isManaless =
+    champion.stats.mana.base <= 100 && champion.stats.mana.perLevel === 0;
+
+  const englishPool = items.filter((it) => {
+    if (it.englishVerified === false) return false;
+    if (isManaless && ((it.stats.mana ?? 0) > 0 || it.uniqueGroups.includes("tear"))) {
+      return false;
+    }
+    return true;
+  });
+
+  const bootPool = englishPool.filter(isBootItem);
+  const nonBootPool = englishPool.filter((it) => !isBootItem(it));
+  const specs = getVariantSpecs(champion, archetype, target, threat);
+
+  return specs.map((spec) => {
+    const filteredCore = nonBootPool.filter((it) =>
+      isItemAllowedForArchetype(it, champion, archetype, spec.focus)
+    );
+    const corePool = filteredCore.length >= 5 ? filteredCore : nonBootPool;
+
+    const build = optimizeSingleBuild(
+      champion,
+      archetype,
+      spec.focus,
+      corePool,
+      bootPool,
+      items,
+      runes,
+      spec.evalTarget,
+      threat,
+      isManaless
+    );
+
+    const evaluation = evaluateBuild(
+      champion,
+      15,
+      build,
+      items,
+      runes,
+      target,
+      threat
+    );
+
+    return {
+      id: spec.id,
+      label: spec.label,
+      focus: spec.focus,
+      archetype,
+      description: spec.description,
+      build,
+      evaluation,
+    };
+  });
+}
+
+function isAdItem(it: Item): boolean {
+  return (
+    (it.stats.ad ?? 0) > 0 ||
+    it.id === "terminus" ||
+    (it.conversions ?? []).some((c) => c.to === "ad")
+  );
+}
+
+function isPureApItem(it: Item): boolean {
+  return (it.stats.ap ?? 0) > 0 && (it.stats.ad ?? 0) === 0;
+}
+
+function isPureAdItem(it: Item): boolean {
+  return (it.stats.ad ?? 0) > 0 && (it.stats.ap ?? 0) === 0;
+}
+
+function resolveRuneOverride(
+  allRunes: Rune[],
+  preferredKeystone: string,
+  fallbackKeystone: string,
+  runePage: RunePage
+): { keystoneId: string; keystoneStacks: number; runePage: RunePage } {
+  const runeIds = new Set(allRunes.map((r) => r.id));
+  const pick = (a: string, b: string) => (runeIds.has(a) ? a : b);
+  const keystoneId = runeIds.has(preferredKeystone)
+    ? preferredKeystone
+    : runeIds.has(fallbackKeystone)
+    ? fallbackKeystone
+    : allRunes.find((r) => r.slot === "keystone")?.id ?? "none";
+  const keystoneObj = allRunes.find((r) => r.id === keystoneId);
+  return {
+    keystoneId,
+    keystoneStacks: keystoneObj?.maxStacks ?? 0,
+    runePage: {
+      ...runePage,
+      primaryRow1: pick(runePage.primaryRow1, runePage.primaryRow1),
+    },
+  };
+}
+
+export function generateHybridComparison(
+  champion: Champion,
+  items: Item[],
+  runes: Rune[],
+  target: TargetDummy,
+  threat: ThreatProfile
+): HybridThreeWayComparison | null {
+  if (!isHybridChampion(champion)) return null;
+
+  const archetype = inferChampionArchetype(champion);
+  const isManaless =
+    champion.stats.mana.base <= 100 && champion.stats.mana.perLevel === 0;
+  const runeIds = new Set(runes.map((r) => r.id));
+  const pickRune = (preferred: string, fallback: string) =>
+    runeIds.has(preferred) ? preferred : fallback;
+
+  const englishPool = items.filter((it) => {
+    if (it.englishVerified === false || it.category === "Untranslated CN") {
+      return false;
+    }
+    if (it.meleePreferred && champion.isRanged) return false;
+    if (ENCHANTER_SUPPORT_IDS.has(it.id)) return false;
+    if (isManaless && ((it.stats.mana ?? 0) > 0 || it.uniqueGroups.includes("tear"))) {
+      return false;
+    }
+    return true;
+  });
+
+  const allBoots = englishPool.filter(isBootItem);
+  const nonBootPool = englishPool.filter((it) => !isBootItem(it));
+
+  const adPool = nonBootPool.filter((it) => {
+    const cat = it.category ?? "";
+    const roleCat =
+      cat === "AD / Fighter" ||
+      cat === "Crit / Marksman" ||
+      cat === "Lethality" ||
+      cat === "Tank / Survival";
+    return roleCat && !isPureApItem(it);
+  });
+  const adBoots = allBoots.filter((b) =>
+    isBootAllowedForArchetype(
+      b,
+      champion.isRanged ? "CritMarksman" : "ADFighter",
+      "Standard"
+    )
+  );
+  const adRunes = resolveRuneOverride(
+    runes,
+    champion.isRanged ? "lethal_tempo" : "conqueror",
+    champion.isRanged ? "conqueror" : "lethal_tempo",
+    {
+      primaryTree: "Precision",
+      primaryRow1: pickRune("brutal", "triumph"),
+      primaryRow2: pickRune("last_stand", "cut_down"),
+      primaryRow3: pickRune("legend_haste", "legend_alacrity"),
+      secondaryTree: "Resolve",
+      secondaryRune: pickRune("overgrowth", "bone_plating"),
+    }
+  );
+  const adConfig = optimizeSingleBuild(
+    champion,
+    archetype,
+    "Standard",
+    adPool.length >= 4 ? adPool : nonBootPool,
+    adBoots.length > 0 ? adBoots : allBoots,
+    items,
+    runes,
+    target,
+    threat,
+    isManaless,
+    {
+      runeOverride: adRunes,
+      bootFilterArchetype: champion.isRanged ? "CritMarksman" : "ADFighter",
+      customScorer: (ev) =>
+        (ev.comboBurst + ev.autoDps * 2.2) * Math.pow(ev.weightedEHP / 2200, 0.45) +
+        ev.stats.abilityHaste * 10 +
+        (ev.survivesBurst ? 250 : 0),
+      slotConstraint: (cand, slot, chosen) => {
+        if (cand.id === "amaranths_twinguard" && slot < 2) return false;
+        const adCount = chosen.filter(isAdItem).length;
+        if (slot <= 2 && 2 - adCount >= 3 - slot) {
+          return isAdItem(cand);
+        }
+        return true;
+      },
+    }
+  );
+  const adEval = evaluateBuild(champion, 15, adConfig, items, runes, target, threat);
+
+  const apPool = nonBootPool.filter((it) => {
+    const cat = it.category ?? "";
+    return (cat === "AP / Mage" || cat === "Tank / Survival") && !isPureAdItem(it);
+  });
+  const apBoots = allBoots.filter((b) =>
+    isBootAllowedForArchetype(b, "APMage", "Standard")
+  );
+  const apRunes = resolveRuneOverride(
+    runes,
+    champion.isRanged ? "first_strike" : "conqueror",
+    champion.isRanged ? "conqueror" : "first_strike",
+    {
+      primaryTree: "Precision",
+      primaryRow1: pickRune("battle_zeal", "brutal"),
+      primaryRow2: pickRune("cut_down", "last_stand"),
+      primaryRow3: pickRune("legend_haste", "legend_bloodline"),
+      secondaryTree: "Resolve",
+      secondaryRune: pickRune("overgrowth", "unshakeable"),
+    }
+  );
+  const apConfig = optimizeSingleBuild(
+    champion,
+    archetype,
+    "Standard",
+    apPool.length >= 4 ? apPool : nonBootPool,
+    apBoots.length > 0 ? apBoots : allBoots,
+    items,
+    runes,
+    target,
+    threat,
+    isManaless,
+    {
+      runeOverride: apRunes,
+      bootFilterArchetype: "APMage",
+      customScorer: (ev) =>
+        (ev.comboBurst + ev.autoDps * 2.2) * Math.pow(ev.weightedEHP / 2200, 0.45) +
+        ev.stats.abilityHaste * 10 +
+        (ev.survivesBurst ? 250 : 0),
+      slotConstraint: (cand, slot, chosen) => {
+        if (cand.id === "amaranths_twinguard" && slot < 2) return false;
+        const apCount = chosen.filter((it) => (it.stats.ap ?? 0) > 0).length;
+        if (slot <= 2 && 2 - apCount >= 3 - slot) {
+          return (cand.stats.ap ?? 0) > 0;
+        }
+        return true;
+      },
+    }
+  );
+  const apEval = evaluateBuild(champion, 15, apConfig, items, runes, target, threat);
+
+  const hybridPool = nonBootPool.filter((it) => {
+    const cat = it.category ?? "";
+    return cat === "AD / Fighter" || cat === "AP / Mage" || cat === "Tank / Survival";
+  });
+  const hybridRunes = resolveRuneOverride(runes, "conqueror", "empowerment", {
+    primaryTree: "Precision",
+    primaryRow1: pickRune("battle_zeal", "brutal"),
+    primaryRow2: pickRune("last_stand", "cut_down"),
+    primaryRow3: pickRune("legend_haste", "legend_alacrity"),
+    secondaryTree: "Resolve",
+    secondaryRune: pickRune("overgrowth", "bone_plating"),
+  });
+  const hasApCore = (it: Item) => (it.stats.ap ?? 0) >= 40;
+  const hasAdCore = (it: Item) =>
+    (it.stats.ad ?? 0) >= 20 || it.id === "terminus";
+  const hybridConfig = optimizeSingleBuild(
+    champion,
+    archetype,
+    "Standard",
+    hybridPool.length >= 4 ? hybridPool : nonBootPool,
+    allBoots,
+    items,
+    runes,
+    target,
+    threat,
+    isManaless,
+    {
+      runeOverride: hybridRunes,
+      bootFilterArchetype: "ALL",
+      customScorer: (ev) =>
+        (ev.comboBurst + ev.autoDps * 2.2) * Math.pow(ev.weightedEHP / 2400, 0.55) +
+        ev.stats.abilityHaste * 12 +
+        ev.teamImpactScore * 5,
+      slotConstraint: (cand, slot, chosen) => {
+        if (cand.id === "amaranths_twinguard" && slot < 2) return false;
+        const apMet = chosen.some(hasApCore);
+        const adMet = chosen.some(hasAdCore);
+        if (slot === 2 && !apMet && !adMet) {
+          return hasApCore(cand) || hasAdCore(cand);
+        }
+        if (slot === 3) {
+          if (!apMet) return hasApCore(cand);
+          if (!adMet) return hasAdCore(cand);
+        }
+        return true;
+      },
+    }
+  );
+  const hybridEval = evaluateBuild(
+    champion,
+    15,
+    hybridConfig,
+    items,
+    runes,
+    target,
+    threat
+  );
+
+  return {
+    adBuild: {
+      id: `${champion.id}_hybrid_cmp_ad`,
+      label: "Optimal AD Build",
+      focus: "Standard",
+      archetype,
+      description:
+        "Physical / On-Hit AD items maximizing sustained auto DPS & bruiser durability.",
+      build: adConfig,
+      evaluation: adEval,
+    },
+    apBuild: {
+      id: `${champion.id}_hybrid_cmp_ap`,
+      label: "Optimal AP Build",
+      focus: "Standard",
+      archetype,
+      description:
+        "AP items scaling abilities, on-hit lightning & passive conversion ratios.",
+      build: apConfig,
+      evaluation: apEval,
+    },
+    hybridBuild: {
+      id: `${champion.id}_hybrid_cmp_mix`,
+      label: "Optimal Hybrid Build",
+      focus: "Standard",
+      archetype,
+      description:
+        "Blends AP + AD/On-Hit core items in Slots 1–4 for balanced burst, DPS & EHP.",
+      build: hybridConfig,
+      evaluation: hybridEval,
+    },
+  };
+}

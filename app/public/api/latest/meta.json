@@ -1,0 +1,31 @@
+{
+  "patch": "7.3g",
+  "generatedAt": "2026-11-29T02:41:12.914153+00:00",
+  "rules": {
+    "maxLevel": 15,
+    "baseCritMultiplier": 1.75,
+    "penetrationOrder": [
+      "flatReduction",
+      "percentReduction",
+      "percentPen",
+      "flatPen"
+    ]
+  },
+  "endpoints": {
+    "champions": "./api/latest/champions.json",
+    "championsFull": "./api/latest/champions_full.json",
+    "items": "./api/latest/items.json",
+    "itemsFull": "./api/latest/items_full.json",
+    "runes": "./api/latest/runes.json",
+    "runesFull": "./api/latest/runes_full.json",
+    "presets": "./api/latest/presets.json"
+  },
+  "counts": {
+    "champions": 143,
+    "items": 102,
+    "itemsFull": 186,
+    "runes": 53,
+    "runesFull": 53,
+    "cnCatalogTotal": 143
+  }
+}

@@ -1,0 +1,1072 @@
+import { useEffect, useMemo, useState } from "react";
+import { ChampionScalingPanel } from "./components/ChampionScalingPanel";
+import { ComparisonTable } from "./components/ComparisonTable";
+import { GameIcon } from "./components/GameIcon";
+import { ItemPickerModal } from "./components/ItemPickerModal";
+import { PowerSpikeTable } from "./components/PowerSpikeTable";
+import { PracticeToolVerifier } from "./components/PracticeToolVerifier";
+import {
+  PresetBenchmarkBar,
+  type BuildPreset,
+  type SavedCookedBuild,
+} from "./components/PresetBenchmarkBar";
+import { RunePageSelector } from "./components/RunePageSelector";
+import { evaluateBuild, inferChampionArchetype } from "./engine/calculator";
+import { formatChampionRoles, formatItemStatsSummary } from "./engine/format";
+import {
+  generateHybridComparison,
+  generateStarterBuilds,
+} from "./engine/optimizer";
+import type {
+  BuildConfig,
+  Champion,
+  EvaluationResult,
+  Item,
+  Rune,
+  TargetDummy,
+  ThreatProfile,
+} from "./engine/types";
+
+interface ApiMeta {
+  patch: string;
+  generatedAt: string;
+  counts: { champions: number; items: number; runes: number; cnCatalogTotal: number };
+}
+
+const DUMMY_PRESETS: Record<string, TargetDummy> = {
+  Squishy: { maxHP: 1900, bonusHP: 0, armor: 75, mr: 45 },
+  Bruiser: { maxHP: 2800, bonusHP: 800, armor: 125, mr: 70 },
+  Tank: { maxHP: 3800, bonusHP: 1600, armor: 210, mr: 110 },
+  "Practice Dummy": { maxHP: 10000, bonusHP: 0, armor: 100, mr: 100 },
+};
+
+const COOKED_STORAGE_KEY = "wr_cooked_builds_v1";
+
+const STANDARD_THREAT_PRESETS: Array<{ button: string; value: ThreatProfile }> = [
+  {
+    button: "Standard Balanced (50/50, 2800 Burst, 10% Pen)",
+    value: {
+      label: "Standard Balanced",
+      physicalShare: 0.5,
+      magicShare: 0.5,
+      incomingBurst: 2800,
+      enemyArmorPenPct: 0.1,
+      enemyMagicPenPct: 0.1,
+    },
+  },
+  {
+    button: "Standard AD-Heavy (75/25, 3000 Burst, 15% AR Pen)",
+    value: {
+      label: "Standard AD-Heavy",
+      physicalShare: 0.75,
+      magicShare: 0.25,
+      incomingBurst: 3000,
+      enemyArmorPenPct: 0.15,
+      enemyMagicPenPct: 0.05,
+    },
+  },
+  {
+    button: "Standard AP-Heavy (25/75, 3000 Burst, 15% MR Pen)",
+    value: {
+      label: "Standard AP-Heavy",
+      physicalShare: 0.25,
+      magicShare: 0.75,
+      incomingBurst: 3000,
+      enemyArmorPenPct: 0.05,
+      enemyMagicPenPct: 0.15,
+    },
+  },
+];
+
+const FED_THREAT_PRESETS: Array<{ button: string; value: ThreatProfile }> = [
+  {
+    button: "2–3 Fed AD Threats (80% AD, 4600 Burst, 35% AR Pen)",
+    value: {
+      label: "2–3 Fed AD Threats",
+      physicalShare: 0.8,
+      magicShare: 0.2,
+      incomingBurst: 4600,
+      enemyArmorPenPct: 0.35,
+      enemyMagicPenPct: 0.1,
+    },
+  },
+  {
+    button: "2–3 Fed AP Threats (80% AP, 4600 Burst, 35% MR Pen)",
+    value: {
+      label: "2–3 Fed AP Threats",
+      physicalShare: 0.2,
+      magicShare: 0.8,
+      incomingBurst: 4600,
+      enemyArmorPenPct: 0.1,
+      enemyMagicPenPct: 0.35,
+    },
+  },
+  {
+    button: "2–3 Fed Mixed Carries (50/50, 5000 Burst, 30% Both Pen)",
+    value: {
+      label: "2–3 Fed Mixed Carries",
+      physicalShare: 0.5,
+      magicShare: 0.5,
+      incomingBurst: 5000,
+      enemyArmorPenPct: 0.3,
+      enemyMagicPenPct: 0.3,
+    },
+  },
+];
+
+function loadCookedBuilds(): SavedCookedBuild[] {
+  try {
+    const raw = window.localStorage.getItem(COOKED_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export default function App() {
+  const [meta, setMeta] = useState<ApiMeta | null>(null);
+  const [champions, setChampions] = useState<Champion[]>([]);
+  const [items, setItems] = useState<Item[]>([]);
+  const [runes, setRunes] = useState<Rune[]>([]);
+  const [presets, setPresets] = useState<BuildPreset[]>([]);
+  const [error, setError] = useState<string | null>(null);
+
+  const [champSearch, setChampSearch] = useState<string>("");
+  const [champId, setChampId] = useState<string>("jayce");
+  const [level, setLevel] = useState<number>(13);
+  const [dummy, setDummy] = useState<TargetDummy>(DUMMY_PRESETS.Bruiser);
+  const [threat, setThreat] = useState<ThreatProfile>(STANDARD_THREAT_PRESETS[0].value);
+  const [cookedBuilds, setCookedBuilds] = useState<SavedCookedBuild[]>(() => loadCookedBuilds());
+  const [activeTab, setActiveTab] = useState<"stats" | "spikes" | "verify" | "scaling">("stats");
+  const [pickerTarget, setPickerTarget] = useState<{
+    build: "A" | "B";
+    slot: number;
+  } | null>(null);
+
+  const [buildA, setBuildA] = useState<BuildConfig>({
+    itemIds: [
+      "muramana",
+      "youmuus_ghostblade",
+      "seryldas_grudge",
+      "sundered_sky",
+      "divine_sunderer",
+      "armorcrusher_boots",
+    ],
+    keystoneId: "first_strike",
+    keystoneStacks: 1,
+    minorRuneIds: ["sudden_impact", "chain_assault", "eyeball_collector", "cut_down"],
+  });
+
+  const [buildB, setBuildB] = useState<BuildConfig>({
+    itemIds: [
+      "essence_reaver",
+      "the_collector",
+      "lord_dominiks_regards",
+      "infinity_edge",
+      "bloodthirster",
+      "armorcrusher_boots",
+    ],
+    keystoneId: "first_strike",
+    keystoneStacks: 1,
+    minorRuneIds: ["sudden_impact", "chain_assault", "eyeball_collector", "cut_down"],
+  });
+
+  useEffect(() => {
+    async function loadApi() {
+      try {
+        const [mRes, cRes, iRes, rRes, pRes] = await Promise.all([
+          fetch("./api/latest/meta.json"),
+          fetch("./api/latest/champions.json"),
+          fetch("./api/latest/items.json"),
+          fetch("./api/latest/runes.json"),
+          fetch("./api/latest/presets.json"),
+        ]);
+        if (!mRes.ok || !cRes.ok || !iRes.ok || !rRes.ok) {
+          throw new Error("Run `python3 pipeline/fetch_cn.py` first to generate API JSON.");
+        }
+        const [m, c, i, r] = await Promise.all([
+          mRes.json(),
+          cRes.json(),
+          iRes.json(),
+          rRes.json(),
+        ]);
+        setMeta(m);
+        setChampions(c);
+        setItems(i);
+        setRunes(r);
+        if (pRes.ok) {
+          setPresets(await pRes.json());
+        }
+        if (c.length > 0) {
+          const jayce = c.find((ch: Champion) => ch.id === "jayce");
+          setChampId(jayce ? jayce.id : c[0].id);
+        }
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to load static API.");
+      }
+    }
+    loadApi();
+  }, []);
+
+  const filteredChampions = useMemo(() => {
+    const q = champSearch.trim().toLowerCase();
+    if (!q) return champions;
+    return champions.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.id.toLowerCase().includes(q) ||
+        formatChampionRoles(c.roles).toLowerCase().includes(q)
+    );
+  }, [champions, champSearch]);
+
+  const champion = useMemo(
+    () => champions.find((c) => c.id === champId) ?? champions[0],
+    [champions, champId]
+  );
+
+  const itemMap = useMemo(() => new Map(items.map((i) => [i.id, i])), [items]);
+
+  const starterBuilds = useMemo(
+    () =>
+      champion && items.length > 0 && runes.length > 0
+        ? generateStarterBuilds(champion, items, runes, dummy, threat)
+        : [],
+    [champion, items, runes, dummy, threat]
+  );
+
+  const hybridComparison = useMemo(
+    () =>
+      champion && items.length > 0 && runes.length > 0
+        ? generateHybridComparison(champion, items, runes, dummy, threat)
+        : null,
+    [champion, items, runes, dummy, threat]
+  );
+
+  const evalA: EvaluationResult | null = useMemo(
+    () => (champion ? evaluateBuild(champion, level, buildA, items, runes, dummy, threat) : null),
+    [champion, level, buildA, items, runes, dummy, threat]
+  );
+
+  const evalB: EvaluationResult | null = useMemo(
+    () => (champion ? evaluateBuild(champion, level, buildB, items, runes, dummy, threat) : null),
+    [champion, level, buildB, items, runes, dummy, threat]
+  );
+
+  if (error) {
+    return (
+      <div style={{ padding: 24, fontFamily: "system-ui, sans-serif", color: "#f87171" }}>
+        <h2>Data API Not Found</h2>
+        <p>{error}</p>
+      </div>
+    );
+  }
+
+  if (!champion || !evalA || !evalB) {
+    return <div style={{ padding: 24, fontFamily: "system-ui" }}>Loading Wild Rift API...</div>;
+  }
+
+  function handleSlotSelect(itemId: string) {
+    if (!pickerTarget) return;
+    const isA = pickerTarget.build === "A";
+    const targetConfig = isA ? buildA : buildB;
+    const setTarget = isA ? setBuildA : setBuildB;
+    const next = [...targetConfig.itemIds];
+    if (!itemId) {
+      if (pickerTarget.slot < next.length) next.splice(pickerTarget.slot, 1);
+    } else if (pickerTarget.slot >= next.length) {
+      next.push(itemId);
+    } else {
+      next[pickerTarget.slot] = itemId;
+    }
+    setTarget({ ...targetConfig, itemIds: next });
+  }
+
+  function handleSaveCooked(label: string, build: BuildConfig) {
+    const cleanLabel = label.trim() || `${champion.name} Build`;
+    const entry: SavedCookedBuild = {
+      id: `${champion.id}_${Date.now()}`,
+      championId: champion.id,
+      label: cleanLabel,
+      createdAt: new Date().toLocaleDateString(),
+      build: {
+        ...build,
+        itemIds: [...build.itemIds],
+        runePage: build.runePage ? { ...build.runePage } : undefined,
+        minorRuneIds: build.minorRuneIds ? [...build.minorRuneIds] : undefined,
+      },
+    };
+    const next = [entry, ...cookedBuilds];
+    setCookedBuilds(next);
+    try {
+      window.localStorage.setItem(COOKED_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  function handleDeleteCooked(id: string) {
+    const next = cookedBuilds.filter((c) => c.id !== id);
+    setCookedBuilds(next);
+    try {
+      window.localStorage.setItem(COOKED_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  const pickerCurrentId = pickerTarget
+    ? (pickerTarget.build === "A" ? buildA : buildB).itemIds[pickerTarget.slot] ?? ""
+    : "";
+
+  return (
+    <div style={{ maxWidth: 1360, margin: "0 auto", padding: "28px 32px", fontFamily: "system-ui, sans-serif" }}>
+      <header
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: 16,
+          flexWrap: "wrap",
+          marginBottom: 22,
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          <GameIcon
+            src={champion.avatar}
+            alt={champion.name}
+            size={56}
+            rounded="full"
+            accent="#38bdf8"
+          />
+          <div>
+            <h1 style={{ margin: 0 }}>Wild Rift Build Comparator</h1>
+            <small style={{ color: "#94a3b8" }}>
+              Patch {meta?.patch} • {champions.length} Champions • {items.length} English Items •{" "}
+              {champion.abilities.length > 0
+                ? "Verified Ability Kit"
+                : `Archetype Rotation (${inferChampionArchetype(champion)})`}
+            </small>
+          </div>
+        </div>
+
+        <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+          <input
+            type="text"
+            placeholder="Search champion..."
+            value={champSearch}
+            onChange={(e) => {
+              const val = e.target.value;
+              setChampSearch(val);
+              const q = val.trim().toLowerCase();
+              if (q) {
+                const match = champions.find(
+                  (c) =>
+                    c.name.toLowerCase().includes(q) ||
+                    c.id.toLowerCase().includes(q)
+                );
+                if (match) setChampId(match.id);
+              }
+            }}
+            style={{ width: 160 }}
+          />
+          <select value={champId} onChange={(e) => setChampId(e.target.value)}>
+            {filteredChampions.map((c) => {
+              const roleLabel = formatChampionRoles(c.roles);
+              const wr =
+                c.cnRankStats && c.cnRankStats.winRate > 0
+                  ? ` • ${c.cnRankStats.winRate.toFixed(1)}% WR`
+                  : "";
+              return (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                  {roleLabel ? ` (${roleLabel})` : ""}
+                  {wr}
+                </option>
+              );
+            })}
+          </select>
+          <label>
+            Level ({level}):{" "}
+            <input
+              type="range"
+              min={1}
+              max={15}
+              value={level}
+              onChange={(e) => setLevel(Number(e.target.value))}
+            />
+          </label>
+        </div>
+      </header>
+
+      <section
+        style={{
+          padding: 14,
+          background: "#1e293b",
+          border: "1px solid #334155",
+          borderRadius: 8,
+          marginBottom: 20,
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+          gap: 16,
+        }}
+      >
+        <div>
+          <div style={{ marginBottom: 8 }}>
+            <strong>Target Dummy: </strong>
+            {Object.entries(DUMMY_PRESETS).map(([label, preset]) => (
+              <button
+                key={label}
+                type="button"
+                onClick={() => setDummy(preset)}
+                style={{ marginRight: 6, marginBottom: 4, padding: "4px 10px", cursor: "pointer", fontSize: 12 }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", fontSize: 13 }}>
+            {(["maxHP", "bonusHP", "armor", "mr"] as const).map((field) => (
+              <label key={field}>
+                {field}:{" "}
+                <input
+                  type="number"
+                  value={dummy[field]}
+                  onChange={(e) => setDummy({ ...dummy, [field]: Number(e.target.value) })}
+                  style={{ width: 80 }}
+                />
+              </label>
+            ))}
+          </div>
+        </div>
+
+        <div style={{ borderLeft: "1px solid #334155", paddingLeft: 18 }}>
+          <div style={{ marginBottom: 6, fontSize: 14 }}>
+            <strong>Standard 5v5 Team: </strong>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 4 }}>
+              {STANDARD_THREAT_PRESETS.map((p) => (
+                <button
+                  key={p.button}
+                  type="button"
+                  onClick={() => setThreat(p.value)}
+                  style={{
+                    fontSize: 12.5,
+                    padding: "4px 10px",
+                    minHeight: 32,
+                    cursor: "pointer",
+                    background: threat.label === p.value.label ? "#0369a1" : "#1e293b",
+                    borderColor: threat.label === p.value.label ? "#38bdf8" : "#475569",
+                  }}
+                >
+                  {p.button}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div style={{ marginBottom: 10, fontSize: 14 }}>
+            <strong style={{ color: "#fbbf24" }}>Menacing: 2–3 Fed Threats: </strong>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 4 }}>
+              {FED_THREAT_PRESETS.map((p) => (
+                <button
+                  key={p.button}
+                  type="button"
+                  onClick={() => setThreat(p.value)}
+                  style={{
+                    fontSize: 12.5,
+                    padding: "4px 10px",
+                    minHeight: 32,
+                    cursor: "pointer",
+                    background: threat.label === p.value.label ? "#7c2d12" : "#1e293b",
+                    borderColor: threat.label === p.value.label ? "#f59e0b" : "#475569",
+                  }}
+                >
+                  {p.button}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div style={{ display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center", fontSize: 14 }}>
+            <label>
+              Damage Split ({Math.round((threat.physicalShare ?? 1 - threat.magicShare) * 100)}% AD /{" "}
+              {Math.round(threat.magicShare * 100)}% AP):{" "}
+              <input
+                type="range"
+                min={0}
+                max={100}
+                value={Math.round(threat.magicShare * 100)}
+                onChange={(e) => {
+                  const magic = Number(e.target.value) / 100;
+                  setThreat({
+                    ...threat,
+                    label: "Custom",
+                    magicShare: magic,
+                    physicalShare: 1 - magic,
+                  });
+                }}
+              />
+            </label>
+            <label>
+              Incoming Burst Dmg:{" "}
+              <input
+                type="number"
+                value={threat.incomingBurst}
+                onChange={(e) =>
+                  setThreat({ ...threat, label: "Custom", incomingBurst: Number(e.target.value) })
+                }
+                style={{ width: 96 }}
+              />
+            </label>
+            <label>
+              Enemy AR Pen %:{" "}
+              <input
+                type="number"
+                min={0}
+                max={60}
+                value={Math.round((threat.enemyArmorPenPct ?? 0) * 100)}
+                onChange={(e) =>
+                  setThreat({
+                    ...threat,
+                    label: "Custom",
+                    enemyArmorPenPct: Math.max(0, Math.min(60, Number(e.target.value))) / 100,
+                  })
+                }
+                style={{ width: 72 }}
+              />
+            </label>
+            <label>
+              Enemy MR Pen %:{" "}
+              <input
+                type="number"
+                min={0}
+                max={60}
+                value={Math.round((threat.enemyMagicPenPct ?? 0) * 100)}
+                onChange={(e) =>
+                  setThreat({
+                    ...threat,
+                    label: "Custom",
+                    enemyMagicPenPct: Math.max(0, Math.min(60, Number(e.target.value))) / 100,
+                  })
+                }
+                style={{ width: 72 }}
+              />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section
+        style={{
+          padding: 14,
+          background: "#1e293b",
+          border: "1px solid #334155",
+          borderRadius: 8,
+          marginBottom: 20,
+        }}
+      >
+        <div style={{ fontWeight: 700, marginBottom: 8 }}>
+          Mathematical Starter Builds (Auto-Calculated for {champion.name})
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 10 }}>
+          {starterBuilds.map((sb) => (
+            <div
+              key={sb.id}
+              style={{
+                background: "#0f172a",
+                border: "1px solid #334155",
+                borderRadius: 6,
+                padding: "10px 12px",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                gap: 8,
+              }}
+            >
+              <div>
+                <div style={{ fontSize: 13, fontWeight: 700, color: "#38bdf8" }}>
+                  {sb.label}
+                </div>
+                <div style={{ fontSize: 11, color: "#94a3b8", marginBottom: 4 }}>
+                  {sb.description}
+                </div>
+                <div style={{ display: "flex", gap: 5, flexWrap: "wrap", margin: "6px 0 8px" }}>
+                  {sb.build.itemIds.map((id, idx) => {
+                    const item = itemMap.get(id);
+                    return (
+                      <GameIcon
+                        key={`${id}-${idx}`}
+                        src={item?.icon}
+                        alt={item?.name ?? id}
+                        size={28}
+                      />
+                    );
+                  })}
+                </div>
+                <div style={{ fontSize: 13, color: "#cbd5e1" }}>
+                  {sb.build.itemIds
+                    .map((id) => itemMap.get(id)?.name ?? id)
+                    .join(" → ")}
+                </div>
+              </div>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                <span style={{ fontSize: 11, color: "#94a3b8" }}>
+                  {sb.archetype === "Enchanter"
+                    ? `H&S/s ${sb.evaluation.healShieldPerSec.toFixed(0)} • Team Impact ${sb.evaluation.teamImpactScore.toFixed(0)} • Haste ${sb.evaluation.stats.abilityHaste.toFixed(0)}`
+                    : sb.archetype === "VanguardTank"
+                    ? `EHP ${sb.evaluation.weightedEHP.toFixed(0)} • Peel ${sb.evaluation.peelScore.toFixed(0)} • Team Impact ${sb.evaluation.teamImpactScore.toFixed(0)}`
+                    : `Burst ${sb.evaluation.comboBurst.toFixed(0)} • EHP ${sb.evaluation.weightedEHP.toFixed(0)} • Impact ${sb.evaluation.teamImpactScore.toFixed(0)}`}
+                </span>
+                <div style={{ display: "flex", gap: 6 }}>
+                  <button
+                    type="button"
+                    onClick={() => setBuildA(sb.build)}
+                    style={{ padding: "3px 8px", fontSize: 12, cursor: "pointer" }}
+                  >
+                    Load A
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setBuildB(sb.build)}
+                    style={{ padding: "3px 8px", fontSize: 12, cursor: "pointer" }}
+                  >
+                    Load B
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {hybridComparison && (
+        <section
+          style={{
+            padding: 16,
+            background: "#1e293b",
+            border: "1px solid #334155",
+            borderRadius: 10,
+            marginBottom: 22,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: 12,
+              flexWrap: "wrap",
+              marginBottom: 12,
+            }}
+          >
+            <div style={{ fontSize: 16, fontWeight: 700, color: "#f8fafc" }}>
+              Hybrid Strategy Lab ({champion.name}: Optimal AD vs. Optimal AP vs. Optimal Hybrid)
+            </div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              <button
+                type="button"
+                onClick={() => {
+                  setBuildA(hybridComparison.adBuild.build);
+                  setBuildB(hybridComparison.apBuild.build);
+                }}
+                style={{ fontSize: 13, cursor: "pointer", background: "#0f172a", borderColor: "#38bdf8" }}
+              >
+                Compare AD (A) vs AP (B)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setBuildA(hybridComparison.adBuild.build);
+                  setBuildB(hybridComparison.hybridBuild.build);
+                }}
+                style={{ fontSize: 13, cursor: "pointer", background: "#0f172a", borderColor: "#38bdf8" }}
+              >
+                Compare AD (A) vs Hybrid (B)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setBuildA(hybridComparison.apBuild.build);
+                  setBuildB(hybridComparison.hybridBuild.build);
+                }}
+                style={{ fontSize: 13, cursor: "pointer", background: "#0f172a", borderColor: "#38bdf8" }}
+              >
+                Compare AP (A) vs Hybrid (B)
+              </button>
+            </div>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+              gap: 12,
+            }}
+          >
+            {[
+              hybridComparison.adBuild,
+              hybridComparison.apBuild,
+              hybridComparison.hybridBuild,
+            ].map((hb) => (
+              <div
+                key={hb.id}
+                style={{
+                  background: "#0f172a",
+                  border: "1px solid #334155",
+                  borderRadius: 8,
+                  padding: "12px 14px",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  gap: 10,
+                }}
+              >
+                <div>
+                  <div style={{ fontSize: 15, fontWeight: 700, color: "#38bdf8" }}>
+                    {hb.label}
+                  </div>
+                  <div style={{ fontSize: 12.5, color: "#94a3b8", marginBottom: 6 }}>
+                    {hb.description}
+                  </div>
+                  <div style={{ display: "flex", gap: 6, flexWrap: "wrap", margin: "6px 0 8px" }}>
+                    {hb.build.itemIds.map((id, idx) => {
+                      const item = itemMap.get(id);
+                      return (
+                        <GameIcon
+                          key={`${id}-${idx}`}
+                          src={item?.icon}
+                          alt={item?.name ?? id}
+                          size={28}
+                        />
+                      );
+                    })}
+                  </div>
+                  <div style={{ fontSize: 13, color: "#cbd5e1" }}>
+                    {hb.build.itemIds
+                      .map((id) => itemMap.get(id)?.name ?? id)
+                      .join(" → ")}
+                  </div>
+                </div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                  <span style={{ fontSize: 12.5, color: "#cbd5e1" }}>
+                    Burst {hb.evaluation.comboBurst.toFixed(0)} • DPS {hb.evaluation.autoDps.toFixed(0)} • EHP {hb.evaluation.weightedEHP.toFixed(0)}
+                  </span>
+                  <div style={{ display: "flex", gap: 6 }}>
+                    <button
+                      type="button"
+                      onClick={() => setBuildA(hb.build)}
+                      style={{ padding: "4px 10px", fontSize: 12.5, minHeight: 32, cursor: "pointer" }}
+                    >
+                      Load A
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setBuildB(hb.build)}
+                      style={{ padding: "4px 10px", fontSize: 12.5, minHeight: 32, cursor: "pointer" }}
+                    >
+                      Load B
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <PresetBenchmarkBar
+        championId={champion.id}
+        cookedBuilds={cookedBuilds}
+        itemMap={itemMap}
+        onDeleteCooked={handleDeleteCooked}
+        onLoadA={setBuildA}
+        onLoadB={setBuildB}
+        presets={presets}
+      />
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(520px, 1fr))", gap: 22, marginBottom: 24 }}>
+        <BuildEditor
+          config={buildA}
+          itemMap={itemMap}
+          onChange={setBuildA}
+          onPickSlot={(slot) => setPickerTarget({ build: "A", slot })}
+          onSaveCooked={handleSaveCooked}
+          runes={runes}
+          saveButtonLabel="Save Build A"
+          title="Build A"
+          warnings={evalA.stats.warnings}
+        />
+        <BuildEditor
+          config={buildB}
+          itemMap={itemMap}
+          onChange={setBuildB}
+          onPickSlot={(slot) => setPickerTarget({ build: "B", slot })}
+          onSaveCooked={handleSaveCooked}
+          runes={runes}
+          saveButtonLabel="Save Build B"
+          title="Build B"
+          warnings={evalB.stats.warnings}
+        />
+      </div>
+
+      <div style={{ display: "flex", gap: 8, marginBottom: 16, flexWrap: "wrap" }}>
+        {(
+          [
+            ["stats", "Stats & Survivability Comparison"],
+            ["spikes", "1-, 2-, and 3-Item Power Spikes"],
+            ["verify", "Practice Tool Verification"],
+            ["scaling", "Champion Scaling & Abilities"],
+          ] as const
+        ).map(([tabKey, tabLabel]) => {
+          const active = activeTab === tabKey;
+          return (
+            <button
+              key={tabKey}
+              type="button"
+              onClick={() => setActiveTab(tabKey)}
+              style={{
+                padding: "8px 14px",
+                cursor: "pointer",
+                background: active ? "#0284c7" : "#1e293b",
+                borderColor: active ? "#38bdf8" : "#475569",
+                fontWeight: active ? 700 : 500,
+              }}
+            >
+              {tabLabel}
+            </button>
+          );
+        })}
+      </div>
+
+      {activeTab === "stats" && (
+        <>
+          <ComparisonTable evalA={evalA} evalB={evalB} />
+
+          <section
+            style={{
+              marginTop: 18,
+              padding: 16,
+              background: "#1e293b",
+              border: "1px solid #334155",
+              borderRadius: 10,
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: 16,
+            }}
+          >
+            {[
+              { label: "Build A Utility & Peel Coverage", tags: evalA.stats.utilityTags },
+              { label: "Build B Utility & Peel Coverage", tags: evalB.stats.utilityTags },
+            ].map(({ label, tags }) => (
+              <div key={label}>
+                <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 8 }}>{label}</div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                  {tags.length > 0 ? (
+                    tags.map((tag) => (
+                      <span
+                        key={tag}
+                        style={{
+                          padding: "3px 10px",
+                          borderRadius: 999,
+                          fontSize: 13,
+                          background: "#0f172a",
+                          border: "1px solid #475569",
+                          color: "#e2e8f0",
+                        }}
+                      >
+                        {tag}
+                      </span>
+                    ))
+                  ) : (
+                    <span style={{ fontSize: 13, color: "#94a3b8" }}>No utility/peel passives</span>
+                  )}
+                </div>
+              </div>
+            ))}
+          </section>
+        </>
+      )}
+
+      {activeTab === "spikes" && (
+        <PowerSpikeTable buildA={buildA} buildB={buildB} champion={champion} items={items} runes={runes} targetDummy={dummy} />
+      )}
+
+      {activeTab === "verify" && (
+        <PracticeToolVerifier evalA={evalA} evalB={evalB} />
+      )}
+
+      {activeTab === "scaling" && (
+        <ChampionScalingPanel
+          champion={champion}
+          activeLevel={level}
+          evalA={evalA}
+          evalB={evalB}
+        />
+      )}
+
+      <ItemPickerModal
+        isOpen={pickerTarget !== null}
+        slotIndex={pickerTarget?.slot ?? 0}
+        currentItemId={pickerCurrentId}
+        items={items}
+        onSelect={handleSlotSelect}
+        onClose={() => setPickerTarget(null)}
+      />
+    </div>
+  );
+}
+
+function BuildEditor({
+  title,
+  saveButtonLabel,
+  config,
+  onChange,
+  onPickSlot,
+  onSaveCooked,
+  itemMap,
+  runes,
+  warnings,
+}: {
+  title: string;
+  saveButtonLabel: string;
+  config: BuildConfig;
+  onChange: (next: BuildConfig) => void;
+  onPickSlot: (slot: number) => void;
+  onSaveCooked: (label: string, config: BuildConfig) => void;
+  itemMap: Map<string, Item>;
+  runes: Rune[];
+  warnings: string[];
+}) {
+  const [cookName, setCookName] = useState("");
+
+  function clearSlot(index: number) {
+    if (index >= config.itemIds.length) return;
+    const next = [...config.itemIds];
+    next.splice(index, 1);
+    onChange({ ...config, itemIds: next });
+  }
+
+  return (
+    <div style={{ border: "1px solid #334155", background: "#1e293b", borderRadius: 10, padding: 18 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 12 }}>
+        <h3 style={{ margin: 0 }}>{title}</h3>
+        <div style={{ display: "flex", gap: 6, alignItems: "center", flex: 1, justifyContent: "flex-end", minWidth: 230 }}>
+          <input
+            type="text"
+            placeholder="Cooked build name..."
+            value={cookName}
+            onChange={(e) => setCookName(e.target.value)}
+            style={{ width: 190, fontSize: 13.5 }}
+          />
+          <button
+            type="button"
+            onClick={() => {
+              onSaveCooked(cookName || `${title} (${new Date().toLocaleTimeString()})`, config);
+              setCookName("");
+            }}
+            style={{ cursor: "pointer", fontSize: 13.5, whiteSpace: "nowrap", background: "#0369a1", borderColor: "#38bdf8" }}
+          >
+            {saveButtonLabel}
+          </button>
+        </div>
+      </div>
+
+      <RunePageSelector config={config} onChange={onChange} runes={runes} />
+
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+        {[0, 1, 2, 3, 4, 5].map((slot) => {
+          const itemId = config.itemIds[slot];
+          const item = itemId ? itemMap.get(itemId) : undefined;
+          return (
+            <div
+              key={slot}
+              onClick={() => onPickSlot(slot)}
+              title={
+                item
+                  ? `${formatItemStatsSummary(item)}${item.englishDescription ? `\n${item.englishDescription}` : ""}`
+                  : "Click to pick item"
+              }
+              style={{
+                background: "#0f172a",
+                border: "1px solid #334155",
+                borderRadius: 8,
+                padding: "10px 12px",
+                cursor: "pointer",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "flex-start",
+                gap: 10,
+              }}
+            >
+              {item && <GameIcon src={item.icon} alt={item.name} size={40} />}
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <div style={{ fontSize: 12, color: "#94a3b8" }}>
+                  Slot {slot + 1} {item ? `• ${item.cost}g` : ""}
+                </div>
+                <div
+                  style={{
+                    fontSize: 15,
+                    fontWeight: item ? 700 : 400,
+                    color: item ? "#f8fafc" : "#64748b",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {item ? item.name : "+ Pick Item"}
+                </div>
+                {item && (
+                  <div style={{ fontSize: 13, color: "#93c5fd", marginTop: 2 }}>
+                    {formatItemStatsSummary(item)}
+                  </div>
+                )}
+                {item?.englishDescription && (
+                  <div
+                    style={{
+                      fontSize: 12,
+                      color: "#cbd5e1",
+                      marginTop: 3,
+                      display: "-webkit-box",
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: "vertical",
+                      overflow: "hidden",
+                      lineHeight: 1.35,
+                    }}
+                  >
+                    {item.englishDescription}
+                  </div>
+                )}
+              </div>
+              {item && (
+                <button
+                  type="button"
+                  title="Clear slot"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    clearSlot(slot);
+                  }}
+                  style={{
+                    padding: "2px 8px",
+                    minHeight: 28,
+                    fontSize: 14,
+                    cursor: "pointer",
+                    flexShrink: 0,
+                  }}
+                >
+                  ×
+                </button>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {warnings.map((w, idx) => (
+        <p key={idx} style={{ color: "#fbbf24", fontSize: 14, marginBottom: 0, marginTop: 10 }}>
+          Warning: {w}
+        </p>
+      ))}
+    </div>
+  );
+}

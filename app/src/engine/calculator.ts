@@ -1,0 +1,1266 @@
+import type {
+  Ability,
+  BuildConfig,
+  Champion,
+  ChampionArchetype,
+  ComputedStats,
+  EvaluationResult,
+  Item,
+  LevelStatRow,
+  Rune,
+  TargetDummy,
+  ThreatProfile,
+} from "./types";
+
+export type { ChampionArchetype };
+
+const BASE_CRIT_MULTIPLIER = 1.75;
+
+const ENCHANTER_IDS = new Set([
+  "yuumi",
+  "lulu",
+  "nami",
+  "soraka",
+  "janna",
+  "sona",
+  "milio",
+  "karma",
+  "seraphine",
+  "renata_glasc",
+  "renata",
+  "senna",
+  "bard",
+]);
+
+const VANGUARD_TANK_IDS = new Set([
+  "alistar",
+  "braum",
+  "leona",
+  "nautilus",
+  "thresh",
+  "rakan",
+  "maokai",
+  "ornn",
+  "malphite",
+  "shen",
+  "amumu",
+  "blitzcrank",
+  "galio",
+  "poppy",
+  "sion",
+  "tahm_kench",
+  "rell",
+  "dr_mundo",
+  "zac",
+  "sejuani",
+  "cho_gath",
+  "chogath",
+  "k_sante",
+  "rammu",
+  "rammus",
+  "skarner",
+  "taric",
+]);
+
+const AP_BRUISER_IDS = new Set([
+  "mordekaiser",
+  "gwen",
+  "diana",
+  "lillia",
+  "rumble",
+  "swain",
+  "vladimir",
+  "singed",
+  "sylas",
+  "ekko",
+  "gragas",
+  "shyvana",
+  "kayle",
+  "teemo",
+]);
+
+const AD_ASSASSIN_IDS = new Set([
+  "zed",
+  "talon",
+  "khazix",
+  "kha_zix",
+  "rengar",
+  "kayn",
+  "pyke",
+  "qiyana",
+  "pantheon",
+  "jayce",
+  "naafiri",
+  "akshan",
+]);
+
+const CRIT_MARKSMAN_IDS = new Set([
+  "jinx",
+  "caitlyn",
+  "jhin",
+  "kaisa",
+  "kai_sa",
+  "vayne",
+  "draven",
+  "tristana",
+  "lucian",
+  "xayah",
+  "sivir",
+  "ashe",
+  "miss_fortune",
+  "samira",
+  "nilah",
+  "zeri",
+  "twitch",
+  "varus",
+  "kalista",
+  "ezreal",
+  "corki",
+  "kindred",
+  "graves",
+  "yasuo",
+  "yone",
+  "tryndamere",
+  "master_yi",
+]);
+
+const AP_ASSASSIN_IDS = new Set([
+  "akali",
+  "evelynn",
+  "fizz",
+  "kassadin",
+  "katarina",
+  "nidalee",
+]);
+
+export const HYBRID_CHAMPION_IDS = new Set([
+  "volibear",
+  "jax",
+  "shyvana",
+  "warwick",
+  "udyr",
+  "kayle",
+  "kaisa",
+  "kai_sa",
+  "varus",
+  "ezreal",
+  "katarina",
+  "akali",
+  "corki",
+  "teemo",
+  "malphite",
+  "amumu",
+  "cho_gath",
+  "chogath",
+  "gragas",
+  "shen",
+  "galio",
+  "twisted_fate",
+  "twitch",
+  "nasus",
+  "nunu",
+  "nunu_willump",
+  "xin_zhao",
+]);
+
+export function isHybridChampion(champion: Champion): boolean {
+  return HYBRID_CHAMPION_IDS.has(champion.id.toLowerCase());
+}
+
+export function inferChampionArchetype(champion: Champion): ChampionArchetype {
+  const cid = champion.id.toLowerCase();
+  if (ENCHANTER_IDS.has(cid)) return "Enchanter";
+  if (AD_ASSASSIN_IDS.has(cid)) return "ADAssassin";
+  if (VANGUARD_TANK_IDS.has(cid)) return "VanguardTank";
+  if (AP_BRUISER_IDS.has(cid)) return "APBruiser";
+  if (CRIT_MARKSMAN_IDS.has(cid)) return "CritMarksman";
+  if (AP_ASSASSIN_IDS.has(cid)) return "APMage";
+
+  if (champion.abilities.length > 0) {
+    if (champion.abilities.some((a) => (a.scaling.bonusAD ?? 0) > 1.3)) {
+      return "ADAssassin";
+    }
+    const hasApScaling = champion.abilities.some((a) => (a.scaling.ap ?? 0) >= 0.5);
+    const hasAdScaling = champion.abilities.some(
+      (a) => (a.scaling.totalAD ?? 0) + (a.scaling.bonusAD ?? 0) >= 0.8
+    );
+    if (hasApScaling && !hasAdScaling) return "APMage";
+    if (hasAdScaling && !champion.isRanged) return "ADFighter";
+  }
+
+  const roles = (champion.roles ?? []).map((r) => r.toLowerCase());
+  const hasRole = (...tokens: string[]) =>
+    roles.some((r) => tokens.some((t) => r.includes(t)));
+
+  if (hasRole("辅助", "support") && hasRole("坦克", "tank")) return "VanguardTank";
+  if (hasRole("射手", "marksman")) return "CritMarksman";
+  if (hasRole("法师", "mage")) return "APMage";
+  if (hasRole("刺客", "assassin")) return "ADAssassin";
+  if (hasRole("战士", "fighter")) return "ADFighter";
+  if (hasRole("坦克", "tank")) return "VanguardTank";
+  if (hasRole("辅助", "support")) return "Enchanter";
+
+  return champion.isRanged ? "CritMarksman" : "ADFighter";
+}
+
+export function synthesizeArchetypeAbilities(champion: Champion): Ability[] {
+  if (isHybridChampion(champion)) {
+    return [
+      {
+        id: "syn_hybrid_primary",
+        name: "Hybrid Primary Strike (Archetype)",
+        damageType: "physical",
+        base: [55, 100, 145, 190],
+        scaling: { totalAD: 0.9, ap: 0.55 },
+        cooldown: [7, 6, 5, 4],
+        hits: 1,
+        canCrit: false,
+      },
+      {
+        id: "syn_hybrid_magic",
+        name: "Hybrid Elemental Burst (Archetype)",
+        damageType: "magic",
+        base: [75, 125, 175, 225],
+        scaling: { bonusAD: 0.65, ap: 0.75, bonusHP: 0.05 },
+        cooldown: [10, 9, 8, 7],
+        hits: 1,
+        canCrit: false,
+      },
+      {
+        id: "syn_hybrid_ult",
+        name: "Hybrid Ultimate (Archetype)",
+        damageType: "magic",
+        base: [160, 275, 390, 390],
+        scaling: { bonusAD: 1.0, ap: 0.9, targetMaxHP: 0.08 },
+        cooldown: [75, 65, 55, 55],
+        hits: 1,
+        canCrit: false,
+      },
+    ];
+  }
+
+  const archetype = inferChampionArchetype(champion);
+  switch (archetype) {
+    case "APMage":
+      return [
+        {
+          id: "syn_poke",
+          name: "Primary Spell (Archetype)",
+          damageType: "magic",
+          base: [80, 140, 200, 260],
+          scaling: { ap: 0.75 },
+          cooldown: [7, 6, 5, 4],
+          hits: 1,
+          canCrit: false,
+        },
+        {
+          id: "syn_burst",
+          name: "Secondary Burst (Archetype)",
+          damageType: "magic",
+          base: [70, 120, 170, 220],
+          scaling: { ap: 0.65 },
+          cooldown: [10, 9, 8, 7],
+          hits: 1,
+          canCrit: false,
+        },
+        {
+          id: "syn_ult",
+          name: "Ultimate Combo (Archetype)",
+          damageType: "magic",
+          base: [160, 280, 400, 400],
+          scaling: { ap: 0.9 },
+          cooldown: [70, 60, 50, 50],
+          hits: 1,
+          canCrit: false,
+        },
+      ];
+    case "APBruiser":
+      return [
+        {
+          id: "syn_apb_q",
+          name: "Skirmish Spell (Archetype)",
+          damageType: "magic",
+          base: [70, 125, 180, 235],
+          scaling: { ap: 0.7, bonusHP: 0.03 },
+          cooldown: [6.5, 5.5, 4.5, 3.5],
+          hits: 1,
+          canCrit: false,
+        },
+        {
+          id: "syn_apb_e",
+          name: "Sustained Zone (Archetype)",
+          damageType: "magic",
+          base: [85, 140, 195, 250],
+          scaling: { ap: 0.65 },
+          cooldown: [11, 10, 9, 8],
+          hits: 1,
+          canCrit: false,
+        },
+        {
+          id: "syn_apb_autos",
+          name: "2-Auto Weave (Archetype)",
+          damageType: "physical",
+          base: [0, 0, 0, 0],
+          scaling: { totalAD: 1.0 },
+          cooldown: [4, 4, 4, 4],
+          hits: 2,
+          canCrit: false,
+        },
+      ];
+    case "CritMarksman":
+      return [
+        {
+          id: "syn_spell",
+          name: "AD Skillshot (Archetype)",
+          damageType: "physical",
+          base: [50, 95, 140, 185],
+          scaling: { bonusAD: 1.1 },
+          cooldown: [8, 7, 6, 5],
+          hits: 1,
+          canCrit: false,
+        },
+        {
+          id: "syn_autos",
+          name: "3-Auto Skirmish (Archetype)",
+          damageType: "physical",
+          base: [0, 0, 0, 0],
+          scaling: { totalAD: 1.0 },
+          cooldown: [4, 4, 4, 4],
+          hits: 3,
+          canCrit: true,
+        },
+      ];
+    case "ADAssassin":
+      return [
+        {
+          id: "syn_q",
+          name: "Primary AD Burst (Archetype)",
+          damageType: "physical",
+          base: [75, 135, 195, 255],
+          scaling: { bonusAD: 1.35 },
+          cooldown: [7, 6, 5, 4],
+          hits: 1,
+          canCrit: false,
+        },
+        {
+          id: "syn_w",
+          name: "Secondary AD Strike (Archetype)",
+          damageType: "physical",
+          base: [60, 105, 150, 195],
+          scaling: { bonusAD: 1.1 },
+          cooldown: [10, 9, 8, 7],
+          hits: 1,
+          canCrit: false,
+        },
+        {
+          id: "syn_r",
+          name: "Finisher Combo (Archetype)",
+          damageType: "physical",
+          base: [150, 250, 350, 350],
+          scaling: { bonusAD: 1.5 },
+          cooldown: [65, 55, 45, 45],
+          hits: 1,
+          canCrit: false,
+        },
+      ];
+    case "VanguardTank":
+      return [
+        {
+          id: "syn_tank_magic",
+          name: "Engage / AOE Impact (Archetype)",
+          damageType: "magic",
+          base: [80, 130, 180, 230],
+          scaling: { bonusHP: 0.08, ap: 0.4 },
+          cooldown: [10, 9, 8, 7],
+          hits: 1,
+          canCrit: false,
+        },
+        {
+          id: "syn_tank_phys",
+          name: "Follow-up Strike (Archetype)",
+          damageType: "physical",
+          base: [70, 115, 160, 205],
+          scaling: { totalAD: 0.8, bonusHP: 0.06 },
+          cooldown: [7, 6, 5, 4],
+          hits: 1,
+          canCrit: false,
+        },
+      ];
+    case "Enchanter":
+      return [
+        {
+          id: "syn_sup_q",
+          name: "Utility Poke (Archetype)",
+          damageType: "magic",
+          base: [75, 120, 165, 210],
+          scaling: { ap: 0.65 },
+          cooldown: [8, 7, 6, 5],
+          hits: 1,
+          canCrit: false,
+        },
+        {
+          id: "syn_sup_r",
+          name: "Teamfight Ultimate (Archetype)",
+          damageType: "magic",
+          base: [130, 210, 290, 290],
+          scaling: { ap: 0.75 },
+          cooldown: [75, 65, 55, 55],
+          hits: 1,
+          canCrit: false,
+        },
+      ];
+    case "ADFighter":
+    default:
+      return [
+        {
+          id: "syn_fighter_q",
+          name: "Main Fighter Strike (Archetype)",
+          damageType: "physical",
+          base: [55, 95, 135, 175],
+          scaling: { totalAD: 1.05 },
+          cooldown: [6, 5.5, 5, 4.5],
+          hits: 1,
+          canCrit: false,
+        },
+        {
+          id: "syn_fighter_e",
+          name: "Gap-Closer Hit (Archetype)",
+          damageType: "physical",
+          base: [45, 85, 125, 165],
+          scaling: { bonusAD: 0.9 },
+          cooldown: [10, 9, 8, 7],
+          hits: 1,
+          canCrit: false,
+        },
+        {
+          id: "syn_fighter_autos",
+          name: "2-Auto Reset (Archetype)",
+          damageType: "physical",
+          base: [0, 0, 0, 0],
+          scaling: { totalAD: 1.0 },
+          cooldown: [4, 4, 4, 4],
+          hits: 2,
+          canCrit: true,
+        },
+      ];
+  }
+}
+
+export function getActiveMinorRuneIds(build: BuildConfig): string[] {
+  if (build.runePage) {
+    return [
+      build.runePage.primaryRow1,
+      build.runePage.primaryRow2,
+      build.runePage.primaryRow3,
+      build.runePage.secondaryRune,
+    ].filter(Boolean);
+  }
+  return build.minorRuneIds ?? [];
+}
+
+/**
+ * Wild Rift non-linear level growth using Tencent's growthfix1..15 table
+ * (0.74x at Lv2 up to 1.26x at Lv15, summing to 14.0x at Lv15).
+ * Falls back to linear (level - 1) if growthCurve is omitted.
+ */
+export function cumulativeGrowthMultiplier(
+  level: number,
+  growthCurve?: number[]
+): number {
+  const clamped = Math.max(1, Math.min(15, Math.floor(level)));
+  if (!growthCurve || growthCurve.length < clamped) {
+    return clamped - 1;
+  }
+  let sum = 0;
+  for (let i = 1; i < clamped; i++) {
+    const step = growthCurve[i];
+    sum += step > 10 ? step / 10000 : step;
+  }
+  return sum;
+}
+
+function scaleAtLevel(
+  base: number,
+  perLevel: number,
+  level: number,
+  growthCurve?: number[]
+): number {
+  return base + perLevel * cumulativeGrowthMultiplier(level, growthCurve);
+}
+
+/**
+ * Applies resistance mitigation strictly in League / Wild Rift order:
+ * 1. Flat Reduction -> 2. % Reduction -> 3. % Penetration -> 4. Flat Penetration
+ */
+export function computeEffectiveResist(
+  resist: number,
+  flatReduction: number,
+  percentReduction: number,
+  percentPen: number,
+  flatPen: number
+): number {
+  let eff = resist - flatReduction;
+  if (eff > 0) {
+    eff *= 1 - percentReduction;
+  }
+  if (eff > 0) {
+    eff *= 1 - percentPen;
+    eff = Math.max(0, eff - flatPen);
+  }
+  return eff;
+}
+
+export function postMitigationMultiplier(effectiveResist: number): number {
+  if (effectiveResist >= 0) {
+    return 100 / (100 + effectiveResist);
+  }
+  return 2 - 100 / (100 - effectiveResist);
+}
+
+export function aggregateStats(
+  champion: Champion,
+  level: number,
+  items: Item[],
+  rune: Rune | undefined,
+  runeStacks: number,
+  minorRuneIds: string[] = []
+): ComputedStats {
+  const warnings: string[] = [];
+  const seenGroups = new Set<string>();
+  const minorSet = new Set(minorRuneIds);
+
+  const growthMult = cumulativeGrowthMultiplier(level, champion.growthCurve);
+  const baseHP = scaleAtLevel(
+    champion.stats.hp.base,
+    champion.stats.hp.perLevel,
+    level,
+    champion.growthCurve
+  );
+  const baseMana = scaleAtLevel(
+    champion.stats.mana.base,
+    champion.stats.mana.perLevel,
+    level,
+    champion.growthCurve
+  );
+  const baseAD = scaleAtLevel(
+    champion.stats.ad.base,
+    champion.stats.ad.perLevel,
+    level,
+    champion.growthCurve
+  );
+  const baseArmor = scaleAtLevel(
+    champion.stats.armor.base,
+    champion.stats.armor.perLevel,
+    level,
+    champion.growthCurve
+  );
+  const baseMR = scaleAtLevel(
+    champion.stats.mr.base,
+    champion.stats.mr.perLevel,
+    level,
+    champion.growthCurve
+  );
+
+  let totalGold = 0;
+  let bonusHP = 0;
+  let bonusMana = 0;
+  let bonusAD = 0;
+  let ap = 0;
+  let bonusArmor = 0;
+  let bonusMR = 0;
+  let bonusASPct =
+    (champion.stats.attackSpeed.baseBonusPct ?? 0) +
+    champion.stats.attackSpeed.perLevelPct * growthMult;
+  let abilityHaste = 0;
+  let critChance = 0;
+  let bonusCritMult = 0;
+  let flatArmorPen = 0;
+  let flatMagicPen = 0;
+
+  let armRedRemain = 1;
+  let armPenRemain = 1;
+  let mrRedRemain = 1;
+  let mrPenRemain = 1;
+  let tenacityRemain = 1;
+  let vamp = 0;
+  let healShieldPower = 0;
+  const utilitySet = new Set<string>();
+  const unblockedItems: Item[] = [];
+
+  for (const item of items) {
+    totalGold += item.cost;
+
+    let blockedByUnique = false;
+    for (const group of item.uniqueGroups) {
+      if (seenGroups.has(group)) {
+        warnings.push(`Duplicate unique group "${group}" from ${item.name} ignored.`);
+        blockedByUnique = true;
+      } else {
+        seenGroups.add(group);
+      }
+    }
+
+    for (const tag of item.utilityTags ?? []) {
+      utilitySet.add(tag);
+    }
+
+    const s = item.stats;
+    bonusHP += s.hp ?? 0;
+    bonusMana += s.mana ?? 0;
+    bonusAD += s.ad ?? 0;
+    ap += s.ap ?? 0;
+    bonusArmor += s.armor ?? 0;
+    bonusMR += s.mr ?? 0;
+    bonusASPct += s.attackSpeedPct ?? 0;
+    abilityHaste += s.abilityHaste ?? 0;
+    critChance += s.critChance ?? 0;
+    flatArmorPen += s.flatArmorPen ?? 0;
+    flatMagicPen += s.flatMagicPen ?? 0;
+    vamp += s.vamp ?? 0;
+    healShieldPower += s.healShieldPower ?? 0;
+
+    if (!blockedByUnique) {
+      bonusCritMult += s.bonusCritMultiplier ?? 0;
+      if (s.percentArmorReduction) armRedRemain *= 1 - s.percentArmorReduction;
+      if (s.percentArmorPen) armPenRemain *= 1 - s.percentArmorPen;
+      if (s.percentMagicReduction) mrRedRemain *= 1 - s.percentMagicReduction;
+      if (s.percentMagicPen) mrPenRemain *= 1 - s.percentMagicPen;
+      if (s.tenacity) tenacityRemain *= 1 - s.tenacity;
+      unblockedItems.push(item);
+    }
+  }
+
+  // Minor rune flat mana/HP added before stat conversions
+  if (minorSet.has("manaflow_band")) {
+    bonusMana += 300;
+  }
+  if (minorSet.has("overgrowth")) {
+    bonusHP += 180 * (level / 15);
+  }
+
+  // Pass 2: Stat Conversions (run AFTER flat item & rune mana/HP are summed)
+  const maxMana = baseMana + bonusMana;
+  for (const item of items) {
+    for (const conv of item.conversions ?? []) {
+      const sourceVal = conv.from === "maxMana" ? maxMana : bonusHP;
+      if (conv.to === "ad") bonusAD += sourceVal * conv.ratio;
+      if (conv.to === "ap") ap += sourceVal * conv.ratio;
+      if (conv.to === "healShieldPower") healShieldPower += sourceVal * conv.ratio;
+    }
+  }
+
+  // Pass 3: Keystone & Minor Rune Stats
+  if (rune) {
+    if (rune.bonusAbilityHaste) {
+      abilityHaste += rune.bonusAbilityHaste;
+    }
+    if (rune.bonusResistFlat && runeStacks > 0) {
+      bonusArmor += rune.bonusResistFlat;
+      bonusMR += rune.bonusResistFlat;
+    }
+    if (rune.energizedAttackSpeedPct && runeStacks > 0) {
+      bonusASPct += rune.energizedAttackSpeedPct * 0.25;
+    }
+
+    if (runeStacks > 0) {
+      const stacks = Math.min(runeStacks, rune.maxStacks);
+      const levelRatio = (level - 1) / 14;
+
+      if (rune.perStackAdaptiveAD && rune.perStackAdaptiveAP) {
+        const preferAP = ap > bonusAD;
+        if (preferAP) {
+          const perStack =
+            rune.perStackAdaptiveAP.min +
+            (rune.perStackAdaptiveAP.max - rune.perStackAdaptiveAP.min) * levelRatio;
+          ap += perStack * stacks;
+        } else {
+          const perStack =
+            rune.perStackAdaptiveAD.min +
+            (rune.perStackAdaptiveAD.max - rune.perStackAdaptiveAD.min) * levelRatio;
+          bonusAD += perStack * stacks;
+        }
+      }
+
+      if (rune.perStackAttackSpeedPct) {
+        const perStack = champion.isRanged
+          ? rune.perStackAttackSpeedPct.ranged
+          : rune.perStackAttackSpeedPct.melee;
+        bonusASPct += perStack * stacks;
+      }
+
+      if (rune.atMaxStacksOmnivamp && runeStacks >= rune.maxStacks) {
+        vamp += champion.isRanged
+          ? rune.atMaxStacksOmnivamp.ranged
+          : rune.atMaxStacksOmnivamp.melee;
+      }
+    }
+  }
+
+  const preferAPMinor = ap > bonusAD;
+  if (minorSet.has("eyeball_collector")) {
+    if (preferAPMinor) ap += 40;
+    else bonusAD += 20;
+  }
+  if (minorSet.has("gathering_storm")) {
+    const gsRatio = level / 15;
+    if (preferAPMinor) ap += 40 * gsRatio;
+    else bonusAD += 20 * gsRatio;
+  }
+  if (minorSet.has("absolute_focus")) {
+    if (preferAPMinor) ap += 10 + level * 2.0;
+    else bonusAD += 6 + level * 1.1;
+  }
+  if (minorSet.has("legend_alacrity")) {
+    bonusASPct += 18;
+  }
+  if (minorSet.has("legend_haste")) {
+    abilityHaste += 15;
+  }
+  if (minorSet.has("legend_bloodline")) {
+    vamp += 0.07;
+  }
+  if (minorSet.has("transcendence")) {
+    abilityHaste += level >= 6 ? 12 : 6;
+  }
+  if (minorSet.has("perseverance")) {
+    tenacityRemain *= 1 - 0.1;
+  }
+  if (minorSet.has("revitalize")) {
+    healShieldPower += 0.075;
+  }
+
+  // Pass 4: Multiplicative Item & Minor Rune Passives + Stacked Passives
+  let maxHP = baseHP + bonusHP;
+  if (minorSet.has("overgrowth")) {
+    maxHP *= 1.03;
+  }
+
+  for (const item of unblockedItems) {
+    for (const passive of item.passives ?? []) {
+      if (passive.type === "apMultiplier") {
+        ap *= 1 + passive.pct;
+      } else if (passive.type === "terminusStacks") {
+        bonusArmor += passive.armorMrBonus;
+        bonusMR += passive.armorMrBonus;
+        armPenRemain *= 1 - passive.penPct;
+        mrPenRemain *= 1 - passive.penPct;
+      }
+    }
+  }
+
+  let totalArmor = baseArmor + bonusArmor;
+  let totalMR = baseMR + bonusMR;
+  for (const item of unblockedItems) {
+    for (const passive of item.passives ?? []) {
+      if (passive.type === "resistMultiplier") {
+        totalArmor *= 1 + passive.pct;
+        totalMR *= 1 + passive.pct;
+        if (passive.bonusTenacity) {
+          tenacityRemain *= 1 - passive.bonusTenacity;
+        }
+      }
+    }
+  }
+
+  if (minorSet.has("unshakeable")) {
+    totalArmor *= 1.07;
+    totalMR *= 1.07;
+  }
+
+  if (champion.kitPassive) {
+    if (champion.kitPassive.baseStackedAttackSpeedPct) {
+      bonusASPct += champion.kitPassive.baseStackedAttackSpeedPct;
+    }
+    if (champion.kitPassive.apToAttackSpeedPer100AP) {
+      bonusASPct += (ap / 100) * champion.kitPassive.apToAttackSpeedPer100AP;
+    }
+  }
+
+  const clampedCrit = Math.min(1, critChance);
+  const attackSpeed = Math.min(
+    2.5,
+    champion.stats.attackSpeed.base +
+      champion.stats.attackSpeed.ratio * (bonusASPct / 100)
+  );
+
+  const cdrPct = abilityHaste > 0 ? abilityHaste / (100 + abilityHaste) : 0;
+
+  return {
+    totalGold,
+    maxHP,
+    bonusHP,
+    maxMana,
+    baseAD,
+    bonusAD,
+    totalAD: baseAD + bonusAD,
+    ap,
+    armor: totalArmor,
+    mr: totalMR,
+    attackSpeed,
+    abilityHaste,
+    cdrPct,
+    critChance: clampedCrit,
+    critMultiplier: BASE_CRIT_MULTIPLIER + bonusCritMult,
+    flatArmorPen,
+    percentArmorPen: 1 - armPenRemain,
+    percentArmorReduction: 1 - armRedRemain,
+    flatMagicPen,
+    percentMagicPen: 1 - mrPenRemain,
+    percentMagicReduction: 1 - mrRedRemain,
+    tenacity: 1 - tenacityRemain,
+    vamp,
+    healShieldPower,
+    utilityTags: Array.from(utilitySet).sort(),
+    warnings,
+  };
+}
+
+export function evaluateBuild(
+  champion: Champion,
+  level: number,
+  build: BuildConfig,
+  allItems: Item[],
+  allRunes: Rune[],
+  target: TargetDummy,
+  threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 3000 }
+): EvaluationResult {
+  const itemMap = new Map(allItems.map((i) => [i.id, i]));
+  const items = build.itemIds
+    .map((id) => itemMap.get(id))
+    .filter((i): i is Item => Boolean(i));
+  const rune = allRunes.find((r) => r.id === build.keystoneId);
+  const activeMinorIds = getActiveMinorRuneIds(build);
+
+  const stats = aggregateStats(
+    champion,
+    level,
+    items,
+    rune,
+    build.keystoneStacks,
+    activeMinorIds
+  );
+
+  const archetype = inferChampionArchetype(champion);
+
+  let damageAmp = 1.0;
+  let bonusPhysicalProcRaw = 0;
+  let bonusMagicProcRaw = 0;
+  let hasSunderedSkyCrit = false;
+  let auraHealMaxManaPct = 0;
+  let bonusAllyHealFlat = 0;
+  let linkedHealShieldPct = 0;
+
+  for (const item of items) {
+    for (const passive of item.passives ?? []) {
+      if (passive.type === "giantSlayer") {
+        const ratio = Math.min(1, Math.max(0, target.bonusHP / passive.capBonusHP));
+        damageAmp *= 1 + passive.maxBonusPct * ratio;
+      } else if (passive.type === "damageAmp") {
+        damageAmp *= 1 + passive.pct;
+      } else if (passive.type === "targetMaxHpPhysicalProc") {
+        bonusPhysicalProcRaw += target.maxHP * passive.pct;
+      } else if (passive.type === "spellbladeMaxHp") {
+        const pct = champion.isRanged ? passive.rangedPct : passive.meleePct;
+        bonusPhysicalProcRaw += target.maxHP * pct;
+      } else if (passive.type === "spellbladeAp") {
+        bonusMagicProcRaw += stats.baseAD * passive.baseAdMult + stats.ap * passive.apRatio;
+      } else if (passive.type === "guaranteedFirstAutoCrit") {
+        hasSunderedSkyCrit = true;
+      } else if (passive.type === "auraHealMaxManaPct") {
+        auraHealMaxManaPct += passive.pctPerSec;
+      } else if (passive.type === "bonusAllyHealFlat") {
+        bonusAllyHealFlat += passive.amount;
+      } else if (passive.type === "linkedHealShieldPct") {
+        linkedHealShieldPct += passive.pct;
+      }
+    }
+  }
+
+  const minors = new Set(activeMinorIds);
+  if (minors.has("cut_down")) {
+    damageAmp *= 1.065;
+  }
+  if (minors.has("coup_de_grace")) {
+    damageAmp *= 1.04;
+  }
+  if (minors.has("last_stand")) {
+    damageAmp *= 1.05;
+  }
+
+  if (
+    rune?.atMaxStacksDamageAmp &&
+    build.keystoneStacks >= rune.maxStacks &&
+    rune.maxStacks > 0
+  ) {
+    damageAmp *=
+      1 +
+      (champion.isRanged
+        ? rune.atMaxStacksDamageAmp.ranged
+        : rune.atMaxStacksDamageAmp.melee);
+  }
+
+  const effArmor = computeEffectiveResist(
+    target.armor,
+    0,
+    stats.percentArmorReduction,
+    stats.percentArmorPen,
+    stats.flatArmorPen
+  );
+  const effMR = computeEffectiveResist(
+    target.mr,
+    0,
+    stats.percentMagicReduction,
+    stats.percentMagicPen,
+    stats.flatMagicPen
+  );
+
+  const physMult = postMitigationMultiplier(effArmor);
+  const magicMult = postMitigationMultiplier(effMR);
+  const adaptiveMult = stats.ap > stats.bonusAD ? magicMult : physMult;
+  const firstStrikeMult =
+    rune?.bonusTrueDamagePct && build.keystoneStacks > 0
+      ? 1 + rune.bonusTrueDamagePct
+      : 1;
+
+  const levelRatio = (Math.max(1, Math.min(15, level)) - 1) / 14;
+  const critFactor = 1 + stats.critChance * (stats.critMultiplier - 1);
+
+  let lethalOnHitAuto = 0;
+  if (rune?.onHitMaxStackDamage && build.keystoneStacks >= rune.maxStacks) {
+    const oh = rune.onHitMaxStackDamage;
+    const minD = champion.isRanged ? oh.rangedMin : oh.meleeMin;
+    const maxD = champion.isRanged ? oh.rangedMax : oh.meleeMax;
+    lethalOnHitAuto = (minD + (maxD - minD) * levelRatio) * adaptiveMult * damageAmp * firstStrikeMult;
+  }
+
+  const brutalAuto = minors.has("brutal")
+    ? (12 + (level - 1) * 0.5) * adaptiveMult * damageAmp * firstStrikeMult
+    : 0;
+
+  let onHitPerAuto = 0;
+  if (champion.kitPassive?.onHitMagic) {
+    const kp = champion.kitPassive.onHitMagic;
+    const kitRaw = kp.min + (kp.max - kp.min) * levelRatio + kp.apRatio * stats.ap;
+    onHitPerAuto += kitRaw * magicMult * damageAmp * firstStrikeMult;
+  }
+  const seenItemGroupsForOnHit = new Set<string>();
+  for (const item of items) {
+    const blocked = item.uniqueGroups.some((g) => seenItemGroupsForOnHit.has(g));
+    for (const g of item.uniqueGroups) seenItemGroupsForOnHit.add(g);
+    for (const passive of item.passives ?? []) {
+      if (passive.type === "onHitMagic") {
+        const raw =
+          passive.flat +
+          (passive.apRatio ?? 0) * stats.ap +
+          (passive.adRatio ?? 0) * stats.bonusAD;
+        onHitPerAuto += raw * magicMult * damageAmp * firstStrikeMult;
+      } else if (passive.type === "onHitAdaptive") {
+        const raw =
+          passive.flat +
+          passive.adRatio * stats.bonusAD +
+          passive.apRatio * stats.ap;
+        const mult = stats.ap >= stats.bonusAD ? magicMult : physMult;
+        onHitPerAuto += raw * mult * damageAmp * firstStrikeMult;
+      } else if (passive.type === "onHitTargetCurrentHpPhysical") {
+        const pct = champion.isRanged ? passive.rangedPct : passive.meleePct;
+        const raw = target.maxHP * 0.65 * pct;
+        onHitPerAuto += raw * physMult * damageAmp * firstStrikeMult;
+      } else if (passive.type === "terminusStacks" && !blocked) {
+        onHitPerAuto += passive.onHitMagic * magicMult * damageAmp * firstStrikeMult;
+      }
+    }
+  }
+
+  const avgAutoDamage =
+    stats.totalAD * critFactor * physMult * damageAmp * firstStrikeMult +
+    lethalOnHitAuto +
+    brutalAuto +
+    onHitPerAuto;
+  const autoDps = avgAutoDamage * stats.attackSpeed;
+
+  const sunderedExtraRaw = hasSunderedSkyCrit
+    ? stats.totalAD * (stats.critMultiplier - 1) * (1 - stats.critChance)
+    : 0;
+
+  let comboBurst =
+    (bonusPhysicalProcRaw + sunderedExtraRaw) * physMult * damageAmp * firstStrikeMult +
+    bonusMagicProcRaw * magicMult * damageAmp * firstStrikeMult;
+
+  if (rune?.procDamage && (build.keystoneStacks > 0 || rune.maxStacks === 0)) {
+    const pd = rune.procDamage;
+    const stacks = Math.min(build.keystoneStacks, rune.maxStacks);
+    const rawProc =
+      pd.min +
+      (pd.max - pd.min) * levelRatio +
+      (pd.perStack ?? 0) * stacks +
+      (pd.bonusAD ?? 0) * stats.bonusAD +
+      (pd.ap ?? 0) * stats.ap +
+      (pd.bonusHP ?? 0) * stats.bonusHP;
+    const procResMult =
+      pd.damageType === "physical"
+        ? physMult
+        : pd.damageType === "magic"
+        ? magicMult
+        : pd.damageType === "true"
+        ? 1
+        : adaptiveMult;
+    comboBurst += rawProc * procResMult * damageAmp * firstStrikeMult;
+  }
+
+  if (rune?.graspMaxHpPct && build.keystoneStacks > 0) {
+    comboBurst +=
+      stats.maxHP *
+      rune.graspMaxHpPct *
+      (champion.isRanged ? 0.4 : 1) *
+      magicMult *
+      damageAmp *
+      firstStrikeMult;
+  }
+
+  if (minors.has("sudden_impact")) {
+    comboBurst += 13 + (level - 1) * 2.5;
+  }
+  if (minors.has("cheap_shot")) {
+    comboBurst += 10 + (level - 1) * 2.5;
+  }
+  if (minors.has("scorch")) {
+    comboBurst += (24 + (level - 1) * 1.28) * magicMult * damageAmp * firstStrikeMult;
+  }
+  if (minors.has("empowered_attack")) {
+    comboBurst += (35 + level) * adaptiveMult * damageAmp * firstStrikeMult;
+  }
+  if (minors.has("chain_assault")) {
+    comboBurst += (35 + level) * adaptiveMult * damageAmp * firstStrikeMult;
+  }
+
+  const activeAbilities =
+    champion.abilities.length > 0
+      ? champion.abilities
+      : synthesizeArchetypeAbilities(champion);
+
+  const rankIdx = Math.min(3, Math.max(0, Math.floor((level - 1) / 3)));
+  const abilityBreakdown = activeAbilities.map((ab) => {
+    const base = ab.base[Math.min(rankIdx, ab.base.length - 1)] ?? 0;
+    const rawPerHit =
+      base +
+      (ab.scaling.totalAD ?? 0) * stats.totalAD +
+      (ab.scaling.bonusAD ?? 0) * stats.bonusAD +
+      (ab.scaling.ap ?? 0) * stats.ap +
+      (ab.scaling.bonusHP ?? 0) * stats.bonusHP +
+      (ab.scaling.targetMaxHP ?? 0) * target.maxHP;
+
+    const hitMultiplier = ab.canCrit ? critFactor : 1;
+    const resistMult =
+      ab.damageType === "physical"
+        ? physMult
+        : ab.damageType === "magic"
+        ? magicMult
+        : 1;
+
+    const totalDamage =
+      rawPerHit * ab.hits * hitMultiplier * resistMult * damageAmp * firstStrikeMult;
+
+    comboBurst += totalDamage;
+
+    const baseCd = ab.cooldown[Math.min(rankIdx, ab.cooldown.length - 1)] ?? 1;
+    const effectiveCd = baseCd / (1 + stats.abilityHaste / 100);
+
+    return {
+      name: ab.name,
+      damage: totalDamage,
+      cooldown: effectiveCd,
+    };
+  });
+
+  const onHitComboEligible =
+    archetype === "ADFighter" ||
+    archetype === "APBruiser" ||
+    archetype === "CritMarksman" ||
+    isHybridChampion(champion);
+  if (onHitComboEligible && onHitPerAuto > 0) {
+    comboBurst += onHitPerAuto * 2;
+  }
+
+  const shieldDef = champion.kitPassive?.selfShield;
+  const rawSelfShield = shieldDef
+    ? (shieldDef.flat ?? 0) +
+      (shieldDef.maxHpRatio ?? 0) * stats.maxHP +
+      (shieldDef.bonusHpRatio ?? 0) * stats.bonusHP +
+      (shieldDef.apRatio ?? 0) * stats.ap
+    : 0;
+  const selfShield = rawSelfShield * (1 + stats.healShieldPower);
+
+  const enemyArPen = Math.max(0, Math.min(0.6, threat.enemyArmorPenPct ?? 0));
+  const enemyMrPen = Math.max(0, Math.min(0.6, threat.enemyMagicPenPct ?? 0));
+  const effSelfArmor = Math.max(0, stats.armor * (1 - enemyArPen));
+  const effSelfMR = Math.max(0, stats.mr * (1 - enemyMrPen));
+
+  const effectiveHPBase = stats.maxHP + selfShield;
+  const effectivePhysicalHP = effectiveHPBase * (1 + effSelfArmor / 100);
+  const effectiveMagicHP = effectiveHPBase * (1 + effSelfMR / 100);
+
+  const rawMagic = Math.max(0, Math.min(1, threat.magicShare));
+  const rawPhys =
+    threat.physicalShare !== undefined
+      ? Math.max(0, Math.min(1, threat.physicalShare))
+      : 1 - rawMagic;
+  const shareSum = rawPhys + rawMagic || 1;
+  const physWeight = rawPhys / shareSum;
+  const magicWeight = rawMagic / shareSum;
+
+  const physTakenRatio = 100 / (100 + effSelfArmor);
+  const magicTakenRatio = 100 / (100 + effSelfMR);
+  const blendedTakenRatio =
+    physWeight * physTakenRatio + magicWeight * magicTakenRatio;
+
+  const weightedEHP = effectiveHPBase / blendedTakenRatio;
+  const hpAfterEnemyBurst =
+    effectiveHPBase - threat.incomingBurst * blendedTakenRatio;
+  const survivesBurst = hpAfterEnemyBurst > 0;
+  const goldK = stats.totalGold > 0 ? stats.totalGold / 1000 : 1;
+
+  // Heal & Shield Output
+  const aeryBonus =
+    rune?.id === "aery" ? 20 + level * 5.3 + stats.ap * 0.15 : 0;
+  const guardianBonus =
+    rune?.id === "guardian"
+      ? 40 + level * 8.5 + stats.bonusHP * 0.06 + stats.ap * 0.15
+      : 0;
+  const colossusBonus = minors.has("courage_of_the_colossus")
+    ? 25 + (level - 1) * 1.4 + stats.maxHP * 0.01
+    : 0;
+  const fontOfLifeBonus = minors.has("font_of_life")
+    ? 25 + level * 2.0 + stats.maxHP * 0.02
+    : 0;
+
+  let healShieldRotation = 0;
+  if (archetype === "Enchanter") {
+    const baseEnchanter = 140 + level * 22 + stats.ap * 0.95;
+    const rawRotation =
+      baseEnchanter +
+      aeryBonus +
+      guardianBonus +
+      fontOfLifeBonus +
+      bonusAllyHealFlat;
+    healShieldRotation =
+      rawRotation * (1 + linkedHealShieldPct) * (1 + stats.healShieldPower) +
+      auraHealMaxManaPct * stats.maxMana * 4;
+  } else if (archetype === "VanguardTank") {
+    const hasTwinguard = items.some((i) => i.id === "amaranths_twinguard");
+    const twinguardSust = hasTwinguard ? 50 + stats.bonusHP * 0.04 : 0;
+    const tankBase = 35 + stats.bonusHP * 0.04 + stats.ap * 0.2;
+    const rawTank =
+      tankBase +
+      guardianBonus +
+      colossusBonus +
+      fontOfLifeBonus +
+      twinguardSust +
+      bonusAllyHealFlat;
+    healShieldRotation =
+      rawTank * (1 + linkedHealShieldPct) * (1 + stats.healShieldPower) +
+      auraHealMaxManaPct * stats.maxMana * 4;
+  } else if (
+    bonusAllyHealFlat > 0 ||
+    guardianBonus > 0 ||
+    fontOfLifeBonus > 0
+  ) {
+    healShieldRotation =
+      (guardianBonus + fontOfLifeBonus + bonusAllyHealFlat) *
+      (1 + linkedHealShieldPct) *
+      (1 + stats.healShieldPower) +
+      auraHealMaxManaPct * stats.maxMana * 4;
+  }
+
+  const cycleSeconds =
+    archetype === "VanguardTank"
+      ? 10 / (1 + stats.abilityHaste / 100)
+      : 8 / (1 + stats.abilityHaste / 100);
+  const healShieldPerSec = healShieldRotation > 0 ? healShieldRotation / cycleSeconds : 0;
+
+  // Peel & CC Uptime Score
+  const peelTagWeights: Record<string, number> = {
+    "Slow / Peel": 12,
+    "Peel / CC": 14,
+    "Peel / AS Slow": 15,
+    "Ally Heal / Shield": 12,
+    "Anti-Heal": 10,
+    "Anti-Shield": 10,
+    "Team Shred": 12,
+    "Team Damage Amp": 12,
+    "Ally Buff": 12,
+    "AoE Team Heal": 12,
+  };
+  let tagPeel = 0;
+  for (const tag of stats.utilityTags) {
+    tagPeel += peelTagWeights[tag] ?? 0;
+  }
+  const peelScore = stats.cdrPct * 110 + stats.tenacity * 35 + tagPeel;
+
+  // Team Impact Score
+  const itemTeamImpact = items.reduce(
+    (sum, it) => sum + (it.teamImpactBonus ?? 0),
+    0
+  );
+  const teamImpactScore =
+    itemTeamImpact +
+    peelScore * 0.65 +
+    healShieldPerSec * 0.35 +
+    weightedEHP / 220 +
+    comboBurst / 120;
+
+  return {
+    stats,
+    archetype,
+    avgAutoDamage,
+    autoDps,
+    onHitPerAuto,
+    comboBurst,
+    effectivePhysicalHP,
+    effectiveMagicHP,
+    weightedEHP,
+    selfShield,
+    hpAfterEnemyBurst,
+    survivesBurst,
+    burstPer1kGold: comboBurst / goldK,
+    ehpPer1kGold: effectivePhysicalHP / goldK,
+    healShieldRotation,
+    healShieldPerSec,
+    peelScore,
+    teamImpactScore,
+    abilityBreakdown,
+  };
+}
+
+export function getChampionLevelTable(champion: Champion): LevelStatRow[] {
+  const rows: LevelStatRow[] = [];
+  for (let level = 1; level <= 15; level++) {
+    const mult = cumulativeGrowthMultiplier(level, champion.growthCurve);
+    const rawStep =
+      champion.growthCurve && champion.growthCurve.length >= level
+        ? champion.growthCurve[level - 1]
+        : level === 1
+        ? 0
+        : 1;
+    const growthStep = rawStep > 10 ? rawStep / 10000 : rawStep;
+    const bonusASPct =
+      (champion.stats.attackSpeed.baseBonusPct ?? 0) +
+      champion.stats.attackSpeed.perLevelPct * mult;
+    const attackSpeed = Math.min(
+      2.5,
+      champion.stats.attackSpeed.base +
+        champion.stats.attackSpeed.ratio * (bonusASPct / 100)
+    );
+
+    rows.push({
+      level,
+      growthStep,
+      hp: champion.stats.hp.base + champion.stats.hp.perLevel * mult,
+      mana: champion.stats.mana.base + champion.stats.mana.perLevel * mult,
+      baseAD: champion.stats.ad.base + champion.stats.ad.perLevel * mult,
+      armor: champion.stats.armor.base + champion.stats.armor.perLevel * mult,
+      mr: champion.stats.mr.base + champion.stats.mr.perLevel * mult,
+      attackSpeed,
+    });
+  }
+  return rows;
+}
