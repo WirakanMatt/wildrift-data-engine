@@ -1620,7 +1620,7 @@ describe("Wild Rift Combat Math Engine", () => {
       expect(ev.stats.maxHP - baseEval.stats.maxHP).toBeCloseTo(d.hp ?? 0, 2);
       expect(ev.stats.mr - baseEval.stats.mr).toBeCloseTo(d.mr ?? 0, 2);
       expect(ev.stats.armor - baseEval.stats.armor).toBeCloseTo(d.armor ?? 0, 2);
-      expect(ev.stats.ad - baseEval.stats.ad).toBeCloseTo(d.ad ?? 0, 2);
+      expect(ev.stats.totalAD - baseEval.stats.totalAD).toBeCloseTo(d.ad ?? 0, 2);
       expect(ev.stats.ap - baseEval.stats.ap).toBeCloseTo(d.ap ?? 0, 2);
       expect(ev.stats.tenacity).toBeCloseTo(d.tenacity ?? 0, 4);
       expect(ev.stats.vamp).toBeCloseTo(d.vamp ?? 0, 4);
