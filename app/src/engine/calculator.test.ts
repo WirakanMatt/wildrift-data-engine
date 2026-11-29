@@ -2365,7 +2365,16 @@ describe("Wild Rift Combat Math Engine", () => {
 
     const balancedStd = generateStarterBuilds(volibear, items, runes, dummy, balancedThreat)[0];
     const pokeStd = generateStarterBuilds(volibear, items, runes, dummy, pokeBurstThreat)[0];
-    expect(pokeStd.evaluation.weightedEHP).toBeGreaterThanOrEqual(
+    const pokeOnBalancedEval = evaluateBuild(
+      volibear,
+      15,
+      pokeStd.build,
+      items,
+      runes,
+      dummy,
+      balancedThreat
+    );
+    expect(pokeOnBalancedEval.weightedEHP).toBeGreaterThan(
       balancedStd.evaluation.weightedEHP
     );
   });

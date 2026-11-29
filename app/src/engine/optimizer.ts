@@ -768,12 +768,14 @@ function scoreEvaluation(
   }
 
   if (archetype === "VanguardTank") {
+    const ehpShift = Math.max(0, ehpMult - 1);
     let base =
       ev.weightedEHP * 0.45 * ehpMult +
       ev.teamImpactScore * 14 +
       ev.peelScore * 12 * peelMult +
       ev.stats.abilityHaste * 8 +
       ev.stats.tenacity * 400 * tenMult +
+      (ehpShift > 0 && ev.survivesBurst ? 450 * ehpShift : 0) +
       ev.comboBurst * 0.25;
     if (focus === "Anti-Tank") {
       base +=
@@ -793,10 +795,15 @@ function scoreEvaluation(
 
   if (archetype === "ADFighter" || archetype === "APBruiser") {
     const offense = ev.comboBurst * burstMult + ev.autoDps * 2.2 * dpsMult;
+    const ehpShift = Math.max(0, ehpMult - 1);
+    const tenShift = Math.max(0, tenMult - 1);
+    const ehpExponent = 0.55 + ehpShift * 0.55;
     const bruiserCore =
-      offense * Math.pow((ev.weightedEHP * ehpMult) / 2200, 0.55) +
+      offense * Math.pow(ev.weightedEHP / 2200, ehpExponent) +
+      ev.weightedEHP * 0.5 * ehpShift +
       ev.stats.abilityHaste * 14 +
-      ev.stats.tenacity * 250 * (tenMult - 1) +
+      ev.stats.tenacity * (250 + 950 * tenShift) * tenShift +
+      (ehpShift > 0 && ev.survivesBurst ? 600 * ehpShift : 0) +
       ev.teamImpactScore * 5 +
       penTriangleBonus +
       subclassItemBonus;
@@ -1036,6 +1043,9 @@ function optimizeSingleBuild(
     if (boot.id === "armorcrusher_boots" && archetype === "ADAssassin") bonus += 30;
     if (boot.id === "gunmetal_greaves" && archetype === "CritMarksman") bonus += 30;
     if (boot.id === "crimson_lucidity" && archetype === "Enchanter") bonus += 30;
+    if (counterCtx.tenacityWeightMultiplier > 1 && (boot.stats.tenacity ?? 0) > 0) {
+      bonus += 50 * (counterCtx.tenacityWeightMultiplier - 1);
+    }
     return bonus;
   };
 
