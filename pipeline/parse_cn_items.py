@@ -174,7 +174,13 @@ def normalize_pct_points(val: float) -> float:
 
 
 VOID_PEN_IDS = {"void_staff", "cryptbloom", "bloodletters_curse"}
-LAST_WHISPER_IDS = {"seryldas_grudge", "lord_dominiks_regards", "mortal_reminder"}
+LAST_WHISPER_IDS = {
+    "black_cleaver",
+    "seryldas_grudge",
+    "lord_dominiks_regards",
+    "mortal_reminder",
+    "terminus",
+}
 RANGED_ONLY_IDS = {"runaans_hurricane"}
 
 
@@ -187,7 +193,6 @@ def infer_unique_groups(
         groups.append("spellblade")
     if (
         item_id in LAST_WHISPER_IDS
-        or item_id == "terminus"
         or any(k in combined for k in ("最后的轻语", "last whisper", "穿甲弓"))
         or (
             stats.get("percentArmorPen", 0) >= 0.25
@@ -207,8 +212,6 @@ def infer_unique_groups(
         )
     ):
         groups.append("void_pen")
-    if item_id in ("black_cleaver", "terminus"):
-        groups.append("cleaver")
     if any(k in combined for k in ("靴", "鞋", "胫甲", "boots", "greaves", "treads")):
         groups.append("boots")
     if any(k in combined for k in ("救主灵刃", "lifeline")):
@@ -264,12 +267,6 @@ def extract_passives_from_cn_text(
         )
     if "额外魔法伤害" in combined and "普攻" in combined:
         passives.append({"type": "onHitMagic", "flat": 35, "apRatio": 0.15})
-    if (
-        ("获得护盾" in combined or "吸收" in combined or "的护盾" in combined)
-        and ("生命值" in combined or "最大" in combined or "额外" in combined)
-    ):
-        passives.append({"type": "stoneplateShield", "maxHpPct": 0.2})
-        tags.append("Self-Shield")
 
     if "重伤" in combined:
         tags.append("Anti-Heal")

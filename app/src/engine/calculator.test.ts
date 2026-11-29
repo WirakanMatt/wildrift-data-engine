@@ -1768,4 +1768,273 @@ describe("Wild Rift Combat Math Engine", () => {
       }
     }
   });
+
+  it("Test 22: enforces single-choice Armor Pen/Shred group, zero fake selfShield on Serpent's Fang, and Dusk and Dawn double on-hit + priority over Divine Sunderer on Volibear", () => {
+    const armorPenItems: Item[] = [
+      {
+        id: "black_cleaver",
+        name: "Black Cleaver",
+        category: "AD / Fighter",
+        englishVerified: true,
+        cost: 3000,
+        uniqueGroups: ["last_whisper"],
+        stats: { ad: 40, hp: 400, abilityHaste: 20, percentArmorReduction: 0.3 },
+      },
+      {
+        id: "mortal_reminder",
+        name: "Mortal Reminder",
+        category: "Crit / Marksman",
+        englishVerified: true,
+        cost: 3000,
+        uniqueGroups: ["last_whisper"],
+        stats: { ad: 35, critChance: 0.25, percentArmorPen: 0.3 },
+      },
+      {
+        id: "lord_dominiks_regards",
+        name: "Lord Dominik's Regards",
+        category: "Crit / Marksman",
+        englishVerified: true,
+        cost: 3300,
+        uniqueGroups: ["last_whisper"],
+        stats: { ad: 35, critChance: 0.15, percentArmorPen: 0.35 },
+      },
+      {
+        id: "seryldas_grudge",
+        name: "Serylda's Grudge",
+        category: "Lethality",
+        englishVerified: true,
+        cost: 3000,
+        uniqueGroups: ["last_whisper"],
+        stats: { ad: 45, abilityHaste: 15, percentArmorPen: 0.35 },
+      },
+      {
+        id: "terminus",
+        name: "Terminus",
+        category: "AD / Fighter",
+        englishVerified: true,
+        cost: 3200,
+        uniqueGroups: ["last_whisper", "void_pen"],
+        stats: { ad: 40, attackSpeedPct: 30 },
+        passives: [{ type: "terminusStacks", armorMrBonus: 24, penPct: 0.3, onHitMagic: 35 }],
+      },
+    ];
+
+    const volibear: Champion = {
+      id: "volibear",
+      name: "Volibear",
+      isRanged: false,
+      roles: ["战士", "坦克"],
+      stats: {
+        hp: { base: 690, perLevel: 128 },
+        mana: { base: 390, perLevel: 65 },
+        ad: { base: 62, perLevel: 4.0 },
+        armor: { base: 46, perLevel: 4.7 },
+        mr: { base: 38, perLevel: 2.0 },
+        attackSpeed: { base: 0.66, ratio: 0.66, baseBonusPct: 5, perLevelPct: 1.4 },
+      },
+      kitPassive: {
+        baseStackedAttackSpeedPct: 25,
+        apToAttackSpeedPer100AP: 20,
+        onHitMagic: { min: 11, max: 60, apRatio: 0.45 },
+      },
+      abilities: [],
+    };
+
+    // 1. All 5 Armor Pen / Shred items share "last_whisper" and block all pairwise combinations
+    for (const item of armorPenItems) {
+      expect(item.uniqueGroups).toContain("last_whisper");
+    }
+    for (const a of armorPenItems) {
+      for (const b of armorPenItems) {
+        if (a.id === b.id) continue;
+        const reason = getItemRestrictionReason(b, volibear, [a]);
+        expect(reason).not.toBeNull();
+        expect(reason).toContain("% Armor Pen / Shred");
+      }
+    }
+
+    // 2. Serpent's Fang grants zero selfShield on a champion without a kit shield
+    const serpentsFang: Item = {
+      id: "serpents_fang",
+      name: "Serpent's Fang",
+      category: "Lethality",
+      englishVerified: true,
+      cost: 2800,
+      uniqueGroups: [],
+      stats: { ad: 50, abilityHaste: 10, flatArmorPen: 15 },
+      utilityTags: ["Anti-Shield"],
+    };
+    const runes: Rune[] = [
+      { id: "conqueror", name: "Conqueror", slot: "keystone", tree: "Precision", maxStacks: 6 },
+      { id: "first_strike", name: "First Strike", slot: "keystone", tree: "Domination", maxStacks: 1, bonusTrueDamagePct: 0.07 },
+      { id: "none", name: "None", slot: "keystone", maxStacks: 0 },
+    ];
+    const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 125, mr: 70 };
+    const threat: ThreatProfile = { magicShare: 0.4, incomingBurst: 2500 };
+
+    const fangEval = evaluateBuild(
+      MOCK_JAYCE,
+      15,
+      { itemIds: ["serpents_fang"], keystoneId: "none", keystoneStacks: 0 },
+      [serpentsFang],
+      runes,
+      dummy,
+      threat
+    );
+    expect(fangEval.selfShield).toBe(0);
+
+    // 3. Dusk and Dawn double on-hit scaling on Volibear & priority over Divine Sunderer
+    const duskAndDawn: Item = {
+      id: "dusk_and_dawn",
+      name: "Dusk and Dawn",
+      category: "AP / Mage",
+      englishVerified: true,
+      cost: 3100,
+      uniqueGroups: ["spellblade"],
+      stats: { ap: 60, hp: 300, abilityHaste: 20, attackSpeedPct: 20 },
+      utilityTags: ["Sustain"],
+      passives: [
+        { type: "spellbladeAp", baseAdMult: 1.0, apRatio: 0.5, doubleOnHit: true, healPctOfDmg: 0.5 },
+      ],
+      meleePreferred: true,
+    };
+    const duskBaseline: Item = {
+      ...duskAndDawn,
+      id: "dusk_baseline",
+      passives: [{ type: "spellbladeAp", baseAdMult: 1.0, apRatio: 0.5 }],
+    };
+    const nashorsTooth: Item = {
+      id: "nashors_tooth",
+      name: "Nashor's Tooth",
+      category: "AP / Mage",
+      englishVerified: true,
+      cost: 3000,
+      uniqueGroups: [],
+      stats: { ap: 60, attackSpeedPct: 45, abilityHaste: 20 },
+      passives: [{ type: "onHitAdaptive", flat: 15, adRatio: 0.25, apRatio: 0.25 }],
+    };
+    const divineSunderer: Item = {
+      id: "divine_sunderer",
+      name: "Divine Sunderer",
+      category: "AD / Fighter",
+      englishVerified: true,
+      cost: 3300,
+      uniqueGroups: ["spellblade"],
+      stats: { ad: 25, hp: 425, abilityHaste: 25 },
+      passives: [{ type: "spellbladeMaxHp", meleePct: 0.065, rangedPct: 0.04 }],
+    };
+
+    const withDoubleOnHit = evaluateBuild(
+      volibear,
+      15,
+      { itemIds: ["dusk_and_dawn", "nashors_tooth"], keystoneId: "conqueror", keystoneStacks: 6 },
+      [duskAndDawn, nashorsTooth],
+      runes,
+      dummy,
+      threat
+    );
+    const withoutDoubleOnHit = evaluateBuild(
+      volibear,
+      15,
+      { itemIds: ["dusk_baseline", "nashors_tooth"], keystoneId: "conqueror", keystoneStacks: 6 },
+      [duskBaseline, nashorsTooth],
+      runes,
+      dummy,
+      threat
+    );
+    expect(withDoubleOnHit.comboBurst - withoutDoubleOnHit.comboBurst).toBeCloseTo(
+      withDoubleOnHit.onHitPerAuto,
+      2
+    );
+    expect(withDoubleOnHit.autoDps - withoutDoubleOnHit.autoDps).toBeCloseTo(
+      0.25 * withDoubleOnHit.onHitPerAuto * withDoubleOnHit.stats.attackSpeed,
+      2
+    );
+    expect(withDoubleOnHit.weightedEHP).toBeGreaterThan(withoutDoubleOnHit.weightedEHP);
+
+    const pool: Item[] = [
+      ...armorPenItems,
+      serpentsFang,
+      duskAndDawn,
+      divineSunderer,
+      nashorsTooth,
+      {
+        id: "riftmaker",
+        name: "Riftmaker",
+        category: "AP / Mage",
+        englishVerified: true,
+        cost: 3200,
+        uniqueGroups: [],
+        stats: { ap: 80, hp: 150, abilityHaste: 15, percentMagicPen: 0.07, vamp: 0.12 },
+        passives: [{ type: "damageAmp", pct: 0.09 }],
+      },
+      {
+        id: "sundered_sky",
+        name: "Sundered Sky",
+        category: "AD / Fighter",
+        englishVerified: true,
+        cost: 2900,
+        uniqueGroups: [],
+        stats: { ad: 40, hp: 350, abilityHaste: 15 },
+        passives: [{ type: "guaranteedFirstAutoCrit" }],
+      },
+      {
+        id: "amaranths_twinguard",
+        name: "Amaranth's Twinguard",
+        category: "Tank / Survival",
+        englishVerified: true,
+        cost: 3200,
+        uniqueGroups: [],
+        stats: { hp: 300, armor: 50, mr: 50 },
+        passives: [{ type: "resistMultiplier", pct: 0.3, bonusTenacity: 0.2 }],
+      },
+      {
+        id: "warmogs_armor",
+        name: "Warmog's Armor",
+        category: "Tank / Survival",
+        englishVerified: true,
+        cost: 2850,
+        uniqueGroups: [],
+        stats: { hp: 700, abilityHaste: 20, healShieldPower: 0.15 },
+      },
+      {
+        id: "immortal_treads",
+        name: "Immortal Treads (T3)",
+        category: "Boots",
+        englishVerified: true,
+        cost: 2000,
+        uniqueGroups: ["boots"],
+        stats: { ad: 20, ap: 35, vamp: 0.1, healShieldPower: 0.08 },
+      },
+      {
+        id: "armored_advance",
+        name: "Armored Advance (T3)",
+        category: "Boots",
+        englishVerified: true,
+        cost: 2200,
+        uniqueGroups: ["boots"],
+        stats: { hp: 150, armor: 35 },
+      },
+    ];
+
+    const penIdSet = new Set(armorPenItems.map((it) => it.id));
+    const starters = generateStarterBuilds(volibear, pool, runes, dummy, threat);
+    for (const s of starters) {
+      const penCount = s.build.itemIds.filter((id) => penIdSet.has(id)).length;
+      expect(penCount).toBeLessThanOrEqual(1);
+      expect(s.build.itemIds).not.toContain("serpents_fang");
+      expect(s.build.keystoneId).toBe("conqueror");
+    }
+
+    const hybridCmp = generateHybridComparison(volibear, pool, runes, dummy, threat);
+    expect(hybridCmp).not.toBeNull();
+    for (const variant of [hybridCmp!.adBuild, hybridCmp!.apBuild, hybridCmp!.hybridBuild]) {
+      const penCount = variant.build.itemIds.filter((id) => penIdSet.has(id)).length;
+      expect(penCount).toBeLessThanOrEqual(1);
+      expect(variant.build.itemIds).not.toContain("serpents_fang");
+      expect(variant.build.keystoneId).toBe("conqueror");
+    }
+    expect(hybridCmp!.hybridBuild.build.itemIds).toContain("dusk_and_dawn");
+    expect(hybridCmp!.hybridBuild.build.itemIds).not.toContain("divine_sunderer");
+  });
 });

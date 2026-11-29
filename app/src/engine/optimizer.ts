@@ -154,11 +154,29 @@ const PURE_TANK_ARMOR_IDS = new Set([
   "dawnshroud",
 ]);
 
+const PURE_LETHALITY_IDS = new Set([
+  "serpents_fang",
+  "duskblade_of_draktharr",
+  "youmuus_ghostblade",
+  "edge_of_night",
+  "hubris",
+  "the_collector",
+]);
+
+const ARMOR_PEN_SHRED_IDS = new Set([
+  "black_cleaver",
+  "mortal_reminder",
+  "lord_dominiks_regards",
+  "seryldas_grudge",
+  "terminus",
+]);
+
 function defaultRuneTemplate(
   archetype: ChampionArchetype,
   focus: "Standard" | "Anti-Tank" | "Survivability",
   isManaless: boolean,
-  allRunes: Rune[]
+  allRunes: Rune[],
+  isMeleeHybrid = false
 ): { keystoneId: string; keystoneStacks: number; runePage: RunePage } {
   const runeIds = new Set(allRunes.map((r) => r.id));
   const pick = (preferred: string, fallback: string) =>
@@ -210,7 +228,7 @@ function defaultRuneTemplate(
       secondaryTree: "Resolve",
       secondaryRune: pick("overgrowth", "unshakeable"),
     };
-  } else if (archetype === "ADAssassin") {
+  } else if (archetype === "ADAssassin" && !isMeleeHybrid) {
     keystoneId =
       focus === "Survivability"
         ? pick("conqueror", pick("first_strike", "electrocute"))
@@ -347,6 +365,14 @@ function isItemAllowedForArchetype(
     return false;
   }
   if ((archetype === "APMage" || archetype === "APBruiser") && PHYSICAL_ONLY_PEN_IDS.has(item.id)) {
+    return false;
+  }
+  if (
+    (archetype === "ADFighter" ||
+      archetype === "APBruiser" ||
+      (!champion.isRanged && isHybridChampion(champion))) &&
+    PURE_LETHALITY_IDS.has(item.id)
+  ) {
     return false;
   }
 
@@ -681,9 +707,10 @@ function optimizeSingleBuild(
   isManaless: boolean,
   options: OptimizeCustomOptions = {}
 ): BuildConfig {
+  const isMeleeHybrid = !champion.isRanged && isHybridChampion(champion);
   const { keystoneId, keystoneStacks, runePage } =
     options.runeOverride ??
-    defaultRuneTemplate(archetype, focus, isManaless, allRunes);
+    defaultRuneTemplate(archetype, focus, isManaless, allRunes, isMeleeHybrid);
 
   const chosenIds: string[] = [];
   const chosenItems: Item[] = [];
@@ -695,16 +722,27 @@ function optimizeSingleBuild(
     let bestItem: Item | null = null;
     let bestScore = -Infinity;
 
+    const hasArmorPenShred = chosenItems.some(
+      (it) => ARMOR_PEN_SHRED_IDS.has(it.id) || it.uniqueGroups.includes("last_whisper")
+    );
     const available = corePool.filter(
       (cand) =>
         !chosenIds.includes(cand.id) &&
         !chosenNames.has(cand.name) &&
-        !cand.uniqueGroups.some((g) => usedGroups.has(g))
+        !cand.uniqueGroups.some((g) => usedGroups.has(g)) &&
+        !(hasArmorPenShred && ARMOR_PEN_SHRED_IDS.has(cand.id))
     );
+    const preferDuskOverSunderer =
+      (archetype === "APBruiser" ||
+        isHybridChampion(champion) ||
+        options.enforceBruiserFloors) &&
+      evalTarget.maxHP < 3600 &&
+      available.some((c) => c.id === "dusk_and_dawn");
     const stagedPool = available.filter(
       (cand) =>
         isCandidateAllowedAtSlot(cand, slot, archetype, focus) &&
-        !hasSplitPenConflict(cand, archetype, chosenItems)
+        !hasSplitPenConflict(cand, archetype, chosenItems) &&
+        !(preferDuskOverSunderer && cand.id === "divine_sunderer")
     );
     let basePool = stagedPool.length > 0 ? stagedPool : available;
 
@@ -1124,6 +1162,7 @@ export function generateHybridComparison(
       return false;
     }
     if (it.meleePreferred && champion.isRanged) return false;
+    if (!champion.isRanged && PURE_LETHALITY_IDS.has(it.id)) return false;
     if (ENCHANTER_SUPPORT_IDS.has(it.id)) return false;
     if (isManaless && ((it.stats.mana ?? 0) > 0 || it.uniqueGroups.includes("tear"))) {
       return false;

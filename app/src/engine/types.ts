@@ -115,7 +115,7 @@ export type ItemPassive =
   | { type: "guaranteedFirstAutoCrit" }
   | { type: "apMultiplier"; pct: number }
   | { type: "resistMultiplier"; pct: number; bonusTenacity?: number }
-  | { type: "spellbladeAp"; baseAdMult: number; apRatio: number }
+  | { type: "spellbladeAp"; baseAdMult: number; apRatio: number; doubleOnHit?: boolean; healPctOfDmg?: number }
   | { type: "auraHealMaxManaPct"; pctPerSec: number }
   | { type: "bonusAllyHealFlat"; amount: number }
   | { type: "linkedHealShieldPct"; pct: number }

@@ -518,7 +518,7 @@ export function postMitigationMultiplier(effectiveResist: number): number {
 }
 
 const UNIQUE_GROUP_LABELS: Record<string, string> = {
-  last_whisper: "% Armor Pen (Last Whisper)",
+  last_whisper: "% Armor Pen / Shred (1 max: Cleaver, LDR, Mortal, Serylda's, Terminus)",
   void_pen: "% Magic Pen (Void / Blight)",
   boots: "Boots",
   spellblade: "Spellblade",
@@ -892,6 +892,8 @@ export function evaluateBuild(
   let bonusPhysicalProcRaw = 0;
   let bonusMagicProcRaw = 0;
   let hasSunderedSkyCrit = false;
+  let hasSpellbladeDoubleOnHit = false;
+  let spellbladeHealRaw = 0;
   let auraHealMaxManaPct = 0;
   let bonusAllyHealFlat = 0;
   let linkedHealShieldPct = 0;
@@ -913,7 +915,14 @@ export function evaluateBuild(
         const pct = champion.isRanged ? passive.rangedPct : passive.meleePct;
         bonusPhysicalProcRaw += target.maxHP * pct;
       } else if (passive.type === "spellbladeAp") {
-        bonusMagicProcRaw += stats.baseAD * passive.baseAdMult + stats.ap * passive.apRatio;
+        const raw = stats.baseAD * passive.baseAdMult + stats.ap * passive.apRatio;
+        bonusMagicProcRaw += raw;
+        if (passive.doubleOnHit) {
+          hasSpellbladeDoubleOnHit = true;
+        }
+        if (passive.healPctOfDmg) {
+          spellbladeHealRaw += raw * passive.healPctOfDmg;
+        }
       } else if (passive.type === "guaranteedFirstAutoCrit") {
         hasSunderedSkyCrit = true;
       } else if (passive.type === "auraHealMaxManaPct") {
@@ -1040,7 +1049,9 @@ export function evaluateBuild(
     lethalOnHitAuto +
     brutalAuto +
     onHitPerAuto;
-  const autoDps = avgAutoDamage * stats.attackSpeed;
+  const autoDps =
+    (avgAutoDamage + (hasSpellbladeDoubleOnHit ? 0.25 * onHitPerAuto : 0)) *
+    stats.attackSpeed;
 
   const sunderedExtraRaw = hasSunderedSkyCrit
     ? stats.totalAD * (stats.critMultiplier - 1) * (1 - stats.critChance)
@@ -1154,6 +1165,9 @@ export function evaluateBuild(
   if (onHitComboEligible && onHitPerAuto > 0) {
     comboBurst += onHitPerAuto * 2;
   }
+  if (hasSpellbladeDoubleOnHit && onHitPerAuto > 0) {
+    comboBurst += onHitPerAuto;
+  }
 
   const shieldDef = champion.kitPassive?.selfShield;
   const rawSelfShield = shieldDef
@@ -1169,7 +1183,14 @@ export function evaluateBuild(
   const effSelfArmor = Math.max(0, stats.armor * (1 - enemyArPen));
   const effSelfMR = Math.max(0, stats.mr * (1 - enemyMrPen));
 
-  const effectiveHPBase = stats.maxHP + selfShield;
+  const spellbladeCombatHeal =
+    spellbladeHealRaw *
+    magicMult *
+    damageAmp *
+    firstStrikeMult *
+    2 *
+    (1 + stats.healShieldPower);
+  const effectiveHPBase = stats.maxHP + selfShield + spellbladeCombatHeal;
   const effectivePhysicalHP = effectiveHPBase * (1 + effSelfArmor / 100);
   const effectiveMagicHP = effectiveHPBase * (1 + effSelfMR / 100);
 

@@ -889,8 +889,8 @@
     "passives": [
       {
         "type": "spellbladeMaxHp",
-        "meleePct": 0.1,
-        "rangedPct": 0.07
+        "meleePct": 0.065,
+        "rangedPct": 0.04
       }
     ],
     "cnEquipId": "2272",
@@ -926,21 +926,14 @@
     "description": "攻击力 +50 攻击力 护甲穿透 +15 护甲穿透 冷却 +10 技能急速 掠盾者：对一名英雄造成伤害时，会使其获得的任何护盾降低，持续3秒。近战携带者会降低目标(10%额外攻击力攻击力+40)%的护盾值，上限为60%；远程携带者会降低目标(10%额外攻击力攻击力+25)%的护盾值，上限为45%。当你对一名未被掠盾者影响的敌人造成伤害时，会使其身上的所有护盾降低相同数值。",
     "englishDescription": "Shield Reaver: Dealing damage to an enemy champion reduces any shields they gain or hold by 50% (melee) / 35% (ranged) for 3s.",
     "utilityTags": [
-      "Anti-Shield",
-      "Self-Shield"
+      "Anti-Shield"
     ],
     "tier": "completed",
     "cnLiveStats": {
       "ad": 50.0,
       "flatArmorPen": 15.0,
       "abilityHaste": 10.0
-    },
-    "passives": [
-      {
-        "type": "stoneplateShield",
-        "maxHpPct": 0.2
-      }
-    ]
+    }
   },
   {
     "id": "lord_dominiks_regards",
@@ -1007,7 +1000,6 @@
     "category": "AD / Fighter",
     "cost": 3000,
     "uniqueGroups": [
-      "cleaver",
       "last_whisper",
       "void_pen"
     ],
@@ -1062,9 +1054,7 @@
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xingshi.png",
     "description": "攻击力 +65 攻击力 冷却 +20 技能急速 永升之月：1.8秒内使用2次独立的普攻或技能命中同一名敌方英雄时，造成目标7%最大生命值的额外物理伤害（远程则为3.5%），并为自身提供150+40%额外攻击力的护盾（远程则为70+18%额外攻击力），持续2秒。（6秒冷却时间）",
     "englishDescription": "Ever Rising Moon: Hitting a champion with 2 separate attacks/abilities within 1.8s deals 6% target max HP bonus physical damage and grants a shield.",
-    "utilityTags": [
-      "Self-Shield"
-    ],
+    "utilityTags": [],
     "tier": "completed",
     "cnLiveStats": {
       "ad": 65.0,
@@ -1106,7 +1096,7 @@
     "name": "Black Cleaver",
     "cost": 3000,
     "uniqueGroups": [
-      "cleaver"
+      "last_whisper"
     ],
     "stats": {
       "ad": 40,
@@ -1501,8 +1491,7 @@
     },
     "utilityTags": [
       "Ally Heal / Shield",
-      "Frontline",
-      "Self-Shield"
+      "Frontline"
     ],
     "passives": [
       {
@@ -2153,13 +2142,7 @@
     "into": [],
     "tags": "",
     "itemType": "Spell",
-    "tier": "completed",
-    "passives": [
-      {
-        "type": "stoneplateShield",
-        "maxHpPct": 0.2
-      }
-    ]
+    "tier": "completed"
   },
   {
     "id": "black_mist_scythe",
@@ -2229,9 +2212,7 @@
       "hp": 200.0,
       "abilityHaste": 10.0
     },
-    "utilityTags": [
-      "Self-Shield"
-    ],
+    "utilityTags": [],
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fspd.png",
     "description": "生命值 +200 最大生命值 法术强度 +80 法术强度 冷却 +10 技能急速 强戈：使用技能对一名敌方英雄造成伤害时，会使其获得的任何护盾降低，持续3秒。群体技能会降低(5%法术强度法术强度+25)%的护盾值，上限为45%；单体技能会降低(5%法术强度法术强度+40)%的护盾值，上限为60%，当你对一名未被强戈影响的敌人造成伤害时，会使其身上的所有护盾降低相同数值。",
     "englishDescription": "Shield Reaver: Dealing ability damage reduces enemy shields by 50% (melee) / 35% (ranged).",
@@ -2243,13 +2224,7 @@
     "into": [],
     "tags": "",
     "itemType": "Spell",
-    "tier": "completed",
-    "passives": [
-      {
-        "type": "stoneplateShield",
-        "maxHpPct": 0.2
-      }
-    ]
+    "tier": "completed"
   },
   {
     "id": "mejais_soulstealer",
@@ -2554,13 +2529,7 @@
     "into": [],
     "tags": "",
     "itemType": "Attack",
-    "tier": "completed",
-    "passives": [
-      {
-        "type": "stoneplateShield",
-        "maxHpPct": 0.2
-      }
-    ]
+    "tier": "completed"
   },
   {
     "id": "rapid_firecannon",
@@ -2792,13 +2761,7 @@
     "into": [],
     "tags": "",
     "itemType": "Attack",
-    "tier": "completed",
-    "passives": [
-      {
-        "type": "stoneplateShield",
-        "maxHpPct": 0.2
-      }
-    ]
+    "tier": "completed"
   },
   {
     "id": "spear_of_shojin",
@@ -3168,7 +3131,6 @@
       "abilityHaste": 15.0
     },
     "utilityTags": [
-      "Self-Shield",
       "Slow / Peel"
     ],
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fbezd.png",
@@ -3180,13 +3142,7 @@
     "into": [],
     "tags": "",
     "itemType": "Defence",
-    "tier": "completed",
-    "passives": [
-      {
-        "type": "stoneplateShield",
-        "maxHpPct": 0.2
-      }
-    ]
+    "tier": "completed"
   },
   {
     "id": "force_of_nature",
@@ -3201,9 +3157,7 @@
       "hp": 400.0,
       "mr": 60.0
     },
-    "utilityTags": [
-      "Self-Shield"
-    ],
+    "utilityTags": [],
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zrzl.png",
     "description": "生命值 +400 最大生命值 魔法抗性 +60 魔法抗性 移动速度 +4% 移动速度 吸收：受到来自敌方英雄的魔法伤害后会为自己提供1层坚定效果（最多叠加4层），持续7秒。对敌方英雄造成伤害会刷新效果持续时间。满层时，移动速度提升6%，并获得70额外魔抗。",
     "englishDescription": "Absorb: Taking magic damage builds stacks; at max stacks, take 25% reduced Magic Damage and gain Move Speed.",
@@ -3215,13 +3169,7 @@
     "into": [],
     "tags": "",
     "itemType": "Defence",
-    "tier": "completed",
-    "passives": [
-      {
-        "type": "stoneplateShield",
-        "maxHpPct": 0.2
-      }
-    ]
+    "tier": "completed"
   },
   {
     "id": "mantle_of_the_twelfth_hour",

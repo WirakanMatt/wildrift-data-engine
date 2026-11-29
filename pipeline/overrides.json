@@ -607,7 +607,7 @@
       "name": "Black Cleaver",
       "cost": 3000,
       "uniqueGroups": [
-        "cleaver"
+        "last_whisper"
       ],
       "stats": {
         "ad": 40,
@@ -860,8 +860,8 @@
       "passives": [
         {
           "type": "spellbladeMaxHp",
-          "meleePct": 0.1,
-          "rangedPct": 0.07
+          "meleePct": 0.065,
+          "rangedPct": 0.04
         }
       ]
     },
@@ -938,8 +938,10 @@
       "passives": [
         {
           "type": "spellbladeAp",
-          "baseAdMult": 0.75,
-          "apRatio": 0.1
+          "baseAdMult": 1.0,
+          "apRatio": 0.5,
+          "doubleOnHit": true,
+          "healPctOfDmg": 0.5
         }
       ],
       "meleePreferred": true
@@ -1055,8 +1057,7 @@
       "cost": 3200,
       "uniqueGroups": [
         "last_whisper",
-        "void_pen",
-        "cleaver"
+        "void_pen"
       ],
       "stats": {
         "ad": 40,
