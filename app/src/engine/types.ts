@@ -114,8 +114,20 @@ export type ItemPassive =
   | { type: "spellbladeMaxHp"; meleePct: number; rangedPct: number }
   | { type: "guaranteedFirstAutoCrit" }
   | { type: "apMultiplier"; pct: number }
+  | { type: "bonusHpToAp"; pct: number }
+  | { type: "bonusHpToAd"; pct: number }
+  | { type: "critDamage"; bonusMultiplier: number }
   | { type: "resistMultiplier"; pct: number; bonusTenacity?: number }
-  | { type: "spellbladeAp"; baseAdMult: number; apRatio: number; doubleOnHit?: boolean; healPctOfDmg?: number }
+  | { type: "twinguardBonusResists"; pct: number; tenacity?: number }
+  | {
+      type: "spellbladeAp";
+      baseAdMult: number;
+      apRatio: number;
+      doubleOnHit?: boolean;
+      healPctOfDmg?: number;
+      healBonusHpPct?: number;
+      healApRatio?: number;
+    }
   | { type: "auraHealMaxManaPct"; pctPerSec: number }
   | { type: "bonusAllyHealFlat"; amount: number }
   | { type: "linkedHealShieldPct"; pct: number }
@@ -123,8 +135,16 @@ export type ItemPassive =
   | { type: "onHitAdaptive"; flat: number; adRatio: number; apRatio: number }
   | { type: "onHitTargetCurrentHpPhysical"; meleePct: number; rangedPct: number }
   | { type: "terminusStacks"; armorMrBonus: number; penPct: number; onHitMagic: number }
-  | { type: "stoneplateShield"; maxHpPct: number }
-  | { type: "activeBurst"; flat: number; bonusAD?: number; ap?: number; damageType: DamageType }
+  | { type: "stoneplateShield"; flat?: number; bonusHpPct?: number; maxHpPct?: number }
+  | {
+      type: "activeBurst";
+      flat: number;
+      bonusAD?: number;
+      baseAdMult?: number;
+      totalAdMult?: number;
+      ap?: number;
+      damageType: DamageType;
+    }
   | { type: "allyShieldActive"; flat: number; bonusHpRatio?: number; apRatio?: number };
 
 export interface StatConversion {

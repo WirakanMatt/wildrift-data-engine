@@ -82,6 +82,63 @@
     }
   },
   {
+    "id": "lich_bane",
+    "name": "Lich Bane",
+    "category": "AP / Mage",
+    "cost": 2800,
+    "uniqueGroups": [
+      "spellblade"
+    ],
+    "stats": {
+      "ap": 100,
+      "abilityHaste": 10
+    },
+    "passives": [
+      {
+        "type": "spellbladeAp",
+        "baseAdMult": 0.75,
+        "apRatio": 0.5
+      }
+    ],
+    "cnEquipId": "2143",
+    "cnName": "巫妖之祸",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wyzh.png",
+    "description": "法术强度 +100 法术强度 冷却 +10 技能急速 移动速度 +5% 移动速度 咒刃：施放技能后，10秒内再次发起普攻，将造成相当于75%基础攻击力+45%法术强度的额外魔法伤害。（1.5秒冷却时间） 对建筑伤害降低。",
+    "englishDescription": "Spellblade: After casting an ability, next attack deals bonus magic damage scaling with base AD + AP.",
+    "utilityTags": [],
+    "tier": "completed",
+    "cnLiveStats": {
+      "ap": 100.0,
+      "abilityHaste": 10.0
+    }
+  },
+  {
+    "id": "void_staff",
+    "name": "Void Staff",
+    "category": "AP / Mage",
+    "cost": 3000,
+    "uniqueGroups": [
+      "void_pen"
+    ],
+    "stats": {
+      "ap": 95,
+      "percentMagicPen": 0.4
+    },
+    "cnEquipId": "2144",
+    "cnName": "虚空之杖",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xkfz.png",
+    "description": "法术强度 +95 法术强度 增加法术穿透 +40% 法术穿透",
+    "englishDescription": "Dissolve: Grants high % Magic Penetration to shred heavy Magic Resist tanks.",
+    "utilityTags": [],
+    "tier": "completed",
+    "cnLiveStats": {
+      "ap": 95.0,
+      "percentMagicPen": 0.4
+    }
+  },
+  {
     "id": "rabadons_deathcap",
     "name": "Rabadon's Deathcap",
     "cost": 3400,
@@ -89,14 +146,13 @@
       "deathcap"
     ],
     "stats": {
-      "ap": 100,
-      "percentMagicPen": 0.07
+      "ap": 130
     },
     "utilityTags": [],
     "passives": [
       {
         "type": "apMultiplier",
-        "pct": 0.4
+        "pct": 0.3
       }
     ],
     "cnEquipId": "2145",
@@ -186,17 +242,16 @@
     "cost": 2900,
     "uniqueGroups": [],
     "stats": {
-      "ap": 60,
-      "attackSpeedPct": 45,
-      "abilityHaste": 20
+      "attackSpeedPct": 50,
+      "ap": 80,
+      "abilityHaste": 15
     },
     "utilityTags": [],
     "passives": [
       {
-        "type": "onHitAdaptive",
+        "type": "onHitMagic",
         "flat": 15,
-        "adRatio": 0.25,
-        "apRatio": 0.25
+        "apRatio": 0.2
       }
     ],
     "cnEquipId": "2151",
@@ -384,11 +439,10 @@
     "cost": 3100,
     "uniqueGroups": [],
     "stats": {
-      "ap": 80,
-      "hp": 150,
+      "hp": 350,
+      "ap": 70,
       "abilityHaste": 15,
-      "percentMagicPen": 0.07,
-      "vamp": 0.12
+      "vamp": 0.1
     },
     "utilityTags": [
       "Sustain"
@@ -396,7 +450,11 @@
     "passives": [
       {
         "type": "damageAmp",
-        "pct": 0.09
+        "pct": 0.08
+      },
+      {
+        "type": "bonusHpToAp",
+        "pct": 0.02
       }
     ],
     "cnEquipId": "2168",
@@ -457,10 +515,10 @@
       "spellblade"
     ],
     "stats": {
-      "ap": 60,
       "hp": 300,
-      "abilityHaste": 20,
-      "attackSpeedPct": 20
+      "attackSpeedPct": 20,
+      "ap": 60,
+      "abilityHaste": 20
     },
     "utilityTags": [
       "Sustain"
@@ -469,7 +527,10 @@
       {
         "type": "spellbladeAp",
         "baseAdMult": 0.75,
-        "apRatio": 0.1
+        "apRatio": 0.1,
+        "doubleOnHit": true,
+        "healBonusHpPct": 0.03,
+        "healApRatio": 0.1
       }
     ],
     "meleePreferred": true,
@@ -484,6 +545,33 @@
       "ap": 60.0,
       "hp": 300.0,
       "attackSpeedPct": 20.0,
+      "abilityHaste": 20.0
+    }
+  },
+  {
+    "id": "cryptbloom",
+    "name": "Cryptbloom",
+    "category": "AP / Mage",
+    "cost": 3000,
+    "uniqueGroups": [
+      "void_pen"
+    ],
+    "stats": {
+      "ap": 75,
+      "percentMagicPen": 0.3,
+      "abilityHaste": 20
+    },
+    "cnEquipId": "2187",
+    "cnName": "蜕生",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ts.png",
+    "description": "法术强度 +75 法术强度 增加法术穿透 +30% 法术穿透 冷却 +20 技能急速 死中焕生：每当一个敌方英雄在被你造成伤害后的3秒内阵亡时，在其所在位置生成一个新星，来为友军们治疗100+20%法术强度生命值。（60秒冷却时间）",
+    "englishDescription": "Life From Death: High % Magic Pen; scoring a champion takedown triggers an AoE healing nova for nearby allies.",
+    "utilityTags": [],
+    "tier": "completed",
+    "cnLiveStats": {
+      "ap": 75.0,
+      "percentMagicPen": 0.3,
       "abilityHaste": 20.0
     }
   },
@@ -529,9 +617,9 @@
     "cost": 3100,
     "uniqueGroups": [],
     "stats": {
-      "ad": 25,
-      "attackSpeedPct": 35,
-      "vamp": 0.1
+      "ad": 40,
+      "attackSpeedPct": 30,
+      "vamp": 0.12
     },
     "utilityTags": [
       "Slow / Peel",
@@ -540,7 +628,7 @@
     "passives": [
       {
         "type": "onHitTargetCurrentHpPhysical",
-        "meleePct": 0.09,
+        "meleePct": 0.08,
         "rangedPct": 0.06
       }
     ],
@@ -624,10 +712,15 @@
       "crit_amp"
     ],
     "stats": {
-      "ad": 55,
-      "critChance": 0.25,
-      "bonusCritMultiplier": 0.3
+      "ad": 75,
+      "critChance": 0.25
     },
+    "passives": [
+      {
+        "type": "critDamage",
+        "bonusMultiplier": 0.3
+      }
+    ],
     "cnEquipId": "2245",
     "cnName": "无尽之刃",
     "category": "Crit / Marksman",
@@ -889,8 +982,8 @@
     "passives": [
       {
         "type": "spellbladeMaxHp",
-        "meleePct": 0.065,
-        "rangedPct": 0.04
+        "meleePct": 0.1,
+        "rangedPct": 0.07
       }
     ],
     "cnEquipId": "2272",
@@ -944,14 +1037,14 @@
     ],
     "stats": {
       "ad": 35,
-      "critChance": 0.15,
+      "critChance": 0.25,
       "percentArmorPen": 0.35
     },
     "passives": [
       {
         "type": "giantSlayer",
         "maxBonusPct": 0.12,
-        "capBonusHP": 1500
+        "capBonusHP": 1200
       }
     ],
     "cnEquipId": "2278",
@@ -995,6 +1088,36 @@
     }
   },
   {
+    "id": "spear_of_shojin",
+    "name": "Spear of Shojin",
+    "category": "AD / Fighter",
+    "cost": 3100,
+    "uniqueGroups": [],
+    "stats": {
+      "hp": 450,
+      "ad": 40,
+      "abilityHaste": 20
+    },
+    "passives": [
+      {
+        "type": "damageAmp",
+        "pct": 0.12
+      }
+    ],
+    "cnEquipId": "2281",
+    "cnName": "朔极之矛",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sjzm.png",
+    "description": "生命值 +450 最大生命值 攻击力 +40 攻击力 龙之力量：获得20基础技能急速。 专注意志：使用技能对野怪或敌方单位造成伤害后，使你的英雄技能和被动伤害提高{0}%，持续{1}秒。（叠加{2}次） 专注意志的叠层在每段技能施放都有{3}秒停摆时间。",
+    "englishDescription": "Dragonforce: Casting your Ultimate boosts non-ultimate Ability Haste and Move Speed for rapid spell rotations.",
+    "utilityTags": [],
+    "tier": "completed",
+    "cnLiveStats": {
+      "ad": 40.0,
+      "hp": 450.0
+    }
+  },
+  {
     "id": "terminus",
     "name": "Terminus",
     "category": "AD / Fighter",
@@ -1004,8 +1127,8 @@
       "void_pen"
     ],
     "stats": {
-      "ad": 40,
-      "attackSpeedPct": 30
+      "ad": 35,
+      "attackSpeedPct": 35
     },
     "utilityTags": [
       "Frontline"
@@ -1015,7 +1138,7 @@
         "type": "terminusStacks",
         "armorMrBonus": 24,
         "penPct": 0.3,
-        "onHitMagic": 35
+        "onHitMagic": 30
       }
     ],
     "cnEquipId": "2285",
@@ -1122,6 +1245,109 @@
     }
   },
   {
+    "id": "guinsoos_rageblade",
+    "name": "Guinsoo's Rageblade",
+    "category": "AD / Fighter",
+    "cost": 3000,
+    "uniqueGroups": [],
+    "stats": {
+      "ad": 35,
+      "attackSpeedPct": 57,
+      "ap": 30
+    },
+    "passives": [
+      {
+        "type": "onHitMagic",
+        "flat": 30,
+        "apRatio": 0
+      }
+    ],
+    "cnEquipId": "2291",
+    "cnName": "鬼索的狂暴之刃",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Guinsoos_Rageblade.png",
+    "description": "攻击力 +35 攻击力 攻击速度 +30% 攻击速度 法术强度 +30 法术强度 怨怒：普攻附带额外30魔法伤害。 沸腾打击：普攻会提供8%攻击速度，至多可叠加4层（32%攻击速度）。在满层状态下，每第3次普攻会额外触发1次普攻特效。",
+    "englishDescription": "Seething Strike: Ramp Attack Speed on hit and trigger extra on-hit effects every 3rd attack.",
+    "utilityTags": [],
+    "tier": "completed",
+    "cnLiveStats": {
+      "ad": 35.0,
+      "ap": 30.0,
+      "attackSpeedPct": 30.0
+    }
+  },
+  {
+    "id": "stridebreaker",
+    "name": "Stridebreaker",
+    "category": "AD / Fighter",
+    "cost": 3100,
+    "uniqueGroups": [],
+    "stats": {
+      "hp": 400,
+      "ad": 40,
+      "attackSpeedPct": 25
+    },
+    "utilityTags": [
+      "Slow / Peel"
+    ],
+    "passives": [
+      {
+        "type": "activeBurst",
+        "flat": 0,
+        "totalAdMult": 1.0,
+        "damageType": "physical"
+      }
+    ],
+    "cnEquipId": "2293",
+    "cnName": "挺进破坏者",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tjphz.png",
+    "description": "生命值 +400 最大生命值 攻击力 +40 攻击力 攻击速度 +25% 攻击速度 破阵冲击波（主动）：主动使用后，向前方位移一小段距离并且对周围造成100%攻击力物理伤害，命中后使敌方减速40%，持续3秒。（冷却时间25秒） 挺进（被动）：造成物理伤害可获得持续100秒的40移动速度。",
+    "englishDescription": "Breaking Shockwave (Active): Dash forward, deal physical AoE damage, and slow enemies by 40%.",
+    "tier": "completed",
+    "cnLiveStats": {
+      "ad": 40.0,
+      "hp": 400.0,
+      "attackSpeedPct": 25.0
+    }
+  },
+  {
+    "id": "goredrinker",
+    "name": "Goredrinker",
+    "category": "AD / Fighter",
+    "cost": 3100,
+    "uniqueGroups": [],
+    "stats": {
+      "hp": 400,
+      "ad": 45,
+      "abilityHaste": 15,
+      "vamp": 0.08
+    },
+    "utilityTags": [
+      "Sustain"
+    ],
+    "passives": [
+      {
+        "type": "activeBurst",
+        "flat": 0,
+        "baseAdMult": 1.75,
+        "damageType": "physical"
+      }
+    ],
+    "cnEquipId": "2294",
+    "cnName": "渴血战斧",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_kxzf.png",
+    "description": "生命值 +350 最大生命值 攻击力 +40 攻击力 冷却 +15 技能急速 渴血（被动）：获得8%全能吸血。 饥渴斩击（主动）：对附近的敌人造成175%基础攻击力物理伤害。每命中—个敌方英雄回复（20%攻击力+10%已损失）。（12秒冷却时间）",
+    "englishDescription": "Thirsting Slash (Active): +8% Omnivamp. Slash nearby enemies for physical damage and heal based on missing HP.",
+    "tier": "completed",
+    "cnLiveStats": {
+      "ad": 40.0,
+      "hp": 350.0,
+      "abilityHaste": 15.0
+    }
+  },
+  {
     "id": "sunfire_aegis",
     "name": "Sunfire Aegis",
     "category": "Tank / Survival",
@@ -1159,7 +1385,7 @@
     "stats": {
       "hp": 700,
       "abilityHaste": 20,
-      "healShieldPower": 0.15
+      "healShieldPower": 0.3
     },
     "utilityTags": [
       "Frontline",
@@ -1170,7 +1396,7 @@
     "englishVerified": true,
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ktkj.png",
     "description": "生命值 +700 最大生命值 +100% 基础生命回复 冷却 +20 技能急速 祝福：自身所受的全部治疗和护盾效果提升30%。 狂徒之心：若在5秒内未受到任何伤害且至少拥有1250额外生命值，则每秒可回复3.5%最大生命值。",
-    "englishDescription": "Core stats item providing +700 HP, +20 Ability Haste, +15% Heal/Shield Power. Utility: Frontline, Sustain.",
+    "englishDescription": "Core stats item providing +700 HP, +20 Ability Haste, +30% Heal/Shield Power. Utility: Frontline, Sustain.",
     "tier": "completed",
     "cnLiveStats": {
       "hp": 700.0,
@@ -1301,6 +1527,31 @@
     }
   },
   {
+    "id": "force_of_nature",
+    "name": "Force of Nature",
+    "category": "Tank / Survival",
+    "cost": 2800,
+    "uniqueGroups": [],
+    "stats": {
+      "hp": 400,
+      "mr": 130
+    },
+    "utilityTags": [
+      "Frontline"
+    ],
+    "cnEquipId": "2358",
+    "cnName": "自然之力",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zrzl.png",
+    "description": "生命值 +400 最大生命值 魔法抗性 +60 魔法抗性 移动速度 +4% 移动速度 吸收：受到来自敌方英雄的魔法伤害后会为自己提供1层坚定效果（最多叠加4层），持续7秒。对敌方英雄造成伤害会刷新效果持续时间。满层时，移动速度提升6%，并获得70额外魔抗。",
+    "englishDescription": "Absorb: Taking magic damage builds stacks; at max stacks, take 25% reduced Magic Damage and gain Move Speed.",
+    "tier": "completed",
+    "cnLiveStats": {
+      "hp": 400.0,
+      "mr": 60.0
+    }
+  },
+  {
     "id": "dawnshroud",
     "name": "Dawnshroud",
     "category": "Tank / Survival",
@@ -1346,9 +1597,9 @@
     ],
     "passives": [
       {
-        "type": "resistMultiplier",
+        "type": "twinguardBonusResists",
         "pct": 0.3,
-        "bonusTenacity": 0.2
+        "tenacity": 0.2
       }
     ],
     "cnEquipId": "2362",
@@ -1478,6 +1729,35 @@
     }
   },
   {
+    "id": "overlords_bloodmail",
+    "name": "Overlord's Bloodmail",
+    "category": "AD / Fighter",
+    "cost": 3200,
+    "uniqueGroups": [],
+    "stats": {
+      "hp": 450,
+      "ad": 30
+    },
+    "passives": [
+      {
+        "type": "bonusHpToAd",
+        "pct": 0.025
+      }
+    ],
+    "cnEquipId": "2378",
+    "cnName": "霸王血铠",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3464.png",
+    "description": "生命值 +450 最大生命值 攻击力 +30 攻击力 专横：获得相当于你2.5%额外生命值的攻击力。 报复：获得至多9%攻击力提升，基于你的百分比已损失生命值。 报复的最大加成会在低于30%生命值时达到。",
+    "englishDescription": "Tyranny & Retribution: Converts 2.5% bonus HP into AD and grants up to +9% AD at low HP.",
+    "utilityTags": [],
+    "tier": "completed",
+    "cnLiveStats": {
+      "ad": 30.0,
+      "hp": 450.0
+    }
+  },
+  {
     "id": "locket_of_the_iron_solari",
     "name": "Locket of the Iron Solari",
     "category": "Support",
@@ -1533,7 +1813,8 @@
     "passives": [
       {
         "type": "stoneplateShield",
-        "maxHpPct": 0.25
+        "flat": 100,
+        "bonusHpPct": 0.9
       }
     ],
     "cnEquipId": "2383",
@@ -1551,6 +1832,30 @@
     }
   },
   {
+    "id": "berserkers_greaves",
+    "name": "Berserker's Greaves",
+    "category": "Boots",
+    "cost": 1200,
+    "uniqueGroups": [
+      "boots"
+    ],
+    "stats": {
+      "attackSpeedPct": 30
+    },
+    "utilityTags": [],
+    "cnEquipId": "2403",
+    "cnName": "狂战士胫甲",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_gsx.png",
+    "description": "攻击速度 +35% 攻击速度 移动速度 +45 移动速度 锋愈：每次普攻命中为自身回复10点生命值。",
+    "englishDescription": "Tier 2 Boots: Attack Speed and AD for marksmen and on-hit fighters.",
+    "tier": "boots",
+    "cnLiveStats": {
+      "attackSpeedPct": 35.0,
+      "hp": 10.0
+    }
+  },
+  {
     "id": "mercurys_treads",
     "name": "Mercury's Treads",
     "cost": 1200,
@@ -1559,8 +1864,8 @@
     ],
     "stats": {
       "hp": 150,
-      "mr": 35,
-      "tenacity": 0.2
+      "mr": 25,
+      "tenacity": 0.3
     },
     "utilityTags": [
       "Tenacity"
@@ -1583,13 +1888,13 @@
     "id": "plated_steelcaps",
     "name": "Plated Steelcaps",
     "category": "Boots",
-    "cost": 1350,
+    "cost": 1200,
     "uniqueGroups": [
       "boots"
     ],
     "stats": {
       "hp": 150,
-      "armor": 35
+      "armor": 25
     },
     "utilityTags": [
       "Frontline"
@@ -1638,7 +1943,7 @@
       "boots"
     ],
     "stats": {
-      "ap": 55,
+      "ap": 25,
       "flatMagicPen": 8
     },
     "utilityTags": [],
@@ -1690,7 +1995,7 @@
       "boots"
     ],
     "stats": {
-      "attackSpeedPct": 50,
+      "attackSpeedPct": 45,
       "vamp": 0.05
     },
     "utilityTags": [
@@ -1717,9 +2022,16 @@
     ],
     "stats": {
       "hp": 150,
-      "mr": 35,
+      "mr": 30,
       "tenacity": 0.3
     },
+    "passives": [
+      {
+        "type": "stoneplateShield",
+        "flat": 140,
+        "maxHpPct": 0.05
+      }
+    ],
     "utilityTags": [
       "Anti-Burst / Stasis",
       "Tenacity"
@@ -1747,8 +2059,15 @@
     ],
     "stats": {
       "hp": 150,
-      "armor": 35
+      "armor": 30
     },
+    "passives": [
+      {
+        "type": "stoneplateShield",
+        "flat": 140,
+        "maxHpPct": 0.05
+      }
+    ],
     "utilityTags": [
       "Anti-Burst / Stasis",
       "Frontline"
@@ -1799,10 +2118,10 @@
       "boots"
     ],
     "stats": {
-      "ad": 20,
-      "ap": 35,
+      "ad": 12,
+      "ap": 20,
       "vamp": 0.1,
-      "healShieldPower": 0.08
+      "healShieldPower": 0.12
     },
     "passives": [
       {
@@ -1831,7 +2150,7 @@
       "boots"
     ],
     "stats": {
-      "ap": 40,
+      "ap": 35,
       "flatMagicPen": 18,
       "percentMagicPen": 0.08
     },
@@ -1858,8 +2177,8 @@
       "boots"
     ],
     "stats": {
-      "ad": 25,
-      "flatArmorPen": 12,
+      "ad": 20,
+      "flatArmorPen": 10,
       "percentArmorPen": 0.06
     },
     "utilityTags": [],
@@ -1902,6 +2221,66 @@
       "hp": 350.0,
       "mr": 45.0,
       "abilityHaste": 10.0
+    }
+  },
+  {
+    "id": "unending_despair",
+    "name": "Unending Despair",
+    "category": "Tank / Survival",
+    "cost": 3000,
+    "uniqueGroups": [],
+    "stats": {
+      "hp": 300,
+      "armor": 40,
+      "mr": 40,
+      "abilityHaste": 10
+    },
+    "utilityTags": [
+      "Frontline",
+      "Sustain"
+    ],
+    "cnEquipId": "2803",
+    "cnName": "无终恨意",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wzhy.png",
+    "description": "生命值 +300 最大生命值 护甲 +40 护甲 魔法抗性 +40 魔法抗性 冷却 +10 技能急速 苦楚：在与英雄的战斗状态下，每隔4秒对附近英雄造成3%自身最大生命值的魔法伤害，并治疗自身相当于250%已造成伤害的生命值。苦楚不受装备技能急速影响。",
+    "englishDescription": "Anguish: Pulses AOE health drain every 4s in extended frontline combat.",
+    "tier": "completed",
+    "cnLiveStats": {
+      "hp": 300.0,
+      "armor": 40.0,
+      "mr": 40.0,
+      "abilityHaste": 10.0
+    }
+  },
+  {
+    "id": "bloodletters_curse",
+    "name": "Bloodletter's Curse",
+    "category": "AP / Mage",
+    "cost": 2900,
+    "uniqueGroups": [
+      "void_pen"
+    ],
+    "stats": {
+      "hp": 350,
+      "ap": 65,
+      "abilityHaste": 15,
+      "percentMagicReduction": 0.3
+    },
+    "cnEquipId": "2963",
+    "cnName": "放血者的诅咒",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fxzdzz_new.png",
+    "description": "生命值 +350 最大生命值 法术强度 +65 法术强度 冷却 +15 技能急速 恶劣衰朽：用技能或被动对英雄造成魔法伤害时，会对其造成持续6秒的7.5%魔法抗性削减，至多可叠加至30%。",
+    "englishDescription": "Vile Decay: Dealing magic damage shreds target Magic Resist per stack (up to 30% MR reduction for your whole team).",
+    "utilityTags": [
+      "Team Shred"
+    ],
+    "tier": "completed",
+    "cnLiveStats": {
+      "ap": 65.0,
+      "hp": 350.0,
+      "abilityHaste": 15.0
     }
   },
   {
@@ -1954,75 +2333,6 @@
       "2108",
       "2121",
       "2127"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Spell",
-    "tier": "completed"
-  },
-  {
-    "id": "lich_bane",
-    "cnEquipId": "2143",
-    "name": "Lich Bane",
-    "cnName": "巫妖之祸",
-    "cost": 2800,
-    "category": "AP / Mage",
-    "englishVerified": true,
-    "uniqueGroups": [
-      "spellblade"
-    ],
-    "stats": {
-      "ap": 100.0,
-      "abilityHaste": 10.0
-    },
-    "utilityTags": [],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wyzh.png",
-    "description": "法术强度 +100 法术强度 冷却 +10 技能急速 移动速度 +5% 移动速度 咒刃：施放技能后，10秒内再次发起普攻，将造成相当于75%基础攻击力+45%法术强度的额外魔法伤害。（1.5秒冷却时间） 对建筑伤害降低。",
-    "englishDescription": "Spellblade: After casting an ability, next attack deals bonus magic damage scaling with base AD + AP.",
-    "from": [
-      "2104",
-      "2105",
-      "2122"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Spell",
-    "tier": "completed",
-    "passives": [
-      {
-        "type": "spellbladeAp",
-        "baseAdMult": 1.0,
-        "apRatio": 0.25
-      },
-      {
-        "type": "onHitMagic",
-        "flat": 35,
-        "apRatio": 0.15
-      }
-    ]
-  },
-  {
-    "id": "void_staff",
-    "cnEquipId": "2144",
-    "name": "Void Staff",
-    "cnName": "虚空之杖",
-    "cost": 3000,
-    "category": "AP / Mage",
-    "englishVerified": true,
-    "uniqueGroups": [
-      "void_pen"
-    ],
-    "stats": {
-      "ap": 95.0,
-      "percentMagicPen": 0.4
-    },
-    "utilityTags": [],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xkfz.png",
-    "description": "法术强度 +95 法术强度 增加法术穿透 +40% 法术穿透",
-    "englishDescription": "Dissolve: Grants high % Magic Penetration to shred heavy Magic Resist tanks.",
-    "from": [
-      "2124",
-      "2129"
     ],
     "into": [],
     "tags": "",
@@ -2330,36 +2640,6 @@
     "from": [
       "2125",
       "2140"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Spell",
-    "tier": "completed"
-  },
-  {
-    "id": "cryptbloom",
-    "cnEquipId": "2187",
-    "name": "Cryptbloom",
-    "cnName": "蜕生",
-    "cost": 3000,
-    "category": "AP / Mage",
-    "englishVerified": true,
-    "uniqueGroups": [
-      "void_pen"
-    ],
-    "stats": {
-      "ap": 75.0,
-      "percentMagicPen": 0.3,
-      "abilityHaste": 20.0
-    },
-    "utilityTags": [],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ts.png",
-    "description": "法术强度 +75 法术强度 增加法术穿透 +30% 法术穿透 冷却 +20 技能急速 死中焕生：每当一个敌方英雄在被你造成伤害后的3秒内阵亡时，在其所在位置生成一个新星，来为友军们治疗100+20%法术强度生命值。（60秒冷却时间）",
-    "englishDescription": "Life From Death: High % Magic Pen; scoring a champion takedown triggers an AoE healing nova for nearby allies.",
-    "from": [
-      "2104",
-      "2108",
-      "2129"
     ],
     "into": [],
     "tags": "",
@@ -2739,32 +3019,6 @@
     "tier": "completed"
   },
   {
-    "id": "spear_of_shojin",
-    "cnEquipId": "2281",
-    "name": "Spear of Shojin",
-    "cnName": "朔极之矛",
-    "cost": 3100,
-    "category": "AD / Fighter",
-    "englishVerified": true,
-    "uniqueGroups": [],
-    "stats": {
-      "ad": 40.0,
-      "hp": 450.0
-    },
-    "utilityTags": [],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sjzm.png",
-    "description": "生命值 +450 最大生命值 攻击力 +40 攻击力 龙之力量：获得20基础技能急速。 专注意志：使用技能对野怪或敌方单位造成伤害后，使你的英雄技能和被动伤害提高{0}%，持续{1}秒。（叠加{2}次） 专注意志的叠层在每段技能施放都有{3}秒停摆时间。",
-    "englishDescription": "Dragonforce: Casting your Ultimate boosts non-ultimate Ability Haste and Move Speed for rapid spell rotations.",
-    "from": [
-      "2326",
-      "2326"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Attack",
-    "tier": "completed"
-  },
-  {
     "id": "stormrazor",
     "cnEquipId": "2288",
     "name": "Stormrazor",
@@ -2800,34 +3054,6 @@
     ]
   },
   {
-    "id": "guinsoos_rageblade",
-    "cnEquipId": "2291",
-    "name": "Guinsoo's Rageblade",
-    "cnName": "鬼索的狂暴之刃",
-    "cost": 3000,
-    "category": "AD / Fighter",
-    "englishVerified": true,
-    "uniqueGroups": [],
-    "stats": {
-      "ad": 35.0,
-      "ap": 30.0,
-      "attackSpeedPct": 30.0
-    },
-    "utilityTags": [],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Guinsoos_Rageblade.png",
-    "description": "攻击力 +35 攻击力 攻击速度 +30% 攻击速度 法术强度 +30 法术强度 怨怒：普攻附带额外30魔法伤害。 沸腾打击：普攻会提供8%攻击速度，至多可叠加4层（32%攻击速度）。在满层状态下，每第3次普攻会额外触发1次普攻特效。",
-    "englishDescription": "Seething Strike: Ramp Attack Speed on hit and trigger extra on-hit effects every 3rd attack.",
-    "from": [
-      "2104",
-      "2206",
-      "2235"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Attack",
-    "tier": "completed"
-  },
-  {
     "id": "kraken_slayer",
     "cnEquipId": "2292",
     "name": "Kraken Slayer",
@@ -2848,66 +3074,6 @@
       "2201",
       "2206",
       "2210"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Attack",
-    "tier": "completed"
-  },
-  {
-    "id": "stridebreaker",
-    "cnEquipId": "2293",
-    "name": "Stridebreaker",
-    "cnName": "挺进破坏者",
-    "cost": 3100,
-    "category": "AD / Fighter",
-    "englishVerified": true,
-    "uniqueGroups": [],
-    "stats": {
-      "ad": 40.0,
-      "hp": 400.0,
-      "attackSpeedPct": 25.0
-    },
-    "utilityTags": [
-      "Slow / Peel"
-    ],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_tjphz.png",
-    "description": "生命值 +400 最大生命值 攻击力 +40 攻击力 攻击速度 +25% 攻击速度 破阵冲击波（主动）：主动使用后，向前方位移一小段距离并且对周围造成100%攻击力物理伤害，命中后使敌方减速40%，持续3秒。（冷却时间25秒） 挺进（被动）：造成物理伤害可获得持续100秒的40移动速度。",
-    "englishDescription": "Breaking Shockwave (Active): Dash forward, deal physical AoE damage, and slow enemies by 40%.",
-    "from": [
-      "2204",
-      "2227",
-      "2326"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Attack",
-    "tier": "completed"
-  },
-  {
-    "id": "goredrinker",
-    "cnEquipId": "2294",
-    "name": "Goredrinker",
-    "cnName": "渴血战斧",
-    "cost": 3100,
-    "category": "AD / Fighter",
-    "englishVerified": true,
-    "uniqueGroups": [],
-    "stats": {
-      "ad": 40.0,
-      "hp": 350.0,
-      "abilityHaste": 15.0
-    },
-    "utilityTags": [
-      "Sustain"
-    ],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_kxzf.png",
-    "description": "生命值 +350 最大生命值 攻击力 +40 攻击力 冷却 +15 技能急速 渴血（被动）：获得8%全能吸血。 饥渴斩击（主动）：对附近的敌人造成175%基础攻击力物理伤害。每命中—个敌方英雄回复（20%攻击力+10%已损失）。（12秒冷却时间）",
-    "englishDescription": "Thirsting Slash (Active): +8% Omnivamp. Slash nearby enemies for physical damage and heal based on missing HP.",
-    "from": [
-      "2113",
-      "2227",
-      "2326"
     ],
     "into": [],
     "tags": "",
@@ -3120,33 +3286,6 @@
     "tier": "completed"
   },
   {
-    "id": "force_of_nature",
-    "cnEquipId": "2358",
-    "name": "Force of Nature",
-    "cnName": "自然之力",
-    "cost": 2800,
-    "category": "Tank / Survival",
-    "englishVerified": true,
-    "uniqueGroups": [],
-    "stats": {
-      "hp": 400.0,
-      "mr": 60.0
-    },
-    "utilityTags": [],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zrzl.png",
-    "description": "生命值 +400 最大生命值 魔法抗性 +60 魔法抗性 移动速度 +4% 移动速度 吸收：受到来自敌方英雄的魔法伤害后会为自己提供1层坚定效果（最多叠加4层），持续7秒。对敌方英雄造成伤害会刷新效果持续时间。满层时，移动速度提升6%，并获得70额外魔抗。",
-    "englishDescription": "Absorb: Taking magic damage builds stacks; at max stacks, take 25% reduced Magic Damage and gain Move Speed.",
-    "from": [
-      "2302",
-      "2309",
-      "2327"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Defence",
-    "tier": "completed"
-  },
-  {
     "id": "mantle_of_the_twelfth_hour",
     "cnEquipId": "2363",
     "name": "Mantle of the Twelfth Hour",
@@ -3262,32 +3401,6 @@
     "into": [],
     "tags": "",
     "itemType": "Defence",
-    "tier": "completed"
-  },
-  {
-    "id": "overlords_bloodmail",
-    "cnEquipId": "2378",
-    "name": "Overlord's Bloodmail",
-    "cnName": "霸王血铠",
-    "cost": 3200,
-    "category": "AD / Fighter",
-    "englishVerified": true,
-    "uniqueGroups": [],
-    "stats": {
-      "ad": 30.0,
-      "hp": 450.0
-    },
-    "utilityTags": [],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_3464.png",
-    "description": "生命值 +450 最大生命值 攻击力 +30 攻击力 专横：获得相当于你2.5%额外生命值的攻击力。 报复：获得至多9%攻击力提升，基于你的百分比已损失生命值。 报复的最大加成会在低于30%生命值时达到。",
-    "englishDescription": "Tyranny & Retribution: Converts 2.5% bonus HP into AD and grants up to +9% AD at low HP.",
-    "from": [
-      "2326",
-      "2326"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Attack",
     "tier": "completed"
   },
   {
@@ -3426,34 +3539,6 @@
     "tier": "completed"
   },
   {
-    "id": "berserkers_greaves",
-    "cnEquipId": "2403",
-    "name": "Berserker's Greaves",
-    "cnName": "狂战士胫甲",
-    "cost": 1200,
-    "category": "Boots",
-    "englishVerified": true,
-    "uniqueGroups": [
-      "boots"
-    ],
-    "stats": {
-      "attackSpeedPct": 35.0,
-      "hp": 10.0
-    },
-    "utilityTags": [],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_gsx.png",
-    "description": "攻击速度 +35% 攻击速度 移动速度 +45 移动速度 锋愈：每次普攻命中为自身回复10点生命值。",
-    "englishDescription": "Tier 2 Boots: Attack Speed and AD for marksmen and on-hit fighters.",
-    "from": [
-      "2204",
-      "2601"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Active",
-    "tier": "boots"
-  },
-  {
     "id": "gluttonous_greaves",
     "cnEquipId": "2408",
     "name": "Gluttonous Greaves",
@@ -3503,35 +3588,6 @@
     "into": [],
     "tags": "",
     "itemType": "Spell",
-    "tier": "completed"
-  },
-  {
-    "id": "unending_despair",
-    "cnEquipId": "2803",
-    "name": "Unending Despair",
-    "cnName": "无终恨意",
-    "cost": 3000,
-    "category": "Tank / Survival",
-    "englishVerified": true,
-    "uniqueGroups": [],
-    "stats": {
-      "hp": 300.0,
-      "armor": 40.0,
-      "mr": 40.0,
-      "abilityHaste": 10.0
-    },
-    "utilityTags": [],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wzhy.png",
-    "description": "生命值 +300 最大生命值 护甲 +40 护甲 魔法抗性 +40 魔法抗性 冷却 +10 技能急速 苦楚：在与英雄的战斗状态下，每隔4秒对附近英雄造成3%自身最大生命值的魔法伤害，并治疗自身相当于250%已造成伤害的生命值。苦楚不受装备技能急速影响。",
-    "englishDescription": "Anguish: Pulses AOE health drain every 4s in extended frontline combat.",
-    "from": [
-      "2305",
-      "2306",
-      "2309"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Defence",
     "tier": "completed"
   },
   {
@@ -3587,37 +3643,6 @@
     "into": [],
     "tags": "",
     "itemType": "Attack",
-    "tier": "completed"
-  },
-  {
-    "id": "bloodletters_curse",
-    "cnEquipId": "2963",
-    "name": "Bloodletter's Curse",
-    "cnName": "放血者的诅咒",
-    "cost": 2900,
-    "category": "AP / Mage",
-    "englishVerified": true,
-    "uniqueGroups": [
-      "void_pen"
-    ],
-    "stats": {
-      "ap": 65.0,
-      "hp": 350.0,
-      "abilityHaste": 15.0
-    },
-    "utilityTags": [
-      "Team Shred"
-    ],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fxzdzz_new.png",
-    "description": "生命值 +350 最大生命值 法术强度 +65 法术强度 冷却 +15 技能急速 恶劣衰朽：用技能或被动对英雄造成魔法伤害时，会对其造成持续6秒的7.5%魔法抗性削减，至多可叠加至30%。",
-    "englishDescription": "Vile Decay: Dealing magic damage shreds target Magic Resist per stack (up to 30% MR reduction for your whole team).",
-    "from": [
-      "2108",
-      "2123"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Spell",
     "tier": "completed"
   }
 ]

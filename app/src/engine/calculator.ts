@@ -700,9 +700,22 @@ export function aggregateStats(
     if (rune.bonusAbilityHaste) {
       abilityHaste += rune.bonusAbilityHaste;
     }
-    if (rune.bonusResistFlat && runeStacks > 0) {
-      bonusArmor += rune.bonusResistFlat;
-      bonusMR += rune.bonusResistFlat;
+    if (
+      (rune.bonusResistFlat ||
+        rune.id === "ice_overlord" ||
+        rune.id === "glacial_augment" ||
+        rune.id === "aftershock") &&
+      runeStacks > 0
+    ) {
+      const flatRes = rune.bonusResistFlat ?? 35;
+      const bonusPct =
+        rune.id === "ice_overlord" ||
+        rune.id === "glacial_augment" ||
+        rune.id === "aftershock"
+          ? 0.75
+          : 0;
+      bonusArmor += flatRes + bonusArmor * bonusPct;
+      bonusMR += flatRes + bonusMR * bonusPct;
     }
     if (rune.energizedAttackSpeedPct && runeStacks > 0) {
       bonusASPct += rune.energizedAttackSpeedPct * 0.25;
@@ -744,8 +757,12 @@ export function aggregateStats(
 
   const preferAPMinor = ap > bonusAD;
   if (minorSet.has("eyeball_collector")) {
-    if (preferAPMinor) ap += 40;
-    else bonusAD += 20;
+    if (preferAPMinor) ap += 24;
+    else bonusAD += 12;
+  }
+  if (minorSet.has("zombie_ward")) {
+    if (preferAPMinor) ap += 30;
+    else bonusAD += 15;
   }
   if (minorSet.has("gathering_storm")) {
     const gsRatio = level / 15;
@@ -753,17 +770,18 @@ export function aggregateStats(
     else bonusAD += 20 * gsRatio;
   }
   if (minorSet.has("absolute_focus")) {
-    if (preferAPMinor) ap += 10 + level * 2.0;
-    else bonusAD += 6 + level * 1.1;
+    const afRatio = (Math.max(1, Math.min(15, level)) - 1) / 14;
+    if (preferAPMinor) ap += 3.3 + (30 - 3.3) * afRatio;
+    else bonusAD += 2 + (18 - 2) * afRatio;
   }
   if (minorSet.has("legend_alacrity")) {
-    bonusASPct += 18;
+    bonusASPct += 21;
   }
   if (minorSet.has("legend_haste")) {
     abilityHaste += 15;
   }
   if (minorSet.has("legend_bloodline")) {
-    vamp += 0.07;
+    vamp += 0.08;
   }
   if (minorSet.has("transcendence")) {
     abilityHaste += level >= 6 ? 12 : 6;
@@ -783,6 +801,18 @@ export function aggregateStats(
 
   for (const item of unblockedItems) {
     for (const passive of item.passives ?? []) {
+      if (passive.type === "bonusHpToAp") {
+        ap += bonusHP * passive.pct;
+      } else if (passive.type === "bonusHpToAd") {
+        bonusAD += bonusHP * passive.pct;
+      } else if (passive.type === "critDamage") {
+        bonusCritMult += passive.bonusMultiplier;
+      }
+    }
+  }
+
+  for (const item of unblockedItems) {
+    for (const passive of item.passives ?? []) {
       if (passive.type === "apMultiplier") {
         ap *= 1 + passive.pct;
       } else if (passive.type === "terminusStacks") {
@@ -790,6 +820,12 @@ export function aggregateStats(
         bonusMR += passive.armorMrBonus;
         armPenRemain *= 1 - passive.penPct;
         mrPenRemain *= 1 - passive.penPct;
+      } else if (passive.type === "twinguardBonusResists") {
+        bonusArmor *= 1 + passive.pct;
+        bonusMR *= 1 + passive.pct;
+        if (passive.tenacity) {
+          tenacityRemain *= 1 - passive.tenacity;
+        }
       }
     }
   }
@@ -809,8 +845,8 @@ export function aggregateStats(
   }
 
   if (minorSet.has("unshakeable")) {
-    totalArmor *= 1.07;
-    totalMR *= 1.07;
+    totalArmor *= 1.09;
+    totalMR *= 1.09;
   }
 
   if (champion.kitPassive) {
@@ -894,6 +930,7 @@ export function evaluateBuild(
   let hasSunderedSkyCrit = false;
   let hasSpellbladeDoubleOnHit = false;
   let spellbladeHealRaw = 0;
+  let spellbladeFlatHealRaw = 0;
   let auraHealMaxManaPct = 0;
   let bonusAllyHealFlat = 0;
   let linkedHealShieldPct = 0;
@@ -923,6 +960,11 @@ export function evaluateBuild(
         if (passive.healPctOfDmg) {
           spellbladeHealRaw += raw * passive.healPctOfDmg;
         }
+        if (passive.healBonusHpPct || passive.healApRatio) {
+          spellbladeFlatHealRaw +=
+            (passive.healBonusHpPct ?? 0) * stats.bonusHP +
+            (passive.healApRatio ?? 0) * stats.ap;
+        }
       } else if (passive.type === "guaranteedFirstAutoCrit") {
         hasSunderedSkyCrit = true;
       } else if (passive.type === "auraHealMaxManaPct") {
@@ -932,11 +974,16 @@ export function evaluateBuild(
       } else if (passive.type === "linkedHealShieldPct") {
         linkedHealShieldPct += passive.pct;
       } else if (passive.type === "stoneplateShield") {
-        stoneplateShieldRaw += passive.maxHpPct * stats.maxHP;
+        stoneplateShieldRaw +=
+          (passive.flat ?? 0) +
+          (passive.bonusHpPct ?? 0) * stats.bonusHP +
+          (passive.maxHpPct ?? 0) * stats.maxHP;
       } else if (passive.type === "activeBurst") {
         const raw =
           passive.flat +
           (passive.bonusAD ?? 0) * stats.bonusAD +
+          (passive.baseAdMult ?? 0) * stats.baseAD +
+          (passive.totalAdMult ?? 0) * stats.totalAD +
           (passive.ap ?? 0) * stats.ap;
         activeBursts.push({ raw, damageType: passive.damageType });
       } else if (passive.type === "allyShieldActive") {
@@ -1003,11 +1050,28 @@ export function evaluateBuild(
     const oh = rune.onHitMaxStackDamage;
     const minD = champion.isRanged ? oh.rangedMin : oh.meleeMin;
     const maxD = champion.isRanged ? oh.rangedMax : oh.meleeMax;
-    lethalOnHitAuto = (minD + (maxD - minD) * levelRatio) * adaptiveMult * damageAmp * firstStrikeMult;
+    const bonusAS =
+      champion.stats.attackSpeed.ratio > 0
+        ? Math.max(
+            0,
+            (stats.attackSpeed - champion.stats.attackSpeed.base) /
+              champion.stats.attackSpeed.ratio
+          )
+        : 0;
+    const asBulletMult = 1 + bonusAS * (champion.isRanged ? 0.33 : 0.5);
+    lethalOnHitAuto =
+      (minD + (maxD - minD) * levelRatio) *
+      asBulletMult *
+      adaptiveMult *
+      damageAmp *
+      firstStrikeMult;
   }
 
   const brutalAuto = minors.has("brutal")
-    ? (12 + (level - 1) * 0.5) * adaptiveMult * damageAmp * firstStrikeMult
+    ? (5 + 0.06 * stats.bonusAD + 0.03 * stats.ap) *
+      adaptiveMult *
+      damageAmp *
+      firstStrikeMult
     : 0;
 
   let onHitPerAuto = 0;
@@ -1090,6 +1154,14 @@ export function evaluateBuild(
         ? 1
         : adaptiveMult;
     comboBurst += rawProc * procResMult * damageAmp * firstStrikeMult;
+  } else if (
+    (rune?.id === "ice_overlord" ||
+      rune?.id === "glacial_augment" ||
+      rune?.id === "aftershock") &&
+    build.keystoneStacks > 0
+  ) {
+    const rawProc = 15 + 85 * levelRatio + 0.05 * stats.bonusHP;
+    comboBurst += rawProc * magicMult * damageAmp * firstStrikeMult;
   }
 
   if (rune?.graspMaxHpPct && build.keystoneStacks > 0) {
@@ -1142,8 +1214,21 @@ export function evaluateBuild(
         ? magicMult
         : 1;
 
+    const battleZealMult =
+      minors.has("battle_zeal") &&
+      !ab.id.includes("_r") &&
+      !ab.id.includes("ult")
+        ? 1.042
+        : 1;
+
     const totalDamage =
-      rawPerHit * ab.hits * hitMultiplier * resistMult * damageAmp * firstStrikeMult;
+      rawPerHit *
+      ab.hits *
+      hitMultiplier *
+      resistMult *
+      damageAmp *
+      battleZealMult *
+      firstStrikeMult;
 
     comboBurst += totalDamage;
 
@@ -1184,10 +1269,8 @@ export function evaluateBuild(
   const effSelfMR = Math.max(0, stats.mr * (1 - enemyMrPen));
 
   const spellbladeCombatHeal =
-    spellbladeHealRaw *
-    magicMult *
-    damageAmp *
-    firstStrikeMult *
+    (spellbladeHealRaw * magicMult * damageAmp * firstStrikeMult +
+      spellbladeFlatHealRaw) *
     2 *
     (1 + stats.healShieldPower);
   const effectiveHPBase = stats.maxHP + selfShield + spellbladeCombatHeal;

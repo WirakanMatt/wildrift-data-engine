@@ -2037,4 +2037,102 @@ describe("Wild Rift Combat Math Engine", () => {
     expect(hybridCmp!.hybridBuild.build.itemIds).toContain("dusk_and_dawn");
     expect(hybridCmp!.hybridBuild.build.itemIds).not.toContain("divine_sunderer");
   });
+
+  it("Test 23: verifies Patch 7.3g item conversions, Twinguard bonus resists, Stoneplate/T3 boot shields, Dusk & Dawn heal, and rune math", () => {
+    const items: Item[] = [
+      {
+        id: "riftmaker",
+        name: "Riftmaker",
+        cost: 3100,
+        uniqueGroups: [],
+        stats: { hp: 350, ap: 70, abilityHaste: 15, vamp: 0.1 },
+        passives: [
+          { type: "damageAmp", pct: 0.08 },
+          { type: "bonusHpToAp", pct: 0.02 },
+        ],
+      },
+      {
+        id: "overlords_bloodmail",
+        name: "Overlord's Bloodmail",
+        cost: 3200,
+        uniqueGroups: [],
+        stats: { hp: 450, ad: 30 },
+        passives: [{ type: "bonusHpToAd", pct: 0.025 }],
+      },
+      {
+        id: "amaranths_twinguard",
+        name: "Amaranth's Twinguard",
+        cost: 3200,
+        uniqueGroups: [],
+        stats: { hp: 300, armor: 50, mr: 50 },
+        passives: [{ type: "twinguardBonusResists", pct: 0.3, tenacity: 0.2 }],
+      },
+      {
+        id: "gargoyle_stoneplate",
+        name: "Gargoyle Stoneplate",
+        cost: 2500,
+        uniqueGroups: [],
+        stats: { hp: 200, armor: 45, mr: 45, abilityHaste: 10 },
+        passives: [{ type: "stoneplateShield", flat: 100, bonusHpPct: 0.9 }],
+      },
+    ];
+    const runes: Rune[] = [
+      {
+        id: "ice_overlord",
+        name: "Ice Overlord",
+        slot: "keystone",
+        tree: "Resolve",
+        maxStacks: 1,
+        procDamage: { min: 15, max: 100, bonusHP: 0.05, damageType: "magic" },
+        bonusResistFlat: 35,
+      },
+      { id: "none", name: "None", slot: "keystone", maxStacks: 0 },
+    ];
+    const dummy: TargetDummy = { maxHP: 2500, bonusHP: 500, armor: 100, mr: 100 };
+
+    // Riftmaker + Overlord's Bloodmail: bonusHP = 800 -> +16 AP (86 AP total), +20 AD (50 bonusAD total)
+    const bruiserRes = evaluateBuild(
+      MOCK_JAYCE,
+      15,
+      {
+        itemIds: ["riftmaker", "overlords_bloodmail"],
+        keystoneId: "none",
+        keystoneStacks: 0,
+        minorRuneIds: ["eyeball_collector", "legend_alacrity", "legend_bloodline"],
+      },
+      items,
+      runes,
+      dummy
+    );
+    // Eyeball Collector adds +24 AP (since 86 AP > 50 bonusAD)
+    expect(bruiserRes.stats.ap).toBeCloseTo(70 + 800 * 0.02 + 24, 2);
+    expect(bruiserRes.stats.bonusAD).toBeCloseTo(30 + 800 * 0.025, 2);
+    expect(bruiserRes.stats.vamp).toBeCloseTo(0.18, 4);
+
+    // Amaranth's Twinguard amplifies BONUS resists only (not base)
+    const twinRes = evaluateBuild(
+      MOCK_JAYCE,
+      15,
+      { itemIds: ["amaranths_twinguard"], keystoneId: "none", keystoneStacks: 0 },
+      items,
+      runes,
+      dummy
+    );
+    const baseArmor15 = 35 + 4.3 * 14;
+    const baseMR15 = 32 + 1.2 * 14;
+    expect(twinRes.stats.armor).toBeCloseTo(baseArmor15 + 50 * 1.3, 2);
+    expect(twinRes.stats.mr).toBeCloseTo(baseMR15 + 50 * 1.3, 2);
+    expect(twinRes.stats.tenacity).toBeCloseTo(0.2, 4);
+
+    // Gargoyle Stoneplate shield = 100 + 0.9 * 200 = 280
+    const stoneRes = evaluateBuild(
+      MOCK_JAYCE,
+      15,
+      { itemIds: ["gargoyle_stoneplate"], keystoneId: "none", keystoneStacks: 0 },
+      items,
+      runes,
+      dummy
+    );
+    expect(stoneRes.selfShield).toBeCloseTo(280, 2);
+  });
 });

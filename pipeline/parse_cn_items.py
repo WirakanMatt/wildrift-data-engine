@@ -383,7 +383,9 @@ def parse_cn_items() -> None:
     for ov in SUPPORT_AND_TANK_ITEM_OVERRIDES:
         support_tank_ids.add(ov["id"])
         existing = override_by_id.get(ov["id"], {})
-        merged = {**existing, **ov}
+        merged = {**ov, **existing}
+        if "passives" in existing:
+            merged["passives"] = existing["passives"]
         override_by_id[ov["id"]] = merged
     override_items: list[dict[str, Any]] = list(override_by_id.values())
     override_by_cn_id = {
@@ -529,7 +531,9 @@ def parse_cn_items() -> None:
                 "tier": tier,
                 "cnLiveStats": stats,
             }
-            if not entry.get("passives") and auto_passives:
+            if "passives" in ov:
+                entry["passives"] = ov["passives"]
+            elif auto_passives:
                 entry["passives"] = auto_passives
             if ov["id"] in RANGED_ONLY_IDS or ov.get("rangedOnly"):
                 entry["rangedOnly"] = True
