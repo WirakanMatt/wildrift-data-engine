@@ -1656,8 +1656,7 @@ describe("Wild Rift Combat Math Engine", () => {
   });
 
   it("Test 21: verifies zero untranslated CN names & distinct T3 boot icons in items.json, and enforces ranked build constraints for Volibear, Jax, Sylas, and Renekton", () => {
-    const itemsJsonPath = path.resolve(__dirname, "../../public/api/latest/items.json");
-    const liveItems: Item[] = JSON.parse(fs.readFileSync(itemsJsonPath, "utf-8"));
+    const liveItems = publishedItemsRaw as unknown as Item[];
     expect(liveItems.length).toBeGreaterThan(50);
 
     // 1. Zero untranslated Chinese item names in items.json
