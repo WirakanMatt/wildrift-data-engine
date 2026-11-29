@@ -810,7 +810,9 @@
     "id": "essence_reaver",
     "name": "Essence Reaver",
     "cost": 3000,
-    "uniqueGroups": [],
+    "uniqueGroups": [
+      "spellblade"
+    ],
     "stats": {
       "ad": 40,
       "critChance": 0.25,
@@ -984,7 +986,8 @@
     "category": "AD / Fighter",
     "cost": 3000,
     "uniqueGroups": [
-      "last_whisper"
+      "last_whisper",
+      "void_pen"
     ],
     "stats": {
       "ad": 40,
@@ -1221,7 +1224,9 @@
     "name": "Frozen Heart",
     "category": "Tank / Survival",
     "cost": 2700,
-    "uniqueGroups": [],
+    "uniqueGroups": [
+      "tear"
+    ],
     "stats": {
       "armor": 80,
       "mana": 300,
@@ -1758,7 +1763,9 @@
     "cost": 3000,
     "category": "AP / Mage",
     "englishVerified": true,
-    "uniqueGroups": [],
+    "uniqueGroups": [
+      "void_pen"
+    ],
     "stats": {
       "ap": 95.0,
       "percentMagicPen": 0.4
@@ -2037,7 +2044,9 @@
     "cost": 3000,
     "category": "AP / Mage",
     "englishVerified": true,
-    "uniqueGroups": [],
+    "uniqueGroups": [
+      "void_pen"
+    ],
     "stats": {
       "ap": 75.0,
       "percentMagicPen": 0.3,
@@ -2247,7 +2256,8 @@
     "into": [],
     "tags": "",
     "itemType": "Attack",
-    "tier": "completed"
+    "tier": "completed",
+    "rangedOnly": true
   },
   {
     "id": "chempunk_chainsword",
@@ -2923,7 +2933,9 @@
     "cost": 2900,
     "category": "AP / Mage",
     "englishVerified": true,
-    "uniqueGroups": [],
+    "uniqueGroups": [
+      "void_pen"
+    ],
     "stats": {
       "ap": 65.0,
       "hp": 350.0,

@@ -136,22 +136,47 @@ def normalize_pct_points(val: float) -> float:
     return round(val / 100.0, 2)
 
 
-def infer_unique_groups(name: str, desc: str, stats: dict[str, float]) -> list[str]:
+VOID_PEN_IDS = {"void_staff", "cryptbloom", "bloodletters_curse"}
+LAST_WHISPER_IDS = {"seryldas_grudge", "lord_dominiks_regards", "mortal_reminder"}
+RANGED_ONLY_IDS = {"runaans_hurricane"}
+
+
+def infer_unique_groups(
+    name: str, desc: str, stats: dict[str, float], item_id: str = ""
+) -> list[str]:
     groups: list[str] = []
     combined = f"{name} {desc}".lower()
     if any(k in combined for k in ("咒刃", "spellblade", "耀光")):
         groups.append("spellblade")
-    if any(k in combined for k in ("最后的轻语", "last whisper", "穿甲弓")) or (
-        stats.get("percentArmorPen", 0) >= 0.25 and "靴" not in combined and "鞋" not in combined
+    if (
+        item_id in LAST_WHISPER_IDS
+        or item_id == "terminus"
+        or any(k in combined for k in ("最后的轻语", "last whisper", "穿甲弓"))
+        or (
+            stats.get("percentArmorPen", 0) >= 0.25
+            and "靴" not in combined
+            and "鞋" not in combined
+        )
     ):
         groups.append("last_whisper")
+    if (
+        item_id in VOID_PEN_IDS
+        or item_id == "terminus"
+        or any(k in combined for k in ("虚空之杖", "蜕生", "血书的诅咒", "枯萎"))
+        or (
+            stats.get("percentMagicPen", 0) >= 0.25
+            and "靴" not in combined
+            and "鞋" not in combined
+        )
+    ):
+        groups.append("void_pen")
     if any(k in combined for k in ("靴", "鞋", "胫甲", "boots", "greaves", "treads")):
         groups.append("boots")
     if any(k in combined for k in ("救主灵刃", "lifeline")):
         groups.append("lifeline")
     if any(k in combined for k in ("魔宗", "魔切", "大天使", "炽天使", "凛冬")):
         groups.append("tear")
-    return groups
+    return sorted(set(groups))
 
 
 def infer_utility_tags(name: str, desc: str, stats: dict[str, float]) -> list[str]:
@@ -375,24 +400,29 @@ def parse_cn_items() -> None:
             combined_tags = sorted(set(ov.get("utilityTags", []) + utility_tags))
             category = str(ov.get("category") or (translation[2] if translation else infer_override_category(ov)))
             item_cost = ov["cost"] if ov["id"] in support_tank_ids else (price if price > 0 else ov["cost"])
-            matched_overrides.append(
-                {
-                    **ov,
-                    "cnEquipId": eid,
-                    "cnName": cn_name,
-                    "cost": item_cost,
-                    "category": category,
-                    "englishVerified": True,
-                    "icon": str(raw.get("iconPath", "")).strip() or fallback_icon_for(ov["id"]),
-                    "description": full_desc,
-                    "englishDescription": build_english_item_description(
-                        ov["id"], ov.get("stats", stats), combined_tags
-                    ),
-                    "utilityTags": combined_tags,
-                    "tier": tier,
-                    "cnLiveStats": stats,
-                }
-            )
+            # Merge inferred unique groups with override unique groups
+            inferred_groups = infer_unique_groups(cn_name, full_desc, stats, item_id=ov["id"])
+            merged_groups = sorted(set(ov.get("uniqueGroups", []) + inferred_groups))
+            entry: dict[str, Any] = {
+                **ov,
+                "cnEquipId": eid,
+                "cnName": cn_name,
+                "cost": item_cost,
+                "category": category,
+                "englishVerified": True,
+                "icon": str(raw.get("iconPath", "")).strip() or fallback_icon_for(ov["id"]),
+                "description": full_desc,
+                "englishDescription": build_english_item_description(
+                    ov["id"], ov.get("stats", stats), combined_tags
+                ),
+                "uniqueGroups": merged_groups,
+                "utilityTags": combined_tags,
+                "tier": tier,
+                "cnLiveStats": stats,
+            }
+            if ov["id"] in RANGED_ONLY_IDS or ov.get("rangedOnly"):
+                entry["rangedOnly"] = True
+            matched_overrides.append(entry)
             continue
 
         if translation is not None:
@@ -401,30 +431,31 @@ def parse_cn_items() -> None:
                 # Skip duplicate arena/variant equip.js rows that map to an already-seen ID
                 continue
             seen_ids.add(tr_id)
-            translated_cn.append(
-                {
-                    "id": tr_id,
-                    "cnEquipId": eid,
-                    "name": tr_name,
-                    "cnName": cn_name,
-                    "cost": price,
-                    "category": tr_category,
-                    "englishVerified": True,
-                    "uniqueGroups": infer_unique_groups(cn_name, full_desc, stats),
-                    "stats": stats,
-                    "utilityTags": utility_tags,
-                    "icon": raw.get("iconPath", ""),
-                    "description": full_desc,
-                    "englishDescription": build_english_item_description(
-                        tr_id, stats, utility_tags
-                    ),
-                    "from": from_list,
-                    "into": into_list,
-                    "tags": raw.get("tags", ""),
-                    "itemType": item_type,
-                    "tier": tier,
-                }
-            )
+            tr_entry: dict[str, Any] = {
+                "id": tr_id,
+                "cnEquipId": eid,
+                "name": tr_name,
+                "cnName": cn_name,
+                "cost": price,
+                "category": tr_category,
+                "englishVerified": True,
+                "uniqueGroups": infer_unique_groups(cn_name, full_desc, stats, item_id=tr_id),
+                "stats": stats,
+                "utilityTags": utility_tags,
+                "icon": raw.get("iconPath", ""),
+                "description": full_desc,
+                "englishDescription": build_english_item_description(
+                    tr_id, stats, utility_tags
+                ),
+                "from": from_list,
+                "into": into_list,
+                "tags": raw.get("tags", ""),
+                "itemType": item_type,
+                "tier": tier,
+            }
+            if tr_id in RANGED_ONLY_IDS:
+                tr_entry["rangedOnly"] = True
+            translated_cn.append(tr_entry)
             continue
 
         raw_id = slugify(str(raw.get("unName", "")), fallback=f"cn_item_{eid}")
@@ -440,7 +471,7 @@ def parse_cn_items() -> None:
                 "cost": price,
                 "category": "Untranslated CN",
                 "englishVerified": False,
-                "uniqueGroups": infer_unique_groups(cn_name, full_desc, stats),
+                "uniqueGroups": infer_unique_groups(cn_name, full_desc, stats, item_id=raw_id),
                 "stats": stats,
                 "utilityTags": utility_tags,
                 "icon": raw.get("iconPath", ""),

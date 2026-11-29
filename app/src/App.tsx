@@ -316,9 +316,9 @@ export default function App() {
     }
   }
 
-  const pickerCurrentId = pickerTarget
-    ? (pickerTarget.build === "A" ? buildA : buildB).itemIds[pickerTarget.slot] ?? ""
-    : "";
+  const pickerEquippedIds = pickerTarget
+    ? (pickerTarget.build === "A" ? buildA : buildB).itemIds
+    : [];
 
   return (
     <div style={{ maxWidth: 1360, margin: "0 auto", padding: "28px 32px", fontFamily: "system-ui, sans-serif" }}>
@@ -908,9 +908,12 @@ export default function App() {
       <ItemPickerModal
         isOpen={pickerTarget !== null}
         slotIndex={pickerTarget?.slot ?? 0}
-        currentItemId={pickerCurrentId}
+        buildLabel={pickerTarget?.build ?? "A"}
+        champion={champion}
+        equippedItemIds={pickerEquippedIds}
         items={items}
         onSelect={handleSlotSelect}
+        onClear={handleSlotSelect.bind(null, "")}
         onClose={() => setPickerTarget(null)}
       />
     </div>

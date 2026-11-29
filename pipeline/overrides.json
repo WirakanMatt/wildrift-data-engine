@@ -119,27 +119,67 @@
       "name": "Volibear",
       "isRanged": false,
       "stats": {
-        "hp": { "base": 690, "perLevel": 128 },
-        "mana": { "base": 390, "perLevel": 65 },
-        "ad": { "base": 62, "perLevel": 4.0 },
-        "armor": { "base": 46, "perLevel": 4.7 },
-        "mr": { "base": 38, "perLevel": 2.0 },
-        "attackSpeed": { "base": 0.66, "ratio": 0.66, "baseBonusPct": 5.0, "perLevelPct": 1.4 }
+        "hp": {
+          "base": 690,
+          "perLevel": 128
+        },
+        "mana": {
+          "base": 390,
+          "perLevel": 65
+        },
+        "ad": {
+          "base": 62,
+          "perLevel": 4.0
+        },
+        "armor": {
+          "base": 46,
+          "perLevel": 4.7
+        },
+        "mr": {
+          "base": 38,
+          "perLevel": 2.0
+        },
+        "attackSpeed": {
+          "base": 0.66,
+          "ratio": 0.66,
+          "baseBonusPct": 5.0,
+          "perLevelPct": 1.4
+        }
       },
       "kitPassive": {
         "baseStackedAttackSpeedPct": 25,
         "apToAttackSpeedPer100AP": 20,
-        "onHitMagic": { "min": 11, "max": 60, "apRatio": 0.45 },
-        "selfShield": { "maxHpRatio": 0.14, "apRatio": 0.75 }
+        "onHitMagic": {
+          "min": 11,
+          "max": 60,
+          "apRatio": 0.45
+        },
+        "selfShield": {
+          "maxHpRatio": 0.14,
+          "apRatio": 0.75
+        }
       },
       "abilities": [
         {
           "id": "voli_q",
           "name": "Thundering Smash (Q)",
           "damageType": "physical",
-          "base": [20, 45, 70, 95],
-          "scaling": { "bonusAD": 1.2, "totalAD": 1.0 },
-          "cooldown": [13, 12, 11, 10],
+          "base": [
+            20,
+            45,
+            70,
+            95
+          ],
+          "scaling": {
+            "bonusAD": 1.2,
+            "totalAD": 1.0
+          },
+          "cooldown": [
+            13,
+            12,
+            11,
+            10
+          ],
           "hits": 1,
           "canCrit": false
         },
@@ -147,9 +187,22 @@
           "id": "voli_w2",
           "name": "Frenzied Maul (Empowered W2 Bite)",
           "damageType": "physical",
-          "base": [22.5, 67.5, 112.5, 157.5],
-          "scaling": { "totalAD": 1.5, "bonusHP": 0.09 },
-          "cooldown": [5, 5, 5, 5],
+          "base": [
+            22.5,
+            67.5,
+            112.5,
+            157.5
+          ],
+          "scaling": {
+            "totalAD": 1.5,
+            "bonusHP": 0.09
+          },
+          "cooldown": [
+            5,
+            5,
+            5,
+            5
+          ],
           "hits": 1,
           "canCrit": false
         },
@@ -157,9 +210,22 @@
           "id": "voli_e",
           "name": "Sky Splitter (E)",
           "damageType": "magic",
-          "base": [80, 120, 160, 200],
-          "scaling": { "ap": 0.8, "targetMaxHP": 0.12 },
-          "cooldown": [12, 12, 12, 12],
+          "base": [
+            80,
+            120,
+            160,
+            200
+          ],
+          "scaling": {
+            "ap": 0.8,
+            "targetMaxHP": 0.12
+          },
+          "cooldown": [
+            12,
+            12,
+            12,
+            12
+          ],
           "hits": 1,
           "canCrit": false
         },
@@ -167,9 +233,22 @@
           "id": "voli_r",
           "name": "Stormbringer (R Slam)",
           "damageType": "physical",
-          "base": [300, 500, 700, 700],
-          "scaling": { "bonusAD": 2.5, "ap": 1.25 },
-          "cooldown": [110, 95, 80, 80],
+          "base": [
+            300,
+            500,
+            700,
+            700
+          ],
+          "scaling": {
+            "bonusAD": 2.5,
+            "ap": 1.25
+          },
+          "cooldown": [
+            110,
+            95,
+            80,
+            80
+          ],
           "hits": 1,
           "canCrit": false
         }
@@ -180,21 +259,54 @@
       "name": "Jax",
       "isRanged": false,
       "stats": {
-        "hp": { "base": 660, "perLevel": 112 },
-        "mana": { "base": 390, "perLevel": 52 },
-        "ad": { "base": 66, "perLevel": 4.25 },
-        "armor": { "base": 40, "perLevel": 4.5 },
-        "mr": { "base": 38, "perLevel": 1.6 },
-        "attackSpeed": { "base": 0.66, "ratio": 0.66, "baseBonusPct": 10.0, "perLevelPct": 2.8 }
+        "hp": {
+          "base": 660,
+          "perLevel": 112
+        },
+        "mana": {
+          "base": 390,
+          "perLevel": 52
+        },
+        "ad": {
+          "base": 66,
+          "perLevel": 4.25
+        },
+        "armor": {
+          "base": 40,
+          "perLevel": 4.5
+        },
+        "mr": {
+          "base": 38,
+          "perLevel": 1.6
+        },
+        "attackSpeed": {
+          "base": 0.66,
+          "ratio": 0.66,
+          "baseBonusPct": 10.0,
+          "perLevelPct": 2.8
+        }
       },
       "abilities": [
         {
           "id": "jax_q",
           "name": "Leap Strike (Q)",
           "damageType": "physical",
-          "base": [65, 115, 165, 215],
-          "scaling": { "bonusAD": 1.0, "ap": 0.6 },
-          "cooldown": [8, 7, 6, 5],
+          "base": [
+            65,
+            115,
+            165,
+            215
+          ],
+          "scaling": {
+            "bonusAD": 1.0,
+            "ap": 0.6
+          },
+          "cooldown": [
+            8,
+            7,
+            6,
+            5
+          ],
           "hits": 1,
           "canCrit": false
         },
@@ -202,9 +314,21 @@
           "id": "jax_w",
           "name": "Empower (W)",
           "damageType": "magic",
-          "base": [60, 105, 150, 195],
-          "scaling": { "ap": 0.6 },
-          "cooldown": [5.5, 4.5, 3.5, 2.5],
+          "base": [
+            60,
+            105,
+            150,
+            195
+          ],
+          "scaling": {
+            "ap": 0.6
+          },
+          "cooldown": [
+            5.5,
+            4.5,
+            3.5,
+            2.5
+          ],
           "hits": 1,
           "canCrit": false
         },
@@ -212,9 +336,22 @@
           "id": "jax_e",
           "name": "Counter Strike (E)",
           "damageType": "magic",
-          "base": [55, 85, 115, 145],
-          "scaling": { "ap": 0.7, "targetMaxHP": 0.04 },
-          "cooldown": [14, 12.5, 11, 9.5],
+          "base": [
+            55,
+            85,
+            115,
+            145
+          ],
+          "scaling": {
+            "ap": 0.7,
+            "targetMaxHP": 0.04
+          },
+          "cooldown": [
+            14,
+            12.5,
+            11,
+            9.5
+          ],
           "hits": 1,
           "canCrit": false
         },
@@ -222,9 +359,21 @@
           "id": "jax_r_active",
           "name": "Grandmaster-At-Arms (R Slam + 3rd Hit)",
           "damageType": "magic",
-          "base": [250, 380, 510, 510],
-          "scaling": { "ap": 1.4 },
-          "cooldown": [65, 55, 45, 45],
+          "base": [
+            250,
+            380,
+            510,
+            510
+          ],
+          "scaling": {
+            "ap": 1.4
+          },
+          "cooldown": [
+            65,
+            55,
+            45,
+            45
+          ],
           "hits": 1,
           "canCrit": false
         }
@@ -375,7 +524,9 @@
         "percentMagicPen": 0.07,
         "vamp": 0.12
       },
-      "utilityTags": ["Sustain"],
+      "utilityTags": [
+        "Sustain"
+      ],
       "passives": [
         {
           "type": "damageAmp",
@@ -534,10 +685,25 @@
       "name": "Dusk and Dawn",
       "category": "AP / Mage",
       "cost": 3100,
-      "uniqueGroups": ["spellblade"],
-      "stats": { "ap": 60, "hp": 300, "abilityHaste": 20, "attackSpeedPct": 20 },
-      "utilityTags": ["Sustain"],
-      "passives": [{ "type": "spellbladeAp", "baseAdMult": 0.75, "apRatio": 0.1 }],
+      "uniqueGroups": [
+        "spellblade"
+      ],
+      "stats": {
+        "ap": 60,
+        "hp": 300,
+        "abilityHaste": 20,
+        "attackSpeedPct": 20
+      },
+      "utilityTags": [
+        "Sustain"
+      ],
+      "passives": [
+        {
+          "type": "spellbladeAp",
+          "baseAdMult": 0.75,
+          "apRatio": 0.1
+        }
+      ],
       "meleePreferred": true
     },
     {
@@ -546,25 +712,52 @@
       "category": "Tank / Survival",
       "cost": 3200,
       "uniqueGroups": [],
-      "stats": { "hp": 300, "armor": 50, "mr": 50 },
-      "utilityTags": ["Tenacity", "Frontline"],
-      "passives": [{ "type": "resistMultiplier", "pct": 0.3, "bonusTenacity": 0.2 }]
+      "stats": {
+        "hp": 300,
+        "armor": 50,
+        "mr": 50
+      },
+      "utilityTags": [
+        "Tenacity",
+        "Frontline"
+      ],
+      "passives": [
+        {
+          "type": "resistMultiplier",
+          "pct": 0.3,
+          "bonusTenacity": 0.2
+        }
+      ]
     },
     {
       "id": "rabadons_deathcap",
       "name": "Rabadon's Deathcap",
       "cost": 3400,
-      "uniqueGroups": ["deathcap"],
-      "stats": { "ap": 100, "percentMagicPen": 0.07 },
+      "uniqueGroups": [
+        "deathcap"
+      ],
+      "stats": {
+        "ap": 100,
+        "percentMagicPen": 0.07
+      },
       "utilityTags": [],
-      "passives": [{ "type": "apMultiplier", "pct": 0.4 }]
+      "passives": [
+        {
+          "type": "apMultiplier",
+          "pct": 0.4
+        }
+      ]
     },
     {
       "id": "infinity_orb",
       "name": "Infinity Orb",
       "cost": 2900,
       "uniqueGroups": [],
-      "stats": { "ap": 85, "flatMagicPen": 15, "percentMagicPen": 0.07 },
+      "stats": {
+        "ap": 85,
+        "flatMagicPen": 15,
+        "percentMagicPen": 0.07
+      },
       "utilityTags": []
     },
     {
@@ -572,23 +765,41 @@
       "name": "Force of Nature (Anti-AP)",
       "cost": 2850,
       "uniqueGroups": [],
-      "stats": { "hp": 350, "mr": 55 },
-      "utilityTags": ["Anti-Burst / Stasis"]
+      "stats": {
+        "hp": 350,
+        "mr": 55
+      },
+      "utilityTags": [
+        "Anti-Burst / Stasis"
+      ]
     },
     {
       "id": "mercurys_treads",
       "name": "Mercury's Treads",
       "cost": 1350,
-      "uniqueGroups": ["boots"],
-      "stats": { "hp": 150, "mr": 35, "tenacity": 0.2 },
-      "utilityTags": ["Tenacity"]
+      "uniqueGroups": [
+        "boots"
+      ],
+      "stats": {
+        "hp": 150,
+        "mr": 35,
+        "tenacity": 0.2
+      },
+      "utilityTags": [
+        "Tenacity"
+      ]
     },
     {
       "id": "boots_of_mana",
       "name": "Boots of Mana",
       "cost": 1400,
-      "uniqueGroups": ["boots"],
-      "stats": { "ap": 55, "flatMagicPen": 8 },
+      "uniqueGroups": [
+        "boots"
+      ],
+      "stats": {
+        "ap": 55,
+        "flatMagicPen": 8
+      },
       "utilityTags": []
     },
     {
@@ -597,19 +808,45 @@
       "category": "AP / Mage",
       "cost": 3000,
       "uniqueGroups": [],
-      "stats": { "ap": 60, "attackSpeedPct": 45, "abilityHaste": 20 },
+      "stats": {
+        "ap": 60,
+        "attackSpeedPct": 45,
+        "abilityHaste": 20
+      },
       "utilityTags": [],
-      "passives": [{ "type": "onHitAdaptive", "flat": 15, "adRatio": 0.25, "apRatio": 0.25 }]
+      "passives": [
+        {
+          "type": "onHitAdaptive",
+          "flat": 15,
+          "adRatio": 0.25,
+          "apRatio": 0.25
+        }
+      ]
     },
     {
       "id": "terminus",
       "name": "Terminus",
       "category": "AD / Fighter",
       "cost": 3200,
-      "uniqueGroups": ["last_whisper"],
-      "stats": { "ad": 40, "attackSpeedPct": 30 },
-      "utilityTags": ["Frontline"],
-      "passives": [{ "type": "terminusStacks", "armorMrBonus": 24, "penPct": 0.3, "onHitMagic": 35 }]
+      "uniqueGroups": [
+        "last_whisper",
+        "void_pen"
+      ],
+      "stats": {
+        "ad": 40,
+        "attackSpeedPct": 30
+      },
+      "utilityTags": [
+        "Frontline"
+      ],
+      "passives": [
+        {
+          "type": "terminusStacks",
+          "armorMrBonus": 24,
+          "penPct": 0.3,
+          "onHitMagic": 35
+        }
+      ]
     },
     {
       "id": "wits_end",
@@ -617,9 +854,19 @@
       "category": "AD / Fighter",
       "cost": 2700,
       "uniqueGroups": [],
-      "stats": { "mr": 50, "attackSpeedPct": 45 },
-      "utilityTags": ["Sustain"],
-      "passives": [{ "type": "onHitMagic", "flat": 50 }]
+      "stats": {
+        "mr": 50,
+        "attackSpeedPct": 45
+      },
+      "utilityTags": [
+        "Sustain"
+      ],
+      "passives": [
+        {
+          "type": "onHitMagic",
+          "flat": 50
+        }
+      ]
     },
     {
       "id": "blade_of_the_ruined_king",
@@ -627,19 +874,45 @@
       "category": "AD / Fighter",
       "cost": 3200,
       "uniqueGroups": [],
-      "stats": { "ad": 25, "attackSpeedPct": 35, "vamp": 0.1 },
-      "utilityTags": ["Sustain", "Slow / Peel"],
-      "passives": [{ "type": "onHitTargetCurrentHpPhysical", "meleePct": 0.09, "rangedPct": 0.06 }]
+      "stats": {
+        "ad": 25,
+        "attackSpeedPct": 35,
+        "vamp": 0.1
+      },
+      "utilityTags": [
+        "Sustain",
+        "Slow / Peel"
+      ],
+      "passives": [
+        {
+          "type": "onHitTargetCurrentHpPhysical",
+          "meleePct": 0.09,
+          "rangedPct": 0.06
+        }
+      ]
     },
     {
       "id": "trinity_force",
       "name": "Trinity Force",
       "category": "AD / Fighter",
       "cost": 3333,
-      "uniqueGroups": ["spellblade"],
-      "stats": { "ad": 30, "hp": 250, "attackSpeedPct": 30, "abilityHaste": 25 },
+      "uniqueGroups": [
+        "spellblade"
+      ],
+      "stats": {
+        "ad": 30,
+        "hp": 250,
+        "attackSpeedPct": 30,
+        "abilityHaste": 25
+      },
       "utilityTags": [],
-      "passives": [{ "type": "spellbladeAp", "baseAdMult": 2.0, "apRatio": 0.0 }]
+      "passives": [
+        {
+          "type": "spellbladeAp",
+          "baseAdMult": 2.0,
+          "apRatio": 0.0
+        }
+      ]
     },
     {
       "id": "titanic_hydra",
@@ -647,9 +920,19 @@
       "category": "AD / Fighter",
       "cost": 3000,
       "uniqueGroups": [],
-      "stats": { "hp": 550 },
-      "utilityTags": ["Frontline"],
-      "conversions": [{ "from": "bonusHP", "to": "ad", "ratio": 0.025 }]
+      "stats": {
+        "hp": 550
+      },
+      "utilityTags": [
+        "Frontline"
+      ],
+      "conversions": [
+        {
+          "from": "bonusHP",
+          "to": "ad",
+          "ratio": 0.025
+        }
+      ]
     },
     {
       "id": "cosmic_drive",
@@ -657,7 +940,11 @@
       "category": "AP / Mage",
       "cost": 2900,
       "uniqueGroups": [],
-      "stats": { "ap": 75, "hp": 200, "abilityHaste": 30 },
+      "stats": {
+        "ap": 75,
+        "hp": 200,
+        "abilityHaste": 30
+      },
       "utilityTags": []
     },
     {
@@ -666,8 +953,15 @@
       "category": "AP / Mage",
       "cost": 2800,
       "uniqueGroups": [],
-      "stats": { "ap": 120, "hp": 450, "mana": 600 },
-      "utilityTags": ["Sustain", "Frontline"]
+      "stats": {
+        "ap": 120,
+        "hp": 450,
+        "mana": 600
+      },
+      "utilityTags": [
+        "Sustain",
+        "Frontline"
+      ]
     }
   ],
   "runes": [

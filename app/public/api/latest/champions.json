@@ -443,6 +443,19 @@
       12200.0,
       12600.0
     ],
+    "kitPassive": {
+      "baseStackedAttackSpeedPct": 25,
+      "apToAttackSpeedPer100AP": 20,
+      "onHitMagic": {
+        "min": 11,
+        "max": 60,
+        "apRatio": 0.45
+      },
+      "selfShield": {
+        "maxHpRatio": 0.14,
+        "apRatio": 0.75
+      }
+    },
     "abilities": [
       {
         "id": "voli_q",
@@ -468,18 +481,18 @@
         "canCrit": false
       },
       {
-        "id": "voli_w",
-        "name": "Frenzied Maul (W)",
+        "id": "voli_w2",
+        "name": "Frenzied Maul (Empowered W2 Bite)",
         "damageType": "physical",
         "base": [
-          15,
-          45,
-          75,
-          105
+          22.5,
+          67.5,
+          112.5,
+          157.5
         ],
         "scaling": {
-          "totalAD": 1.0,
-          "bonusHP": 0.06
+          "totalAD": 1.5,
+          "bonusHP": 0.09
         },
         "cooldown": [
           5,
@@ -496,19 +509,42 @@
         "damageType": "magic",
         "base": [
           80,
-          115,
-          150,
-          185
+          120,
+          160,
+          200
         ],
         "scaling": {
           "ap": 0.8,
-          "targetMaxHP": 0.11
+          "targetMaxHP": 0.12
         },
         "cooldown": [
           12,
           12,
           12,
           12
+        ],
+        "hits": 1,
+        "canCrit": false
+      },
+      {
+        "id": "voli_r",
+        "name": "Stormbringer (R Slam)",
+        "damageType": "physical",
+        "base": [
+          300,
+          500,
+          700,
+          700
+        ],
+        "scaling": {
+          "bonusAD": 2.5,
+          "ap": 1.25
+        },
+        "cooldown": [
+          110,
+          95,
+          80,
+          80
         ],
         "hits": 1,
         "canCrit": false

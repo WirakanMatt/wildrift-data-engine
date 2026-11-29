@@ -517,6 +517,44 @@ export function postMitigationMultiplier(effectiveResist: number): number {
   return 2 - 100 / (100 - effectiveResist);
 }
 
+const UNIQUE_GROUP_LABELS: Record<string, string> = {
+  last_whisper: "% Armor Pen (Last Whisper)",
+  void_pen: "% Magic Pen (Void / Blight)",
+  boots: "Boots",
+  spellblade: "Spellblade",
+  tear: "Tear of the Goddess",
+  lifeline: "Lifeline",
+  crit_amp: "Crit Modifier",
+  cleaver: "Armor Shred",
+  deathcap: "Deathcap",
+  immolate: "Immolate",
+};
+
+export function getItemRestrictionReason(
+  candidate: Item,
+  champion: Champion,
+  otherEquippedItems: Item[]
+): string | null {
+  if (candidate.rangedOnly && !champion.isRanged) {
+    return "Ranged champions only";
+  }
+  if (candidate.meleeOnly && champion.isRanged) {
+    return "Melee champions only";
+  }
+  for (const equipped of otherEquippedItems) {
+    if (equipped.id === candidate.id) {
+      return `Already equipped`;
+    }
+    for (const group of candidate.uniqueGroups) {
+      if (equipped.uniqueGroups.includes(group)) {
+        const label = UNIQUE_GROUP_LABELS[group] ?? group;
+        return `Conflicts with ${equipped.name} (${label})`;
+      }
+    }
+  }
+  return null;
+}
+
 export function aggregateStats(
   champion: Champion,
   level: number,
@@ -590,6 +628,15 @@ export function aggregateStats(
   for (const item of items) {
     totalGold += item.cost;
 
+    if (item.rangedOnly && !champion.isRanged) {
+      warnings.push(`${item.name} is Ranged-Only and cannot be built on ${champion.name}.`);
+      continue;
+    }
+    if (item.meleeOnly && champion.isRanged) {
+      warnings.push(`${item.name} is Melee-Only and cannot be built on ${champion.name}.`);
+      continue;
+    }
+
     let blockedByUnique = false;
     for (const group of item.uniqueGroups) {
       if (seenGroups.has(group)) {
@@ -599,7 +646,6 @@ export function aggregateStats(
         seenGroups.add(group);
       }
     }
-
     for (const tag of item.utilityTags ?? []) {
       utilitySet.add(tag);
     }

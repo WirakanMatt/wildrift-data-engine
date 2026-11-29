@@ -4,6 +4,7 @@ import {
   cumulativeGrowthMultiplier,
   evaluateBuild,
   getChampionLevelTable,
+  getItemRestrictionReason,
 } from "./calculator";
 import { generateHybridComparison, generateStarterBuilds } from "./optimizer";
 import type { Champion, Item, Rune, TargetDummy, ThreatProfile } from "./types";
@@ -988,5 +989,197 @@ describe("Wild Rift Combat Math Engine", () => {
     }
 
     expect(generateHybridComparison(jinx, items, runes, dummy, threat)).toBeNull();
+  });
+
+  it("blocks Runaan's Hurricane on melee champions and allows it on ranged champions", () => {
+    const runaans: Item = {
+      id: "runaans_hurricane",
+      name: "Runaan's Hurricane",
+      cost: 2800,
+      category: "Crit / Marksman",
+      englishVerified: true,
+      rangedOnly: true,
+      uniqueGroups: [],
+      stats: { attackSpeedPct: 45, critChance: 0.2 },
+    };
+
+    const volibear: Champion = {
+      id: "volibear",
+      name: "Volibear",
+      isRanged: false,
+      stats: {
+        hp: { base: 625, perLevel: 115 },
+        mana: { base: 300, perLevel: 40 },
+        ad: { base: 60, perLevel: 4.0 },
+        armor: { base: 42, perLevel: 4.5 },
+        mr: { base: 32, perLevel: 1.6 },
+        attackSpeed: { base: 0.625, ratio: 0.625, perLevelPct: 2.5 },
+      },
+      abilities: [],
+    };
+
+    const jax: Champion = {
+      id: "jax",
+      name: "Jax",
+      isRanged: false,
+      stats: {
+        hp: { base: 660, perLevel: 112 },
+        mana: { base: 390, perLevel: 52 },
+        ad: { base: 66, perLevel: 4.25 },
+        armor: { base: 40, perLevel: 4.5 },
+        mr: { base: 38, perLevel: 1.6 },
+        attackSpeed: { base: 0.66, ratio: 0.66, baseBonusPct: 10, perLevelPct: 2.8 },
+      },
+      abilities: [],
+    };
+
+    const jinx: Champion = {
+      id: "jinx",
+      name: "Jinx",
+      isRanged: true,
+      stats: {
+        hp: { base: 570, perLevel: 105 },
+        mana: { base: 345, perLevel: 45 },
+        ad: { base: 58, perLevel: 3.6 },
+        armor: { base: 32, perLevel: 4.0 },
+        mr: { base: 30, perLevel: 1.2 },
+        attackSpeed: { base: 0.625, ratio: 0.625, baseBonusPct: 10, perLevelPct: 2.5 },
+      },
+      abilities: [],
+    };
+
+    const runes: Rune[] = [{ id: "none", name: "None", slot: "keystone", maxStacks: 0 }];
+    const dummy: TargetDummy = { maxHP: 2500, bonusHP: 800, armor: 100, mr: 60 };
+    const allItems = [runaans];
+    const build = { itemIds: ["runaans_hurricane"], keystoneId: "none", keystoneStacks: 0 };
+
+    // Melee champions: Runaan's stats must NOT be counted, warning issued
+    for (const melee of [volibear, jax]) {
+      const res = evaluateBuild(melee, 13, build, allItems, runes, dummy);
+      expect(res.stats.warnings.length).toBeGreaterThan(0);
+      expect(res.stats.warnings[0]).toContain("Ranged-Only");
+      // Stats must NOT be boosted by Runaan's (warning issued, item skipped)
+      // Check no bonus AS from the item (attackSpeedPct=45 not applied)
+      const baselineRes = evaluateBuild(melee, 13, { itemIds: [], keystoneId: "none", keystoneStacks: 0 }, allItems, runes, dummy);
+      expect(res.stats.attackSpeed).toBeCloseTo(baselineRes.stats.attackSpeed, 4);
+    }
+
+    // Ranged champion (Jinx): Runaan's stats ARE counted, no warning
+    const jinxRes = evaluateBuild(jinx, 13, build, allItems, runes, dummy);
+    expect(jinxRes.stats.warnings).toHaveLength(0);
+    expect(jinxRes.stats.critChance).toBeGreaterThan(0);
+
+    // getItemRestrictionReason API
+    expect(getItemRestrictionReason(runaans, volibear, [])).toBe("Ranged champions only");
+    expect(getItemRestrictionReason(runaans, jax, [])).toBe("Ranged champions only");
+    expect(getItemRestrictionReason(runaans, jinx, [])).toBeNull();
+  });
+
+  it("enforces % Magic Pen exclusivity (void_pen) and Terminus dual-group lock", () => {
+    const gir = getItemRestrictionReason;
+    const runes: Rune[] = [{ id: "none", name: "None", slot: "keystone", maxStacks: 0 }];
+    const dummy: TargetDummy = { maxHP: 2500, bonusHP: 800, armor: 100, mr: 60 };
+
+    const voidStaff: Item = {
+      id: "void_staff",
+      name: "Void Staff",
+      cost: 2800,
+      category: "AP / Mage",
+      englishVerified: true,
+      uniqueGroups: ["void_pen"],
+      stats: { ap: 70, percentMagicPen: 0.4 },
+    };
+    const cryptbloom: Item = {
+      id: "cryptbloom",
+      name: "Cryptbloom",
+      cost: 2800,
+      category: "AP / Mage",
+      englishVerified: true,
+      uniqueGroups: ["void_pen"],
+      stats: { ap: 60, percentMagicPen: 0.3 },
+    };
+    const bloodletters: Item = {
+      id: "bloodletters_curse",
+      name: "Bloodletter's Curse",
+      cost: 2800,
+      category: "AP / Mage",
+      englishVerified: true,
+      uniqueGroups: ["void_pen"],
+      stats: { ap: 50, percentMagicPen: 0.25 },
+    };
+    const terminus: Item = {
+      id: "terminus",
+      name: "Terminus",
+      cost: 3200,
+      category: "AD / Fighter",
+      englishVerified: true,
+      uniqueGroups: ["last_whisper", "void_pen"],
+      stats: { ad: 40, attackSpeedPct: 30 },
+    };
+    const seryldas: Item = {
+      id: "seryldas_grudge",
+      name: "Serylda's Grudge",
+      cost: 3000,
+      category: "Lethality",
+      englishVerified: true,
+      uniqueGroups: ["last_whisper"],
+      stats: { ad: 45, percentArmorPen: 0.35 },
+    };
+
+    const mage: Champion = {
+      id: "lux",
+      name: "Lux",
+      isRanged: true,
+      stats: {
+        hp: { base: 540, perLevel: 95 },
+        mana: { base: 480, perLevel: 50 },
+        ad: { base: 50, perLevel: 3.0 },
+        armor: { base: 28, perLevel: 3.5 },
+        mr: { base: 30, perLevel: 1.2 },
+        attackSpeed: { base: 0.625, ratio: 0.625, perLevelPct: 1.5 },
+      },
+      abilities: [],
+    };
+
+    // --- void_pen group: Void Staff + Cryptbloom ---
+    expect(gir(cryptbloom, mage, [voidStaff])).toContain("Conflicts with");
+    expect(gir(cryptbloom, mage, [voidStaff])).toContain("% Magic Pen");
+    expect(gir(bloodletters, mage, [voidStaff])).toContain("Conflicts with");
+    expect(gir(cryptbloom, mage, [bloodletters])).toContain("Conflicts with");
+
+    // void_pen is blocked by aggregateStats too (warning + pen not stacked)
+    const doubleVoidRes = evaluateBuild(
+      mage,
+      13,
+      { itemIds: ["void_staff", "cryptbloom"], keystoneId: "none", keystoneStacks: 0 },
+      [voidStaff, cryptbloom],
+      runes,
+      dummy
+    );
+    expect(doubleVoidRes.stats.warnings.length).toBeGreaterThan(0);
+    expect(doubleVoidRes.stats.percentMagicPen).toBeCloseTo(0.4, 4); // only first counted
+
+    // --- Terminus dual-group lock: blocks last_whisper AND void_pen ---
+    // Terminus + Serylda's (last_whisper conflict)
+    expect(gir(seryldas, mage, [terminus])).toContain("Conflicts with");
+    expect(gir(terminus, mage, [seryldas])).toContain("Conflicts with");
+
+    // Terminus + Void Staff (void_pen conflict)
+    expect(gir(voidStaff, mage, [terminus])).toContain("Conflicts with");
+    expect(gir(terminus, mage, [voidStaff])).toContain("Conflicts with");
+
+    // Terminus alone is fine
+    expect(gir(terminus, mage, [])).toBeNull();
+
+    // aggregateStats: Terminus + Void Staff → void_pen warning, pen not doubled
+    const terminusVoidRes = evaluateBuild(
+      mage,
+      13,
+      { itemIds: ["terminus", "void_staff"], keystoneId: "none", keystoneStacks: 0 },
+      [terminus, voidStaff],
+      runes,
+      dummy
+    );
+    expect(terminusVoidRes.stats.warnings.length).toBeGreaterThan(0);
   });
 });

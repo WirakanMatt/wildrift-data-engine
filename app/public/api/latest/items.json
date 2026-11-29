@@ -112,6 +112,34 @@
     }
   },
   {
+    "id": "rod_of_ages",
+    "name": "Rod of Ages",
+    "category": "AP / Mage",
+    "cost": 2700,
+    "uniqueGroups": [],
+    "stats": {
+      "ap": 120,
+      "hp": 450,
+      "mana": 600
+    },
+    "utilityTags": [
+      "Frontline",
+      "Sustain"
+    ],
+    "cnEquipId": "2147",
+    "cnName": "时光之杖",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sgzz.png",
+    "description": "生命值 +350 最大生命值 法术强度 +50 法术强度 法力值 +400 最大法力值 永恒：承受来自英雄的伤害时，返还相当于15%伤害值的法力。消耗法力时，返还相当于20%法力消耗的生命值。每次施法，最多可返还25生命值。 历劫：每层效果提供15生命值、30法力值和4法术强度，叠加速度为每35秒1层。效果上限为10层，最高可提供150生命值、300法力值和40法术强度。",
+    "englishDescription": "Core stats item providing +120 AP, +450 HP, +600 Mana. Utility: Frontline, Sustain.",
+    "tier": "completed",
+    "cnLiveStats": {
+      "ap": 50.0,
+      "hp": 350.0,
+      "mana": 400.0
+    }
+  },
+  {
     "id": "iceborn_gauntlet",
     "name": "Iceborn Gauntlet",
     "category": "Tank / Survival",
@@ -142,6 +170,39 @@
       "mana": 250.0,
       "armor": 50.0,
       "abilityHaste": 30.0
+    }
+  },
+  {
+    "id": "nashors_tooth",
+    "name": "Nashor's Tooth",
+    "category": "AP / Mage",
+    "cost": 2900,
+    "uniqueGroups": [],
+    "stats": {
+      "ap": 60,
+      "attackSpeedPct": 45,
+      "abilityHaste": 20
+    },
+    "utilityTags": [],
+    "passives": [
+      {
+        "type": "onHitAdaptive",
+        "flat": 15,
+        "adRatio": 0.25,
+        "apRatio": 0.25
+      }
+    ],
+    "cnEquipId": "2151",
+    "cnName": "纳什之牙",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_nszy.png",
+    "description": "攻击速度 +50% 攻击速度 法术强度 +80 法术强度 冷却 +15 技能急速 啃噬：普攻造成（15+20%额外 法术强度）的魔法伤害攻击特效。",
+    "englishDescription": "Gnaw: Basic attacks deal bonus adaptive on-hit damage scaling with AD or AP.",
+    "tier": "completed",
+    "cnLiveStats": {
+      "ap": 80.0,
+      "attackSpeedPct": 50.0,
+      "abilityHaste": 15.0
     }
   },
   {
@@ -283,6 +344,31 @@
     "cnLiveStats": {
       "ap": 60.0,
       "abilityHaste": 20.0
+    }
+  },
+  {
+    "id": "cosmic_drive",
+    "name": "Cosmic Drive",
+    "category": "AP / Mage",
+    "cost": 3000,
+    "uniqueGroups": [],
+    "stats": {
+      "ap": 75,
+      "hp": 200,
+      "abilityHaste": 30
+    },
+    "utilityTags": [],
+    "cnEquipId": "2167",
+    "cnName": "星界驱驰",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xjqc.png",
+    "description": "生命值 +300 最大生命值 法术强度 +70 法术强度 冷却 +25 技能急速 移动速度 +4% 移动速度 咒舞：在对一名敌方英雄造成魔法伤害或真实伤害时会提供30额外移动速度，持续4秒。",
+    "englishDescription": "Core stats item providing +75 AP, +200 HP, +30 Ability Haste.",
+    "tier": "completed",
+    "cnLiveStats": {
+      "ap": 70.0,
+      "hp": 300.0,
+      "abilityHaste": 25.0
     }
   },
   {
@@ -430,6 +516,40 @@
     }
   },
   {
+    "id": "blade_of_the_ruined_king",
+    "name": "Blade of the Ruined King",
+    "category": "AD / Fighter",
+    "cost": 3100,
+    "uniqueGroups": [],
+    "stats": {
+      "ad": 25,
+      "attackSpeedPct": 35,
+      "vamp": 0.1
+    },
+    "utilityTags": [
+      "Slow / Peel",
+      "Sustain"
+    ],
+    "passives": [
+      {
+        "type": "onHitTargetCurrentHpPhysical",
+        "meleePct": 0.09,
+        "rangedPct": 0.06
+      }
+    ],
+    "cnEquipId": "2242",
+    "cnName": "破败王者之刃",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_pbwzzr.png",
+    "description": "攻击力 +40 攻击力 攻击速度 +30% 攻击速度 破败打击：普攻命中时，会造成相当于目标当前生命值6%的额外物理伤害（近战攻击则为8%）。最少造成15伤害，对野怪最大伤害为100。 汲取：普攻或技能3次命中同一位敌方英雄时，会对其造成30%的减速效果，持续1.5秒。（30秒冷却时间）",
+    "englishDescription": "Ruined Strikes: Attacks deal bonus physical damage equal to % of target's current HP; 3 hits steal Move Speed.",
+    "tier": "completed",
+    "cnLiveStats": {
+      "ad": 40.0,
+      "attackSpeedPct": 30.0
+    }
+  },
+  {
     "id": "bloodthirster",
     "name": "Bloodthirster",
     "cost": 3200,
@@ -451,6 +571,42 @@
     "tier": "completed",
     "cnLiveStats": {
       "ad": 75.0
+    }
+  },
+  {
+    "id": "trinity_force",
+    "name": "Trinity Force",
+    "category": "AD / Fighter",
+    "cost": 3333,
+    "uniqueGroups": [
+      "spellblade"
+    ],
+    "stats": {
+      "ad": 30,
+      "hp": 250,
+      "attackSpeedPct": 30,
+      "abilityHaste": 25
+    },
+    "utilityTags": [],
+    "passives": [
+      {
+        "type": "spellbladeAp",
+        "baseAdMult": 2.0,
+        "apRatio": 0.0
+      }
+    ],
+    "cnEquipId": "2244",
+    "cnName": "三相之力",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sxzl.png",
+    "description": "生命值 +333 最大生命值 攻击力 +36 攻击力 攻击速度 +30% 攻击速度 冷却 +15 技能急速 英勇：每次普攻命中单位获得20移动速度，效果持续2秒。移速加成不可叠加，且远程英雄所获得的加成效果减半。 咒刃：施放技能后，10秒内再次发起普攻，会造成相当于200%基础攻击力的额外物理伤害。（1.5秒冷却时间）对建筑伤害降低。",
+    "englishDescription": "Spellblade: After casting an ability, next attack deals 200% base AD bonus physical damage and grants Move Speed.",
+    "tier": "completed",
+    "cnLiveStats": {
+      "ad": 36.0,
+      "hp": 333.0,
+      "attackSpeedPct": 30.0,
+      "abilityHaste": 15.0
     }
   },
   {
@@ -618,10 +774,45 @@
     }
   },
   {
+    "id": "wits_end",
+    "name": "Wit's End",
+    "category": "AD / Fighter",
+    "cost": 2800,
+    "uniqueGroups": [],
+    "stats": {
+      "mr": 50,
+      "attackSpeedPct": 45
+    },
+    "utilityTags": [
+      "Sustain",
+      "Tenacity"
+    ],
+    "passives": [
+      {
+        "type": "onHitMagic",
+        "flat": 50
+      }
+    ],
+    "cnEquipId": "2266",
+    "cnName": "智慧末刃",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Wits_End.png",
+    "description": "攻击速度 +50% 攻击速度 魔法抗性 +45 魔法抗性 韧性 +20% 韧性 智慧之末：普攻命中造成额外40魔法伤害。",
+    "englishDescription": "Core stats item providing +50 MR, +45% AS. Utility: Sustain, Tenacity.",
+    "tier": "completed",
+    "cnLiveStats": {
+      "mr": 45.0,
+      "attackSpeedPct": 50.0,
+      "tenacity": 0.2
+    }
+  },
+  {
     "id": "essence_reaver",
     "name": "Essence Reaver",
     "cost": 3000,
-    "uniqueGroups": [],
+    "uniqueGroups": [
+      "spellblade"
+    ],
     "stats": {
       "ad": 40,
       "critChance": 0.25,
@@ -787,6 +978,44 @@
       "ad": 50.0,
       "flatArmorPen": 10.0,
       "critChance": 0.25
+    }
+  },
+  {
+    "id": "terminus",
+    "name": "Terminus",
+    "category": "AD / Fighter",
+    "cost": 3000,
+    "uniqueGroups": [
+      "last_whisper",
+      "void_pen"
+    ],
+    "stats": {
+      "ad": 40,
+      "attackSpeedPct": 30
+    },
+    "utilityTags": [
+      "Frontline"
+    ],
+    "passives": [
+      {
+        "type": "terminusStacks",
+        "armorMrBonus": 24,
+        "penPct": 0.3,
+        "onHitMagic": 35
+      }
+    ],
+    "cnEquipId": "2285",
+    "cnName": "界弓",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jg.png",
+    "description": "攻击力 +35 攻击力 攻击速度 +35% 攻击速度 晦影：普通攻击命中时，对目标造成额外30魔法伤害。 交相：每次普攻在光明特效和黑暗特效之间轮换，附带光明特效的普攻命中时提供持续5秒的5-8护甲和魔法抗性（随等级成长），附带黑暗特效的普攻命中时提供持续5秒的10%护甲穿透护甲穿透和10%增加法术穿透 法术穿透，两种攻击特效均最多叠加3层。 持有此装备时，由装备提供的护甲穿透率护甲穿透和 法术穿透率增加法术穿透的上限为5%。",
+    "englishDescription": "Juxtaposition: Alternating attacks grant Light (bonus Armor & MR) and Dark (up to 30% Armor & Magic Penetration).",
+    "tier": "completed",
+    "cnLiveStats": {
+      "ad": 35.0,
+      "attackSpeedPct": 35.0,
+      "armor": 8.0,
+      "percentArmorPen": 0.1
     }
   },
   {
@@ -995,7 +1224,9 @@
     "name": "Frozen Heart",
     "category": "Tank / Survival",
     "cost": 2700,
-    "uniqueGroups": [],
+    "uniqueGroups": [
+      "tear"
+    ],
     "stats": {
       "armor": 80,
       "mana": 300,
@@ -1109,6 +1340,37 @@
     "cnLiveStats": {
       "hp": 700.0,
       "abilityHaste": 20.0
+    }
+  },
+  {
+    "id": "titanic_hydra",
+    "name": "Titanic Hydra",
+    "category": "AD / Fighter",
+    "cost": 3000,
+    "uniqueGroups": [],
+    "stats": {
+      "hp": 550
+    },
+    "utilityTags": [
+      "Frontline"
+    ],
+    "conversions": [
+      {
+        "from": "bonusHP",
+        "to": "ad",
+        "ratio": 0.025
+      }
+    ],
+    "cnEquipId": "2367",
+    "cnName": "巨型九头蛇",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jxjts.png",
+    "description": "生命值 +450 最大生命值 攻击力 +40 攻击力 顺劈：每过1.75秒，下一次攻击造成额外 25+3%额外的物理伤害（该伤害可作用于防御塔），并形成一道冲击波来对目标身后的敌人造成 80+10%额外的物理伤害。（远程英雄造成75%伤害）",
+    "englishDescription": "Core stats item providing +550 HP. Utility: Frontline.",
+    "tier": "completed",
+    "cnLiveStats": {
+      "ad": 40.0,
+      "hp": 450.0
     }
   },
   {
@@ -1501,7 +1763,9 @@
     "cost": 3000,
     "category": "AP / Mage",
     "englishVerified": true,
-    "uniqueGroups": [],
+    "uniqueGroups": [
+      "void_pen"
+    ],
     "stats": {
       "ap": 95.0,
       "percentMagicPen": 0.4
@@ -1540,33 +1804,6 @@
       "2104",
       "2125",
       "2322"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Spell",
-    "tier": "completed"
-  },
-  {
-    "id": "rod_of_ages",
-    "cnEquipId": "2147",
-    "name": "Rod of Ages",
-    "cnName": "时光之杖",
-    "cost": 2700,
-    "category": "AP / Mage",
-    "englishVerified": true,
-    "uniqueGroups": [],
-    "stats": {
-      "ap": 50.0,
-      "hp": 350.0,
-      "mana": 400.0
-    },
-    "utilityTags": [],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sgzz.png",
-    "description": "生命值 +350 最大生命值 法术强度 +50 法术强度 法力值 +400 最大法力值 永恒：承受来自英雄的伤害时，返还相当于15%伤害值的法力。消耗法力时，返还相当于20%法力消耗的生命值。每次施法，最多可返还25生命值。 历劫：每层效果提供15生命值、30法力值和4法术强度，叠加速度为每35秒1层。效果上限为10层，最高可提供150生命值、300法力值和40法术强度。",
-    "englishDescription": "Core stats item providing +50 AP, +350 HP, +400 Mana.",
-    "from": [
-      "2125",
-      "2126"
     ],
     "into": [],
     "tags": "",
@@ -1631,34 +1868,6 @@
     "tier": "completed"
   },
   {
-    "id": "nashors_tooth",
-    "cnEquipId": "2151",
-    "name": "Nashor's Tooth",
-    "cnName": "纳什之牙",
-    "cost": 2900,
-    "category": "AP / Mage",
-    "englishVerified": true,
-    "uniqueGroups": [],
-    "stats": {
-      "ap": 80.0,
-      "attackSpeedPct": 50.0,
-      "abilityHaste": 15.0
-    },
-    "utilityTags": [],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_nszy.png",
-    "description": "攻击速度 +50% 攻击速度 法术强度 +80 法术强度 冷却 +15 技能急速 啃噬：普攻造成（15+20%额外 法术强度）的魔法伤害攻击特效。",
-    "englishDescription": "Gnaw: Basic attacks deal bonus adaptive on-hit damage scaling with AD or AP.",
-    "from": [
-      "2108",
-      "2125",
-      "2206"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Spell",
-    "tier": "completed"
-  },
-  {
     "id": "seraphs_embrace",
     "cnEquipId": "2154",
     "name": "Seraph's Embrace",
@@ -1683,34 +1892,6 @@
     "englishDescription": "Core stats item providing +60 AP, +1200 Mana, +25 Ability Haste. Utility: Self-Shield.",
     "from": [
       "2142"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Spell",
-    "tier": "completed"
-  },
-  {
-    "id": "cosmic_drive",
-    "cnEquipId": "2167",
-    "name": "Cosmic Drive",
-    "cnName": "星界驱驰",
-    "cost": 3000,
-    "category": "AP / Mage",
-    "englishVerified": true,
-    "uniqueGroups": [],
-    "stats": {
-      "ap": 70.0,
-      "hp": 300.0,
-      "abilityHaste": 25.0
-    },
-    "utilityTags": [],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xjqc.png",
-    "description": "生命值 +300 最大生命值 法术强度 +70 法术强度 冷却 +25 技能急速 移动速度 +4% 移动速度 咒舞：在对一名敌方英雄造成魔法伤害或真实伤害时会提供30额外移动速度，持续4秒。",
-    "englishDescription": "Core stats item providing +70 AP, +300 HP, +25 Ability Haste.",
-    "from": [
-      "2105",
-      "2108",
-      "2306"
     ],
     "into": [],
     "tags": "",
@@ -1863,7 +2044,9 @@
     "cost": 3000,
     "category": "AP / Mage",
     "englishVerified": true,
-    "uniqueGroups": [],
+    "uniqueGroups": [
+      "void_pen"
+    ],
     "stats": {
       "ap": 75.0,
       "percentMagicPen": 0.3,
@@ -1992,66 +2175,6 @@
     "tier": "completed"
   },
   {
-    "id": "blade_of_the_ruined_king",
-    "cnEquipId": "2242",
-    "name": "Blade of the Ruined King",
-    "cnName": "破败王者之刃",
-    "cost": 3100,
-    "category": "AD / Fighter",
-    "englishVerified": true,
-    "uniqueGroups": [],
-    "stats": {
-      "ad": 40.0,
-      "attackSpeedPct": 30.0
-    },
-    "utilityTags": [
-      "Slow / Peel"
-    ],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_pbwzzr.png",
-    "description": "攻击力 +40 攻击力 攻击速度 +30% 攻击速度 破败打击：普攻命中时，会造成相当于目标当前生命值6%的额外物理伤害（近战攻击则为8%）。最少造成15伤害，对野怪最大伤害为100。 汲取：普攻或技能3次命中同一位敌方英雄时，会对其造成30%的减速效果，持续1.5秒。（30秒冷却时间）",
-    "englishDescription": "Ruined Strikes: Attacks deal bonus physical damage equal to % of target's current HP; 3 hits steal Move Speed.",
-    "from": [
-      "2206",
-      "2221",
-      "2235"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Attack",
-    "tier": "completed"
-  },
-  {
-    "id": "trinity_force",
-    "cnEquipId": "2244",
-    "name": "Trinity Force",
-    "cnName": "三相之力",
-    "cost": 3333,
-    "category": "AD / Fighter",
-    "englishVerified": true,
-    "uniqueGroups": [
-      "spellblade"
-    ],
-    "stats": {
-      "ad": 36.0,
-      "hp": 333.0,
-      "attackSpeedPct": 30.0,
-      "abilityHaste": 15.0
-    },
-    "utilityTags": [],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sxzl.png",
-    "description": "生命值 +333 最大生命值 攻击力 +36 攻击力 攻击速度 +30% 攻击速度 冷却 +15 技能急速 英勇：每次普攻命中单位获得20移动速度，效果持续2秒。移速加成不可叠加，且远程英雄所获得的加成效果减半。 咒刃：施放技能后，10秒内再次发起普攻，会造成相当于200%基础攻击力的额外物理伤害。（1.5秒冷却时间）对建筑伤害降低。",
-    "englishDescription": "Spellblade: After casting an ability, next attack deals 200% base AD bonus physical damage and grants Move Speed.",
-    "from": [
-      "2122",
-      "2210",
-      "2227"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Attack",
-    "tier": "completed"
-  },
-  {
     "id": "maw_of_malmortius",
     "cnEquipId": "2246",
     "name": "Maw of Malmortius",
@@ -2133,7 +2256,8 @@
     "into": [],
     "tags": "",
     "itemType": "Attack",
-    "tier": "completed"
+    "tier": "completed",
+    "rangedOnly": true
   },
   {
     "id": "chempunk_chainsword",
@@ -2250,36 +2374,6 @@
     "tier": "completed"
   },
   {
-    "id": "wits_end",
-    "cnEquipId": "2266",
-    "name": "Wit's End",
-    "cnName": "智慧末刃",
-    "cost": 2800,
-    "category": "AD / Fighter",
-    "englishVerified": true,
-    "uniqueGroups": [],
-    "stats": {
-      "mr": 45.0,
-      "attackSpeedPct": 50.0,
-      "tenacity": 0.2
-    },
-    "utilityTags": [
-      "Tenacity"
-    ],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Wits_End.png",
-    "description": "攻击速度 +50% 攻击速度 魔法抗性 +45 魔法抗性 韧性 +20% 韧性 智慧之末：普攻命中造成额外40魔法伤害。",
-    "englishDescription": "Core stats item providing +45 MR, +50% AS, +20% Tenacity. Utility: Tenacity.",
-    "from": [
-      "2204",
-      "2206",
-      "2309"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Attack",
-    "tier": "completed"
-  },
-  {
     "id": "navori_quickblades",
     "cnEquipId": "2271",
     "name": "Navori Quickblades",
@@ -2357,34 +2451,6 @@
     "from": [
       "2326",
       "2326"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Attack",
-    "tier": "completed"
-  },
-  {
-    "id": "terminus",
-    "cnEquipId": "2285",
-    "name": "Terminus",
-    "cnName": "界弓",
-    "cost": 3000,
-    "category": "AD / Fighter",
-    "englishVerified": true,
-    "uniqueGroups": [],
-    "stats": {
-      "ad": 35.0,
-      "attackSpeedPct": 35.0,
-      "armor": 8.0,
-      "percentArmorPen": 0.1
-    },
-    "utilityTags": [],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jg.png",
-    "description": "攻击力 +35 攻击力 攻击速度 +35% 攻击速度 晦影：普通攻击命中时，对目标造成额外30魔法伤害。 交相：每次普攻在光明特效和黑暗特效之间轮换，附带光明特效的普攻命中时提供持续5秒的5-8护甲和魔法抗性（随等级成长），附带黑暗特效的普攻命中时提供持续5秒的10%护甲穿透护甲穿透和10%增加法术穿透 法术穿透，两种攻击特效均最多叠加3层。 持有此装备时，由装备提供的护甲穿透率护甲穿透和 法术穿透率增加法术穿透的上限为5%。",
-    "englishDescription": "Juxtaposition: Alternating attacks grant Light (bonus Armor & MR) and Dark (up to 30% Armor & Magic Penetration).",
-    "from": [
-      "2206",
-      "2210"
     ],
     "into": [],
     "tags": "",
@@ -2614,33 +2680,6 @@
     "into": [],
     "tags": "",
     "itemType": "Defence",
-    "tier": "completed"
-  },
-  {
-    "id": "titanic_hydra",
-    "cnEquipId": "2367",
-    "name": "Titanic Hydra",
-    "cnName": "巨型九头蛇",
-    "cost": 3000,
-    "category": "AD / Fighter",
-    "englishVerified": true,
-    "uniqueGroups": [],
-    "stats": {
-      "ad": 40.0,
-      "hp": 450.0
-    },
-    "utilityTags": [],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_jxjts.png",
-    "description": "生命值 +450 最大生命值 攻击力 +40 攻击力 顺劈：每过1.75秒，下一次攻击造成额外 25+3%额外的物理伤害（该伤害可作用于防御塔），并形成一道冲击波来对目标身后的敌人造成 80+10%额外的物理伤害。（远程英雄造成75%伤害）",
-    "englishDescription": "Core stats item providing +40 AD, +450 HP.",
-    "from": [
-      "2235",
-      "2302",
-      "2326"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Attack",
     "tier": "completed"
   },
   {
@@ -2894,7 +2933,9 @@
     "cost": 2900,
     "category": "AP / Mage",
     "englishVerified": true,
-    "uniqueGroups": [],
+    "uniqueGroups": [
+      "void_pen"
+    ],
     "stats": {
       "ap": 65.0,
       "hp": 350.0,

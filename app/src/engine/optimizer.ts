@@ -228,6 +228,8 @@ function isItemAllowedForArchetype(
 ): boolean {
   const cat = item.category ?? "";
   if (cat === "Untranslated CN" || item.englishVerified === false) return false;
+  if (item.rangedOnly && !champion.isRanged) return false;
+  if (item.meleeOnly && champion.isRanged) return false;
   if (item.meleePreferred && (champion.isRanged || archetype === "Enchanter")) {
     return false;
   }

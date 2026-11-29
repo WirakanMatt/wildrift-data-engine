@@ -1,14 +1,18 @@
 import { useMemo, useState } from "react";
 import { formatItemStatsSummary } from "../engine/format";
-import type { Item } from "../engine/types";
+import { getItemRestrictionReason } from "../engine/calculator";
+import type { Champion, Item } from "../engine/types";
 import { GameIcon } from "./GameIcon";
 
 interface ItemPickerModalProps {
   isOpen: boolean;
   slotIndex: number;
-  currentItemId: string;
+  buildLabel: string;
+  champion: Champion;
+  equippedItemIds: string[];
   items: Item[];
   onSelect: (itemId: string) => void;
+  onClear: () => void;
   onClose: () => void;
 }
 
@@ -26,13 +30,25 @@ const CATEGORIES = [
 export function ItemPickerModal({
   isOpen,
   slotIndex,
-  currentItemId,
+  buildLabel,
+  champion,
+  equippedItemIds,
   items,
   onSelect,
+  onClear,
   onClose,
 }: ItemPickerModalProps) {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("All");
+
+  // Build the list of other-slot items (exclude the slot being edited)
+  const otherEquippedItems = useMemo<Item[]>(() => {
+    const itemMap = new Map(items.map((i) => [i.id, i]));
+    return equippedItemIds
+      .filter((_, idx) => idx !== slotIndex)
+      .map((id) => itemMap.get(id))
+      .filter((i): i is Item => Boolean(i));
+  }, [items, equippedItemIds, slotIndex]);
 
   const filteredItems = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -51,6 +67,20 @@ export function ItemPickerModal({
       );
     });
   }, [items, search, activeCategory]);
+
+  // Annotate items with restriction reason, then sort: available first
+  const annotated = useMemo(() => {
+    return filteredItems
+      .map((item) => ({
+        item,
+        restriction: getItemRestrictionReason(item, champion, otherEquippedItems),
+      }))
+      .sort((a, b) => {
+        if (!a.restriction && b.restriction) return -1;
+        if (a.restriction && !b.restriction) return 1;
+        return 0;
+      });
+  }, [filteredItems, champion, otherEquippedItems]);
 
   if (!isOpen) return null;
 
@@ -90,12 +120,17 @@ export function ItemPickerModal({
             gap: 12,
           }}
         >
-          <h3 style={{ margin: 0 }}>Select Item for Slot {slotIndex + 1}</h3>
+          <h3 style={{ margin: 0 }}>
+            Select Item — {buildLabel} Slot {slotIndex + 1}{" "}
+            <span style={{ fontSize: 13, fontWeight: 400, color: "#94a3b8" }}>
+              ({champion.name} · {champion.isRanged ? "Ranged" : "Melee"})
+            </span>
+          </h3>
           <div style={{ display: "flex", gap: 8 }}>
             <button
               type="button"
               onClick={() => {
-                onSelect("");
+                onClear();
                 onClose();
               }}
               style={{
@@ -152,25 +187,30 @@ export function ItemPickerModal({
             paddingRight: 4,
           }}
         >
-          {filteredItems.map((item) => {
-            const isSelected = item.id === currentItemId;
+          {annotated.map(({ item, restriction }) => {
+            const disabled = restriction !== null;
             return (
               <button
                 key={item.id}
                 type="button"
+                disabled={disabled}
                 onClick={() => {
-                  onSelect(item.id);
-                  onClose();
+                  if (!disabled) {
+                    onSelect(item.id);
+                    onClose();
+                  }
                 }}
                 style={{
                   textAlign: "left",
                   padding: 12,
-                  cursor: "pointer",
-                  background: isSelected ? "#172554" : "#1e293b",
-                  borderColor: isSelected ? "#38bdf8" : "#334155",
+                  cursor: disabled ? "not-allowed" : "pointer",
+                  opacity: disabled ? 0.45 : 1,
+                  background: "#1e293b",
+                  borderColor: disabled ? "#6b7280" : "#334155",
                   display: "flex",
                   flexDirection: "column",
                   gap: 8,
+                  position: "relative",
                 }}
               >
                 <div
@@ -202,6 +242,22 @@ export function ItemPickerModal({
                     </div>
                   </div>
                 </div>
+                {restriction && (
+                  <div
+                    style={{
+                      fontSize: 11.5,
+                      fontWeight: 700,
+                      padding: "2px 8px",
+                      borderRadius: 999,
+                      background: "#78350f",
+                      border: "1px solid #f59e0b",
+                      color: "#fde68a",
+                      alignSelf: "flex-start",
+                    }}
+                  >
+                    🚫 {restriction}
+                  </div>
+                )}
                 <div style={{ fontSize: 13.5, color: "#93c5fd" }}>
                   {formatItemStatsSummary(item)}
                 </div>
@@ -232,7 +288,7 @@ export function ItemPickerModal({
               </button>
             );
           })}
-          {filteredItems.length === 0 && (
+          {annotated.length === 0 && (
             <div style={{ color: "#94a3b8", fontSize: 13, padding: 12 }}>
               No English items matched "{search}".
             </div>

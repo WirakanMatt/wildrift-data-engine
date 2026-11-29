@@ -145,6 +145,8 @@ export interface Item {
   passives?: ItemPassive[];
   conversions?: StatConversion[];
   meleePreferred?: boolean;
+  rangedOnly?: boolean;
+  meleeOnly?: boolean;
   teamImpactBonus?: number;
 }
 
