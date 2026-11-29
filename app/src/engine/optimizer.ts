@@ -407,6 +407,7 @@ const SPELL_WEAVING_CRIT_PRIORITY_IDS = new Set([
   "essence_reaver",
   "spear_of_shojin",
   "infinity_edge",
+  "the_collector",
   "mortal_reminder",
   "lord_dominiks_regards",
   "bloodthirster",
@@ -419,8 +420,80 @@ const SMOLDER_FORBIDDEN_ITEM_IDS = new Set([
   "wits_end",
   "nashors_tooth",
   "runaans_hurricane",
+  "phantom_dancer",
   "fiendhunter_bolts",
 ]);
+
+const SPELL_WEAVING_CRIT_CASTER_IDS = new Set([
+  "smolder",
+  "ezreal",
+  "jhin",
+  "lucian",
+  "corki",
+]);
+
+const AD_COMBO_CASTER_DIVER_IDS = new Set([
+  "renekton",
+  "aatrox",
+  "riven",
+  "pantheon",
+  "ambessa",
+  "kayn_rhaast",
+]);
+
+const RESIST_SCALING_WARDEN_IDS = new Set([
+  "ksante",
+  "k_sante",
+  "ornn",
+  "rammus",
+  "malphite",
+]);
+
+const AP_ONLY_PEN_IDS = new Set([
+  "void_staff",
+  "cryptbloom",
+  "bloodletters_curse",
+  "spellslingers_shoes",
+]);
+
+function isSpellWeavingCritCaster(
+  champion: Champion,
+  kit: ChampionKitAnalysis
+): boolean {
+  const cid = champion.id.toLowerCase();
+  if (CRIT_SKIRMISHER_IDS.has(cid)) return false;
+  return (
+    SPELL_WEAVING_CRIT_CASTER_IDS.has(cid) ||
+    kit.playstyleTag === "Spell-Weaving Crit Caster" ||
+    (kit.critAffinity >= 0.8 && !kit.needsAttackSpeed)
+  );
+}
+
+function isAdComboCasterDiver(
+  champion: Champion,
+  archetype: ChampionArchetype,
+  kit: ChampionKitAnalysis
+): boolean {
+  const cid = champion.id.toLowerCase();
+  if (champion.isRanged || CRIT_SKIRMISHER_IDS.has(cid)) return false;
+  if (AD_COMBO_CASTER_DIVER_IDS.has(cid)) return true;
+  return (
+    archetype === "ADFighter" &&
+    kit.sheenAffinity < 0.3 &&
+    !kit.needsAttackSpeed
+  );
+}
+
+function isResistScalingWarden(
+  champion: Champion,
+  kit: ChampionKitAnalysis
+): boolean {
+  const cid = champion.id.toLowerCase();
+  return (
+    RESIST_SCALING_WARDEN_IDS.has(cid) ||
+    (kit.resistScalingWeight >= 0.7 && kit.hpScalingWeight === 0)
+  );
+}
 
 const AD_COMBO_DIVER_CORE_IDS = new Set([
   "eclipse",
@@ -660,19 +733,49 @@ function isT3Boot(item: Item): boolean {
 function hasSplitPenConflict(
   cand: Item,
   archetype: ChampionArchetype,
-  chosenItems: Item[]
+  chosenItems: Item[],
+  champion?: Champion
 ): boolean {
   const isApArchetype = archetype === "APMage" || archetype === "APBruiser";
   const hasApCore = chosenItems.some((it) => AP_SCALING_CORE_IDS.has(it.id));
   const totalChosenAp = chosenItems.reduce((s, it) => s + (it.stats.ap ?? 0), 0);
   const totalChosenAd = chosenItems.reduce((s, it) => s + (it.stats.ad ?? 0), 0);
   const isApLeaning = isApArchetype || hasApCore || totalChosenAp > totalChosenAd + 30;
+  const isAdLeaning =
+    archetype === "CritMarksman" ||
+    archetype === "ADAssassin" ||
+    (archetype === "ADFighter" &&
+      !(champion && isHybridChampion(champion)) &&
+      !isApLeaning) ||
+    totalChosenAd > totalChosenAp + 30;
 
-  if (isApLeaning && PHYSICAL_ONLY_PEN_IDS.has(cand.id)) {
+  const isCandPhysicalPen =
+    PHYSICAL_ONLY_PEN_IDS.has(cand.id) ||
+    (cand.uniqueGroups.includes("last_whisper") && cand.id !== "terminus");
+  const isCandApPen =
+    AP_ONLY_PEN_IDS.has(cand.id) ||
+    (cand.uniqueGroups.includes("void_pen") && cand.id !== "terminus");
+
+  if (isApLeaning && isCandPhysicalPen) {
     return true;
   }
-  const hasPhysPen = chosenItems.some((it) => PHYSICAL_ONLY_PEN_IDS.has(it.id));
-  if (hasPhysPen && AP_SCALING_CORE_IDS.has(cand.id)) {
+  if (isAdLeaning && isCandApPen) {
+    return true;
+  }
+  const hasPhysPen = chosenItems.some(
+    (it) =>
+      PHYSICAL_ONLY_PEN_IDS.has(it.id) ||
+      (it.uniqueGroups.includes("last_whisper") && it.id !== "terminus")
+  );
+  if (hasPhysPen && (AP_SCALING_CORE_IDS.has(cand.id) || isCandApPen)) {
+    return true;
+  }
+  const hasApPen = chosenItems.some(
+    (it) =>
+      AP_ONLY_PEN_IDS.has(it.id) ||
+      (it.uniqueGroups.includes("void_pen") && it.id !== "terminus")
+  );
+  if (hasApPen && isCandPhysicalPen) {
     return true;
   }
   return false;
@@ -682,7 +785,7 @@ function isItemAllowedForArchetype(
   item: Item,
   champion: Champion,
   archetype: ChampionArchetype,
-  focus: StrategyFocus,
+  focus: StrategyFocus | string,
   hasHeavyHealing = false,
   kitAnalysis?: ChampionKitAnalysis
 ): boolean {
@@ -696,11 +799,28 @@ function isItemAllowedForArchetype(
     return false;
   }
 
+  // Spell-Weaving Crit Casters: hard-block BORK, Black Cleaver, Runaan's, and Phantom Dancer on Smolder,
+  // and hard-block Black Cleaver on all Crit Marksmen.
   if (cid === "smolder" && SMOLDER_FORBIDDEN_ITEM_IDS.has(item.id)) {
     return false;
   }
+  if (archetype === "CritMarksman" && item.id === "black_cleaver") {
+    return false;
+  }
 
-  if (
+  // AD-Combo Caster Divers: hard-block Trinity Force / Dusk & Dawn always, and Divine Sunderer / BORK
+  // in Standard, Balanced, Survive, and TeamImpact modes.
+  if (isAdComboCasterDiver(champion, archetype, kit)) {
+    if (item.id === "trinity_force" || item.id === "dusk_and_dawn") {
+      return false;
+    }
+    if (
+      !isSnowballBootMode(focus) &&
+      (item.id === "divine_sunderer" || item.id === "blade_of_the_ruined_king")
+    ) {
+      return false;
+    }
+  } else if (
     kit.sheenAffinity < 0.3 &&
     !kit.needsAttackSpeed &&
     (champion.subclass === "Diver" ||
@@ -711,10 +831,29 @@ function isItemAllowedForArchetype(
     return false;
   }
 
+  // Resist-Scaling Wardens (e.g. K'Sante, Ornn, Rammus, Malphite): hard-block pure-HP items without resists
+  // across ALL 4 starter build modes.
+  if (isResistScalingWarden(champion, kit) && ZERO_RESIST_PURE_HP_IDS.has(item.id)) {
+    return false;
+  }
+
   if (ENCHANTER_SUPPORT_IDS.has(item.id) && archetype !== "Enchanter") {
     return false;
   }
-  if ((archetype === "APMage" || archetype === "APBruiser") && PHYSICAL_ONLY_PEN_IDS.has(item.id)) {
+  if (
+    (archetype === "APMage" || archetype === "APBruiser" || archetype === "Enchanter") &&
+    (PHYSICAL_ONLY_PEN_IDS.has(item.id) ||
+      (item.uniqueGroups.includes("last_whisper") && item.id !== "terminus"))
+  ) {
+    return false;
+  }
+  if (
+    (archetype === "CritMarksman" ||
+      archetype === "ADAssassin" ||
+      (archetype === "ADFighter" && !isHybridChampion(champion))) &&
+    (AP_ONLY_PEN_IDS.has(item.id) ||
+      (item.uniqueGroups.includes("void_pen") && item.id !== "terminus"))
+  ) {
     return false;
   }
   if (
@@ -1045,11 +1184,11 @@ function scoreEvaluation(
   const cid = champion?.id.toLowerCase() ?? "";
   const kit = kitAnalysis ?? (champion ? analyzeChampionKit(champion) : undefined);
   const isKsante = cid === "ksante" || cid === "k_sante";
-  const isResistScalingWarden = Boolean(
-    kit && kit.resistScalingWeight > 0 && kit.hpScalingWeight === 0
+  const isResistWarden = Boolean(
+    champion && kit && isResistScalingWarden(champion, kit)
   );
   const isResistScalingTank = Boolean(
-    isResistScalingWarden ||
+    isResistWarden ||
       (champion && hasBonusResistAbilityScaling(champion))
   );
   let resistTankAdjustment = 0;
@@ -1058,25 +1197,35 @@ function scoreEvaluation(
       (ev.stats.bonusArmor ?? 0) + (ev.stats.bonusMR ?? 0);
     if (focus !== "Burst") {
       resistTankAdjustment +=
-        totalBonusResists * (isKsante || isResistScalingWarden ? 4.5 : 2.5);
+        totalBonusResists * (isKsante || isResistWarden ? 4.5 : 2.5);
     }
     if (candItem && ZERO_RESIST_PURE_HP_IDS.has(candItem.id)) {
-      resistTankAdjustment -= isKsante || isResistScalingWarden ? 4500 : 550;
+      resistTankAdjustment -= isKsante || isResistWarden ? 4500 : 550;
     } else if (candItem && RESIST_HASTE_TANK_PRIORITY_IDS.has(candItem.id)) {
       if (candItem.id !== "thornmail" || evalThreat?.hasHeavyHealing) {
-        resistTankAdjustment += isKsante || isResistScalingWarden ? 420 : 200;
+        resistTankAdjustment += isKsante || isResistWarden ? 420 : 200;
       }
     }
   }
 
   let kitAdjustment = 0;
   if (kit && candItem) {
-    if (kit.playstyleTag === "Spell-Weaving Crit Caster") {
+    if (champion && isSpellWeavingCritCaster(champion, kit)) {
       if (SPELL_WEAVING_CRIT_PRIORITY_IDS.has(candItem.id)) {
-        kitAdjustment +=
-          slot === 0 && (candItem.id === "trinity_force" || candItem.id === "essence_reaver")
-            ? 680
-            : 520;
+        if (
+          slot === 0 &&
+          (candItem.id === "trinity_force" || candItem.id === "essence_reaver")
+        ) {
+          kitAdjustment += 720;
+          if (cid === "jhin") {
+            kitAdjustment += candItem.id === "essence_reaver" ? 200 : -300;
+          }
+        } else {
+          kitAdjustment += 520;
+          if (cid === "smolder" && candItem.id === "spear_of_shojin") {
+            kitAdjustment += 220;
+          }
+        }
       } else if (
         !kit.needsAttackSpeed &&
         (((candItem.stats.attackSpeedPct ?? 0) >= 25 &&
@@ -1087,17 +1236,22 @@ function scoreEvaluation(
         kitAdjustment -= 650;
       }
     } else if (
-      kit.sheenAffinity < 0.3 &&
-      !kit.needsAttackSpeed &&
-      (archetype === "ADFighter" ||
-        champion?.subclass === "Diver" ||
-        champion?.subclass === "Skirmisher")
+      (champion && isAdComboCasterDiver(champion, archetype, kit)) ||
+      (kit.sheenAffinity < 0.3 &&
+        !kit.needsAttackSpeed &&
+        (archetype === "ADFighter" ||
+          champion?.subclass === "Diver" ||
+          champion?.subclass === "Skirmisher"))
     ) {
       if (AD_COMBO_DIVER_CORE_IDS.has(candItem.id)) {
         kitAdjustment +=
           slot === 0 && AD_COMBO_DIVER_SLOT1_IDS.has(candItem.id) ? 680 : 520;
       }
-      if (candItem.id === "trinity_force" || candItem.id === "dusk_and_dawn") {
+      if (
+        candItem.id === "trinity_force" ||
+        candItem.id === "dusk_and_dawn" ||
+        (!isSnowballBootMode(focus) && candItem.id === "divine_sunderer")
+      ) {
         kitAdjustment -= 2500;
       } else if ((candItem.stats.attackSpeedPct ?? 0) >= 20) {
         kitAdjustment -= 650;
@@ -1469,14 +1623,9 @@ function optimizeSingleBuild(
   const chosenNames = new Set<string>();
   const usedGroups = new Set<string>();
   const isBruiserWarden = isBruiserSkirmisherOrWarden(champion);
-  const isAdComboDiver =
-    kitAnalysis.sheenAffinity < 0.3 &&
-    !kitAnalysis.needsAttackSpeed &&
-    (champion.subclass === "Diver" ||
-      champion.subclass === "Skirmisher" ||
-      archetype === "ADFighter");
-  const isResistWarden =
-    kitAnalysis.resistScalingWeight > 0 && kitAnalysis.hpScalingWeight === 0;
+  const isSpellCritCaster = isSpellWeavingCritCaster(champion, kitAnalysis);
+  const isAdComboDiver = isAdComboCasterDiver(champion, archetype, kitAnalysis);
+  const isResistWarden = isResistScalingWarden(champion, kitAnalysis);
   const isHeavyTankTarget = evalTarget.armor >= 150 || evalTarget.mr >= 130;
 
   for (let slot = 0; slot < 5; slot++) {
@@ -1503,7 +1652,7 @@ function optimizeSingleBuild(
     const stagedPool = available.filter(
       (cand) =>
         isCandidateAllowedAtSlot(cand, slot, archetype, focus, evalTarget, champion) &&
-        !hasSplitPenConflict(cand, archetype, chosenItems) &&
+        !hasSplitPenConflict(cand, archetype, chosenItems, champion) &&
         !(preferDuskOverSunderer && cand.id === "divine_sunderer") &&
         !(
           evalThreat.hasHeavyHealing &&
@@ -1530,7 +1679,14 @@ function optimizeSingleBuild(
       if (spikePool.length > 0) {
         basePool = spikePool;
       }
-      if (isAdComboDiver) {
+      if (isSpellCritCaster) {
+        const spellCritSlot1 = basePool.filter(
+          (cand) => cand.id === "trinity_force" || cand.id === "essence_reaver"
+        );
+        if (spellCritSlot1.length > 0) {
+          basePool = spellCritSlot1;
+        }
+      } else if (isAdComboDiver) {
         const diverSlot1 = basePool.filter((cand) =>
           AD_COMBO_DIVER_SLOT1_IDS.has(cand.id)
         );
@@ -1674,14 +1830,14 @@ function optimizeSingleBuild(
         champion
       )
     )
-    .filter((b) => !hasSplitPenConflict(b, archetype, chosenItems));
+    .filter((b) => !hasSplitPenConflict(b, archetype, chosenItems, champion));
 
   const t3Filtered = filteredBoots.filter(isT3Boot);
   const t3All = bootPool.filter(
     (b) =>
       isT3Boot(b) &&
       juggernautBootSafe(b) &&
-      !hasSplitPenConflict(b, archetype, chosenItems)
+      !hasSplitPenConflict(b, archetype, chosenItems, champion)
   );
   const bootCandidates =
     t3Filtered.length > 0

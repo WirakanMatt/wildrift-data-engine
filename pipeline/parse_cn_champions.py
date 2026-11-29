@@ -434,26 +434,45 @@ def normalize_champion(
         ),
         raw_skills[0] if raw_skills else None,
     )
-    passive_data: dict[str, Any] = {}
-    if passive_skill:
-        passive_data = {
-            "id": f"{champ_id}_passive",
-            "name": str(passive_skill.get("name", "")).strip() or "Innate Passive",
-            "icon": str(passive_skill.get("icon", "")).strip(),
-            "description": str(passive_skill.get("description", "")).strip(),
-        }
+    cn_passive_icon = (
+        str(passive_skill.get("icon", "")).strip() if passive_skill else ""
+    )
+    passive_data: dict[str, Any] = {
+        "id": f"{champ_id}_passive",
+        "name": (
+            str(passive_skill.get("name", "")).strip() if passive_skill else ""
+        )
+        or "Innate Passive",
+        "icon": cn_passive_icon,
+        "description": (
+            str(passive_skill.get("description", "")).strip() if passive_skill else ""
+        ),
+    }
     override_passive = existing_override.get("passive") if existing_override else None
     if isinstance(override_passive, dict):
         merged_passive = {**passive_data, **override_passive}
-        if not merged_passive.get("icon") and passive_data.get("icon"):
-            merged_passive["icon"] = passive_data["icon"]
+        for key in ("name", "description", "scalingSummary", "mechanics"):
+            if key in override_passive:
+                merged_passive[key] = override_passive[key]
+        if not override_passive.get("icon") and cn_passive_icon:
+            merged_passive["icon"] = cn_passive_icon
         if not merged_passive.get("id"):
             merged_passive["id"] = f"{champ_id}_passive"
-        if not merged_passive.get("name"):
-            merged_passive["name"] = passive_data.get("name", "Innate Passive")
-        if not merged_passive.get("description"):
-            merged_passive["description"] = passive_data.get("description", "")
         passive_data = merged_passive
+
+    cjk_re = re.compile(r"[\u4e00-\u9fff]")
+    p_name = str(passive_data.get("name", "")).strip()
+    p_desc = str(passive_data.get("description", "")).strip()
+    if not p_name or cjk_re.search(p_name):
+        passive_data["name"] = f"{english_name} — Innate Passive"
+    if not p_desc or cjk_re.search(p_desc):
+        passive_data["description"] = (
+            "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+        )
+    if passive_data.get("scalingSummary") and cjk_re.search(
+        str(passive_data["scalingSummary"])
+    ):
+        passive_data.pop("scalingSummary", None)
 
     return {
         "id": champ_id,

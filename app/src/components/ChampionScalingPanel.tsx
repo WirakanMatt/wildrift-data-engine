@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import {
   analyzeChampionKit,
   getChampionLevelTable,
@@ -9,6 +10,47 @@ import {
 } from "../engine/format";
 import type { Champion, DamageType, EvaluationResult } from "../engine/types";
 import { GameIcon } from "./GameIcon";
+
+const hasCJK = (s?: string): boolean => !!s && /[\u4e00-\u9fff]/.test(s);
+
+const ABILITY_KEYS = ["Q", "W", "E", "R"] as const;
+
+const KIT_CARD_STYLE: CSSProperties = {
+  width: "100%",
+  boxSizing: "border-box",
+  background: "#0f172a",
+  border: "1px solid #334155",
+  borderRadius: 8,
+  padding: 14,
+  display: "flex",
+  flexDirection: "column",
+  gap: 8,
+};
+
+const KEY_BADGE_STYLE: CSSProperties = {
+  fontSize: 10.5,
+  fontWeight: 800,
+  padding: "2px 7px",
+  borderRadius: 4,
+  background: "#082f49",
+  color: "#38bdf8",
+  border: "1px solid #0284c7",
+};
+
+function findRawSkillForSlot(
+  champion: Champion,
+  key: "P" | "Q" | "W" | "E" | "R",
+  rawIndex: number
+) {
+  const skills = champion.rawSkills ?? [];
+  const keyLower = key.toLowerCase();
+  const byKey = skills.find((sk) => {
+    const skKey = (sk.spellKey || "").trim().toLowerCase();
+    if (key === "P") return skKey === "p" || skKey === "passive";
+    return skKey === keyLower;
+  });
+  return byKey ?? skills[rawIndex];
+}
 
 interface ChampionScalingPanelProps {
   champion: Champion;
@@ -192,18 +234,24 @@ export function ChampionScalingPanel({
   const kitAnalysis = analyzeChampionKit(champion);
   const s = champion.stats;
 
-  const rawPassiveSkill =
-    champion.rawSkills?.find((sk) =>
-      ["p", "passive"].includes((sk.spellKey || "").trim().toLowerCase())
-    ) ?? champion.rawSkills?.[0];
-  const passiveIcon = champion.passive?.icon ?? rawPassiveSkill?.icon;
+  const rawPassiveSkill = findRawSkillForSlot(champion, "P", 0);
+  const passiveIcon = champion.passive?.icon || rawPassiveSkill?.icon;
   const passiveName =
-    champion.passive?.name ?? rawPassiveSkill?.name ?? "Innate Passive";
+    champion.passive?.name && !hasCJK(champion.passive.name)
+      ? champion.passive.name
+      : rawPassiveSkill?.name && !hasCJK(rawPassiveSkill.name)
+      ? rawPassiveSkill.name
+      : "Innate Passive";
   const passiveDescription =
-    champion.passive?.description ??
-    rawPassiveSkill?.description ??
-    "Passive kit details are parsed from the champion's skill profile.";
-  const passiveScalingSummary = champion.passive?.scalingSummary;
+    champion.passive?.description && !hasCJK(champion.passive.description)
+      ? champion.passive.description
+      : rawPassiveSkill?.description && !hasCJK(rawPassiveSkill.description)
+      ? rawPassiveSkill.description
+      : kitAnalysis.summary;
+  const passiveScalingSummary =
+    champion.passive?.scalingSummary && !hasCJK(champion.passive.scalingSummary)
+      ? champion.passive.scalingSummary
+      : undefined;
   const passiveMetricLines = computePassiveMetricLines(
     champion,
     activeLevel,
@@ -222,11 +270,6 @@ export function ChampionScalingPanel({
     { label: "Crit Scaling", value: kitAnalysis.critAffinity, color: "#f43f5e" },
     { label: "Resist Scaling", value: kitAnalysis.resistScalingWeight, color: "#22c55e" },
   ];
-
-  const activeRawSkills = (champion.rawSkills ?? []).filter(
-    (sk, idx) =>
-      idx > 0 && !["p", "passive"].includes((sk.spellKey || "").trim().toLowerCase())
-  );
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
@@ -475,142 +518,191 @@ export function ChampionScalingPanel({
           Abilities &amp; Passive Scalings (Build A vs. Build B at Lv {activeLevel})
         </h3>
 
-        {/* Dedicated PASSIVE (P) Card */}
-        <div
-          style={{
-            background: "#0f172a",
-            border: "1px solid #0284c7",
-            borderRadius: 8,
-            padding: 14,
-            marginBottom: 14,
-            display: "flex",
-            flexDirection: "column",
-            gap: 8,
-          }}
-        >
+        {champion.abilities.length === 0 && (
           <div
             style={{
-              display: "flex",
-              alignItems: "flex-start",
-              justifyContent: "space-between",
-              gap: 12,
-              flexWrap: "wrap",
+              padding: 12,
+              borderRadius: 6,
+              background: "#082f49",
+              border: "1px solid #0284c7",
+              fontSize: 13,
+              color: "#e0f2fe",
+              marginBottom: 14,
             }}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: 12, flex: 1, minWidth: 240 }}>
-              <GameIcon
-                src={passiveIcon}
-                alt={passiveName}
-                size={44}
-                accent="#38bdf8"
-              />
-              <div>
-                <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                  <span
-                    style={{
-                      fontSize: 10.5,
-                      fontWeight: 800,
-                      padding: "2px 7px",
-                      borderRadius: 4,
-                      background: "#082f49",
-                      color: "#38bdf8",
-                      border: "1px solid #0284c7",
-                    }}
-                  >
-                    PASSIVE (P)
-                  </span>
-                  <strong style={{ fontSize: 15, color: "#f8fafc" }}>
-                    {passiveName}
-                  </strong>
-                </div>
-                {passiveScalingSummary && (
-                  <div style={{ fontSize: 12.5, color: "#38bdf8", marginTop: 4, fontWeight: 600 }}>
-                    {passiveScalingSummary}
+            <strong>Archetype Proxy Rotation ({archetype}):</strong>{" "}
+            {champion.name} uses the engine&apos;s {archetype} rotation ({evalA.abilityBreakdown.map((b) => `${b.name}: ${b.damage.toFixed(0)} vs ${evalB.abilityBreakdown.find((x) => x.name === b.name)?.damage.toFixed(0) ?? "0"}`).join(" • ")}).
+          </div>
+        )}
+
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          {/* Card 1: PASSIVE (P) */}
+          <div style={KIT_CARD_STYLE}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "flex-start",
+                justifyContent: "space-between",
+                gap: 12,
+                flexWrap: "wrap",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: 12, flex: 1, minWidth: 240 }}>
+                <GameIcon
+                  src={passiveIcon}
+                  alt={passiveName}
+                  size={44}
+                  accent="#38bdf8"
+                />
+                <div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                    <span style={KEY_BADGE_STYLE}>PASSIVE (P)</span>
+                    <strong style={{ fontSize: 15, color: "#f8fafc" }}>
+                      {passiveName}
+                    </strong>
                   </div>
-                )}
+                  {passiveScalingSummary && (
+                    <div style={{ fontSize: 12.5, color: "#38bdf8", marginTop: 4, fontWeight: 600 }}>
+                      {passiveScalingSummary}
+                    </div>
+                  )}
+                </div>
               </div>
+              <span
+                style={{
+                  fontSize: 10,
+                  fontWeight: 700,
+                  padding: "2px 6px",
+                  borderRadius: 4,
+                  background: "#082f49",
+                  color: "#38bdf8",
+                  border: "1px solid #0284c7",
+                }}
+              >
+                INNATE
+              </span>
+            </div>
+
+            <div style={{ fontSize: 12.5, color: "#cbd5e1", lineHeight: 1.5 }}>
+              {passiveDescription}
+            </div>
+
+            <div style={{ fontSize: 12, color: "#cbd5e1" }}>
+              <span style={{ color: "#94a3b8" }}>Cooldowns: </span>
+              Always Active (Innate Passive)
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 4,
+                paddingTop: 6,
+                borderTop: "1px solid #1e293b",
+              }}
+            >
+              {passiveMetricLines.map((line) => (
+                <div
+                  key={line.label}
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    flexWrap: "wrap",
+                    gap: 8,
+                    fontSize: 13,
+                  }}
+                >
+                  <span style={{ color: "#94a3b8" }}>{line.label}</span>
+                  <div style={{ display: "flex", gap: 16 }}>
+                    <span>
+                      Build A:{" "}
+                      <strong style={{ color: "#4ade80" }}>{line.valueA}</strong>
+                    </span>
+                    <span>
+                      Build B:{" "}
+                      <strong style={{ color: "#38bdf8" }}>{line.valueB}</strong>
+                    </span>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
-          <div style={{ fontSize: 12.5, color: "#cbd5e1", lineHeight: 1.5 }}>
-            {passiveDescription}
-          </div>
+          {/* Cards 2-5: Q, W, E, R */}
+          {ABILITY_KEYS.map((keyLabel, slotIdx) => {
+            const rawSkill = findRawSkillForSlot(champion, keyLabel, slotIdx + 1);
+            const abIdx =
+              champion.abilities.length === 4
+                ? slotIdx
+                : champion.abilities.findIndex((a) =>
+                    a.id.toLowerCase().includes(`_${keyLabel.toLowerCase()}`)
+                  );
+            const ab =
+              abIdx >= 0 && abIdx < champion.abilities.length
+                ? champion.abilities[abIdx]
+                : undefined;
 
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: 4,
-              paddingTop: 6,
-              borderTop: "1px solid #1e293b",
-            }}
-          >
-            {passiveMetricLines.map((line) => (
-              <div
-                key={line.label}
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  flexWrap: "wrap",
-                  gap: 8,
-                  fontSize: 13,
-                }}
-              >
-                <span style={{ color: "#94a3b8" }}>{line.label}</span>
-                <div style={{ display: "flex", gap: 16 }}>
-                  <span>
-                    Build A:{" "}
-                    <strong style={{ color: "#4ade80" }}>{line.valueA}</strong>
-                  </span>
-                  <span>
-                    Build B:{" "}
-                    <strong style={{ color: "#38bdf8" }}>{line.valueB}</strong>
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+            const badge = ab ? damageTypeBadgeStyle(ab.damageType) : null;
+            const breakdownA =
+              ab && abIdx >= 0
+                ? evalA.abilityBreakdown[abIdx]
+                : evalA.abilityBreakdown[slotIdx];
+            const breakdownB =
+              ab && abIdx >= 0
+                ? evalB.abilityBreakdown[abIdx]
+                : evalB.abilityBreakdown[slotIdx];
 
-        {champion.abilities.length > 0 ? (
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))",
-              gap: 12,
-            }}
-          >
-            {champion.abilities.map((ab, idx) => {
-              const badge = damageTypeBadgeStyle(ab.damageType);
-              const breakdownA = evalA.abilityBreakdown[idx];
-              const breakdownB = evalB.abilityBreakdown[idx];
+            const title =
+              ab?.name && !hasCJK(ab.name)
+                ? ab.name
+                : rawSkill?.name && !hasCJK(rawSkill.name)
+                ? rawSkill.name
+                : `Ability ${keyLabel}`;
 
-              return (
+            const rawDesc =
+              rawSkill?.description && !hasCJK(rawSkill.description)
+                ? rawSkill.description
+                : undefined;
+            const rawCd = Array.isArray(rawSkill?.cooldown)
+              ? rawSkill.cooldown.filter(Boolean).join(" / ")
+              : String(rawSkill?.cooldown ?? "").trim();
+            const safeRawCd = rawCd && !hasCJK(rawCd) ? rawCd : "";
+
+            return (
+              <div key={ab?.id ?? `ability-${keyLabel}`} style={KIT_CARD_STYLE}>
                 <div
-                  key={ab.id}
                   style={{
-                    background: "#0f172a",
-                    border: "1px solid #334155",
-                    borderRadius: 6,
-                    padding: 12,
                     display: "flex",
-                    flexDirection: "column",
-                    gap: 6,
+                    alignItems: "flex-start",
+                    justifyContent: "space-between",
+                    gap: 12,
+                    flexWrap: "wrap",
                   }}
                 >
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      gap: 8,
-                    }}
-                  >
-                    <strong style={{ fontSize: 14, color: "#f8fafc" }}>
-                      {ab.name}
-                    </strong>
-                    <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 12, flex: 1, minWidth: 240 }}>
+                    <GameIcon
+                      src={rawSkill?.icon}
+                      alt={title}
+                      size={44}
+                      accent="#38bdf8"
+                    />
+                    <div>
+                      <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                        <span style={KEY_BADGE_STYLE}>{keyLabel}</span>
+                        <strong style={{ fontSize: 15, color: "#f8fafc" }}>
+                          {title}
+                        </strong>
+                      </div>
+                      {ab && (
+                        <div style={{ fontSize: 12.5, color: "#38bdf8", marginTop: 4, fontWeight: 600 }}>
+                          {formatAbilityRatios(ab)}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
+                    {ab && badge ? (
                       <span
                         style={{
                           fontSize: 10,
@@ -622,129 +714,135 @@ export function ChampionScalingPanel({
                       >
                         {ab.damageType.toUpperCase()}
                       </span>
-                      {ab.canCrit && (
-                        <span
-                          style={{
-                            fontSize: 10,
-                            fontWeight: 700,
-                            padding: "2px 6px",
-                            borderRadius: 4,
-                            background: "#3b0764",
-                            color: "#e879f9",
-                            border: "1px solid #a21caf",
-                          }}
-                        >
-                          CAN CRIT
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div style={{ fontSize: 12, color: "#cbd5e1" }}>
-                    <span style={{ color: "#94a3b8" }}>Base Damage (R1–4): </span>
-                    {ab.base.join(" / ")}
-                  </div>
-                  <div style={{ fontSize: 12, color: "#cbd5e1" }}>
-                    <span style={{ color: "#94a3b8" }}>Scaling: </span>
-                    {formatAbilityRatios(ab)}
-                  </div>
-                  <div style={{ fontSize: 12, color: "#cbd5e1" }}>
-                    <span style={{ color: "#94a3b8" }}>Cooldowns: </span>
-                    {ab.cooldown.join(" / ")}s base
-                    {breakdownA && breakdownB && (
-                      <span style={{ color: "#94a3b8" }}>
-                        {" "}
-                        → {breakdownA.cooldown.toFixed(1)}s (A) /{" "}
-                        {breakdownB.cooldown.toFixed(1)}s (B)
+                    ) : (
+                      <span
+                        style={{
+                          fontSize: 10,
+                          fontWeight: 700,
+                          padding: "2px 6px",
+                          borderRadius: 4,
+                          background: "#1e293b",
+                          color: "#cbd5e1",
+                          border: "1px solid #475569",
+                        }}
+                      >
+                        KIT ABILITY
+                      </span>
+                    )}
+                    {ab?.canCrit && (
+                      <span
+                        style={{
+                          fontSize: 10,
+                          fontWeight: 700,
+                          padding: "2px 6px",
+                          borderRadius: 4,
+                          background: "#3b0764",
+                          color: "#e879f9",
+                          border: "1px solid #a21caf",
+                        }}
+                      >
+                        CAN CRIT
                       </span>
                     )}
                   </div>
-                  {breakdownA && breakdownB && (
-                    <div
-                      style={{
-                        marginTop: 4,
-                        paddingTop: 6,
-                        borderTop: "1px solid #1e293b",
-                        fontSize: 13,
-                        display: "flex",
-                        justifyContent: "space-between",
-                      }}
-                    >
-                      <span>
-                        Build A:{" "}
-                        <strong style={{ color: "#4ade80" }}>
-                          {breakdownA.damage.toFixed(1)} dmg
-                        </strong>
-                      </span>
-                      <span>
-                        Build B:{" "}
-                        <strong style={{ color: "#38bdf8" }}>
-                          {breakdownB.damage.toFixed(1)} dmg
-                        </strong>
-                      </span>
-                    </div>
+                </div>
+
+                {ab ? (
+                  <div style={{ fontSize: 12.5, color: "#cbd5e1", lineHeight: 1.5 }}>
+                    <span style={{ color: "#94a3b8" }}>Base Damage (R1–4): </span>
+                    {ab.base.join(" / ")}
+                    {" • "}
+                    <span style={{ color: "#94a3b8" }}>Scaling: </span>
+                    {formatAbilityRatios(ab)}
+                  </div>
+                ) : (
+                  <div style={{ fontSize: 12.5, color: "#cbd5e1", lineHeight: 1.5 }}>
+                    {rawDesc ?? kitAnalysis.summary}
+                  </div>
+                )}
+
+                <div style={{ fontSize: 12, color: "#cbd5e1" }}>
+                  <span style={{ color: "#94a3b8" }}>Cooldowns: </span>
+                  {ab ? (
+                    <>
+                      {ab.cooldown.join(" / ")}s base
+                      {breakdownA && breakdownB && (
+                        <span style={{ color: "#94a3b8" }}>
+                          {" "}
+                          → {breakdownA.cooldown.toFixed(1)}s (A) /{" "}
+                          {breakdownB.cooldown.toFixed(1)}s (B)
+                        </span>
+                      )}
+                    </>
+                  ) : safeRawCd ? (
+                    `${safeRawCd}s base`
+                  ) : breakdownA && breakdownB ? (
+                    `${breakdownA.cooldown.toFixed(1)}s (A) / ${breakdownB.cooldown.toFixed(1)}s (B)`
+                  ) : (
+                    `Standard ${archetype} Rotation`
                   )}
                 </div>
-              );
-            })}
-          </div>
-        ) : (
-          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <div
-              style={{
-                padding: 12,
-                borderRadius: 6,
-                background: "#082f49",
-                border: "1px solid #0284c7",
-                fontSize: 13,
-                color: "#e0f2fe",
-              }}
-            >
-              <strong>Archetype Proxy Rotation ({archetype}):</strong>{" "}
-              {champion.name} does not have custom hand-calibrated ability formulas yet, so combo burst uses the engine&apos;s {archetype} rotation ({evalA.abilityBreakdown.map((b) => `${b.name}: ${b.damage.toFixed(0)} vs ${evalB.abilityBreakdown.find((x) => x.name === b.name)?.damage.toFixed(0) ?? "0"}`).join(" • ")}).
-            </div>
 
-            {activeRawSkills.length > 0 && (
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
-                  gap: 10,
-                }}
-              >
-                {activeRawSkills.map((sk, idx) => (
-                  <div
-                    key={`${sk.spellKey}-${idx}`}
-                    style={{
-                      background: "#0f172a",
-                      border: "1px solid #334155",
-                      borderRadius: 6,
-                      padding: 10,
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 10,
-                    }}
-                  >
-                    <GameIcon
-                      src={sk.icon}
-                      alt={sk.name || sk.spellKey}
-                      size={36}
-                    />
-                    <div style={{ minWidth: 0 }}>
-                      <div style={{ fontSize: 12, fontWeight: 700, color: "#f8fafc" }}>
-                        [{(sk.spellKey || `S${idx}`).toUpperCase()}] {sk.name}
+                <div
+                  style={{
+                    paddingTop: 6,
+                    borderTop: "1px solid #1e293b",
+                    fontSize: 13,
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    flexWrap: "wrap",
+                    gap: 8,
+                  }}
+                >
+                  {breakdownA && breakdownB ? (
+                    <>
+                      <span style={{ color: "#94a3b8" }}>
+                        {ab
+                          ? `Ability ${keyLabel} Damage (Lv ${activeLevel})`
+                          : `Proxy Output — ${breakdownA.name} (Lv ${activeLevel})`}
+                      </span>
+                      <div style={{ display: "flex", gap: 16 }}>
+                        <span>
+                          Build A:{" "}
+                          <strong style={{ color: "#4ade80" }}>
+                            {breakdownA.damage.toFixed(1)} dmg
+                          </strong>
+                        </span>
+                        <span>
+                          Build B:{" "}
+                          <strong style={{ color: "#38bdf8" }}>
+                            {breakdownB.damage.toFixed(1)} dmg
+                          </strong>
+                        </span>
                       </div>
-                      <div style={{ fontSize: 11, color: "#94a3b8" }}>
-                        {sk.cooldown ? `CD: ${Array.isArray(sk.cooldown) ? sk.cooldown.join("/") : sk.cooldown} ` : ""}
-                        {sk.cost ? `• Cost: ${Array.isArray(sk.cost) ? sk.cost.join("/") : sk.cost}` : ""}
+                    </>
+                  ) : (
+                    <>
+                      <span style={{ color: "#94a3b8" }}>
+                        Combo Rotation Total (Lv {activeLevel})
+                      </span>
+                      <div style={{ display: "flex", gap: 16 }}>
+                        <span>
+                          Build A:{" "}
+                          <strong style={{ color: "#4ade80" }}>
+                            {evalA.comboBurst.toFixed(1)} dmg
+                          </strong>
+                        </span>
+                        <span>
+                          Build B:{" "}
+                          <strong style={{ color: "#38bdf8" }}>
+                            {evalB.comboBurst.toFixed(1)} dmg
+                          </strong>
+                        </span>
                       </div>
-                    </div>
-                  </div>
-                ))}
+                    </>
+                  )}
+                </div>
               </div>
-            )}
-          </div>
-        )}
+            );
+          })}
+        </div>
       </section>
 
       {/* Section C: Level 1-15 Base Stat Scaling Table */}

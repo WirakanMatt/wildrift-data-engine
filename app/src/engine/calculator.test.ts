@@ -2787,11 +2787,13 @@ describe("Wild Rift Combat Math Engine", () => {
       enemyComposition: "Balanced",
     };
 
-    // 2. Smolder builds Crit/Haste/Sheen items and NEVER blade_of_the_ruined_king or black_cleaver
+    // 2. Smolder builds Crit/Haste/Sheen items and NEVER blade_of_the_ruined_king, black_cleaver, runaans_hurricane, or phantom_dancer
     const smolderStarters = generateStarterBuilds(smolder, items, runes, dummy, threat);
     for (const starter of smolderStarters) {
       expect(starter.build.itemIds).not.toContain("blade_of_the_ruined_king");
       expect(starter.build.itemIds).not.toContain("black_cleaver");
+      expect(starter.build.itemIds).not.toContain("runaans_hurricane");
+      expect(starter.build.itemIds).not.toContain("phantom_dancer");
     }
     const smolderStd = smolderStarters[0];
     expect(
@@ -2806,12 +2808,14 @@ describe("Wild Rift Combat Math Engine", () => {
       )
     ).toBe(true);
 
-    // 3. Renekton builds eclipse / black_cleaver / spear_of_shojin / sundered_sky and NEVER trinity_force
+    // 3. Renekton builds eclipse / black_cleaver / spear_of_shojin / sundered_sky and NEVER trinity_force (or divine_sunderer/BORK in Standard)
     const renektonStarters = generateStarterBuilds(renekton, items, runes, dummy, threat);
     for (const starter of renektonStarters) {
       expect(starter.build.itemIds).not.toContain("trinity_force");
     }
     const renektonStd = renektonStarters[0];
+    expect(renektonStd.build.itemIds).not.toContain("divine_sunderer");
+    expect(renektonStd.build.itemIds).not.toContain("blade_of_the_ruined_king");
     expect(["eclipse", "black_cleaver"]).toContain(renektonStd.build.itemIds[0]);
     expect(renektonStd.build.itemIds).toContain("eclipse");
     expect(renektonStd.build.itemIds).toContain("black_cleaver");
@@ -2821,10 +2825,11 @@ describe("Wild Rift Combat Math Engine", () => {
       )
     ).toBe(true);
 
-    // 4. K'Sante builds iceborn_gauntlet / amaranths_twinguard and NEVER warmogs_armor
+    // 4. K'Sante builds iceborn_gauntlet / amaranths_twinguard and NEVER warmogs_armor or heartsteel
     const ksanteStarters = generateStarterBuilds(ksante, items, runes, dummy, threat);
     for (const starter of ksanteStarters) {
       expect(starter.build.itemIds).not.toContain("warmogs_armor");
+      expect(starter.build.itemIds).not.toContain("heartsteel");
     }
     const ksanteStd = ksanteStarters[0];
     expect(ksanteStd.build.itemIds).toContain("iceborn_gauntlet");
@@ -2836,11 +2841,20 @@ describe("Wild Rift Combat Math Engine", () => {
       expect(["chainlaced_crushers", "armored_advance"]).toContain(std.build.itemIds[5]);
     }
 
-    // 6. champions.json populates champion.passive (with name and icon) across the roster
+    // 6. champions.json populates champion.passive (with English name/description and valid icon) across the roster
+    const cjkRegex = /[\u4e00-\u9fff]/;
     expect(champions.length).toBe(144);
     for (const champ of champions) {
       expect(champ.passive, `Missing passive on ${champ.id}`).toBeDefined();
       expect(champ.passive?.name, `Missing passive.name on ${champ.id}`).toBeTruthy();
+      expect(
+        cjkRegex.test(champ.passive?.name ?? ""),
+        `Unexpected CJK in passive.name for ${champ.id}: ${champ.passive?.name}`
+      ).toBe(false);
+      expect(
+        cjkRegex.test(champ.passive?.description ?? ""),
+        `Unexpected CJK in passive.description for ${champ.id}: ${champ.passive?.description}`
+      ).toBe(false);
       expect(champ.passive?.icon, `Missing passive.icon on ${champ.id}`).toMatch(/^https:\/\//);
     }
   });

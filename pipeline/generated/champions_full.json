@@ -70,9 +70,9 @@
     "rangeType": "melee",
     "passive": {
       "id": "ambessa_passive",
-      "name": "龙犬诡步",
+      "name": "Ambessa — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10820001_Ambessa_Passive.png",
-      "description": "诡步：在技能施法结束时，可通过移动左摇杆朝摇杆方向冲刺一小段距离。 龙犬诡步（最高可叠加3层）：触发诡步时会在4秒内提升下一次普攻的攻击距离与50%攻击速度，对目标造成额外5物理伤害，并回复50能量（随等级成长）（1/6/11级提升）。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [
       {
@@ -287,9 +287,9 @@
     "rangeType": "melee",
     "passive": {
       "id": "chogath_passive",
-      "name": "肉食者",
+      "name": "Cho'Gath — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10880001_Chogath_Passive.png",
-      "description": "击败单位时，回复18生命值和4.35法力值（随等级成长）。 当敌人为英雄、防御塔或史诗级野怪时，获得双倍回复效果。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [
       {
@@ -501,9 +501,9 @@
     "rangeType": "ranged",
     "passive": {
       "id": "gnar_passive",
-      "name": "狂怒基因",
+      "name": "Gnar — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10780001_Gnar_Passive.png",
-      "description": "造成或受到伤害时会产生怒气。集满怒气后，改变自身技能，在下一次施放技能时使自身进入大大纳尔形态，持续15秒。 迷你纳尔：获得额外0移速加成（上限为20）（随等级成长）、0 攻击距离（上限为150）（随等级成长）和0%攻击速度（上限为90%）（随等级成长）。 大大纳尔：获得100基础生命值（上限为900）（随等级成长）、5基础护甲（上限为60）（随等级成长）、5基础魔抗（上限为70）（随等级成长）和8基础攻击力（上限为50）（随等级成长）加成。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [
       {
@@ -2012,9 +2012,9 @@
     "rangeType": "melee",
     "passive": {
       "id": "ornn_passive",
-      "name": "活体锻炉",
+      "name": "Ornn — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11360001_Ornn_Passive.png",
-      "description": "奥恩可在地图的任意位置花费金钱锻造装备。 奥恩可以从所有来源处获得7%随等级成长额外生命值、护甲护甲和魔抗魔法抗性。 达到7级时，使用活体锻炉打造装备将为一名附近队友提供5层增益，使其可在地图的任意位置购买装备。此增益最多可叠加15层，每升3级（7级、10级、13级）可触发一次效果。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [
       {
@@ -2437,9 +2437,9 @@
     "rangeType": "melee",
     "passive": {
       "id": "rumble_passive",
-      "name": "机械重组",
+      "name": "Rumble — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11400001_Rumble_Passive.png",
-      "description": "施放技能会产生热量。 积聚的热量达到50以上时，会进入危险温度状态，自身基础技能将获得额外效果。当热量达到150时，会进入持续4秒的过热状态。 过热：沉默自身，获得55%攻击速度加成（随等级成长）且普攻会造成额外5外加5%目标最大生命值的魔法伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [
       {
@@ -2653,9 +2653,9 @@
     "rangeType": "melee",
     "passive": {
       "id": "sett_passive",
-      "name": "沙场豪情",
+      "name": "Sett — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10680001_ui_Sett_p.png",
-      "description": "交替进行左右重拳攻击。右重拳会紧随着左重拳击出，并可额外造成9物理伤害。 每5%的已损失生命值，将提供0.25额外生命回复。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [
       {
@@ -2869,9 +2869,9 @@
     "rangeType": "melee",
     "passive": {
       "id": "sion_passive",
-      "name": "死亡荣耀",
+      "name": "Sion — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11250001_Sion_Passive1.png",
-      "description": "每次消灭一个普通单位，可永久获得5额外生命值。消灭大型单位或参与击败敌方英雄时，可永久获得20额外生命值。 受到致命伤害后，可原地复活，使附近敌人陷入恐惧，持续1秒，并使其移动速度降低90%。复活后，可继续移动和发起攻击，但复活期间生命值迅速衰减。复活时将拥有100%生命值，以每秒1.75次的频率发动普攻，并获得100%物理吸血物理吸血，且普攻将对目标额外造成相当于其最大生命值10%的魔法伤害，对野怪最多可造成75额外伤害，并可对建筑造成50%伤害。 所有技能将被替换为死亡冲动，可提供67%移动速度移动速度，效果在2.38秒内不断衰减。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [
       {
@@ -3743,9 +3743,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "aatrox_passive",
-      "name": "赐死剑气",
+      "name": "Aatrox — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10020001_Aatrox_Passive.png",
-      "description": "每隔24秒强化下一次普攻，额外造成相当于目标最大生命值4%（随等级成长）的物理伤害，并为自己治疗等量生命值。使用普攻或技能命中一名英雄或大型野怪时，该技能冷却时间减少3秒。 若命中目标为小兵，治疗效果则降低至60%。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -3860,9 +3860,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "ahri_passive",
-      "name": "摄魂夺魄",
+      "name": "Ahri — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10380001_Icons_Ahri_Passive.png",
-      "description": "用技能命中敌人时，会获得一层摄魂夺魄效果。获得3层效果后，下一次再用技能命中敌人，可回复40生命值。 如果对敌方英雄造成伤害后3秒内，该敌方英雄被消灭，则使用摄取的魂魄为自己回复80生命值。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -3977,9 +3977,9 @@
     "archetype": "ADAssassin",
     "passive": {
       "id": "akali_passive",
-      "name": "我流忍法！潜龙印",
+      "name": "Akali — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10310001_Akali_P.png",
-      "description": "使用主动技能对敌方英雄造成伤害时，目标脚下会出现一个持续4秒的圆形光环。 阿卡丽穿过光环后，下一次普攻将被强化，以造成额外37魔法伤害，并扩大100攻击范围。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -4094,9 +4094,9 @@
     "archetype": "ADAssassin",
     "passive": {
       "id": "akshan_passive",
-      "name": "无所不用",
+      "name": "Akshan — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11000001_ui_Akshan_p.png",
-      "description": "普攻或技能每命中同一敌人3次，额外造成25魔法伤害（随等级成长）。若目标为敌方英雄，还会获得一道可吸收40伤害的护盾，持续2秒。 对同一英雄触发护盾后，需等待12秒（随等级成长）才能再次触发。 普攻后，若自身未移动，则发射第二枪，造成26物理伤害；若在第二枪发射前移动，则取消第二枪并获得20移动速度（随等级成长），该加成会在1秒内逐渐衰减。 移动速度加成受益于额外攻击速度，效能为100%。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -4211,9 +4211,9 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "alistar_passive",
-      "name": "凯旋怒吼",
+      "name": "Alistar — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10810001_alistar_passive.png",
-      "description": "当承受伤害时，使用积蓄能量为自身回复27生命值，并对附近的我方英雄进行54的治疗。 使用其他技能击飞或击晕敌方英雄，会减少该技能的冷却时间10秒。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -4328,9 +4328,9 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "amumu_passive",
-      "name": "诅咒之触",
+      "name": "Amumu — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10040601_amumu_beidong.png",
-      "description": "普通攻击会诅咒被命中的敌人，短时间内，其后续承受魔法伤害时将额外承受10%的真实伤害，持续3秒。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -4445,9 +4445,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "annie_passive",
-      "name": "嗜火",
+      "name": "Annie — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10360001_annie_beidong.png",
-      "description": "在施放4个技能后，下一个伤害类技能将会击晕敌人1秒。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -4562,9 +4562,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "ashe_passive",
-      "name": "冰霜射击",
+      "name": "Ashe — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10790501_Ashe_beidong.png",
-      "description": "普攻和伤害性技能命中敌人时，使其减速20%（随等级成长），持续2秒。 普攻对目标额外造成0%伤害。该伤害受益于暴击几率和暴击伤害，效能为95%。 普攻触发暴击时不会额外提高该次伤害，而是使目标减速40%（随等级成长），该减速效果会持续衰减。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -4679,9 +4679,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "aurelion_sol_passive",
-      "name": "星海焕然",
+      "name": "Aurelion Sol — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10230001_Sol_Passive.png",
-      "description": "对敌人施放伤害型技能将获得星尘，星尘可强化自身技能。 星河冲荡：此技能爆发造成额外0%目标最大生命值的魔法伤害。 星穹流丽：提升0%的最大飞行距离。 星芒凝汇：提升0%的技能影响范围和0%的处决阈值。 星落 / 天瀑：提升0%的技能影响范围。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -4796,9 +4796,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "aurora_passive",
-      "name": "驱灵奇术",
+      "name": "Aurora — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10850001_Icon_Aurora_Passive.png",
-      "description": "使用普攻或技能对同一个目标造成3次伤害即可对其驱灵，基于目标最大生命值，对其造成魔法伤害。 若该目标是英雄，还将从对方身上抽离出一个灵物（上限4个）跟随自身4秒，每个灵物每秒会为自身回复1生命值。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -4913,9 +4913,9 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "bard_passive",
-      "name": "旅者的召唤",
+      "name": "Bard — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11050001_Bard_Passive.png",
-      "description": "调和之音：收集地图上被引来的调和之音以获得增益效果。 当自身移动到调和之音附近时，会自动收集并获得以下增益： · 持续20秒的24%非战斗状态移速加成（最多可叠加10次，上限150%）； · 400经验值； · 回复12%最大法力值。 每个音符的持续时间为10分钟。 在游戏时间达到5分钟后，每过1分钟，就会提升20经验值。 木灵：每过7秒，即可召唤一个木灵跟随自身（上限1个），木灵可强化自身并基于已收集到的调和之音层数带来额外效果： · 消耗一个木灵强化自身普攻，造成35外加12（每3层调和之音）的额外魔法伤害； · 拥有3层调和之音时，额外造成25%移速降低效果，持续1秒； · 拥有9层调和之音时，额外命中目标周围及其身后的一片区域； · 拥有27层调和之音时，增加额外命中的区域范围。 木灵的生成时间、减速效果和跟随数量都会随着已收集的调和之音层数而提升。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -5030,9 +5030,9 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "blitzcrank_passive",
-      "name": "法力屏障",
+      "name": "Blitzcrank — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10330001_Blitzcrank_beidong.png",
-      "description": "当生命值低于35%时，获得可吸收90伤害（30%法力加成）的护盾，持续10秒。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -5147,9 +5147,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "brand_passive",
-      "name": "炽热之焰",
+      "name": "Brand — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11190001_BrandP.png",
-      "description": "使用技能时，会对目标施加一层炽热之焰，并在4秒内，对目标造成相当于其3%最大生命值的魔法伤害。 当炽热之焰在一名英雄或大型野怪身上叠至3层时，它会在2秒后引爆，对附近的所有敌人造成相当于其10％最大生命值的魔法伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -5264,9 +5264,9 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "braum_passive",
-      "name": "震荡猛击",
+      "name": "Braum — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10210001_Braum_beidong.png",
-      "description": "通过普通攻击和寒冬之咬来对目标施加标记。在施加第一层标记后，我方英雄的普攻也会叠加此标记。 当目标身上的此标记达到4层，就会陷入晕眩1.25秒并承受45魔法伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -5381,9 +5381,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "caitlyn_passive",
-      "name": "精准狙击",
+      "name": "Caitlyn — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11120001_Caitlyn_Passive_new.png",
-      "description": "每完成6次普攻，下一次普攻将触发精准狙击，造成36额外物理伤害。该伤害受益于暴击几率和暴击伤害，效能为100%。 对受到陷阱或绳网影响的敌人发起普攻时，也会触发精准狙击，且攻击距离提升至两倍。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -5498,9 +5498,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "camille_passive",
-      "name": "适应性防御",
+      "name": "Camille — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10550001_Camille_Passive.png",
-      "description": "对敌方英雄的普通攻击，能为自身提供一层专门吸收132物理/魔法伤害的护盾，持续2秒。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -5615,9 +5615,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "corki_passive",
-      "name": "海克斯科技军备",
+      "name": "Corki — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10600001_Corki_passive.png",
-      "description": "海克斯科技榴弹：普通攻击和咒刃效果造成16%额外真实伤害。 弹药包： 施放火箭轰击命中敌方英雄6次后，弹药包将送达自身位置，拾取弹药包即可获得4枚超级导弹。 弹药包最大存在时间为15秒。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -5732,9 +5732,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "darius_passive",
-      "name": "外伤",
+      "name": "Darius — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10710001_darius_passive.png",
-      "description": "普攻会对敌人造成外伤效果，5秒间造成18物理伤害。外伤最多叠加5层。 令一名敌人身上的外伤效果叠至满层，可获得持续5秒的诺克萨斯之力，提升32攻击力，并可对目标直接施加满层外伤效果。 对野怪造成180%伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -5849,9 +5849,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "diana_passive",
-      "name": "月银之刃",
+      "name": "Diana — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10130501_Diana_P.png",
-      "description": "施放技能后将获得持续4秒的30%攻速加成（随等级成长）。 每第三次普攻会对附近的敌人造成额外35魔法伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -5966,9 +5966,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "dr_mundo_passive",
-      "name": "想去哪就去哪",
+      "name": "Dr. Mundo — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10620001_newmundo_passive.png",
-      "description": "抵抗第一个定身效果，转为损失3%当前生命值，并在附近掉落一个化学制品罐。取回化学制品罐，即可使此效果的冷却时间减少10秒，并回复4%最大生命值。（40秒冷却） 每5秒回复1%最大生命值。 如果敌方英雄先接触到化学制品罐，则会将其摧毁。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -6083,9 +6083,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "draven_passive",
-      "name": "德莱文联盟",
+      "name": "Draven — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10770001_Draven_passive.png",
-      "description": "每接住一柄旋转飞斧或击败一个敌方单位，将获得一层崇拜效果。 当击败英雄时，获得额外60+(崇拜层数)*3的赏金，并消耗所有崇拜层数。 被击败时，崇拜层数减半。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -6200,9 +6200,9 @@
     "archetype": "ADAssassin",
     "passive": {
       "id": "ekko_passive",
-      "name": "Z型驱动共振",
+      "name": "Ekko — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10110001_Ekko_Passive.png",
-      "description": "对同个目标每使用三次普攻或伤害性技能可额外造成30魔法伤害。如果目标为英雄，将获得40%移动速度，持续2.5秒。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -6317,9 +6317,9 @@
     "archetype": "ADAssassin",
     "passive": {
       "id": "evelynn_passive",
-      "name": "恶魔魅影",
+      "name": "Evelynn — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10290001_Evelynn_Passive.png",
-      "description": "在非战斗下4秒后，进入恶魔魅影。当生命值低于320时，每秒回复17生命值。 达到等级5时，还能提供一层伪装效果。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -6434,9 +6434,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "ezreal_passive",
-      "name": "咒能高涨",
+      "name": "Ezreal — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10980001_Ezreal_Passive.png",
-      "description": "技能命中目标后，会提升自身13%攻击速度，持续8秒。攻速加成最多可叠加4次。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -6551,9 +6551,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "fiddlesticks_passive",
-      "name": "巫骇草人",
+      "name": "Fiddlesticks — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11330001_Icons_fiddle_passive.png",
-      "description": "参与击败敌方英雄后，召唤一个持续3秒的草间人。 草间人将自动朝最近的一名敌方英雄移动，在抵达目标位置或持续时间结束时爆炸，对范围内所有敌方英雄施加恐惧效果。 同一时间最多只能存在1个草间人。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -6668,9 +6668,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "fiora_passive",
-      "name": "决斗之舞",
+      "name": "Fiora — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10320001_fiora_Passive.png",
-      "description": "察觉一名附近敌方英雄并于2秒（基于无双挑战等级）后标记其破绽。若击破破绽，会对目标造成相当于其最大生命值4%的真实伤害，同时为自身回复45生命值（随等级成长），并获得30%移动速度加成（基于无双挑战等级）。移速加成效果会在1.75秒内持续衰减。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -6785,9 +6785,9 @@
     "archetype": "ADAssassin",
     "passive": {
       "id": "fizz_passive",
-      "name": "海石三叉戟",
+      "name": "Fizz — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10860001_fizz_Passive.png",
-      "description": "普通攻击会在3秒内额外造成24魔法伤害。 此技能可对野怪造成100%伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -6902,9 +6902,9 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "galio_passive",
-      "name": "巨像重击",
+      "name": "Galio — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10990001_Galio_Passive.png",
-      "description": "强化下一次普攻，获得40%攻速加成，并对附近敌人造成73魔法伤害。 当自身施放技能命中一名敌方英雄或史诗级野怪时，此技能的冷却时间将缩短3秒。此效果每次施放技能仅会触发一次。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -7019,9 +7019,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "garen_passive",
-      "name": "坚韧",
+      "name": "Garen — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10010601_Garen_beidong.png",
-      "description": "若在过去5秒内，没有受到伤害或者被敌方英雄技能命中，则每秒回复自身1.2%已损失生命值（随等级成长）。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -7136,9 +7136,9 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "gragas_passive",
-      "name": "欢乐时光",
+      "name": "Gragas — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10890001_Gragas_Passive.png",
-      "description": "每次使用技能后都会喝一小杯，立即回复自身57生命值（8.5% 生命值）。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -7253,9 +7253,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "graves_passive",
-      "name": "新命运",
+      "name": "Graves — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10720001_Graves_P_new.png",
-      "description": "每次普攻会发射4发子弹（产生暴击则发射6发子弹），弹药耗尽须重新上弹。子弹命中越多，对敌人造成伤害越高，但子弹无法穿透他们。 被多发子弹击中的非英雄单位会被击退。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -7370,9 +7370,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "gwen_passive",
-      "name": "千穿百孔",
+      "name": "Gwen — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10540001_Gwen_P.png",
-      "description": "攻击可以造成目标最大生命值1%的额外魔法伤害。对敌方英雄造成伤害时，为自己回复相当于此技能造成伤害70%的生命值，最多可回复12。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -7487,9 +7487,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "hecarim_passive",
-      "name": "征战之路",
+      "name": "Hecarim — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10190001_Hecarim_Passive.png",
-      "description": "提升0攻击力（随等级成长）。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -7604,9 +7604,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "heimerdinger_passive",
-      "name": "海克斯科技亲和",
+      "name": "Heimerdinger — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11270001_Heimerdinger_Passive1.png",
-      "description": "在我方的炮台和防御塔附近时，获得20%额外移速。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -7721,9 +7721,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "hwei_passive",
-      "name": "落款",
+      "name": "Hwei — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11470001_Hwei_Passive.png",
-      "description": "自身的伤害型技能会对敌方英雄施加落款标记，持续4秒。 用另一伤害型技能命中已被标记的目标时，将消耗标记并在其脚下位置短暂延迟后造成爆炸，对范围内所有敌人造成30魔法伤害。 每个技能对同一目标仅可触发一次标记或消耗标记效果。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -7838,9 +7838,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "irelia_passive",
-      "name": "艾欧尼亚热诚",
+      "name": "Irelia — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10940001_Irelia_Passive.png",
-      "description": "使用技能命中敌人可获得3%攻速加成，持续6秒，最多可叠加4次。 攻速加成叠满时，普攻命中英雄和小兵将对其造成额外25魔法伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -7955,9 +7955,9 @@
     "archetype": "Enchanter",
     "passive": {
       "id": "janna_passive",
-      "name": "顺风而行",
+      "name": "Janna — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10750001_Janna_Passive.png",
-      "description": "获得5%移动速度加成。附近的我方英雄也会获得同样的移速加成。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -8072,9 +8072,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "jarvan_iv_passive",
-      "name": "战争律动",
+      "name": "Jarvan IV — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10560001_Jarvan_Passive.png",
-      "description": "普攻命中时，会对目标造成8%当前生命值的额外物理伤害。该效果作用于同一目标的冷却时间为5秒。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -8189,9 +8189,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "jhin_passive",
-      "name": "低语",
+      "name": "Jhin — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10220501_Jhin_P.png",
-      "description": "烬的手枪名为低语，每次可装填4枚子弹，且射速固定。额外攻击速度会转化为攻击力。 普通攻击触发暴击时，仅造成85%暴击伤害。最后一发子弹必定暴击，并额外造成相当于目标12%已损失生命值的物理伤害。 低语的攻击触发暴击时，获得14%移动速度，持续2秒。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -8306,9 +8306,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "jinx_passive",
-      "name": "罪恶快感",
+      "name": "Jinx — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10180001_Jinx_beidong.png",
-      "description": "若敌方英雄、史诗级野怪或建筑在受到自身攻击后3秒内被击败或摧毁，可获得： · 140%逐渐衰减的移动速度 · 25%攻速加成 · 回复10%当前已损失法力值 上述效果持续6秒。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -8423,9 +8423,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "kai_sa_passive",
-      "name": "体表活肤",
+      "name": "Kai'Sa — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10260001_kaisa_passive.png",
-      "description": "活体武器：每购买一件高级装备，可选择进化一项技能。 苛性伤口：普通攻击和虚空索敌命中目标时，会施加持续4秒的电浆，并造成5额外魔法伤害。 结算伤害时，目标当前每有1层电浆，该伤害额外提高2。 电浆叠加至5层时会爆炸，造成相当于目标15%已损失生命值的额外魔法伤害。 附近我方英雄对敌方英雄施加定身效果时，也会为其施加1层电浆。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -8540,9 +8540,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "kalista_passive",
-      "name": "武术姿态",
+      "name": "Kalista — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11340001_Kallista_Passive.png",
-      "description": "在攻击的起手阶段，可通过移动左摇杆使自身在投掷长矛后朝摇杆的方向冲刺一小段距离。 在游戏开始后，可选择一名我方英雄成为誓约者。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -8657,9 +8657,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "karma_passive",
-      "name": "梵咒",
+      "name": "Karma — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10070001_Karma_R.png",
-      "description": "每一次施放技能，都能获得一层梵咒效果。积累到3层时，进入梵咒状态，强化下一个基础技能。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -8774,9 +8774,9 @@
     "archetype": "ADAssassin",
     "passive": {
       "id": "kassadin_passive",
-      "name": "虚空之石",
+      "name": "Kassadin — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11030001_Kassadin_Passive.png",
-      "description": "在可见的敌人附近施放技能时，可获得一道吸收50魔法伤害的护盾，持续1.5秒。（冷却时间9秒。）"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -8891,9 +8891,9 @@
     "archetype": "ADAssassin",
     "passive": {
       "id": "katarina_passive",
-      "name": "贪婪",
+      "name": "Katarina — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10950001_Katarina_Passive.png",
-      "description": "每当最近伤害过的一名敌方英雄战败时，卡特琳娜所有技能冷却时间将减少15秒。 每当拾起一把匕首，将会用它斩击所有附近敌人，并造成55魔法伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -9008,9 +9008,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "kayle_passive",
-      "name": "登神长阶",
+      "name": "Kayle — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10410001_Kayle_Passive.png",
-      "description": "达到特定的等级会得到增强。 等级1：普通攻击时获得4%攻击速度，持续5秒，最多可叠加5层。层数叠满时，变成昂扬状态，获得8%移动速度。 等级5：普通攻击的攻击距离提升至525。 等级9：昂扬状态的普通攻击会激起焰浪，造成星火符刃的被动伤害。 等级13：本局内始终处于昂扬状态。普通攻击的攻击距离提升至575。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -9125,9 +9125,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "kennen_passive",
-      "name": "忍法！雷缚印",
+      "name": "Kennen — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10610001_kennen_Passive.png",
-      "description": "使用技能命中敌人时，会施加忍法！雷缚印的标记，持续6秒。当敌人身上的此标记达到3层时，会被晕眩1.25秒，同时恢复自身25能量。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -9242,9 +9242,9 @@
     "archetype": "ADAssassin",
     "passive": {
       "id": "kha_zix_passive",
-      "name": "无形威胁",
+      "name": "Kha'Zix — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10170001_Khazix_P.png",
-      "description": "强化下一次普攻，对敌方英雄造成额外23魔法伤害，并使其移动速度降低25%，持续2秒。 脱离敌方视野后，无形威胁立即刷新。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -9359,9 +9359,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "kindred_passive",
-      "name": "千珏之印",
+      "name": "Kindred — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10730001_Kindred_P.png",
-      "description": "带有千珏之印的生物将成为千珏的猎物。 印记生成方式包括： 1. 自动刷新。小地图上每25秒自动刷新一次施加在野怪身上的印记； 2. 主动施加。点击召唤师技能上方的印记按钮，可对一名敌方英雄施加印记并短暂获得其视野。 每次参与击败猎物将获得一层可强化自身的印记。 获得3层印记后，攻击距离将提升75，之后的每3层印记都将为自身提供25攻击距离。 技能获得的印记强化效果： 乱箭之舞额外提升0%攻击速度； 狼灵狂热造成0%当前生命值的额外伤害； 横生惧意造成0%已损失生命值的额外伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -9476,9 +9476,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "kogmaw_passive",
-      "name": "来自艾卡西亚的惊喜",
+      "name": "Kogmaw — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11100001_KogMaw_P.png",
-      "description": "艾卡西亚之礼：自身阵亡后可继续移动4秒，获得10%移动速度，在此期间逐渐提升至50%。效果结束时引发自爆，对附近的敌人造成140真实伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -9593,9 +9593,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "lee_sin_passive",
-      "name": "疾风骤雨",
+      "name": "Lee Sin — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10591001_leesin_passive.png",
-      "description": "释放技能后3秒内的下2次普通攻击，将获得40%攻击速度加成。且第一次普攻恢复20能量，第二次普攻恢复的能量则减半。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -9710,9 +9710,9 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "leona_passive",
-      "name": "日光",
+      "name": "Leona — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10440001_Leona_passive.png",
-      "description": "主动技能会给目标施加日光，持续1.5秒。我方英雄命中该目标时，会消耗日光以造成34额外魔法伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -9827,9 +9827,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "lillia_passive",
-      "name": "梦满枝",
+      "name": "Lillia — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11350001_Lillia_Passive.png",
-      "description": "使用技能可播散梦尘，3秒间造成6%最大生命值的魔法伤害。若目标为大型野怪，在持续期间回复20生命值；若目标为英雄，在持续期间回复10生命值。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -9944,9 +9944,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "lissandra_passive",
-      "name": "冰脉驱役",
+      "name": "Lissandra — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11090001_Lissandra_Passive.png",
-      "description": "当附近的敌方英雄被自身或我方英雄击败时，会变成冰霜傀儡追寻活着的敌人。 傀儡附近敌人的移速降低25%，在4秒后，冰霜傀儡将会爆炸，造成110魔法伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -10061,9 +10061,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "lucian_passive",
-      "name": "圣光银弹",
+      "name": "Lucian — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10420001_lucian_P.png",
-      "description": "每使用一个技能后，3.5秒内的下一次普攻将会连续发射两发子弹。 第二发子弹将对目标造成40%（随等级成长）物理伤害，对小兵造成的伤害提升至100%。第二发子弹视为独立攻击，可施加攻击特效，产生暴击暴击率。 警惕：当获得了我方英雄给予的回复效果或护盾，或自身附近的敌方英雄被 定身类效果控制时，下两次普攻造成额外26魔法伤害（最多可储存4次强化普攻）。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -10178,9 +10178,9 @@
     "archetype": "Enchanter",
     "passive": {
       "id": "lulu_passive",
-      "name": "皮克斯，仙灵伙伴",
+      "name": "Lulu — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10480001_lulu_P.png",
-      "description": "皮克斯会对璐璐攻击的目标连续发射3个魔法飞弹，造成共12魔法伤害，目标外的其他敌方单位可以格挡这些飞弹。 通过璐璐的技能，皮克斯可依附于其他英雄，若依附对象是敌人，皮克斯就会显露他们；若依附对象是队友，皮克斯则会辅助他们。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -10295,9 +10295,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "lux_passive",
-      "name": "光芒四射",
+      "name": "Lux — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10030801_lakesi_beidong.png",
-      "description": "在使用伤害类技能时，会将一股能量注入敌人体内，能量效果持续5秒；下一次发动普攻或伤害类技能时，将点燃这股能量，对敌人造成额外25.5魔法伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -10412,9 +10412,9 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "malphite_passive",
-      "name": "花岗岩护盾",
+      "name": "Malphite — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10830001_malphite_passive.png",
-      "description": "若在8秒（随等级成长）内未承受任何伤害，可获得一道能够吸收69伤害的护盾。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -10529,9 +10529,9 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "maokai_passive",
-      "name": "吸元秘术",
+      "name": "Maokai — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10740001_Maokai_passive.png",
-      "description": "每隔24秒，下一次普攻都将回复自身30生命值（随等级成长）。 每施放一次技能或被一名敌方英雄的技能命中时，都会缩短此技能的冷却时间3秒。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -10646,9 +10646,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "master_yi_passive",
-      "name": "双重打击",
+      "name": "Master Yi — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10700001_masteryi_Passive1.png",
-      "description": "连续四次普通攻击，第四次攻击将对目标进行双重打击，以造成81物理伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -10763,9 +10763,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "mel_passive",
-      "name": "灼灼之光",
+      "name": "Mel — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11390001_Mel_Passive.png",
-      "description": "普攻或技能造成伤害时，施加并刷新持续5秒的夺命残影： · 储存60外加3 *层数的魔法伤害； · 若储存伤害大于目标当前生命值与护盾值之和，则立即处决目标。 弹体迸发： · 施放技能后，下次普攻发射3个额外弹体； · 每个弹体造成3魔法伤害； · 此效果可叠加，最多积累9个额外弹体。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -10880,9 +10880,9 @@
     "archetype": "Enchanter",
     "passive": {
       "id": "milio_passive",
-      "name": "热情洋溢",
+      "name": "Milio — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11080001_milio_P.png",
-      "description": "自身的技能触碰到我方英雄时，对方下一次主动技能和普攻造成相当于其10%攻击力的额外魔法伤害 ，并在1.5秒内持续造成15魔法伤害。 重复命中不会叠加灼烧伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -10997,9 +10997,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "miss_fortune_passive",
-      "name": "厄运的眷顾",
+      "name": "Miss Fortune — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10660001_MissFortune_passive.png",
-      "description": "对敌方英雄或史诗野怪进行攻击时施加厄运的眷顾： · 叠满3层时，对其造成9物理伤害； · 自身对目标的伤害提升6%（随等级成长）。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -11114,9 +11114,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "morgana_passive",
-      "name": "灵魂吸取",
+      "name": "Morgana — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10280001_morgana_beidong.png",
-      "description": "当技能对英雄、大型小兵、大型野怪造成伤害时，可获得相当于技能所造成伤害20%的生命值回复。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -11231,9 +11231,9 @@
     "archetype": "Enchanter",
     "passive": {
       "id": "nami_passive",
-      "name": "踏浪之行",
+      "name": "Nami — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10910001_Nami_Passive.png",
-      "description": "每当娜美的技能命中我方英雄时，该英雄都将获得65移动速度加成，持续1.5秒。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -11348,9 +11348,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "nasus_passive",
-      "name": "吞噬灵魂",
+      "name": "Nasus — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10650001_Nasus_Passive.png",
-      "description": "获得6%物理吸血加成。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -11465,9 +11465,9 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "nautilus_passive",
-      "name": "排山倒海",
+      "name": "Nautilus — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11320001_Nautilus_StaggeringBlow.png",
-      "description": "普通攻击会对目标造成额外13物理伤害并将其禁锢，持续1秒。 该技能对同一个敌人有6秒冷却时间。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -11582,9 +11582,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "nidalee_passive",
-      "name": "寻觅",
+      "name": "Nidalee — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10840001_HeroSkill_Nidalee_Passive.png",
-      "description": "进入对局即拥有1级终极技能美洲狮形态。 丛林女王：位于草丛时获得10%移速加成；朝敌方英雄移动时，该加成提升至30%。 此效果离开草丛后仍会持续2秒。 捕猎标记：用标枪投掷或丛林伏击命中附近的敌方英雄或野怪时，会将其标记为被捕猎状态，持续4秒。标记目标会立即被显露，同时自身将获得10%移速加成；朝此目标移动时，该加成提升至30%。 两种移速加成可叠加，总加成上限为30%。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -11699,9 +11699,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "nilah_passive",
-      "name": "喜色川流",
+      "name": "Nilah — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10270001_Nilah_P.png",
-      "description": "普通攻击暴击时，造成伤害的20%会治疗自身，过量的治疗还会转化成等量护盾，持续6秒。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -11816,9 +11816,9 @@
     "archetype": "ADAssassin",
     "passive": {
       "id": "nocturne_passive",
-      "name": "暗影之刃",
+      "name": "Nocturne — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11510001_Nocturne_Umbra_Blades.png",
-      "description": "暗影之刃：每过12秒就会强化自身下一次普攻，对目标及其周围敌人造成65物理伤害（120%攻击力）并根据命中目标的数量治疗自身，每命中一个目标回复16生命值。 除主目标外，此技能仅对小兵单位造成50%伤害且其提供的治疗效果减少50%。 此技能可对主目标产生暴击。 普通攻击可减少此技能1秒冷却时间，若目标为英雄或野怪，则会减少3秒。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -11933,9 +11933,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "norra_passive",
-      "name": "寄情琐物",
+      "name": "Norra — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11660001_norraP.png",
-      "description": "琐物： 每隔21秒（随等级成长），下一次施放自身技能会在战场留下持续4秒的琐物。 当敌方英雄触碰到琐物时，其效果将被激活，并朝目标发射魔法能量，造成20魔法伤害。 使用基础技能命中英雄目标会使此效果的冷却时间缩短20%。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -12050,9 +12050,9 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "nunu_willump_passive",
-      "name": "弗雷尔卓德的召唤",
+      "name": "Nunu & Willump — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10080001_Nunu_P.png",
-      "description": "对敌方英雄、大型野怪或建筑造成伤害时，提升40%攻击速度和15%移动速度，持续4秒。 拥有最高攻速的邻近友方英雄将获得此加成的一半。 8秒内无法在同一目标身上再次触发。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -12167,9 +12167,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "olaf_passive",
-      "name": "狂战之怒",
+      "name": "Olaf — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11060001_Olaf_Passive.png",
-      "description": "每损失1%生命值，提升1%（随等级成长）攻速和0.2%（随等级成长）物理吸血。最多在损失70%生命值时获得70%（随等级成长）攻速和15%（随等级成长）物理吸血。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -12284,9 +12284,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "orianna_passive",
-      "name": "发条协奏",
+      "name": "Orianna — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10120001_Orianna_beidong.png",
-      "description": "使普攻附带额外13魔法伤害，且额外伤害会随着对同一目标发动普攻的次数而增加。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -12401,9 +12401,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "pantheon_passive",
-      "name": "矢志不退",
+      "name": "Pantheon — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10300001_Pantheon_AbilityIcons_Passive.png",
-      "description": "在发起5次普攻或技能后，下个基础技能会被强化。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -12518,9 +12518,9 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "poppy_passive",
-      "name": "钢铁大使",
+      "name": "Poppy — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10760001_Poppy_Passive1.png",
-      "description": "每过12秒（随等级成长），下次普攻就会投掷圆盾，获得额外350攻击距离并造成20额外魔法伤害（随等级成长）。 圆盾会从目标处弹开并在其附近位置存续4秒，拾取圆盾将获得能吸收82伤害的护盾（随等级成长），持续3秒。 如果圆盾击败了目标，或在命中目标前对方已被击败，则会自动折返回自身。圆盾存续期间，无法被敌方英雄踩毁。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -12635,9 +12635,9 @@
     "archetype": "ADAssassin",
     "passive": {
       "id": "pyke_passive",
-      "name": "溺水之幸",
+      "name": "Pyke — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11240001_Pyke_P.png",
-      "description": "将受到来自英雄的伤害储存10%，如果附近有两个或以上可见的敌方英雄，则提升至50%。储存的伤害不得超过160。 未处于敌方视野中时，可急速回复已储存的生命值。 最大生命值不会提升，额外的生命值会转化为攻击力。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -12752,9 +12752,9 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "rakan_passive",
-      "name": "异色羽裳",
+      "name": "Rakan — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10520001_Rakan_Passive.png",
-      "description": "周期性地获得31生命护盾。每当普通攻击和技能命中敌方英雄时，会减少该技能1秒冷却时间。 情人跃：霞与洛可相依回城。双方会在发起者的回城结束时同时抵达出生点。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -12869,9 +12869,9 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "rammus_passive",
-      "name": "滚动龙龟",
+      "name": "Rammus — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10640001_Rammus_Passive.png",
-      "description": "脱战后滚动向前加速奔跑，移动速度提高32，在动力冲刺期间，提高的移动速度增加至61。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -12986,9 +12986,9 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "rell_passive",
-      "name": "溃敌沉力",
+      "name": "Rell — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11160001_Rell_P.png",
-      "description": "自身攻击或技能命中目标时： · 窃取敌人2.5%护甲和2.5%魔法抗性（可窃取总上限12.5%，单目标上限5层），持续5秒； · 普攻额外附带5魔法伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -13103,9 +13103,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "rengar_passive",
-      "name": "无形掠食者",
+      "name": "Rengar — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10060001_Rengar_P.png",
-      "description": "当位于草丛或处于伪装状态中时，下一次普攻将跃至目标处进行攻击。 如果此时残暴值小于4且身上没有通过普攻获取的残暴值，则获得1点残暴值。 骨齿项链：每次在3秒内参与击败不同的敌方英雄，即可获得4%-20%额外攻击力，每个敌方英雄只会提供一次效果。 · 施放基础技能可以获得1残暴值（施放残忍无情后需用强化普攻命中目标获得）。 · 当残暴值达到4时，强化下一个基础技能，施放强化技能不改变基础技能的冷却时间。 · 施放强化技能将获得30%移速加成（1/6/11级时提升），持续1.5秒。 · 脱战8秒后将失去所有残暴值。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -13220,9 +13220,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "riven_passive",
-      "name": "符文之刃",
+      "name": "Riven — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10920001_Riven_Passive.png",
-      "description": "技能可为剑刃充能最多3次。 普攻会消耗充能，造成15物理伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -13337,9 +13337,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "ryze_passive",
-      "name": "奥术专精",
+      "name": "Ryze — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11370001_Ryze_P.png",
-      "description": "获得0%最大法力值，且技能会基于额外法力值造成额外伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -13454,9 +13454,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "samira_passive",
-      "name": "悍勇本色",
+      "name": "Samira — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11040001_Samira_P.png",
-      "description": "使用不同的普攻和技能对敌人造成伤害，并构建一套连招。每道攻击会提升自身评价等级，从“E”至“S”级（共6级）。每一级将提升自身3%移动速度。 近战攻击可造成额外10魔法伤害，并可基于目标已损失的生命值最高提升至19魔法伤害。 若攻击遭受定身的敌人，便会冲刺至自己的攻击范围。此外，如果敌人被击飞，还可令其保持被击飞状态至少0.5秒。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -13571,9 +13571,9 @@
     "archetype": "Enchanter",
     "passive": {
       "id": "senna_passive",
-      "name": "赦除",
+      "name": "Senna — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11230001_Senna_P.png",
-      "description": "黑雾吸收 - 灵魂收割： · 攻击已被击败敌人的灵魂，可直接吸收黑雾； · 未被攻击的灵魂消失时，若位于自身附近，也会被自动吸收。 黑雾吸收 - 活体抽取： · 在4秒内两次命中同一敌方英雄时，吸取其黑雾，并额外造成相当于目标1%当前生命值（随等级成长）的物理伤害； · 对同一目标的冷却时间为6秒。 黑雾增益： · 每层提供0.9攻击力； · 每获得20层，提升15攻击距离和10%暴击几率； · 超出上限的暴击几率会转化为物理吸血，转化率为35%。 圣物火炮： · 普攻需要更长时间才能发射； · 普攻额外造成10物理伤害； · 普攻后短暂获得目标10%移动速度； · 普攻触发暴击时，仅造成80%暴击伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -13688,9 +13688,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "seraphine_passive",
-      "name": "星光漫射",
+      "name": "Seraphine — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10340001_Seraphine_icon_passive.png",
-      "description": "回响：每当第三次基础技能施放，会再次施放该技能。 和声：施放技能会赋予附近队友一个持续5秒的音符。每个音符都会使萨勒芬妮的下一次普攻增加30攻击范围，并造成额外4魔法伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -13805,9 +13805,9 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "shen_passive",
-      "name": "忍法！气合盾",
+      "name": "Shen — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11180001_Shen-Passive.png",
-      "description": "完成一次技能施放后，获得一道吸收51伤害的护盾，持续2.5秒。若该技能影响了至少一名英雄，被动技能的冷却时间降低4（随等级成长）秒。 技能对敌人造成伤害时，获得10（随等级成长）能量。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -13922,9 +13922,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "shyvana_passive",
-      "name": "龙血之力",
+      "name": "Shyvana — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10490001_Shyvana_Passive.png",
-      "description": "击败大型野怪可获得8层龙血之力。 参与击败敌方英雄、击败峡谷先锋或纳什男爵，可获得15层龙血之力。 击败一条亚龙，可获得35层龙血之力。 每获得100层龙血之力，即可强化希瓦娜的一项技能。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -14039,9 +14039,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "singed_passive",
-      "name": "剧毒冲流",
+      "name": "Singed — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10960001_Singed_Passive.png",
-      "description": "借助附近英雄进行漂移，在经过他们时，可获得20%移动速度加成，持续2秒。 借助于同一名英雄时，有10秒冷却时间。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -14156,9 +14156,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "sivir_passive",
-      "name": "敏锐疾行",
+      "name": "Sivir — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11070001_sivir_passive.png",
-      "description": "普攻或技能对敌方英雄造成伤害时，获得56移动速度（随等级成长），该加成会在1.5秒内逐渐衰减。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -14273,9 +14273,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "skarner_passive",
-      "name": "战栗",
+      "name": "Skarner — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11170001_Skarner_P.png",
-      "description": "普通攻击与技能（撼地、擎天 、毒刺贯体）会为目标施加持续4秒的战栗效果（最多叠加3层）。 战栗叠加至3层时，目标将在效果持续期间内受到5% ~ 10%（随等级成长） 目标最大生命值的魔法伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -14390,9 +14390,9 @@
     "archetype": "Enchanter",
     "passive": {
       "id": "sona_passive",
-      "name": "能量和弦",
+      "name": "Sona — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10470001_Sona_Passive.png",
-      "description": "在施放3次基础技能后，下次对敌方英雄与史诗级野怪的攻击会被强化，造成20额外魔法伤害，并眩晕目标0.5秒。 和弦：施放基础技能会为自身展开一个不可叠加的增益光环，持续3秒。 基础技能的冷却时间减少2%（随等级成长）。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -14507,9 +14507,9 @@
     "archetype": "Enchanter",
     "passive": {
       "id": "soraka_passive",
-      "name": "救赎",
+      "name": "Soraka — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10970001_Soraka_Passive.png",
-      "description": "朝低生命值的我方英雄移动时会获得100%移动速度加成。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -14624,9 +14624,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "swain_passive",
-      "name": "狂食鸦群",
+      "name": "Swain — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11260001_Swain_Passive.png",
-      "description": "周围敌方英雄被击败，使用帝国视界命中敌人或用永不复行拖拽敌人时，可获得魂屑。 魂屑：每层共计回复4.5%生命值，同时每层提升16最大生命值。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -14741,9 +14741,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "syndra_passive",
-      "name": "卓尔不凡",
+      "name": "Syndra — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10240001_Syndra_Passive.png",
-      "description": "每次对敌方英雄造成技能伤害都会获得1块怒法碎晶并回复自身13法力值（随等级成长）；每次升级技能时，获得4块怒法碎晶。收集上限为150块。 卓尔不凡：收集满50、75、100块怒法碎晶时，可强化任一基础技能； 收集满125块怒法碎晶时，可强化终极技能。 卓越超凡：收集满150块怒法碎晶时，法术强度提升12%。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -14858,9 +14858,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "taliyah_passive",
-      "name": "浮石冲",
+      "name": "Taliyah — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11460001_Taliyah_P.png",
-      "description": "在非战斗状态下，靠近墙体时，获得5%移速加成（随等级成长）。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -14975,9 +14975,9 @@
     "archetype": "ADAssassin",
     "passive": {
       "id": "talon_passive",
-      "name": "刀锋之末",
+      "name": "Talon — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11280001_Talon_P.png",
-      "description": "施放技能命中敌方英雄和大型野怪时，对其施加一层创伤，持续6秒，再次对目标造成伤害将重置创伤效果的持续时间。最多叠加3层。 使用普攻攻击一名带有3层创伤的目标时，会消耗所有创伤层数并让目标陷入流血状态，在2秒内造成100物理伤害，并对野怪造成90%伤害。 被攻击的目标在此期间不会再被施加创伤层数。 如果敌方英雄在流血期间被击败，自身将获得2秒内持续衰减的额外移动速度。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -15092,9 +15092,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "teemo_passive",
-      "name": "毒性射击",
+      "name": "Teemo — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10460001_Teemo_E.png",
-      "description": "普攻命中时造成8额外魔法伤害，且在4秒内，每秒额外造成8魔法伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -15209,9 +15209,9 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "thresh_passive",
-      "name": "地狱诅咒",
+      "name": "Thresh — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11300001_Thresh_passive.png",
-      "description": "可以收割在自己身边倒下的敌人灵魂，每个灵魂可为其提供2护甲与2法术强度。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -15326,9 +15326,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "tristana_passive",
-      "name": "瞄准",
+      "name": "Tristana — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10450001_Tristana_passive.png",
-      "description": "提升普攻、爆炸火花和毁灭射击的攻击范围，每级提升10。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -15443,9 +15443,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "tryndamere_passive",
-      "name": "战斗狂怒",
+      "name": "Tryndamere — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10150501_Tryndamere_beidong.png",
-      "description": "每点怒气可增加0.5%暴击率。 超过100%的暴击率转化为攻击力，每1%暴击率转化为1攻击力。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -15560,9 +15560,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "twisted_fate_passive",
-      "name": "灌铅骰子",
+      "name": "Twisted Fate — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10250001_twistedfate_0.png",
-      "description": "击败一个单位后，获得1到9的额外金币。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -15677,9 +15677,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "twitch_passive",
-      "name": "死亡毒液",
+      "name": "Twitch — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10530001_Twitch_Passive.png",
-      "description": "普通攻击会对目标施加1层死亡毒液，在5秒内造成1真实伤害，最多叠加5层。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -15794,9 +15794,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "urgot_passive",
-      "name": "回响烈焰",
+      "name": "Urgot — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11020001_Urgot_Passive.png",
-      "description": "普通攻击和净除会周期性地触发腿部烈焰喷射，造成38加上相当于目标最大生命值3%的物理伤害。（每条腿冷却时间为15）"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -15911,9 +15911,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "varus_passive",
-      "name": "复仇之欲",
+      "name": "Varus — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10930001_Varus_passive_final.png",
-      "description": "参与击败敌方英雄时，获得： · 55%可突破上限的攻击速度 · 0攻击力 · 0法术强度 击败非英雄单位时，获得： · 20%攻击速度 · 0攻击力 · 0法术强度 以上效果持续5秒。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -16028,9 +16028,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "vayne_passive",
-      "name": "暗夜猎手",
+      "name": "Vayne — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10100501_Vayne_P.png",
-      "description": "向敌方英雄移动时，获得10移动速度加成。 终极时刻：提升加成效果，获得70移动速度加成。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -16145,9 +16145,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "veigar_passive",
-      "name": "超凡邪力",
+      "name": "Veigar — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11220001_Veigar_P.png",
-      "description": "每使用技能命中一名敌方英雄，可获得1层超凡邪力。 每使用技能消灭小兵或野怪，可获得1层超凡邪力。 参与击败敌方英雄，可获得7层超凡邪力。 超凡邪力已累计提供0法术强度。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -16262,9 +16262,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "vel_koz_passive",
-      "name": "有机体解构",
+      "name": "Vel'Koz — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11290001_Velkoz_P.png",
-      "description": "施放技能时会为敌人施加一层解构，持续7秒。 当其身上解构的层数叠满3层，就会受到28真实伤害。 普通攻击可刷新解构的持续时间。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -16379,9 +16379,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "vex_passive",
-      "name": "终焉暮气",
+      "name": "Vex — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11410001_Icons_Vex_Passive.png",
-      "description": "每隔22（随等级成长）秒获得终焉效果，使下一次基础技能可以打断突进，并对敌人造成恐惧效果，持续0.75秒。 当附近的敌人突进或闪现时，对其施加暮气标记，持续6秒。下一次攻击对带有暮气标记的敌人造成额外26魔法伤害，并使此技能冷却时间减少25%。 非英雄目标会遭受40%（随等级成长）伤害，并返还此技能10%的冷却时间。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -16496,9 +16496,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "vi_passive",
-      "name": "爆弹重拳",
+      "name": "Vi — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10500001_Vi_W.png",
-      "description": "对同一敌人进行连续3次普通攻击，会造成相当于其4.8%最大生命值的额外物理伤害，减少其20%的护甲值，并为自身提供27%的攻击速度加成，持续4秒。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -16613,9 +16613,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "viego_passive",
-      "name": "君命已决",
+      "name": "Viego — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10570001_Viego_Icon_Passive.png",
-      "description": "如果敌方英雄在受到佛耶戈伤害后的3秒内被击败，会变为一个在原地停留8秒的幽魂。佛耶戈可通过1秒的引导占据该英雄的躯壳，持续10秒，占据期间： · 不可被选中； · 可无消耗施放一次自身终极技能； · 朝敌方英雄移动时额外获得10%移动速度； · 获得该英雄的基础技能、普通攻击和装备的使用权； · 回复5%的目标最大生命值。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -16730,9 +16730,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "viktor_passive",
-      "name": "光荣进化",
+      "name": "Viktor — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11440001_Viktor_-_P.png",
-      "description": "参与击败敌人会获得海克斯碎片： · 击败小兵、普通野怪获得3个碎片； · 击败史诗级野怪、攻城单位、超级兵获得5个碎片； · 参与击败敌方英雄获得25个碎片。 每获得100个碎片即可永久进化一个主动技能。 所有基础技能都进化过后，海克斯核心将被完善，增强奥能风暴的威力。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -16847,9 +16847,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "vladimir_passive",
-      "name": "血色契约",
+      "name": "Vladimir — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10900001_Vladimir_Passive.png",
-      "description": "获得5%额外生命值的法术强度法术强度和150%法术强度的生命值加成。（这两个效果不能相互叠加）"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -16964,9 +16964,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "warwick_passive",
-      "name": "血之饥渴",
+      "name": "Warwick — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11310001_Warwick_p.png",
-      "description": "普攻命中时可额外造成12魔法伤害。 低于50%生命值时，治疗相当于造成伤害100%的生命值。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -17081,9 +17081,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "wukong_passive",
-      "name": "金刚不坏",
+      "name": "Wukong — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10090001_wukong_0.png",
-      "description": "每次对敌方英雄造成伤害时，获得一层金刚不坏。每层为自身提供10护甲护甲和自身0.35%最大生命值的每秒回复（随等级成长），最高可叠加3层。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -17198,9 +17198,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "xayah_passive",
-      "name": "锐切",
+      "name": "Xayah — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10510001_Xayah_Passive.png",
-      "description": "使用技能后的下3次普攻，将命中沿途所有敌人，并留下可供召回的羽毛。 情人跃：霞与洛可相依回城。双方会在发起者的回城结束时，同时抵达召唤师平台。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -17315,9 +17315,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "xin_zhao_passive",
-      "name": "果决",
+      "name": "Xin Zhao — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10160001_XinZhao_passive.png",
-      "description": "每第三次普通攻击，会造成额外14物理伤害并给自身回复13生命值。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -17432,9 +17432,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "yasuo_passive",
-      "name": "浪客之道",
+      "name": "Yasuo — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10370001_yasuo_passive.png",
-      "description": "百折不屈： 移动时积攒剑意。剑意槽充满后，受到敌方英雄或野怪的伤害时，获得一道可吸收77伤害（随等级成长）的护盾，持续1秒。 向死而生： 暴击率暴击率加倍，但暴击时仅造成95%暴击伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -17549,9 +17549,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "yone_passive",
-      "name": "狩人之道",
+      "name": "Yone — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10690001_P.png",
-      "description": "凡灵双剑： 每第二次普攻会将50%的伤害转化为魔法伤害。 向死而生： 暴击几率暴击率加倍，但暴击时仅造成90%暴击伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -17666,9 +17666,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "yunara_passive",
-      "name": "初生之誓",
+      "name": "Yunara — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11480001_icon_Yunara_Passive.png",
-      "description": "暴击额外造成8%魔法伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -17783,9 +17783,9 @@
     "archetype": "Enchanter",
     "passive": {
       "id": "yuumi_passive",
-      "name": "猫的博爱",
+      "name": "Yuumi — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10200001_Passiveredo.png",
-      "description": "被动：使用普攻或技能命中敌方英雄时，为自身回复67生命值（随等级成长），冷却时间为12秒（随等级成长）。 若在4秒内附身一名我方英雄，对方也会获得等量治疗效果。 友谊之绊：处于附身状态时，自身与宿主每击败一个敌方英雄或小兵，宿主获得友谊值。拥有最多友谊值的我方英雄会成为挚友。 挚友加成：附身挚友时，自身技能会对其触发额外效果。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -17900,9 +17900,9 @@
     "archetype": "ADAssassin",
     "passive": {
       "id": "zed_passive",
-      "name": "影忍法！灭魂劫",
+      "name": "Zed — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10390001_Zed_Passive.png",
-      "description": "普通攻击会对生命值低于50%的敌人，造成相当于其7%最大生命值的额外魔法伤害（在10秒内只能对相同目标生效一次）。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -18017,9 +18017,9 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "zeri_passive",
-      "name": "内能迁转",
+      "name": "Zeri — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10670001_Icons_Zeri_Q1.png",
-      "description": "向目标方向发射6发子弹，对首个命中目标造成80物理伤害。 普攻速度上限为每秒1.5次；溢出的攻击速度将按照60%的比例转化为额外攻击力。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -18134,9 +18134,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "ziggs_passive",
-      "name": "一触即发",
+      "name": "Ziggs — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10870001_Ziggs_Passive.png",
-      "description": "自身所有技能均可对防御塔造成24%伤害。 强化弹跳炸弹，使其额外造成20魔法伤害，对防御塔造成32%伤害。 每施放一个技能，减少一触即发4秒冷却时间。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -18251,9 +18251,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "zilean_passive",
-      "name": "瓶中时光",
+      "name": "Zilean — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10800001_5B-Zilean_P.png",
-      "description": "存储时间并将其转化为经验值，每过5秒可转化20经验值。当已转化的经验值足以使一名我方英雄升级时，即可通过点击兵键向离自身最近的可升级目标传授经验，同时自身将获得等额的经验值。传授经验期间，自身受到伤害或被控制都会打断传授。 冷却时间：90秒。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -18368,9 +18368,9 @@
     "archetype": "APMage",
     "passive": {
       "id": "zoe_passive",
-      "name": "烟火四射！",
+      "name": "Zoe — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10140001_Zoe_Passive.png",
-      "description": "在施放一次技能后，佐伊的下次普攻将额外造成9魔法伤害。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [
@@ -18485,9 +18485,9 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "zyra_passive",
-      "name": "荆棘花园",
+      "name": "Zyra — Innate Passive",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10630001_Zyra_P.png",
-      "description": "使用缠绕之根命中第一名敌方英雄时，生成一朵有30生命值的荆棘喷射者，未命中则在缠绕之根结束时生成一朵荆棘喷射者。 它会在6秒内自动攻击玩家的目标，造成10魔法伤害。 使用致命棘刺或绞杀之藤每多命中一名敌方英雄、大型野怪或史诗野怪，额外生成一朵荆棘喷射者。"
+      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
     },
     "abilities": [],
     "rawSkills": [

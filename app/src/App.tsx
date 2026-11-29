@@ -153,6 +153,32 @@ function loadCookedBuilds(): SavedCookedBuild[] {
   }
 }
 
+function cloneBuildConfig(cfg: BuildConfig): BuildConfig {
+  return {
+    ...cfg,
+    itemIds: [...cfg.itemIds],
+    runePage: cfg.runePage ? { ...cfg.runePage } : undefined,
+    minorRuneIds: cfg.minorRuneIds ? [...cfg.minorRuneIds] : undefined,
+  };
+}
+
+function pickDefaultBuilds(
+  champion: Champion,
+  starterBuilds: ReturnType<typeof generateStarterBuilds>
+): { a: BuildConfig; b: BuildConfig } | null {
+  if (starterBuilds.length === 0) return null;
+  const archetype = starterBuilds[0]?.archetype ?? inferChampionArchetype(champion);
+  const isTankOrEnchanter = archetype === "VanguardTank" || archetype === "Enchanter";
+  const defaultA = starterBuilds[0];
+  const defaultB = isTankOrEnchanter
+    ? starterBuilds[3] ?? starterBuilds[1] ?? starterBuilds[0]
+    : starterBuilds[1] ?? starterBuilds[0];
+  return {
+    a: cloneBuildConfig(defaultA.build),
+    b: cloneBuildConfig(defaultB.build),
+  };
+}
+
 export default function App() {
   const [meta, setMeta] = useState<ApiMeta | null>(null);
   const [champions, setChampions] = useState<Champion[]>([]);
@@ -175,32 +201,18 @@ export default function App() {
   } | null>(null);
 
   const [buildA, setBuildA] = useState<BuildConfig>({
-    itemIds: [
-      "muramana",
-      "youmuus_ghostblade",
-      "seryldas_grudge",
-      "sundered_sky",
-      "divine_sunderer",
-      "armorcrusher_boots",
-    ],
-    keystoneId: "first_strike",
-    keystoneStacks: 1,
-    minorRuneIds: ["sudden_impact", "chain_assault", "eyeball_collector", "cut_down"],
+    itemIds: [],
+    keystoneId: "conqueror",
+    keystoneStacks: 0,
   });
 
   const [buildB, setBuildB] = useState<BuildConfig>({
-    itemIds: [
-      "essence_reaver",
-      "the_collector",
-      "lord_dominiks_regards",
-      "infinity_edge",
-      "bloodthirster",
-      "armorcrusher_boots",
-    ],
-    keystoneId: "first_strike",
-    keystoneStacks: 1,
-    minorRuneIds: ["sudden_impact", "chain_assault", "eyeball_collector", "cut_down"],
+    itemIds: [],
+    keystoneId: "conqueror",
+    keystoneStacks: 0,
   });
+
+  const initializedChampRef = useRef<string | null>(null);
 
   useEffect(() => {
     async function loadApi() {
@@ -264,6 +276,18 @@ export default function App() {
         : [],
     [champion, items, runes, dummy, threat]
   );
+
+  useEffect(() => {
+    if (!champion || starterBuilds.length === 0) return;
+    if (initializedChampRef.current !== champion.id) {
+      const defaults = pickDefaultBuilds(champion, starterBuilds);
+      if (defaults) {
+        setBuildA(defaults.a);
+        setBuildB(defaults.b);
+        initializedChampRef.current = champion.id;
+      }
+    }
+  }, [champion, starterBuilds]);
 
   const hybridComparison = useMemo(
     () =>
@@ -993,7 +1017,10 @@ export default function App() {
           title="Build A"
           warnings={evalA.stats.warnings}
         />
-        <div className="swap-builds-col">
+        <div
+          className="swap-builds-col"
+          style={{ display: "flex", flexDirection: "column", gap: 8 }}
+        >
           <button
             type="button"
             title="Swap Build A and Build B (including rune pages)"
@@ -1012,6 +1039,29 @@ export default function App() {
             }}
           >
             Swap A ↔ B
+          </button>
+          <button
+            type="button"
+            title="Reset Build A and Build B to live kit-tailored optimizer builds"
+            onClick={() => {
+              const defaults = pickDefaultBuilds(champion, starterBuilds);
+              if (defaults) {
+                setBuildA(defaults.a);
+                setBuildB(defaults.b);
+              }
+            }}
+            style={{
+              cursor: "pointer",
+              background: "#0f172a",
+              borderColor: "#475569",
+              color: "#cbd5e1",
+              fontWeight: 600,
+              fontSize: 12,
+              whiteSpace: "nowrap",
+              padding: "6px 10px",
+            }}
+          >
+            Reset A/B to Optimal
           </button>
         </div>
         <BuildEditor
