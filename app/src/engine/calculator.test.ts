@@ -1,5 +1,4 @@
-import fs from "node:fs";
-import path from "node:path";
+import publishedItemsRaw from "../../public/api/latest/items.json";
 import { describe, expect, it } from "vitest";
 import {
   computeEffectiveResist,
@@ -1279,6 +1278,7 @@ describe("Wild Rift Combat Math Engine", () => {
           scaling: { totalAD: 1.5, bonusHP: 0.09 },
           cooldown: [5, 5, 5, 5],
           hits: 1,
+          canCrit: false,
         },
         {
           id: "voli_e",
@@ -1288,6 +1288,7 @@ describe("Wild Rift Combat Math Engine", () => {
           scaling: { ap: 0.8, targetMaxHP: 0.12 },
           cooldown: [12, 12, 12, 12],
           hits: 1,
+          canCrit: false,
         },
       ],
     };
@@ -1313,6 +1314,7 @@ describe("Wild Rift Combat Math Engine", () => {
           scaling: { ap: 1.2 },
           cooldown: [9, 8, 7, 6],
           hits: 1,
+          canCrit: false,
         },
         {
           id: "sylas_w",
@@ -1322,6 +1324,7 @@ describe("Wild Rift Combat Math Engine", () => {
           scaling: { ap: 0.6 },
           cooldown: [12, 10, 8, 6],
           hits: 1,
+          canCrit: false,
         },
         {
           id: "sylas_e",
@@ -1331,6 +1334,7 @@ describe("Wild Rift Combat Math Engine", () => {
           scaling: { ap: 0.8 },
           cooldown: [12, 11, 10, 9],
           hits: 1,
+          canCrit: false,
         },
         {
           id: "sylas_passive",
@@ -1340,6 +1344,7 @@ describe("Wild Rift Combat Math Engine", () => {
           scaling: { totalAD: 1.3, ap: 0.9 },
           cooldown: [1, 1, 1, 1],
           hits: 1,
+          canCrit: false,
         },
       ],
     };
