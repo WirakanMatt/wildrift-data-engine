@@ -2753,14 +2753,18 @@ describe("Wild Rift Combat Math Engine", () => {
     const ksante = champMap.get("ksante")!;
     const volibear = champMap.get("volibear")!;
     const jax = champMap.get("jax")!;
+    const jayce = champMap.get("jayce")!;
+    const kaynShadow = champMap.get("kayn_shadow")!;
 
     expect(smolder).toBeDefined();
     expect(renekton).toBeDefined();
     expect(ksante).toBeDefined();
     expect(volibear).toBeDefined();
     expect(jax).toBeDefined();
+    expect(jayce).toBeDefined();
+    expect(kaynShadow).toBeDefined();
 
-    // 1. analyzeChampionKit classifies Smolder, Renekton, K'Sante, and Volibear accurately
+    // 1. analyzeChampionKit classifies Smolder, Renekton, K'Sante, Volibear, and Jayce accurately
     const smolderKit = analyzeChampionKit(smolder);
     expect(smolderKit.playstyleTag).toBe("Spell-Weaving Crit Caster");
     expect(smolderKit.critAffinity).toBeGreaterThanOrEqual(0.85);
@@ -2780,6 +2784,14 @@ describe("Wild Rift Combat Math Engine", () => {
     const volibearKit = analyzeChampionKit(volibear);
     expect(volibearKit.playstyleTag).toBe("AP/On-Hit Juggernaut");
 
+    const jayceKit = analyzeChampionKit(jayce);
+    expect(jayceKit.playstyleTag).toBe("Artillery AD Caster / Lethality-Crit");
+    expect(jayceKit.abilityCasterWeight).toBeCloseTo(0.95, 2);
+    expect(jayceKit.critAffinity).toBeCloseTo(0.55, 2);
+    expect(jayceKit.sheenAffinity).toBeCloseTo(0.25, 2);
+    expect(jayceKit.needsAttackSpeed).toBe(false);
+    expect(jayceKit.trapTags.join(" ")).not.toMatch(/Lethality|Crit/i);
+
     const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 130, mr: 80 };
     const threat: ThreatProfile = {
       magicShare: 0.45,
@@ -2787,15 +2799,19 @@ describe("Wild Rift Combat Math Engine", () => {
       enemyComposition: "Balanced",
     };
 
-    // 2. Smolder builds Crit/Haste/Sheen items and NEVER blade_of_the_ruined_king, black_cleaver, runaans_hurricane, or phantom_dancer
+    // 2. Smolder builds Crit/Haste/Sheen items, uses Fleet/First Strike (never Lethal Tempo),
+    // and NEVER blade_of_the_ruined_king, black_cleaver, runaans_hurricane, or phantom_dancer
     const smolderStarters = generateStarterBuilds(smolder, items, runes, dummy, threat);
     for (const starter of smolderStarters) {
       expect(starter.build.itemIds).not.toContain("blade_of_the_ruined_king");
       expect(starter.build.itemIds).not.toContain("black_cleaver");
       expect(starter.build.itemIds).not.toContain("runaans_hurricane");
       expect(starter.build.itemIds).not.toContain("phantom_dancer");
+      expect(starter.build.keystoneId).not.toBe("lethal_tempo");
     }
     const smolderStd = smolderStarters[0];
+    expect(["fleet_footwork", "first_strike"]).toContain(smolderStd.build.keystoneId);
+    expect(smolderStd.build.keystoneId).not.toBe("lethal_tempo");
     expect(
       smolderStd.build.itemIds.some((id) =>
         ["trinity_force", "essence_reaver"].includes(id)
@@ -2841,7 +2857,50 @@ describe("Wild Rift Combat Math Engine", () => {
       expect(["chainlaced_crushers", "armored_advance"]).toContain(std.build.itemIds[5]);
     }
 
-    // 6. champions.json populates champion.passive (with English name/description and valid icon) across the roster
+    // 6. Jayce builds AD Artillery/Lethality/Pen items with First Strike + Armorcrusher Boots,
+    // reaches >= 2000 comboBurst in Standard Ranked, pivots to Conqueror + AD-defensive in Survive Lane,
+    // and NEVER builds divine_sunderer, blade_of_the_ruined_king, or pure tank zero-AD items across all 4 modes
+    const jayceStarters = generateStarterBuilds(jayce, items, runes, dummy, threat);
+    for (const starter of jayceStarters) {
+      expect(starter.build.itemIds).not.toContain("divine_sunderer");
+      expect(starter.build.itemIds).not.toContain("blade_of_the_ruined_king");
+      expect(starter.build.itemIds).not.toContain("warmogs_armor");
+      expect(starter.build.itemIds).not.toContain("gargoyle_stoneplate");
+      expect(starter.build.itemIds).not.toContain("force_of_nature");
+      expect(starter.build.itemIds).not.toContain("iceborn_gauntlet");
+      expect(starter.build.itemIds).not.toContain("amaranths_twinguard");
+    }
+    const jayceStd = jayceStarters[0];
+    const jayceBurst = jayceStarters[1];
+    const jayceSurvive = jayceStarters[3];
+    expect(jayceStd.evaluation.comboBurst).toBeGreaterThanOrEqual(2000);
+    expect(jayceStd.build.keystoneId).toBe("first_strike");
+    expect(jayceStd.build.itemIds[5]).toBe("armorcrusher_boots");
+    expect(jayceBurst.build.keystoneId).toBe("first_strike");
+    expect(jayceBurst.build.itemIds[5]).toBe("armorcrusher_boots");
+    expect(jayceSurvive.build.keystoneId).toBe("conqueror");
+    expect(["chainlaced_crushers", "armored_advance", "mercurys_treads", "plated_steelcaps"]).toContain(
+      jayceSurvive.build.itemIds[5]
+    );
+    const jayceCorePool = [
+      "eclipse",
+      "youmuus_ghostblade",
+      "muramana",
+      "seryldas_grudge",
+      "spear_of_shojin",
+    ];
+    expect(
+      jayceStd.build.itemIds.some((id) => jayceCorePool.includes(id))
+    ).toBe(true);
+    expect(
+      jayceStd.build.itemIds.filter((id) => jayceCorePool.includes(id)).length
+    ).toBeGreaterThanOrEqual(3);
+
+    // 7. Shadow Assassin Kayn Standard Ranked does NOT build black_cleaver
+    const kaynShadowStd = generateStarterBuilds(kaynShadow, items, runes, dummy, threat)[0];
+    expect(kaynShadowStd.build.itemIds).not.toContain("black_cleaver");
+
+    // 8. champions.json populates champion.passive (with English name/description and valid icon) across the roster
     const cjkRegex = /[\u4e00-\u9fff]/;
     expect(champions.length).toBe(144);
     for (const champ of champions) {

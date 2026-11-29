@@ -296,7 +296,8 @@ function isMeleeBruiserFighterOrTank(
   if (
     archetype === "CritMarksman" ||
     CRIT_SKIRMISHER_IDS.has(cid) ||
-    cid === "master_yi"
+    cid === "master_yi" ||
+    (champion && isAdArtilleryCaster(champion))
   ) {
     return false;
   }
@@ -456,6 +457,85 @@ const AP_ONLY_PEN_IDS = new Set([
   "spellslingers_shoes",
 ]);
 
+const AD_ARTILLERY_FORBIDDEN_ITEM_IDS = new Set([
+  "warmogs_armor",
+  "gargoyle_stoneplate",
+  "force_of_nature",
+  "iceborn_gauntlet",
+  "amaranths_twinguard",
+  "blade_of_the_ruined_king",
+  "divine_sunderer",
+  "trinity_force",
+  "dusk_and_dawn",
+  "heartsteel",
+  "sunfire_aegis",
+  "thornmail",
+  "randuins_omen",
+  "frozen_heart",
+  "abyssal_mask",
+  "kaenic_rookern",
+  "spirit_visage",
+  "unending_despair",
+  "radiant_virtue",
+  "dawnshroud",
+  "searing_crown",
+  "mantle_of_the_twelfth_hour",
+  "yordle_trap",
+  "dead_mans_plate",
+  "fimbulwinter",
+  "winters_approach",
+]);
+
+const AD_ARTILLERY_UNLOCKED_ITEM_IDS = new Set([
+  "youmuus_ghostblade",
+  "eclipse",
+  "serpents_fang",
+  "edge_of_night",
+  "duskblade_of_draktharr",
+  "muramana",
+  "seryldas_grudge",
+  "lord_dominiks_regards",
+  "mortal_reminder",
+  "spear_of_shojin",
+  "essence_reaver",
+  "the_collector",
+  "infinity_edge",
+]);
+
+const AD_ARTILLERY_SIGNATURE_IDS = new Set([
+  "eclipse",
+  "youmuus_ghostblade",
+  "muramana",
+  "seryldas_grudge",
+  "spear_of_shojin",
+]);
+
+const AD_ARTILLERY_SLOT1_IDS = new Set([
+  "eclipse",
+  "youmuus_ghostblade",
+]);
+
+const AD_ARTILLERY_SURVIVE_IDS = new Set([
+  "eclipse",
+  "black_cleaver",
+  "sundered_sky",
+  "deaths_dance",
+  "maw_of_malmortius",
+  "edge_of_night",
+  "spear_of_shojin",
+  "guardian_angel",
+]);
+
+function isAdArtilleryCaster(
+  champion: Champion,
+  kit?: ChampionKitAnalysis
+): boolean {
+  const cid = champion.id.toLowerCase();
+  if (cid === "jayce") return true;
+  const resolvedKit = kit ?? analyzeChampionKit(champion);
+  return resolvedKit.playstyleTag === "Artillery AD Caster / Lethality-Crit";
+}
+
 function isSpellWeavingCritCaster(
   champion: Champion,
   kit: ChampionKitAnalysis
@@ -475,7 +555,13 @@ function isAdComboCasterDiver(
   kit: ChampionKitAnalysis
 ): boolean {
   const cid = champion.id.toLowerCase();
-  if (champion.isRanged || CRIT_SKIRMISHER_IDS.has(cid)) return false;
+  if (
+    champion.isRanged ||
+    CRIT_SKIRMISHER_IDS.has(cid) ||
+    isAdArtilleryCaster(champion, kit)
+  ) {
+    return false;
+  }
   if (AD_COMBO_CASTER_DIVER_IDS.has(cid)) return true;
   return (
     archetype === "ADFighter" &&
@@ -536,7 +622,7 @@ function hasBonusResistAbilityScaling(champion: Champion): boolean {
 
 function isBruiserSkirmisherOrWarden(champion: Champion): boolean {
   const cid = champion.id.toLowerCase();
-  if (CRIT_SKIRMISHER_IDS.has(cid)) return false;
+  if (CRIT_SKIRMISHER_IDS.has(cid) || isAdArtilleryCaster(champion)) return false;
   if (BRUISER_SKIRMISHER_WARDEN_IDS.has(cid)) return true;
   if (champion.isRanged) return false;
   const sub = champion.subclass;
@@ -556,16 +642,61 @@ function defaultRuneTemplate(
   focus: StrategyFocus,
   isManaless: boolean,
   allRunes: Rune[],
-  isMeleeHybrid = false
+  isMeleeHybrid = false,
+  champion?: Champion,
+  kitAnalysis?: ChampionKitAnalysis
 ): { keystoneId: string; keystoneStacks: number; runePage: RunePage } {
   const runeIds = new Set(allRunes.map((r) => r.id));
   const pick = (preferred: string, fallback: string) =>
     runeIds.has(preferred) ? preferred : fallback;
+  const resolvedKit =
+    kitAnalysis ?? (champion ? analyzeChampionKit(champion) : undefined);
+  const isArtilleryAd = Boolean(
+    champion && isAdArtilleryCaster(champion, resolvedKit)
+  );
+  const isSpellCritNoAs = Boolean(
+    champion &&
+      resolvedKit &&
+      isSpellWeavingCritCaster(champion, resolvedKit) &&
+      !resolvedKit.needsAttackSpeed
+  );
 
   let keystoneId = "conqueror";
   let runePage: RunePage;
 
-  if (archetype === "Enchanter") {
+  if (isArtilleryAd) {
+    if (focus === "Survivability" || focus === "SustainedDPS") {
+      keystoneId = pick("conqueror", pick("first_strike", "electrocute"));
+      runePage = {
+        primaryTree: "Precision",
+        primaryRow1: pick("brutal", "triumph"),
+        primaryRow2:
+          focus === "Survivability"
+            ? pick("last_stand", "cut_down")
+            : pick("cut_down", "last_stand"),
+        primaryRow3: pick("legend_haste", "legend_bloodline"),
+        secondaryTree: "Resolve",
+        secondaryRune:
+          focus === "Survivability"
+            ? pick("bone_plating", "overgrowth")
+            : pick("overgrowth", "bone_plating"),
+      };
+    } else {
+      keystoneId = pick("first_strike", pick("electrocute", "conqueror"));
+      runePage = {
+        primaryTree: "Sorcery",
+        primaryRow1: isManaless
+          ? pick("axiom_arcanist", "botanist")
+          : pick("manaflow_band", "axiom_arcanist"),
+        primaryRow2: pick("transcendence", "absolute_focus"),
+        primaryRow3: pick("gathering_storm", "scorch"),
+        secondaryTree: runeIds.has("cut_down") ? "Precision" : "Domination",
+        secondaryRune: runeIds.has("cut_down")
+          ? "cut_down"
+          : pick("sudden_impact", "eyeball_collector"),
+      };
+    }
+  } else if (archetype === "Enchanter") {
     keystoneId =
       focus === "Survivability"
         ? pick("guardian", pick("aery", "conqueror"))
@@ -639,23 +770,55 @@ function defaultRuneTemplate(
           : pick("cut_down", "coup_de_grace"),
     };
   } else if (archetype === "CritMarksman") {
-    keystoneId =
-      focus === "Survivability"
-        ? pick("fleet_footwork", "lethal_tempo")
-        : focus === "Burst"
-        ? pick("empowerment", pick("first_strike", "lethal_tempo"))
-        : pick("lethal_tempo", "empowerment");
-    runePage = {
-      primaryTree: "Precision",
-      primaryRow1: pick("brutal", "triumph"),
-      primaryRow2: pick("cut_down", "coup_de_grace"),
-      primaryRow3: pick("legend_alacrity", "legend_bloodline"),
-      secondaryTree: focus === "Survivability" ? "Resolve" : "Domination",
-      secondaryRune:
+    if (isSpellCritNoAs) {
+      keystoneId =
+        focus === "Burst"
+          ? pick("first_strike", pick("fleet_footwork", "empowerment"))
+          : focus === "SustainedDPS"
+          ? pick("empowerment", pick("fleet_footwork", "first_strike"))
+          : pick("fleet_footwork", pick("first_strike", "empowerment"));
+      runePage =
+        keystoneId === "first_strike"
+          ? {
+              primaryTree: "Sorcery",
+              primaryRow1: isManaless
+                ? pick("axiom_arcanist", "botanist")
+                : pick("manaflow_band", "axiom_arcanist"),
+              primaryRow2: pick("transcendence", "absolute_focus"),
+              primaryRow3: pick("gathering_storm", "scorch"),
+              secondaryTree: "Precision",
+              secondaryRune: pick("cut_down", "legend_haste"),
+            }
+          : {
+              primaryTree: "Precision",
+              primaryRow1: pick("brutal", "triumph"),
+              primaryRow2: pick("cut_down", "coup_de_grace"),
+              primaryRow3: pick("legend_haste", "legend_bloodline"),
+              secondaryTree: focus === "Survivability" ? "Resolve" : "Domination",
+              secondaryRune:
+                focus === "Survivability"
+                  ? pick("bone_plating", "overgrowth")
+                  : pick("eyeball_collector", "sudden_impact"),
+            };
+    } else {
+      keystoneId =
         focus === "Survivability"
-          ? pick("bone_plating", "overgrowth")
-          : pick("eyeball_collector", "sudden_impact"),
-    };
+          ? pick("fleet_footwork", "lethal_tempo")
+          : focus === "Burst"
+          ? pick("empowerment", pick("first_strike", "lethal_tempo"))
+          : pick("lethal_tempo", "empowerment");
+      runePage = {
+        primaryTree: "Precision",
+        primaryRow1: pick("brutal", "triumph"),
+        primaryRow2: pick("cut_down", "coup_de_grace"),
+        primaryRow3: pick("legend_alacrity", "legend_bloodline"),
+        secondaryTree: focus === "Survivability" ? "Resolve" : "Domination",
+        secondaryRune:
+          focus === "Survivability"
+            ? pick("bone_plating", "overgrowth")
+            : pick("eyeball_collector", "sudden_impact"),
+      };
+    }
   } else if (archetype === "APMage") {
     keystoneId =
       focus === "Survivability"
@@ -799,6 +962,31 @@ function isItemAllowedForArchetype(
     return false;
   }
 
+  // AD Artillery Casters (e.g. Jayce): hard-block pure tank zero-AD items, BORK, and Divine Sunderer
+  // across ALL 4 modes, and save % Pen slot for Serylda's / LDR in Standard & Burst.
+  const isArtilleryAd = isAdArtilleryCaster(champion, kit);
+  if (isArtilleryAd) {
+    if (AD_ARTILLERY_FORBIDDEN_ITEM_IDS.has(item.id)) {
+      return false;
+    }
+    if (
+      item.id === "black_cleaver" &&
+      (focus === "Standard" || focus === "Burst")
+    ) {
+      return false;
+    }
+  }
+
+  // AD Assassins (e.g. Shadow Kayn, Zed, Talon, Kha'Zix): block Black Cleaver in Standard and Burst
+  // so Lethality pairs with Serylda's Grudge instead of bruiser Cleaver.
+  if (
+    archetype === "ADAssassin" &&
+    item.id === "black_cleaver" &&
+    (focus === "Standard" || focus === "Burst")
+  ) {
+    return false;
+  }
+
   // Spell-Weaving Crit Casters: hard-block BORK, Black Cleaver, Runaan's, and Phantom Dancer on Smolder,
   // and hard-block Black Cleaver on all Crit Marksmen.
   if (cid === "smolder" && SMOLDER_FORBIDDEN_ITEM_IDS.has(item.id)) {
@@ -857,12 +1045,16 @@ function isItemAllowedForArchetype(
     return false;
   }
   if (
+    !isArtilleryAd &&
     (archetype === "ADFighter" ||
       archetype === "APBruiser" ||
       (!champion.isRanged && isHybridChampion(champion))) &&
     PURE_LETHALITY_IDS.has(item.id)
   ) {
     return false;
+  }
+  if (isArtilleryAd && AD_ARTILLERY_UNLOCKED_ITEM_IDS.has(item.id)) {
+    return true;
   }
 
   // Subclass-aware itemization guardrails
@@ -1008,6 +1200,20 @@ export function isBootAllowedForArchetype(
   focus: StrategyFocus | string,
   champion?: Champion
 ): boolean {
+  if (champion && isAdArtilleryCaster(champion)) {
+    if (focus === "Survivability") {
+      return DEFENSIVE_BOOT_IDS.has(boot.id);
+    }
+    return (
+      boot.id === "armorcrusher_boots" ||
+      boot.id === "boots_of_dynamism" ||
+      boot.id === "crimson_lucidity" ||
+      boot.id === "ionian_boots" ||
+      boot.id === "gluttonous_greaves" ||
+      boot.id === "immortal_treads" ||
+      DEFENSIVE_BOOT_IDS.has(boot.id)
+    );
+  }
   if (champion?.subclass === "Juggernaut" && JUGGERNAUT_FORBIDDEN_BOOT_IDS.has(boot.id)) {
     return false;
   }
@@ -1208,6 +1414,9 @@ function scoreEvaluation(
     }
   }
 
+  const isAdArtillery = Boolean(
+    champion && kit && isAdArtilleryCaster(champion, kit)
+  );
   let kitAdjustment = 0;
   if (kit && candItem) {
     if (champion && isSpellWeavingCritCaster(champion, kit)) {
@@ -1234,6 +1443,28 @@ function scoreEvaluation(
           SMOLDER_FORBIDDEN_ITEM_IDS.has(candItem.id))
       ) {
         kitAdjustment -= 650;
+      }
+    } else if (isAdArtillery) {
+      if (focus === "Survivability") {
+        if (AD_ARTILLERY_SURVIVE_IDS.has(candItem.id)) {
+          kitAdjustment += 350;
+        }
+      } else {
+        if (AD_ARTILLERY_UNLOCKED_ITEM_IDS.has(candItem.id)) {
+          kitAdjustment += 260;
+        }
+        if (AD_ARTILLERY_SIGNATURE_IDS.has(candItem.id)) {
+          kitAdjustment += 180;
+        }
+        if (candItem.id === "black_cleaver") {
+          kitAdjustment -= 350;
+        }
+      }
+      if (
+        (candItem.stats.attackSpeedPct ?? 0) >= 25 &&
+        (candItem.stats.critChance ?? 0) === 0
+      ) {
+        kitAdjustment -= 600;
       }
     } else if (
       (champion && isAdComboCasterDiver(champion, archetype, kit)) ||
@@ -1479,7 +1710,7 @@ function scoreEvaluation(
     return base + subclassItemBonus + bruiserSlotCoreBonus + resistTankAdjustment + kitAdjustment + antiHealBonus;
   }
 
-  if (archetype === "ADFighter" || archetype === "APBruiser") {
+  if ((archetype === "ADFighter" || archetype === "APBruiser") && !isAdArtillery) {
     if (focus === "SustainedDPS") {
       return (
         sixSecSustained * 0.65 +
@@ -1616,7 +1847,15 @@ function optimizeSingleBuild(
   const counterCtx = computeCounterTriangleContext(champion, evalTarget, evalThreat);
   const { keystoneId, keystoneStacks, runePage } =
     options.runeOverride ??
-    defaultRuneTemplate(archetype, focus, isManaless, allRunes, isMeleeHybrid);
+    defaultRuneTemplate(
+      archetype,
+      focus,
+      isManaless,
+      allRunes,
+      isMeleeHybrid,
+      champion,
+      kitAnalysis
+    );
 
   const chosenIds: string[] = [];
   const chosenItems: Item[] = [];
@@ -1624,6 +1863,7 @@ function optimizeSingleBuild(
   const usedGroups = new Set<string>();
   const isBruiserWarden = isBruiserSkirmisherOrWarden(champion);
   const isSpellCritCaster = isSpellWeavingCritCaster(champion, kitAnalysis);
+  const isAdArtillery = isAdArtilleryCaster(champion, kitAnalysis);
   const isAdComboDiver = isAdComboCasterDiver(champion, archetype, kitAnalysis);
   const isResistWarden = isResistScalingWarden(champion, kitAnalysis);
   const isHeavyTankTarget = evalTarget.armor >= 150 || evalTarget.mr >= 130;
@@ -1686,6 +1926,17 @@ function optimizeSingleBuild(
         if (spellCritSlot1.length > 0) {
           basePool = spellCritSlot1;
         }
+      } else if (isAdArtillery) {
+        const artillerySlot1 = basePool.filter((cand) =>
+          focus === "Survivability"
+            ? cand.id === "eclipse" ||
+              cand.id === "black_cleaver" ||
+              cand.id === "sundered_sky"
+            : AD_ARTILLERY_SLOT1_IDS.has(cand.id)
+        );
+        if (artillerySlot1.length > 0) {
+          basePool = artillerySlot1;
+        }
       } else if (isAdComboDiver) {
         const diverSlot1 = basePool.filter((cand) =>
           AD_COMBO_DIVER_SLOT1_IDS.has(cand.id)
@@ -1724,9 +1975,10 @@ function optimizeSingleBuild(
     // Fighters & Hybrid Bruisers: enforce +550 bonus HP and +25 Ability Haste floor by Item 3,
     // and at least 1 dedicated defensive/anti-burst item by Item 5 when facing Standard/Menacing threats.
     const isBruiserOrHybrid =
-      options.enforceBruiserFloors ||
-      archetype === "ADFighter" ||
-      archetype === "APBruiser";
+      !isAdArtillery &&
+      (options.enforceBruiserFloors ||
+        archetype === "ADFighter" ||
+        archetype === "APBruiser");
     if (isBruiserOrHybrid && slot === 2) {
       const curHP = chosenItems.reduce((s, it) => s + (it.stats.hp ?? 0), 0);
       const curAH = chosenItems.reduce((s, it) => s + (it.stats.abilityHaste ?? 0), 0);
@@ -1863,13 +2115,19 @@ function optimizeSingleBuild(
         if (boot.id === "armored_advance") bonus += 400;
         else if (boot.id === "plated_steelcaps") bonus += 200;
       }
-    } else if (useDefBootTiebreak) {
+    } else if (useDefBootTiebreak && (!isAdArtillery || focus === "Survivability")) {
       if (boot.id === "chainlaced_crushers" && evalThreat.magicShare >= 0.45) bonus += 45;
       if (boot.id === "armored_advance" && evalThreat.magicShare < 0.45) bonus += 45;
       if (boot.id === "immortal_treads" && options.enforceBruiserFloors) bonus += 30;
     }
     if (boot.id === "spellslingers_shoes" && (archetype === "APMage" || archetype === "APBruiser")) bonus += 30;
-    if (boot.id === "armorcrusher_boots" && archetype === "ADAssassin") bonus += 30;
+    if (
+      boot.id === "armorcrusher_boots" &&
+      (archetype === "ADAssassin" ||
+        (isAdArtillery && (focus === "Standard" || focus === "Burst")))
+    ) {
+      bonus += isAdArtillery ? 120 : 30;
+    }
     if (boot.id === "gunmetal_greaves" && archetype === "CritMarksman") {
       bonus += kitAnalysis.needsAttackSpeed ? 30 : -40;
     }
@@ -2186,8 +2444,14 @@ export function generateStarterBuilds(
       const isMeleeHybrid = !champion.isRanged && isHybridChampion(champion);
       const standardRunePage =
         standard.build.runePage ??
-        defaultRuneTemplate(archetype, "Standard", isManaless, runes, isMeleeHybrid)
-          .runePage;
+        defaultRuneTemplate(
+          archetype,
+          "Standard",
+          isManaless,
+          runes,
+          isMeleeHybrid,
+          champion
+        ).runePage;
 
       const candidateRunes: Array<{
         keystoneId: string;

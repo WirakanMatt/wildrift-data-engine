@@ -629,7 +629,44 @@ export function analyzeChampionKit(champion: Champion): ChampionKitAnalysis {
     };
   }
 
-  // 5. Crit Melee Skirmishers (Yasuo, Yone, Tryndamere, Nilah)
+  // 5. AD Artillery Casters (Jayce)
+  const physShare = champion.damageProfile?.physical ?? 0;
+  const totalAdAbility = totalBonusAdRatio + totalAdRatio;
+  const adRatioShare =
+    totalAdAbility + totalApRatio > 0
+      ? totalAdAbility / (totalAdAbility + totalApRatio)
+      : archetype === "ADFighter" ||
+        archetype === "ADAssassin" ||
+        archetype === "CritMarksman"
+      ? 1
+      : 0;
+  const adAffinity = Math.max(physShare, adRatioShare);
+  if (cid === "jayce" || (sub === "Artillery" && adAffinity >= 0.6)) {
+    return {
+      playstyleTag: "Artillery AD Caster / Lethality-Crit",
+      summary: `${champion.name} deals primary burst through high bonus-AD ability poke and stance-swap combos, amplified by Hyper Charge 3-auto crit burst. Prioritize Lethality, Armor Penetration, Ability Haste, and AD-Crit burst while avoiding tank-wall HP items and attack-speed on-hit traps.`,
+      abilityCasterWeight: 0.95,
+      autoAttackWeight: 0.45,
+      sheenAffinity: 0.25,
+      critAffinity: 0.55,
+      onHitAffinity: 0.1,
+      resistScalingWeight: 0,
+      hpScalingWeight: 0,
+      needsAttackSpeed: false,
+      synergyTags: [
+        "High Bonus AD Ratios",
+        "Lethality & Armor Pen",
+        "First Strike / Eclipse Poke",
+        "Hyper Charge Crit Burst",
+      ],
+      trapTags: [
+        "Avoid Tank-Wall / Warmog's Items",
+        "Avoid Attack Speed / On-Hit (BORK)",
+      ],
+    };
+  }
+
+  // 6. Crit Melee Skirmishers (Yasuo, Yone, Tryndamere, Nilah)
   if (hasDoubleCrit) {
     return {
       playstyleTag: "Crit Melee Skirmisher",
