@@ -18,7 +18,38 @@ const RANK_TIERS = [
   { id: "legendary", label: "Legendary" },
 ] as const;
 
+const RANK_TIER_LABELS: Record<string, string> = {
+  diamond_plus: "Diamond+",
+  master_plus: "Master+",
+  challenger: "Challenger",
+  legendary: "Legendary",
+};
+
+const RANK_FALLBACK_ORDER: Record<string, string[]> = {
+  legendary: ["challenger", "master_plus", "diamond_plus"],
+  challenger: ["master_plus", "diamond_plus"],
+  master_plus: ["diamond_plus"],
+  diamond_plus: ["master_plus", "challenger", "legendary"],
+};
+
 const LANES = ["All", "Solo", "Jungle", "Mid", "Duo", "Support"] as const;
+
+function laneBadgeStyle(laneName: string): { bg: string; border: string; color: string } {
+  switch (laneName) {
+    case "Solo":
+      return { bg: "#451a03", border: "#f59e0b", color: "#fde68a" };
+    case "Jungle":
+      return { bg: "#052e16", border: "#22c55e", color: "#bbf7d0" };
+    case "Mid":
+      return { bg: "#172554", border: "#3b82f6", color: "#bfdbfe" };
+    case "Duo":
+      return { bg: "#4c0519", border: "#f43f5e", color: "#fecdd3" };
+    case "Support":
+      return { bg: "#2e1065", border: "#a855f7", color: "#e9d5ff" };
+    default:
+      return { bg: "#1e293b", border: "#64748b", color: "#cbd5e1" };
+  }
+}
 
 const TIER_ORDER: Record<string, number> = {
   "S+": 5,
@@ -96,20 +127,72 @@ export function MetaStatsPanel({
     [allRows]
   );
 
-  const availableLanes = useMemo(
-    () => new Set(allRows.filter((r) => r.rankTier === rankTier).map((r) => r.lane)),
-    [allRows, rankTier]
-  );
+  const availableLanes = useMemo(() => {
+    const lanes = new Set(
+      allRows.filter((r) => r.rankTier === rankTier).map((r) => r.lane)
+    );
+    if (lanes.size > 0) {
+      lanes.add("All");
+    }
+    return lanes;
+  }, [allRows, rankTier]);
+
+  const { activeScopeRows, effectiveRankTier, effectiveLane, fallbackReason } = useMemo(() => {
+    const matchScope = (tier: string, targetLane: string) =>
+      allRows.filter(
+        (row) => row.rankTier === tier && (targetLane === "All" || row.lane === targetLane)
+      );
+
+    const direct = matchScope(rankTier, lane);
+    if (direct.length > 0) {
+      return {
+        activeScopeRows: direct,
+        effectiveRankTier: rankTier,
+        effectiveLane: lane,
+        fallbackReason: null as string | null,
+      };
+    }
+
+    for (const altTier of RANK_FALLBACK_ORDER[rankTier] ?? []) {
+      const altRows = matchScope(altTier, lane);
+      if (altRows.length > 0) {
+        return {
+          activeScopeRows: altRows,
+          effectiveRankTier: altTier,
+          effectiveLane: lane,
+          fallbackReason: `No ${RANK_TIER_LABELS[rankTier] ?? rankTier} data for ${lane} lane — showing ${RANK_TIER_LABELS[altTier] ?? altTier} (${lane}) instead.`,
+        };
+      }
+    }
+
+    if (lane !== "All") {
+      const tierAllRows = matchScope(rankTier, "All");
+      if (tierAllRows.length > 0) {
+        return {
+          activeScopeRows: tierAllRows,
+          effectiveRankTier: rankTier,
+          effectiveLane: "All",
+          fallbackReason: `No ${lane} lane rows found in ${RANK_TIER_LABELS[rankTier] ?? rankTier} — showing all lanes for ${RANK_TIER_LABELS[rankTier] ?? rankTier}.`,
+        };
+      }
+    }
+
+    return {
+      activeScopeRows: [] as CNMetaRankRow[],
+      effectiveRankTier: rankTier,
+      effectiveLane: lane,
+      fallbackReason: null as string | null,
+    };
+  }, [allRows, rankTier, lane]);
 
   const filteredRows = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const list = allRows.filter((row) => {
-      if (row.rankTier !== rankTier) return false;
-      if (lane !== "All" && row.lane !== lane) return false;
+    const list = activeScopeRows.filter((row) => {
       if (!q) return true;
       return (
         row.name.toLowerCase().includes(q) ||
         row.championId.toLowerCase().includes(q) ||
+        row.lane.toLowerCase().includes(q) ||
         (row.class ?? "").toLowerCase().includes(q) ||
         (row.subclass ?? "").toLowerCase().includes(q)
       );
@@ -127,7 +210,7 @@ export function MetaStatsPanel({
       }
       return sortDir === "desc" ? -cmp : cmp;
     });
-  }, [allRows, rankTier, lane, search, sortKey, sortDir]);
+  }, [activeScopeRows, search, sortKey, sortDir]);
 
   function toggleSort(key: SortKey) {
     if (sortKey === key) {
@@ -220,16 +303,18 @@ export function MetaStatsPanel({
               <button
                 key={ln}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setLane(ln)}
                 style={{
                   padding: "5px 12px",
                   minHeight: 32,
                   fontSize: 12.5,
                   cursor: "pointer",
+                  pointerEvents: "auto",
                   borderRadius: 999,
                   background: active ? "#0369a1" : "#0f172a",
                   borderColor: active ? "#38bdf8" : "#475569",
-                  color: active ? "#f8fafc" : hasData ? "#cbd5e1" : "#64748b",
+                  color: active ? "#f8fafc" : hasData ? "#cbd5e1" : "#94a3b8",
                   fontWeight: active ? 700 : 500,
                 }}
               >
@@ -239,6 +324,31 @@ export function MetaStatsPanel({
           })}
         </div>
       </div>
+
+      {fallbackReason && (
+        <div
+          role="status"
+          style={{
+            marginBottom: 12,
+            padding: "9px 13px",
+            borderRadius: 8,
+            background: "rgba(245, 158, 11, 0.12)",
+            border: "1px solid rgba(245, 158, 11, 0.45)",
+            color: "#fde68a",
+            fontSize: 12.5,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 10,
+            flexWrap: "wrap",
+          }}
+        >
+          <span>{fallbackReason}</span>
+          <span style={{ fontSize: 11.5, color: "#cbd5e1" }}>
+            Active: {RANK_TIER_LABELS[effectiveRankTier] ?? effectiveRankTier} · {effectiveLane}
+          </span>
+        </div>
+      )}
 
       {filteredRows.length === 0 ? (
         <div
@@ -251,9 +361,33 @@ export function MetaStatsPanel({
             textAlign: "center",
           }}
         >
-          No CN meta rows found for this Rank Tier / Lane filter. Run{" "}
-          <code>python3 pipeline/fetch_cn.py</code> to refresh{" "}
-          <code>meta_ranks.json</code>.
+          {activeScopeRows.length > 0 && search.trim() ? (
+            <>
+              No champions match &ldquo;{search.trim()}&rdquo; in{" "}
+              {RANK_TIER_LABELS[effectiveRankTier] ?? effectiveRankTier} · {effectiveLane}.{" "}
+              <button
+                type="button"
+                onClick={() => setSearch("")}
+                style={{
+                  marginLeft: 8,
+                  padding: "3px 10px",
+                  minHeight: 28,
+                  fontSize: 12,
+                  cursor: "pointer",
+                  borderColor: "#38bdf8",
+                  color: "#38bdf8",
+                }}
+              >
+                Clear search
+              </button>
+            </>
+          ) : (
+            <>
+              No CN meta rows found for this Rank Tier / Lane filter. Run{" "}
+              <code>python3 pipeline/fetch_cn.py</code> to refresh{" "}
+              <code>meta_ranks.json</code>.
+            </>
+          )}
         </div>
       ) : (
         <div style={{ overflowX: "auto", borderRadius: 8, border: "1px solid #334155" }}>
@@ -274,6 +408,7 @@ export function MetaStatsPanel({
                 >
                   Champion{sortIndicator("name")}
                 </th>
+                <th style={{ padding: "10px 12px", textAlign: "center" }}>Lane</th>
                 <th
                   onClick={() => toggleSort("tier")}
                   style={{ padding: "10px 12px", textAlign: "center", cursor: "pointer" }}
@@ -304,10 +439,11 @@ export function MetaStatsPanel({
             <tbody>
               {filteredRows.map((row, idx) => {
                 const badge = tierBadgeStyle(row.tier);
+                const laneStyle = laneBadgeStyle(row.lane);
                 const isSelected = row.championId === selectedChampionId;
                 return (
                   <tr
-                    key={`${row.rankTier}-${row.lane}-${row.championId}`}
+                    key={`${row.rankTier}-${row.lane}-${row.championId}-${idx}`}
                     onClick={() => onSelectChampion(row.championId)}
                     style={{
                       borderBottom: "1px solid #1e293b",
@@ -336,6 +472,22 @@ export function MetaStatsPanel({
                           )}
                         </div>
                       </div>
+                    </td>
+                    <td style={{ padding: "9px 12px", textAlign: "center" }}>
+                      <span
+                        style={{
+                          display: "inline-block",
+                          padding: "2px 9px",
+                          borderRadius: 999,
+                          fontSize: 11.5,
+                          fontWeight: 700,
+                          background: laneStyle.bg,
+                          border: `1px solid ${laneStyle.border}`,
+                          color: laneStyle.color,
+                        }}
+                      >
+                        {row.lane}
+                      </span>
                     </td>
                     <td style={{ padding: "9px 12px", textAlign: "center" }}>
                       <span

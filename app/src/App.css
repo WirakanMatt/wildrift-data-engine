@@ -211,6 +211,13 @@
   gap: 0;
 }
 
+.combat-triangle-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(360px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
 .combat-triangle-advisor-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -222,6 +229,12 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+}
+
+@media (max-width: 1180px) {
+  .combat-triangle-top-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 900px) {

@@ -42,6 +42,7 @@ const TERRITORY_META: Record<
   TerritoryId,
   {
     title: string;
+    shortLabel: string;
     subtitle: string;
     accent: string;
     fill: string;
@@ -56,6 +57,7 @@ const TERRITORY_META: Record<
 > = {
   frontline: {
     title: "FRONTLINE DURABILITY",
+    shortLabel: "Frontline Durability",
     subtitle: "Tank · Fighter",
     accent: "#f59e0b",
     fill: "rgba(245, 158, 11, 0.08)",
@@ -69,6 +71,7 @@ const TERRITORY_META: Record<
   },
   rangedSustain: {
     title: "RANGED SUSTAINED DMG",
+    shortLabel: "Ranged Sustained Dmg",
     subtitle: "Marksman · Mage",
     accent: "#38bdf8",
     fill: "rgba(56, 189, 248, 0.08)",
@@ -82,6 +85,7 @@ const TERRITORY_META: Record<
   },
   burstMobility: {
     title: "BURST MOBILITY",
+    shortLabel: "Burst Mobility",
     subtitle: "Slayer",
     accent: "#f43f5e",
     fill: "rgba(244, 63, 94, 0.08)",
@@ -95,6 +99,7 @@ const TERRITORY_META: Record<
   },
   forceMultiplier: {
     title: "FORCE MULTIPLIER",
+    shortLabel: "Force Multiplier",
     subtitle: "Controller",
     accent: "#a855f7",
     fill: "rgba(168, 85, 247, 0.09)",
@@ -108,6 +113,7 @@ const TERRITORY_META: Record<
   },
   ruleBenders: {
     title: "RULE-BENDERS",
+    shortLabel: "Rule-Benders",
     subtitle: "Specialist",
     accent: "#14b8a6",
     fill: "rgba(20, 184, 166, 0.09)",
@@ -430,6 +436,268 @@ const SUBCLASS_BEATS: Record<ChampionSubclass, ChampionSubclass[]> = {
   Specialist: ["Juggernaut", "Vanguard", "Diver"],
 };
 
+const COUNTER_MECHANICS: Record<
+  ChampionSubclass,
+  Partial<Record<ChampionSubclass, string>>
+> = {
+  Battlemage: {
+    Artillery:
+      "Absorbs long-range poke with HP/sustain and zones immobile siegers out of mid-range objectives.",
+    Vanguard:
+      "Melts engage tanks who step into spell range with sustained AoE magic DPS and burn.",
+    Juggernaut:
+      "Zones choke points and melts slow frontliners with sustained spell burn and kiting.",
+  },
+  Skirmisher: {
+    Vanguard:
+      "Shreds engage tanks in extended fights with true damage, % max-HP hits, and mobility to dodge CC.",
+    Juggernaut:
+      "Out-duels in extended melee via true damage, % max-HP hits, and mobility.",
+    Marksman:
+      "Closes the gap with multi-dash mobility and parries or outsustains auto-attacks in 1v1s.",
+    Artillery:
+      "Flanks past frontline screens and dashes through skillshots to run down immobile siegers.",
+  },
+  Diver: {
+    Marksman:
+      "Gap-closes onto the backline with bruiser EHP to survive focus fire and lock down carries.",
+    Artillery:
+      "Bypasses siege poke with hard engage dashes and forces close-range brawls.",
+    Enchanter:
+      "Collapses onto squishy supports with multi-dash dive before shields and heals stabilize the fight.",
+  },
+  Juggernaut: {
+    Assassin:
+      "Soaks the initial burst rotation with high base HP/resists and wins the counter-brawl.",
+    Skirmisher:
+      "Punishes short melee brawls with superior base stats, sustain, and heavy close-quarters damage.",
+    Diver:
+      "Out-stats divers who commit into melee range, turning their engage into a losing stat-check.",
+    Vanguard:
+      "Out-trades engage tanks in sustained melee and uses their frontline engage as a free gap-closer.",
+  },
+  Vanguard: {
+    Assassin:
+      "Interrupts flank engages with instant hard CC chains, locking down assassins before they escape.",
+    Skirmisher:
+      "Locks down slippery duelists in 5v5s with AoE crowd control so carries can focus them.",
+    Catcher:
+      "Turns enemy hook attempts into free teamfight engages by absorbing the pick and counter-initiating.",
+  },
+  Warden: {
+    Assassin:
+      "Neutralizes burst dives with reactive peel, shields, and counter-CC to protect carries.",
+    Diver:
+      "Halts backline dive dashes mid-flight and denies follow-up damage with heavy peel.",
+    Skirmisher:
+      "Denies sustained melee DPS windows with displacement, slows, and tanky frontline disruption.",
+  },
+  Assassin: {
+    Marksman:
+      "Exploits fog and flanks to delete squishy carries in one rotation before sustained DPS ramps up.",
+    Artillery:
+      "Bypasses extreme-range poke with stealth/blinks and punishes immobile mages in isolation.",
+    Burst:
+      "Out-tempos mage cooldowns with higher mobility and lethal single-target burst.",
+    Enchanter:
+      "Deletes fragile supports from fog before they can cast protective shields or ultimates.",
+  },
+  Marksman: {
+    Vanguard:
+      "Kites engage tanks after their initial CC and melts armor/HP pools with sustained crit DPS.",
+    Juggernaut:
+      "Kites low-mobility melee range and shreds high HP pools with sustained % HP / Crit DPS.",
+    Warden:
+      "Outranges peel zones and chips through frontline resists with continuous auto-attack DPS.",
+    Catcher:
+      "Punishes missed hooks with relentless ranged DPS and outscales pick-oriented supports.",
+  },
+  Burst: {
+    Marksman:
+      "Deletes squishy carries in a single mid-range spell combo before they can lifesteal or kite.",
+    Enchanter:
+      "Overwhelms single-target healing/shields with sudden AoE or one-rotation magic burst.",
+    Artillery:
+      "Punishes immobile poke mages who step into mid-range with faster, lethal spell combos.",
+  },
+  Artillery: {
+    Juggernaut:
+      "Chips down low-mobility melee frontliners from off-screen before they can ever close the gap.",
+    Vanguard:
+      "Pokes engage tanks below safe initiation thresholds before a teamfight can start.",
+    Warden:
+      "Wears down static peel tanks from outside their counter-CC and protection range.",
+    Catcher:
+      "Outranges hook/pick radius and forces catchers off vision control with long-range siege.",
+  },
+  Enchanter: {
+    Assassin:
+      "Denies one-shot burst thresholds with reactive shields, heals, polymorphs, and exhaust/peel.",
+    Diver:
+      "Keeps priority carries alive through the initial dive rotation until the diver is focused down.",
+    Burst:
+      "Blunts one-combo magic deletion with timely shields, magic resist buffs, and sustain.",
+  },
+  Catcher: {
+    Artillery:
+      "Punishes immobile long-range mages with surprise hooks and fog-of-war pick setups.",
+    Marksman:
+      "Catches mispositioned carries with long-range displacement for instant 5v4 picks.",
+    Enchanter:
+      "Isolates fragile supports overstepping for wards before they can peel or heal.",
+  },
+  Specialist: {
+    Juggernaut:
+      "Warps standard melee rules with terrain, % max-HP scaling, or ranged-to-melee kiting.",
+    Vanguard:
+      "Disrupts predictable hard-engage patterns with unconventional zone control and hybrid kits.",
+    Diver:
+      "Denies clean backline dive angles with unique anti-engage tools and unconventional scaling.",
+  },
+};
+
+function getCounterMechanic(
+  attacker: ChampionSubclass,
+  defender: ChampionSubclass
+): string {
+  return (
+    COUNTER_MECHANICS[attacker]?.[defender] ??
+    `${attacker} exploits ${defender}'s structural weaknesses in draft and teamfight positioning.`
+  );
+}
+
+interface SubclassMatchupCardProps {
+  subclass: ChampionSubclass;
+  mechanic: string;
+  variant: "counteredBy" | "beats";
+  champions: Champion[];
+  selectedChampionId: string;
+  onInspectSubclass: (sub: ChampionSubclass) => void;
+  onSelectChampion: (championId: string) => void;
+}
+
+function SubclassMatchupCard({
+  subclass,
+  mechanic,
+  variant,
+  champions,
+  selectedChampionId,
+  onInspectSubclass,
+  onSelectChampion,
+}: SubclassMatchupCardProps) {
+  const meta = SUBCLASS_DATA[subclass];
+  const territory = TERRITORY_META[meta.territory];
+  const accentBorder =
+    variant === "counteredBy"
+      ? "rgba(239, 68, 68, 0.35)"
+      : "rgba(34, 197, 94, 0.35)";
+
+  return (
+    <div
+      style={{
+        background: "#1e293b",
+        border: `1px solid ${accentBorder}`,
+        borderRadius: 8,
+        padding: "10px 12px",
+        display: "flex",
+        flexDirection: "column",
+        gap: 7,
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: 8,
+          flexWrap: "wrap",
+        }}
+      >
+        <button
+          type="button"
+          onClick={() => onInspectSubclass(subclass)}
+          title={`Inspect ${subclass} in Combat Triangle`}
+          style={{
+            background: "transparent",
+            border: "none",
+            padding: 0,
+            minHeight: "auto",
+            cursor: "pointer",
+            fontSize: 13.5,
+            fontWeight: 700,
+            color: "#f8fafc",
+            textAlign: "left",
+          }}
+        >
+          {subclass}
+        </button>
+        <span
+          style={{
+            fontSize: 11,
+            fontWeight: 700,
+            padding: "2px 8px",
+            borderRadius: 999,
+            background: territory.fill,
+            border: `1px solid ${territory.accent}`,
+            color: territory.accent,
+          }}
+        >
+          {subclass} · {territory.shortLabel}
+        </span>
+      </div>
+
+      <div style={{ fontSize: 12.5, color: "#cbd5e1", lineHeight: 1.45 }}>
+        {mechanic}
+      </div>
+
+      {champions.length > 0 && (
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: 5,
+            paddingTop: 2,
+          }}
+        >
+          {champions.map((champ) => {
+            const isSelected = champ.id === selectedChampionId;
+            return (
+              <button
+                key={champ.id}
+                type="button"
+                onClick={() => onSelectChampion(champ.id)}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
+                  padding: "2px 8px 2px 3px",
+                  minHeight: 26,
+                  borderRadius: 999,
+                  fontSize: 11.5,
+                  cursor: "pointer",
+                  background: isSelected ? "#0369a1" : "#0f172a",
+                  borderColor: isSelected ? "#38bdf8" : "#475569",
+                  color: isSelected ? "#f8fafc" : "#cbd5e1",
+                  fontWeight: isSelected ? 700 : 500,
+                }}
+              >
+                <GameIcon
+                  src={champ.avatar}
+                  alt={champ.name}
+                  size={18}
+                  rounded="full"
+                  accent={isSelected ? "#38bdf8" : "#475569"}
+                />
+                <span>{champ.name}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
 const ENEMY_COMP_OPTIONS: Array<{
   id: EnemyComposition;
   label: string;
@@ -625,17 +893,18 @@ export function CombatTriangle({
 
   return (
     <div className="combat-triangle-layout">
-      <div
-        style={{
-          width: "100%",
-          maxWidth: "100%",
-          background: "#0f172a",
-          border: "1px solid #334155",
-          borderRadius: 10,
-          padding: 14,
-          boxSizing: "border-box",
-        }}
-      >
+      <div className="combat-triangle-top-grid">
+        <div
+          style={{
+            width: "100%",
+            maxWidth: "100%",
+            background: "#0f172a",
+            border: "1px solid #334155",
+            borderRadius: 10,
+            padding: 14,
+            boxSizing: "border-box",
+          }}
+        >
         <div
           style={{
             display: "flex",
@@ -710,7 +979,8 @@ export function CombatTriangle({
           style={{
             width: "100%",
             maxWidth: "100%",
-            height: 540,
+            height: "auto",
+            maxHeight: 540,
             display: "block",
             background: "radial-gradient(circle at 50% 44%, #162238 0%, #0b1220 100%)",
             borderRadius: 8,
@@ -980,6 +1250,97 @@ export function CombatTriangle({
             );
           })}
         </svg>
+      </div>
+
+        {/* Right-Hand Draft & Counter Breakdown Panel */}
+        <div
+          style={{
+            width: "100%",
+            background: "#0f172a",
+            border: "1px solid #334155",
+            borderRadius: 10,
+            padding: 14,
+            boxSizing: "border-box",
+            display: "flex",
+            flexDirection: "column",
+            gap: 14,
+            maxHeight: 620,
+            overflowY: "auto",
+          }}
+        >
+          <div>
+            <div style={{ fontSize: 15, fontWeight: 800, color: "#f8fafc" }}>
+              Draft &amp; Counter Breakdown: {activeSubclass}
+            </div>
+            <div style={{ fontSize: 12, color: "#94a3b8", marginTop: 2 }}>
+              Click any subclass badge to inspect its matchups or click any champion chip to load them into the optimizer.
+            </div>
+          </div>
+
+          {/* 1. Countered By (Roles That Beat [Selected Subclass]) */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <div
+              style={{
+                fontSize: 12.5,
+                fontWeight: 800,
+                color: "#f87171",
+                letterSpacing: "0.02em",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <span>Countered By (Roles That Beat {activeSubclass})</span>
+              <span style={{ fontSize: 11.5, color: "#94a3b8", fontWeight: 600 }}>
+                {vulnerableToList.length} roles
+              </span>
+            </div>
+            {vulnerableToList.map((counterSub) => (
+              <SubclassMatchupCard
+                key={`countered-by-${counterSub}`}
+                subclass={counterSub}
+                mechanic={getCounterMechanic(counterSub, activeSubclass)}
+                variant="counteredBy"
+                champions={championsBySubclass.get(counterSub) ?? []}
+                selectedChampionId={selectedChampion.id}
+                onInspectSubclass={setInspectedSubclass}
+                onSelectChampion={onSelectChampion}
+              />
+            ))}
+          </div>
+
+          {/* 2. [Selected Subclass] Beats (Favorable Matchups & Target Champions) */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <div
+              style={{
+                fontSize: 12.5,
+                fontWeight: 800,
+                color: "#4ade80",
+                letterSpacing: "0.02em",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <span>{activeSubclass} Beats (Favorable Matchups &amp; Target Champions)</span>
+              <span style={{ fontSize: 11.5, color: "#94a3b8", fontWeight: 600 }}>
+                {beatsList.length} roles
+              </span>
+            </div>
+            {beatsList.map((targetSub) => (
+              <SubclassMatchupCard
+                key={`beats-${targetSub}`}
+                subclass={targetSub}
+                mechanic={getCounterMechanic(activeSubclass, targetSub)}
+                variant="beats"
+                champions={championsBySubclass.get(targetSub) ?? []}
+                selectedChampionId={selectedChampion.id}
+                onInspectSubclass={setInspectedSubclass}
+                onSelectChampion={onSelectChampion}
+              />
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Below Triangle: Full-Width "Why Pick This Subclass?" Draft Insight & Itemization Advisor */}
