@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
+import { BuildAnalyzerPanel } from "./components/BuildAnalyzerPanel";
 import { ChampionScalingPanel } from "./components/ChampionScalingPanel";
 import { CombatTriangle } from "./components/CombatTriangle";
 import { ComparisonTable } from "./components/ComparisonTable";
 import { GameIcon } from "./components/GameIcon";
 import { ItemPickerModal } from "./components/ItemPickerModal";
+import { MetaStatsPanel } from "./components/MetaStatsPanel";
 import { PowerSpikeTable } from "./components/PowerSpikeTable";
 import { PracticeToolVerifier } from "./components/PracticeToolVerifier";
 import {
@@ -20,11 +22,13 @@ import {
 } from "./engine/calculator";
 import { formatChampionRoles, formatItemStatsSummary } from "./engine/format";
 import {
+  analyzeUserBuild,
   generateHybridComparison,
   generateStarterBuilds,
 } from "./engine/optimizer";
 import type {
   BuildConfig,
+  CNMetaRanksPayload,
   Champion,
   EvaluationResult,
   Item,
@@ -186,12 +190,14 @@ function pickDefaultBuilds(
 
 export default function App() {
   const [meta, setMeta] = useState<ApiMeta | null>(null);
+  const [metaRanks, setMetaRanks] = useState<CNMetaRanksPayload | null>(null);
   const [champions, setChampions] = useState<Champion[]>([]);
   const [items, setItems] = useState<Item[]>([]);
   const [runes, setRunes] = useState<Rune[]>([]);
   const [presets, setPresets] = useState<BuildPreset[]>([]);
   const [error, setError] = useState<string | null>(null);
 
+  const [mainView, setMainView] = useState<"optimizer" | "meta">("optimizer");
   const [champSearch, setChampSearch] = useState<string>("");
   const [champId, setChampId] = useState<string>("jayce");
   const [level, setLevel] = useState<number>(13);
@@ -220,12 +226,13 @@ export default function App() {
   useEffect(() => {
     async function loadApi() {
       try {
-        const [mRes, cRes, iRes, rRes, pRes] = await Promise.all([
+        const [mRes, cRes, iRes, rRes, pRes, mrRes] = await Promise.all([
           fetch("./api/latest/meta.json"),
           fetch("./api/latest/champions.json"),
           fetch("./api/latest/items.json"),
           fetch("./api/latest/runes.json"),
           fetch("./api/latest/presets.json"),
+          fetch("./api/latest/meta_ranks.json").catch(() => null),
         ]);
         if (!mRes.ok || !cRes.ok || !iRes.ok || !rRes.ok) {
           throw new Error("Run `python3 pipeline/fetch_cn.py` first to generate API JSON.");
@@ -242,6 +249,9 @@ export default function App() {
         setRunes(r);
         if (pRes.ok) {
           setPresets(await pRes.json());
+        }
+        if (mrRes && mrRes.ok) {
+          setMetaRanks(await mrRes.json());
         }
         if (c.length > 0) {
           const initialChamp =
@@ -352,6 +362,37 @@ export default function App() {
     [champion, buildB, items, runes, dummy, threat]
   );
 
+  const optimalRefBuild = starterBuilds[0]?.build;
+
+  const analysisA = useMemo(
+    () =>
+      champion && items.length > 0 && runes.length > 0
+        ? analyzeUserBuild(champion, buildA, items, runes, dummy, threat, optimalRefBuild)
+        : null,
+    [champion, buildA, items, runes, dummy, threat, optimalRefBuild]
+  );
+
+  const analysisB = useMemo(
+    () =>
+      champion && items.length > 0 && runes.length > 0
+        ? analyzeUserBuild(champion, buildB, items, runes, dummy, threat, optimalRefBuild)
+        : null,
+    [champion, buildB, items, runes, dummy, threat, optimalRefBuild]
+  );
+
+  const selectedCnMeta = useMemo(() => {
+    if (!champion) return null;
+    if (champion.cnRankStats && champion.cnRankStats.winRate > 0) {
+      return champion.cnRankStats;
+    }
+    const row = metaRanks?.rows.find(
+      (r) => r.championId === champion.id && r.rankTier === "diamond_plus" && r.lane === "All"
+    );
+    return row
+      ? { winRate: row.winRate, pickRate: row.pickRate, banRate: row.banRate, statDate: row.statDate }
+      : null;
+  }, [champion, metaRanks]);
+
   if (error) {
     return (
       <div style={{ padding: 24, fontFamily: "system-ui, sans-serif", color: "#f87171" }}>
@@ -379,6 +420,21 @@ export default function App() {
       next[pickerTarget.slot] = itemId;
     }
     setTarget({ ...targetConfig, itemIds: next });
+  }
+
+  function handleApplyAnalyzerUpgrade(
+    target: "A" | "B",
+    slotIndex: number,
+    recommendedItemId: string
+  ) {
+    const targetConfig = target === "A" ? buildA : buildB;
+    const setTarget = target === "A" ? setBuildA : setBuildB;
+    const next = [...targetConfig.itemIds];
+    while (next.length <= slotIndex) {
+      next.push("");
+    }
+    next[slotIndex] = recommendedItemId;
+    setTarget({ ...targetConfig, itemIds: next.filter(Boolean) });
   }
 
   function handleSaveCooked(label: string, build: BuildConfig) {
@@ -458,6 +514,23 @@ export default function App() {
                   : inferChampionArchetype(champion)}
                 {champion.upcoming ? " • Upcoming" : ""}
               </span>
+              {selectedCnMeta && selectedCnMeta.winRate > 0 && (
+                <span
+                  title={`CN Ranked Stats (${selectedCnMeta.statDate || "Latest"})`}
+                  style={{
+                    fontSize: 12,
+                    fontWeight: 600,
+                    padding: "3px 10px",
+                    borderRadius: 999,
+                    background: "#0f172a",
+                    border: "1px solid #22c55e",
+                    color: "#86efac",
+                  }}
+                >
+                  CN: {selectedCnMeta.winRate.toFixed(1)}% WR • {selectedCnMeta.pickRate.toFixed(1)}% PR •{" "}
+                  {selectedCnMeta.banRate.toFixed(1)}% BR
+                </span>
+              )}
             </div>
             <small style={{ color: "#94a3b8" }}>
               Patch {meta?.patch} • {champions.length} Champions • {items.length} English Items •{" "}
@@ -523,6 +596,60 @@ export default function App() {
         </div>
       </header>
 
+      <nav
+        style={{
+          display: "flex",
+          gap: 10,
+          flexWrap: "wrap",
+          marginBottom: 18,
+          borderBottom: "1px solid #334155",
+          paddingBottom: 12,
+        }}
+      >
+        <button
+          type="button"
+          onClick={() => setMainView("optimizer")}
+          style={{
+            padding: "8px 16px",
+            cursor: "pointer",
+            borderRadius: 8,
+            background: mainView === "optimizer" ? "#0284c7" : "#1e293b",
+            borderColor: mainView === "optimizer" ? "#38bdf8" : "#475569",
+            color: "#f8fafc",
+            fontWeight: mainView === "optimizer" ? 700 : 500,
+          }}
+        >
+          Build Optimizer &amp; Analyzer
+        </button>
+        <button
+          type="button"
+          onClick={() => setMainView("meta")}
+          style={{
+            padding: "8px 16px",
+            cursor: "pointer",
+            borderRadius: 8,
+            background: mainView === "meta" ? "#0284c7" : "#1e293b",
+            borderColor: mainView === "meta" ? "#38bdf8" : "#475569",
+            color: "#f8fafc",
+            fontWeight: mainView === "meta" ? 700 : 500,
+          }}
+        >
+          CN Meta Stats (Win / Pick / Ban Rates)
+        </button>
+      </nav>
+
+      {mainView === "meta" ? (
+        <MetaStatsPanel
+          metaRanks={metaRanks}
+          champions={champions}
+          selectedChampionId={champId}
+          onSelectChampion={(id) => {
+            handleSelectChampion(id);
+            setMainView("optimizer");
+          }}
+        />
+      ) : (
+        <>
       <section
         style={{
           padding: 14,
@@ -873,6 +1000,38 @@ export default function App() {
                     .map((id) => itemMap.get(id)?.name ?? id)
                     .join(" → ")}
                 </div>
+                {sb.explanation && (
+                  <div
+                    style={{
+                      marginTop: 8,
+                      padding: "8px 10px",
+                      background: "#162032",
+                      border: "1px solid #334155",
+                      borderRadius: 6,
+                      fontSize: 12,
+                      color: "#cbd5e1",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 4,
+                    }}
+                  >
+                    <div style={{ fontWeight: 700, color: "#93c5fd" }}>
+                      {sb.explanation.headline}
+                    </div>
+                    <div>
+                      <strong style={{ color: "#e2e8f0" }}>Core:</strong>{" "}
+                      {sb.explanation.coreSynergy}
+                    </div>
+                    <div>
+                      <strong style={{ color: "#e2e8f0" }}>Threat:</strong>{" "}
+                      {sb.explanation.threatAdaptation}
+                    </div>
+                    <div>
+                      <strong style={{ color: "#e2e8f0" }}>Curve &amp; Rune:</strong>{" "}
+                      {sb.explanation.powerCurveNote} {sb.explanation.runeSynergy}
+                    </div>
+                  </div>
+                )}
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                 <span style={{ fontSize: 11, color: "#94a3b8" }}>
@@ -1129,6 +1288,16 @@ export default function App() {
         />
       </div>
 
+      {analysisA && analysisB && (
+        <BuildAnalyzerPanel
+          championName={champion.name}
+          analysisA={analysisA}
+          analysisB={analysisB}
+          itemMap={itemMap}
+          onApplyUpgrade={handleApplyAnalyzerUpgrade}
+        />
+      )}
+
       <div style={{ display: "flex", gap: 8, marginBottom: 16, flexWrap: "wrap" }}>
         {(
           [
@@ -1228,6 +1397,8 @@ export default function App() {
           evalA={evalA}
           evalB={evalB}
         />
+      )}
+        </>
       )}
 
       <ItemPickerModal

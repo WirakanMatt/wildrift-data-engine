@@ -22,37 +22,172 @@ GENERATED_DIR = ROOT_DIR / "pipeline" / "generated"
 OUT_DIR = ROOT_DIR / "app" / "public" / "api" / "latest"
 
 
-def fetch_cn_rank_map(client: httpx.Client) -> dict[str, Any]:
+RANK_TIER_MAP: dict[str, str] = {
+    "0": "diamond_plus",
+    "1": "diamond_plus",
+    "2": "master_plus",
+    "3": "challenger",
+    "4": "legendary",
+    "diamond": "diamond_plus",
+    "diamond_plus": "diamond_plus",
+    "master": "master_plus",
+    "master_plus": "master_plus",
+    "grandmaster": "challenger",
+    "challenger": "challenger",
+    "king": "challenger",
+    "super_king": "legendary",
+    "legendary": "legendary",
+    "peak": "legendary",
+}
+
+LANE_MAP: dict[str, str] = {
+    "0": "All",
+    "1": "Mid",
+    "2": "Solo",
+    "3": "Duo",
+    "4": "Support",
+    "5": "Jungle",
+    "all": "All",
+    "mid": "Mid",
+    "middle": "Mid",
+    "solo": "Solo",
+    "top": "Solo",
+    "baron": "Solo",
+    "duo": "Duo",
+    "ad": "Duo",
+    "adc": "Duo",
+    "bot": "Duo",
+    "dragon": "Duo",
+    "support": "Support",
+    "sup": "Support",
+    "jungle": "Jungle",
+    "jug": "Jungle",
+    "jg": "Jungle",
+}
+
+
+def compute_meta_tier(win_rate: float, pick_rate: float, ban_rate: float) -> str:
+    presence = pick_rate + ban_rate * 0.75
+    score = (win_rate - 50.0) * 2.2 + min(presence, 60.0) * 0.18
+    if win_rate >= 52.5 and score >= 7.5:
+        return "S+"
+    if score >= 4.5 or (win_rate >= 51.5 and presence >= 12.0):
+        return "S"
+    if score >= 1.0 or win_rate >= 50.0:
+        return "A"
+    if score >= -2.5 or win_rate >= 48.0:
+        return "B"
+    return "C"
+
+
+def build_cn_meta_ranks(
+    client: httpx.Client,
+    champions_full: list[dict[str, Any]],
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     rank_map: dict[str, Any] = {}
+    meta_rows: list[dict[str, Any]] = []
+    champ_by_cn_id = {
+        str(c.get("cnHeroId", "")): c for c in champions_full if c.get("cnHeroId")
+    }
+
     try:
         resp = client.get(RANK_STATS_URL, timeout=15.0)
         resp.raise_for_status()
         rank_data = resp.json()
         data_root = rank_data.get("data", {})
         if isinstance(data_root, dict):
-            for tier_val in data_root.values():
+            for tier_key, tier_val in data_root.items():
                 if not isinstance(tier_val, dict):
                     continue
-                for lane_rows in tier_val.values():
+                rank_tier = RANK_TIER_MAP.get(str(tier_key).lower(), str(tier_key))
+                for lane_key, lane_rows in tier_val.items():
                     if not isinstance(lane_rows, list):
                         continue
+                    lane = LANE_MAP.get(str(lane_key).lower(), str(lane_key))
                     for row in lane_rows:
                         hid = str(row.get("hero_id", ""))
-                        if hid and hid not in rank_map:
+                        if not hid:
+                            continue
+                        win_rate = float(
+                            row.get("win_rate_float", row.get("win_rate", 0)) or 0
+                        )
+                        pick_rate = float(
+                            row.get("appear_rate_float", row.get("appear_rate", 0)) or 0
+                        )
+                        ban_rate = float(
+                            row.get("forbid_rate_float", row.get("forbid_rate", 0)) or 0
+                        )
+                        stat_date = str(row.get("dtstatdate", "") or "")
+
+                        if hid not in rank_map or (
+                            rank_tier == "diamond_plus" and lane == "All"
+                        ):
                             rank_map[hid] = {
-                                "winRate": float(
-                                    row.get("win_rate_float", row.get("win_rate", 0)) or 0
-                                ),
-                                "pickRate": float(
-                                    row.get("appear_rate_float", row.get("appear_rate", 0)) or 0
-                                ),
-                                "banRate": float(
-                                    row.get("forbid_rate_float", row.get("forbid_rate", 0)) or 0
-                                ),
-                                "statDate": row.get("dtstatdate", ""),
+                                "winRate": win_rate,
+                                "pickRate": pick_rate,
+                                "banRate": ban_rate,
+                                "statDate": stat_date,
                             }
+
+                        champ = champ_by_cn_id.get(hid)
+                        if champ:
+                            meta_rows.append(
+                                {
+                                    "championId": champ["id"],
+                                    "cnHeroId": hid,
+                                    "name": champ["name"],
+                                    "avatar": champ.get("avatar", ""),
+                                    "class": champ.get("championClass", ""),
+                                    "subclass": champ.get("subclass", ""),
+                                    "lane": lane,
+                                    "rankTier": rank_tier,
+                                    "winRate": round(win_rate, 2),
+                                    "pickRate": round(pick_rate, 2),
+                                    "banRate": round(ban_rate, 2),
+                                    "tier": compute_meta_tier(
+                                        win_rate, pick_rate, ban_rate
+                                    ),
+                                    "statDate": stat_date,
+                                }
+                            )
     except Exception as exc:
         print(f"[WARN] Could not fetch CN hero_rank_list_v2: {exc}")
+
+    # Offline fallback: derive Diamond+ / All rows from existing cnRankStats on champions
+    if not meta_rows:
+        for champ in champions_full:
+            stats = champ.get("cnRankStats")
+            if not isinstance(stats, dict):
+                continue
+            win_rate = float(stats.get("winRate", 0) or 0)
+            pick_rate = float(stats.get("pickRate", 0) or 0)
+            ban_rate = float(stats.get("banRate", 0) or 0)
+            hid = str(champ.get("cnHeroId", ""))
+            if hid and hid not in rank_map:
+                rank_map[hid] = stats
+            meta_rows.append(
+                {
+                    "championId": champ["id"],
+                    "cnHeroId": hid,
+                    "name": champ["name"],
+                    "avatar": champ.get("avatar", ""),
+                    "class": champ.get("championClass", ""),
+                    "subclass": champ.get("subclass", ""),
+                    "lane": "All",
+                    "rankTier": "diamond_plus",
+                    "winRate": round(win_rate, 2),
+                    "pickRate": round(pick_rate, 2),
+                    "banRate": round(ban_rate, 2),
+                    "tier": compute_meta_tier(win_rate, pick_rate, ban_rate),
+                    "statDate": str(stats.get("statDate", "") or ""),
+                }
+            )
+
+    return rank_map, meta_rows
+
+
+def fetch_cn_rank_map(client: httpx.Client) -> dict[str, Any]:
+    rank_map, _ = build_cn_meta_ranks(client, [])
     return rank_map
 
 
@@ -67,8 +202,14 @@ def build_static_api() -> None:
     overrides = json.loads(OVERRIDES_PATH.read_text(encoding="utf-8"))
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
+    champions_full = load_generated_or_fallback(
+        "champions_full.json", overrides["champions"]
+    )
+    items_full = load_generated_or_fallback("items_full.json", overrides["items"])
+    runes_full = load_generated_or_fallback("runes_full.json", overrides["runes"])
+
     with httpx.Client(headers=TENCENT_HEADERS, follow_redirects=True) as client:
-        cn_ranks = fetch_cn_rank_map(client)
+        cn_ranks, meta_rank_rows = build_cn_meta_ranks(client, champions_full)
         cn_catalog_total = 0
         try:
             resp = client.get(HERO_LIST_URL, timeout=15.0)
@@ -79,16 +220,13 @@ def build_static_api() -> None:
         except Exception as exc:
             print(f"[WARN] Could not fetch hero_list.js count: {exc}")
 
-    champions_full = load_generated_or_fallback(
-        "champions_full.json", overrides["champions"]
-    )
-    items_full = load_generated_or_fallback("items_full.json", overrides["items"])
-    runes_full = load_generated_or_fallback("runes_full.json", overrides["runes"])
-
     # Attach live CN ranked stats to every champion
     for champ in champions_full:
         cid = str(champ.get("cnHeroId", ""))
-        champ["cnRankStats"] = cn_ranks.get(cid)
+        if cid in cn_ranks:
+            champ["cnRankStats"] = cn_ranks[cid]
+        elif "cnRankStats" not in champ:
+            champ["cnRankStats"] = None
 
     # Curated UI feeds: all champions (verified first), English completed+boots+enchant items, canonical Patch 7.3g runes
     ui_items = [
@@ -98,9 +236,10 @@ def build_static_api() -> None:
     ]
     ui_runes = runes_full
 
+    generated_at = datetime.now(timezone.utc).isoformat()
     meta = {
         "patch": overrides["patch"],
-        "generatedAt": datetime.now(timezone.utc).isoformat(),
+        "generatedAt": generated_at,
         "rules": overrides["rules"],
         "endpoints": {
             "champions": "./api/latest/champions.json",
@@ -110,6 +249,7 @@ def build_static_api() -> None:
             "runes": "./api/latest/runes.json",
             "runesFull": "./api/latest/runes_full.json",
             "presets": "./api/latest/presets.json",
+            "metaRanks": "./api/latest/meta_ranks.json",
         },
         "counts": {
             "champions": len(champions_full),
@@ -118,10 +258,20 @@ def build_static_api() -> None:
             "runes": len(ui_runes),
             "runesFull": len(runes_full),
             "cnCatalogTotal": cn_catalog_total or len(champions_full),
+            "metaRanks": len(meta_rank_rows),
         },
     }
 
+    meta_ranks_payload = {
+        "patch": overrides["patch"],
+        "updatedAt": generated_at,
+        "rows": meta_rank_rows,
+    }
+
     (OUT_DIR / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    (OUT_DIR / "meta_ranks.json").write_text(
+        json.dumps(meta_ranks_payload, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
     (OUT_DIR / "champions.json").write_text(
         json.dumps(champions_full, indent=2, ensure_ascii=False), encoding="utf-8"
     )

@@ -1,6 +1,6 @@
 {
   "patch": "7.3g",
-  "generatedAt": "2026-11-30T00:39:55.070964+00:00",
+  "generatedAt": "2026-11-30T17:41:52.757249+00:00",
   "rules": {
     "maxLevel": 15,
     "baseCritMultiplier": 1.75,
@@ -18,7 +18,8 @@
     "itemsFull": "./api/latest/items_full.json",
     "runes": "./api/latest/runes.json",
     "runesFull": "./api/latest/runes_full.json",
-    "presets": "./api/latest/presets.json"
+    "presets": "./api/latest/presets.json",
+    "metaRanks": "./api/latest/meta_ranks.json"
   },
   "counts": {
     "champions": 144,
@@ -26,6 +27,7 @@
     "itemsFull": 185,
     "runes": 53,
     "runesFull": 53,
-    "cnCatalogTotal": 143
+    "cnCatalogTotal": 143,
+    "metaRanks": 908
   }
 }

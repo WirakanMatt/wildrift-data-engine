@@ -15,7 +15,9 @@ import {
   inferChampionArchetype,
 } from "./calculator";
 import {
+  analyzeUserBuild,
   compareItemsForSlot,
+  explainBuild,
   generateHybridComparison,
   generateStarterBuilds,
   isBootAllowedForArchetype,
@@ -3636,5 +3638,82 @@ describe("Wild Rift Combat Math Engine", () => {
       const std = generateStarterBuilds(onHitAdc, items, runes, dummy, threat)[0];
       expect(std.build.itemIds.some((id) => onHitPool.has(id))).toBe(true);
     }
+  });
+
+  it("Test 37: attaches automatic BuildExplanation to starter builds and grades/diagnoses custom builds in analyzeUserBuild", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const champMap = new Map(champions.map((c) => [c.id, c]));
+
+    const jax = champMap.get("jax")!;
+    expect(jax).toBeDefined();
+
+    const lowResistDummy: TargetDummy = { maxHP: 2000, bonusHP: 200, armor: 75, mr: 45 };
+    const heavyThreat: ThreatProfile = {
+      magicShare: 0.4,
+      incomingBurst: 4600,
+      enemyComposition: "DiveAssassin",
+      hasHeavyHealing: true,
+    };
+
+    // 1. generateStarterBuilds attaches populated BuildExplanation to every starter build
+    const starters = generateStarterBuilds(jax, items, runes, lowResistDummy, heavyThreat);
+    expect(starters.length).toBe(4);
+    for (const sb of starters) {
+      expect(sb.explanation).toBeDefined();
+      expect(sb.explanation!.headline.length).toBeGreaterThan(10);
+      expect(sb.explanation!.coreSynergy.length).toBeGreaterThan(15);
+      expect(sb.explanation!.threatAdaptation.length).toBeGreaterThan(15);
+      expect(sb.explanation!.powerCurveNote.length).toBeGreaterThan(15);
+      expect(sb.explanation!.runeSynergy.length).toBeGreaterThan(10);
+      expect(sb.explanation!.keyTakeaways.length).toBeGreaterThanOrEqual(2);
+    }
+
+    // Direct explainBuild call without optional items/runes also produces valid explanation
+    const directExpl = explainBuild(
+      jax,
+      starters[0].build,
+      starters[0].evaluation,
+      lowResistDummy,
+      heavyThreat,
+      "Direct Check"
+    );
+    expect(directExpl.headline).toContain("Direct Check");
+    expect(directExpl.keyTakeaways.length).toBeGreaterThanOrEqual(2);
+
+    // 2. Optimal Standard Ranked build is graded A or S
+    const optimalAnalysis = analyzeUserBuild(
+      jax,
+      starters[0].build,
+      items,
+      runes,
+      lowResistDummy,
+      heavyThreat,
+      starters[0].build
+    );
+    expect(["S", "A"]).toContain(optimalAnalysis.grade);
+    expect(optimalAnalysis.score).toBeGreaterThanOrEqual(74);
+
+    // 3. Trap build (duplicate pen + early % pen vs low armor + missing boots + no anti-heal + burst death)
+    const trapBuild = {
+      itemIds: ["lord_dominiks_regards", "seryldas_grudge", "infinity_edge", "the_collector"],
+      keystoneId: "conqueror",
+      keystoneStacks: 6,
+    };
+    const trapAnalysis = analyzeUserBuild(
+      jax,
+      trapBuild,
+      items,
+      runes,
+      lowResistDummy,
+      heavyThreat,
+      starters[0].build
+    );
+    expect(["B", "C"]).toContain(trapAnalysis.grade);
+    expect(trapAnalysis.score).toBeLessThan(optimalAnalysis.score);
+    expect(trapAnalysis.issues.length).toBeGreaterThanOrEqual(2);
+    expect(trapAnalysis.slotUpgrades.length).toBeGreaterThan(0);
+    expect(trapAnalysis.slotUpgrades[0].wpaGain).toBeGreaterThan(0.15);
   });
 });

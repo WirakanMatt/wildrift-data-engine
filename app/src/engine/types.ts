@@ -464,3 +464,66 @@ export interface LevelStatRow {
   mr: number;
   attackSpeed: number;
 }
+
+export interface CNMetaRankRow {
+  championId: string;
+  cnHeroId: string;
+  name: string;
+  avatar: string;
+  class?: string;
+  subclass?: string;
+  lane: string;
+  rankTier: string;
+  winRate: number;
+  pickRate: number;
+  banRate: number;
+  tier: "S+" | "S" | "A" | "B" | "C" | string;
+  statDate: string;
+}
+
+export interface CNMetaRanksPayload {
+  patch: string;
+  updatedAt: string;
+  rows: CNMetaRankRow[];
+}
+
+export interface BuildExplanation {
+  headline: string;
+  coreSynergy: string;
+  threatAdaptation: string;
+  powerCurveNote: string;
+  runeSynergy: string;
+  keyTakeaways: string[];
+}
+
+export interface SlotUpgradeSuggestion {
+  slotIndex: number;
+  currentItemId: string;
+  currentItemName: string;
+  recommendedItemId: string;
+  recommendedItemName: string;
+  wpaGain: number;
+  slotWinProb: number;
+  reason: string;
+}
+
+export interface UserBuildAnalysis {
+  grade: "S" | "A" | "B" | "C";
+  score: number;
+  wpaPoints: number;
+  wpaVsOptimal: number;
+  strengths: string[];
+  issues: string[];
+  slotUpgrades: SlotUpgradeSuggestion[];
+}
+
+export interface StarterBuildOption {
+  id: string;
+  label: string;
+  focus: "Standard" | "Burst" | "SustainedDPS" | "Survivability";
+  archetype: ChampionArchetype;
+  description: string;
+  build: BuildConfig;
+  evaluation: EvaluationResult;
+  explanation?: BuildExplanation;
+}
