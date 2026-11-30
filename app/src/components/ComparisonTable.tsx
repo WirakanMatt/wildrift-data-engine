@@ -72,6 +72,7 @@ export function ComparisonTable({ evalA, evalB }: ComparisonTableProps) {
 
   checkCategory("Combo Burst", evalA.comboBurst, evalB.comboBurst);
   checkCategory("Sustained Auto DPS", evalA.autoDps, evalB.autoDps);
+  checkCategory("Burn / Aura DPS", evalA.dotDps, evalB.dotDps);
   checkCategory("On-Hit / Auto", evalA.onHitPerAuto, evalB.onHitPerAuto);
   checkCategory("Threat Survivability (EHP)", evalA.weightedEHP, evalB.weightedEHP);
   checkCategory("Kit Self-Shield", evalA.selfShield, evalB.selfShield);
@@ -111,6 +112,13 @@ export function ComparisonTable({ evalA, evalB }: ComparisonTableProps) {
       ? [{ label: "On-Hit Damage / Auto", a: evalA.onHitPerAuto, b: evalB.onHitPerAuto }]
       : []),
     { label: "Sustained Auto DPS", a: evalA.autoDps, b: evalB.autoDps },
+    {
+      label: "Burn & Aura DPS (DoT)",
+      a: evalA.dotDps,
+      b: evalB.dotDps,
+      displayA: `${evalA.dotDps.toFixed(1)}/s (${evalA.dotBurstContribution.toFixed(0)} / 4s)`,
+      displayB: `${evalB.dotDps.toFixed(1)}/s (${evalB.dotBurstContribution.toFixed(0)} / 4s)`,
+    },
     { label: "Full Combo Burst", a: evalA.comboBurst, b: evalB.comboBurst },
     { label: "Burst per 1,000 Gold", a: evalA.burstPer1kGold, b: evalB.burstPer1kGold },
     ...(showShield

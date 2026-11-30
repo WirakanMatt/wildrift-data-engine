@@ -395,6 +395,72 @@ const HP_SCALING_BRUISER_TANK_IDS = new Set([
   "tahm_kench",
 ]);
 
+const BURN_DOT_SPECIALIST_IDS = new Set([
+  "mordekaiser",
+  "brand",
+  "amumu",
+  "rumble",
+  "lillia",
+  "singed",
+  "swain",
+  "teemo",
+  "zyra",
+  "morgana",
+  "aurelion_sol",
+  "aurelionsol",
+  "malzahar",
+  "fiddlesticks",
+]);
+
+const MELEE_AURA_TANK_IDS = new Set([
+  "ornn",
+  "shen",
+  "sion",
+  "dr_mundo",
+  "drmundo",
+  "malphite",
+  "volibear",
+  "nautilus",
+  "alistar",
+  "leona",
+]);
+
+export function computeBurnAffinity(
+  champion: Champion,
+  resolvedArchetype?: ChampionArchetype
+): number {
+  const cid = champion.id.toLowerCase();
+  if (BURN_DOT_SPECIALIST_IDS.has(cid)) return 0.9;
+  if (MELEE_AURA_TANK_IDS.has(cid)) return 0.62;
+  const archetype = resolvedArchetype ?? inferChampionArchetype(champion);
+  const sub = champion.subclass;
+  if (
+    archetype === "ADAssassin" ||
+    archetype === "CritMarksman" ||
+    sub === "Assassin" ||
+    sub === "Marksman"
+  ) {
+    return 0.15;
+  }
+  if (archetype === "VanguardTank" && !champion.isRanged) {
+    return 0.58;
+  }
+  if (sub === "Battlemage" || archetype === "APBruiser") {
+    return 0.5;
+  }
+  if (archetype === "APMage") {
+    return 0.35;
+  }
+  return 0.25;
+}
+
+function appendBurnSynergyTag(tags: string[], burnAffinity: number): string[] {
+  if (burnAffinity >= 0.75 && !tags.includes("Burn / DoT Specialist")) {
+    return [...tags, "Burn / DoT Specialist"];
+  }
+  return tags;
+}
+
 function clamp01(val: number): number {
   return Math.max(0, Math.min(1, val));
 }
@@ -404,6 +470,7 @@ export function analyzeChampionKit(champion: Champion): ChampionKitAnalysis {
   const mech = champion.passive?.mechanics;
   const sub = champion.subclass;
   const archetype = inferChampionArchetype(champion);
+  const burnAffinity = computeBurnAffinity(champion, archetype);
   const hasCalibrated = champion.abilities.length > 0;
   const abilities = hasCalibrated
     ? champion.abilities
@@ -470,12 +537,16 @@ export function analyzeChampionKit(champion: Champion): ChampionKitAnalysis {
         onHitAffinity: 0.15,
         resistScalingWeight: 0,
         hpScalingWeight: 0,
+        burnAffinity,
         needsAttackSpeed: false,
-        synergyTags: [
-          "Crit-Scaling Q (Dragon Practice)",
-          "Spellblade Weaving (Trinity / ER)",
-          "Ability Haste & AD Caster",
-        ],
+        synergyTags: appendBurnSynergyTag(
+          [
+            "Crit-Scaling Q (Dragon Practice)",
+            "Spellblade Weaving (Trinity / ER)",
+            "Ability Haste & AD Caster",
+          ],
+          burnAffinity
+        ),
         trapTags: [
           "Avoid Blade of the Ruined King (AS / On-Hit Trap)",
           "Avoid Black Cleaver (use Mortal Reminder / LDR)",
@@ -492,12 +563,16 @@ export function analyzeChampionKit(champion: Champion): ChampionKitAnalysis {
       onHitAffinity: cid === "ezreal" ? 0.3 : 0.15,
       resistScalingWeight: 0,
       hpScalingWeight: 0,
+      burnAffinity,
       needsAttackSpeed: false,
-      synergyTags: [
-        "Spellblade Weaving",
-        "Crit / AD Ability Scaling",
-        "Ability Haste Burst",
-      ],
+      synergyTags: appendBurnSynergyTag(
+        [
+          "Spellblade Weaving",
+          "Crit / AD Ability Scaling",
+          "Ability Haste Burst",
+        ],
+        burnAffinity
+      ),
       trapTags: [
         "Avoid Pure Attack Speed Zeal Stacking",
         "Avoid Non-Crit On-Hit Traps",
@@ -524,12 +599,16 @@ export function analyzeChampionKit(champion: Champion): ChampionKitAnalysis {
       onHitAffinity: cid === "ksante" || cid === "k_sante" ? 0.25 : 0.1,
       resistScalingWeight: 0.95,
       hpScalingWeight: 0,
+      burnAffinity,
       needsAttackSpeed: false,
-      synergyTags: [
-        "Bonus Armor & MR Ratios",
-        "Iceborn Gauntlet + Twinguard Synergy",
-        "Resist-Weighted EHP & Peel",
-      ],
+      synergyTags: appendBurnSynergyTag(
+        [
+          "Bonus Armor & MR Ratios",
+          "Iceborn Gauntlet + Twinguard Synergy",
+          "Resist-Weighted EHP & Peel",
+        ],
+        burnAffinity
+      ),
       trapTags: [
         "Avoid Warmog's Armor & Heartsteel (Pure HP without Resists)",
         "Avoid Raw AD / Crit Carry Items",
@@ -557,12 +636,16 @@ export function analyzeChampionKit(champion: Champion): ChampionKitAnalysis {
         onHitAffinity: 0.88,
         resistScalingWeight: 0.2,
         hpScalingWeight: 0.72,
+        burnAffinity,
         needsAttackSpeed: true,
-        synergyTags: [
-          "AP -> Attack Speed & On-Hit Lightning",
-          "Spellblade (Dusk & Dawn / Trinity)",
-          "Bonus HP & Max-HP Shield Scaling",
-        ],
+        synergyTags: appendBurnSynergyTag(
+          [
+            "AP -> Attack Speed & On-Hit Lightning",
+            "Spellblade (Dusk & Dawn / Trinity)",
+            "Bonus HP & Max-HP Shield Scaling",
+          ],
+          burnAffinity
+        ),
         trapTags: [
           "Avoid Crit / Marksman Items",
           "Avoid Pure Lethality",
@@ -579,12 +662,16 @@ export function analyzeChampionKit(champion: Champion): ChampionKitAnalysis {
       onHitAffinity: 0.9,
       resistScalingWeight: cid === "jax" ? 0.25 : 0.1,
       hpScalingWeight: 0.35,
+      burnAffinity,
       needsAttackSpeed: true,
-      synergyTags: [
-        "Stacked AS & Magic On-Hit",
-        "Spellblade Weaving (Trinity / Dusk & Dawn)",
-        "Hybrid AD/AP Skirmish Scaling",
-      ],
+      synergyTags: appendBurnSynergyTag(
+        [
+          "Stacked AS & Magic On-Hit",
+          "Spellblade Weaving (Trinity / Dusk & Dawn)",
+          "Hybrid AD/AP Skirmish Scaling",
+        ],
+        burnAffinity
+      ),
       trapTags: [
         "Avoid Pure Crit Marksman Items",
         "Avoid Pure Lethality",
@@ -616,12 +703,16 @@ export function analyzeChampionKit(champion: Champion): ChampionKitAnalysis {
       onHitAffinity: 0.1,
       resistScalingWeight: 0,
       hpScalingWeight: totalBonusHpRatio + totalMaxHpRatio > 0 ? 0.35 : 0.2,
+      burnAffinity,
       needsAttackSpeed: false,
-      synergyTags: [
-        "High Bonus-AD Ability Ratios",
-        "Eclipse / Black Cleaver / Shojin Spike",
-        "Bruiser Anti-Burst (Sterak's / Death's Dance)",
-      ],
+      synergyTags: appendBurnSynergyTag(
+        [
+          "High Bonus-AD Ability Ratios",
+          "Eclipse / Black Cleaver / Shojin Spike",
+          "Bruiser Anti-Burst (Sterak's / Death's Dance)",
+        ],
+        burnAffinity
+      ),
       trapTags: [
         "Avoid Trinity Force (Long Cooldowns / Low Sheen Uptime)",
         "Avoid Attack Speed & On-Hit Items",
@@ -652,13 +743,17 @@ export function analyzeChampionKit(champion: Champion): ChampionKitAnalysis {
       onHitAffinity: 0.1,
       resistScalingWeight: 0,
       hpScalingWeight: 0,
+      burnAffinity,
       needsAttackSpeed: false,
-      synergyTags: [
-        "High Bonus AD Ratios",
-        "Lethality & Armor Pen",
-        "First Strike / Eclipse Poke",
-        "Hyper Charge Crit Burst",
-      ],
+      synergyTags: appendBurnSynergyTag(
+        [
+          "High Bonus AD Ratios",
+          "Lethality & Armor Pen",
+          "First Strike / Eclipse Poke",
+          "Hyper Charge Crit Burst",
+        ],
+        burnAffinity
+      ),
       trapTags: [
         "Avoid Tank-Wall / Warmog's Items",
         "Avoid Attack Speed / On-Hit (BORK)",
@@ -678,11 +773,15 @@ export function analyzeChampionKit(champion: Champion): ChampionKitAnalysis {
       onHitAffinity: 0.3,
       resistScalingWeight: 0,
       hpScalingWeight: 0.1,
+      burnAffinity,
       needsAttackSpeed: cid !== "nilah",
-      synergyTags: [
-        hasDoubleCrit ? "2x Crit Chance / Crit Amplification" : "Crit Duelist",
-        "Melee Sustained DPS & Lifesteal",
-      ],
+      synergyTags: appendBurnSynergyTag(
+        [
+          hasDoubleCrit ? "2x Crit Chance / Crit Amplification" : "Crit Duelist",
+          "Melee Sustained DPS & Lifesteal",
+        ],
+        burnAffinity
+      ),
       trapTags: [
         "Avoid Overcapping Crit Beyond 100%",
         "Avoid Pure AP / Enchanter Items",
@@ -767,6 +866,7 @@ export function analyzeChampionKit(champion: Champion): ChampionKitAnalysis {
   if (onHitAffinity >= 0.65) synergyTags.push("On-Hit & Attack Speed");
   if (resistScalingWeight >= 0.5) synergyTags.push("Armor / MR Frontline EHP");
   if (hpScalingWeight >= 0.45) synergyTags.push("Bonus HP & Shield Ratios");
+  if (burnAffinity >= 0.75) synergyTags.push("Burn / DoT Specialist");
   if (synergyTags.length === 0) synergyTags.push(`${archetype} Core Stats`);
 
   const trapTags: string[] = [];
@@ -792,6 +892,7 @@ export function analyzeChampionKit(champion: Champion): ChampionKitAnalysis {
     onHitAffinity,
     resistScalingWeight,
     hpScalingWeight,
+    burnAffinity,
     needsAttackSpeed,
     synergyTags,
     trapTags,
@@ -1122,7 +1223,7 @@ const UNIQUE_GROUP_LABELS: Record<string, string> = {
   crit_amp: "Crit Modifier",
   cleaver: "Armor Shred (Black Cleaver / Terminus)",
   deathcap: "Deathcap",
-  immolate: "Immolate",
+  immolate: "Immolate Aura (1 max: Sunfire Aegis or Hollow Radiance)",
 };
 
 export function getItemRestrictionReason(
@@ -1417,6 +1518,25 @@ export function aggregateStats(
     ap += maxMana * passiveMech.manaToApRatio;
   }
 
+  let flatMagicReduction = 0;
+  let burnApPct = 0;
+  const expectedBurnTargets = computeBurnAffinity(champion) >= 0.75 ? 2 : 1;
+  for (const item of unblockedItems) {
+    for (const passive of item.passives ?? []) {
+      if (passive.type === "burnDot") {
+        if (passive.apPctPerTarget) {
+          burnApPct += passive.apPctPerTarget * expectedBurnTargets;
+        }
+        if (passive.flatMrReduction) {
+          flatMagicReduction += passive.flatMrReduction;
+        }
+      }
+    }
+  }
+  if (burnApPct > 0) {
+    ap *= 1 + burnApPct;
+  }
+
   for (const item of unblockedItems) {
     for (const passive of item.passives ?? []) {
       if (passive.type === "apMultiplier") {
@@ -1527,6 +1647,7 @@ export function aggregateStats(
     flatMagicPen,
     percentMagicPen: 1 - mrPenRemain,
     percentMagicReduction: 1 - mrRedRemain,
+    flatMagicReduction,
     tenacity: 1 - tenacityRemain,
     vamp,
     healShieldPower,
@@ -1666,7 +1787,7 @@ export function evaluateBuild(
   );
   const effMR = computeEffectiveResist(
     target.mr,
-    0,
+    stats.flatMagicReduction ?? 0,
     stats.percentMagicReduction,
     stats.percentMagicPen,
     stats.flatMagicPen
@@ -1924,6 +2045,49 @@ export function evaluateBuild(
       target.maxHP * pctTargetMaxHp * 2 * physMult * damageAmp * firstStrikeMult;
   }
 
+  // Burn DoT, Immolate Aura & Drain Aura DPS
+  let rawBurnDotDps = 0;
+  let rawImmolateDps = 0;
+  let rawDrainDps = 0;
+  let drainHealFromAura = 0;
+  const seenDotGroups = new Set<string>();
+  for (const item of items) {
+    if (item.rangedOnly && !champion.isRanged) continue;
+    if (item.meleeOnly && champion.isRanged) continue;
+    const blocked = item.uniqueGroups.some((g) => seenDotGroups.has(g));
+    for (const g of item.uniqueGroups) seenDotGroups.add(g);
+    if (blocked) continue;
+    for (const passive of item.passives ?? []) {
+      if (passive.type === "burnDot") {
+        rawBurnDotDps +=
+          (passive.baseDps ?? 0) +
+          (passive.apDpsRatio ?? 0) * stats.ap +
+          (passive.targetMaxHpPerSec ?? 0) * target.maxHP;
+      } else if (passive.type === "immolateAura") {
+        const baseDps =
+          passive.baseDpsMin +
+          (passive.baseDpsMax - passive.baseDpsMin) * levelRatio;
+        rawImmolateDps += baseDps + passive.bonusHpDpsRatio * stats.bonusHP;
+      } else if (passive.type === "drainAura") {
+        const interval = Math.max(1, passive.intervalSec);
+        const rawPerSec = (passive.bonusHpRatio * stats.bonusHP) / interval;
+        rawDrainDps += rawPerSec;
+        const drainDmgPerSec = rawPerSec * magicMult * damageAmp;
+        drainHealFromAura +=
+          drainDmgPerSec * passive.healMult * 4 * (1 + stats.healShieldPower);
+      }
+    }
+  }
+  const burnAffinity = computeBurnAffinity(champion, archetype);
+  const burnUptime = 0.45 + 0.55 * burnAffinity;
+  const dotDps =
+    (rawBurnDotDps + rawImmolateDps + rawDrainDps) *
+    magicMult *
+    damageAmp *
+    burnUptime;
+  const dotBurstContribution = dotDps * (burnAffinity >= 0.75 ? 4.0 : 2.5);
+  comboBurst += dotBurstContribution;
+
   const shieldDef = champion.kitPassive?.selfShield;
   let abilitySelfShieldRaw = 0;
   for (const ab of activeAbilities) {
@@ -1955,7 +2119,8 @@ export function evaluateBuild(
       spellbladeFlatHealRaw) *
     2 *
     (1 + stats.healShieldPower);
-  const effectiveHPBase = stats.maxHP + selfShield + spellbladeCombatHeal;
+  const effectiveHPBase =
+    stats.maxHP + selfShield + spellbladeCombatHeal + drainHealFromAura;
   const effectivePhysicalHP = effectiveHPBase * (1 + effSelfArmor / 100);
   const effectiveMagicHP = effectiveHPBase * (1 + effSelfMR / 100);
 
@@ -2077,6 +2242,8 @@ export function evaluateBuild(
     archetype,
     avgAutoDamage,
     autoDps,
+    dotDps,
+    dotBurstContribution,
     onHitPerAuto,
     comboBurst,
     effectivePhysicalHP,

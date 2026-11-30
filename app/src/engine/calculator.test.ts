@@ -2917,4 +2917,197 @@ describe("Wild Rift Combat Math Engine", () => {
       expect(champ.passive?.icon, `Missing passive.icon on ${champ.id}`).toMatch(/^https:\/\//);
     }
   });
+
+  it("Test 31: models Patch 7.3g DoT / Immolate / Drain-Aura items, enforces immolate exclusivity, and tailors Brand, Mordekaiser & Amumu builds", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const champMap = new Map(champions.map((c) => [c.id, c]));
+    const itemMap = new Map(items.map((i) => [i.id, i]));
+
+    const brand = champMap.get("brand")!;
+    const mordekaiser = champMap.get("mordekaiser")!;
+    const amumu = champMap.get("amumu")!;
+    const ornn = champMap.get("ornn")!;
+    const jayce = champMap.get("jayce")!;
+    expect(brand).toBeDefined();
+    expect(mordekaiser).toBeDefined();
+    expect(amumu).toBeDefined();
+    expect(ornn).toBeDefined();
+    expect(jayce).toBeDefined();
+
+    // Burn affinity classification checks
+    for (const burnId of [
+      "mordekaiser",
+      "brand",
+      "amumu",
+      "rumble",
+      "lillia",
+      "singed",
+      "swain",
+      "teemo",
+    ]) {
+      const ch = champMap.get(burnId);
+      if (!ch) continue;
+      const kit = analyzeChampionKit(ch);
+      expect(kit.burnAffinity, `${burnId} burnAffinity`).toBeGreaterThanOrEqual(0.85);
+      expect(kit.synergyTags).toContain("Burn / DoT Specialist");
+    }
+    const ornnKit = analyzeChampionKit(ornn);
+    expect(ornnKit.burnAffinity).toBeGreaterThanOrEqual(0.55);
+    expect(ornnKit.burnAffinity).toBeLessThanOrEqual(0.7);
+    const jayceKit = analyzeChampionKit(jayce);
+    expect(jayceKit.burnAffinity).toBeLessThanOrEqual(0.3);
+
+    // Patch 7.3g DoT & Aura items synced and Searing Crown removed
+    expect(itemMap.has("searing_crown")).toBe(false);
+    const dotItemIds = [
+      "liandrys_torment",
+      "blackfire_torch",
+      "malignance",
+      "sunfire_aegis",
+      "hollow_radiance",
+      "unending_despair",
+    ] as const;
+    for (const id of dotItemIds) {
+      expect(itemMap.get(id), `Missing ${id} in items.json`).toBeDefined();
+    }
+
+    const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 125, mr: 75 };
+    const threat: ThreatProfile = {
+      magicShare: 0.4,
+      incomingBurst: 2800,
+      enemyComposition: "Balanced",
+    };
+
+    // 1. All 6 DoT / Immolate / Drain-Aura items produce non-zero dotDps & dotBurstContribution
+    for (const id of dotItemIds) {
+      const testChamp = id === "sunfire_aegis" || id === "hollow_radiance" || id === "unending_despair" ? amumu : brand;
+      const ev = evaluateBuild(
+        testChamp,
+        15,
+        { itemIds: [id], keystoneId: "none", keystoneStacks: 0 },
+        items,
+        runes,
+        dummy,
+        threat
+      );
+      expect(ev.dotDps, `${id} should produce dotDps > 0`).toBeGreaterThan(0);
+      expect(ev.dotBurstContribution, `${id} should produce dotBurstContribution > 0`).toBeGreaterThan(0);
+    }
+
+    // Malignance -10 flat MR reduction increases magic ability damage vs a stat-matched baseline
+    const malignance = itemMap.get("malignance")!;
+    const malignanceNoShred: Item = {
+      ...malignance,
+      id: "malignance_no_shred",
+      passives: [],
+    };
+    const evMalig = evaluateBuild(
+      brand,
+      15,
+      { itemIds: ["malignance"], keystoneId: "none", keystoneStacks: 0 },
+      items,
+      runes,
+      dummy,
+      threat
+    );
+    const evNoShred = evaluateBuild(
+      brand,
+      15,
+      { itemIds: ["malignance_no_shred"], keystoneId: "none", keystoneStacks: 0 },
+      [malignanceNoShred],
+      runes,
+      dummy,
+      threat
+    );
+    expect(evMalig.stats.flatMagicReduction).toBe(10);
+    expect(evMalig.abilityBreakdown[0].damage).toBeGreaterThan(
+      evNoShred.abilityBreakdown[0].damage
+    );
+
+    // Unending Despair drainAura healing increases effectiveHPBase / weightedEHP
+    const unending = itemMap.get("unending_despair")!;
+    const unendingNoDrain: Item = {
+      ...unending,
+      id: "unending_no_drain",
+      passives: [],
+    };
+    const evDrain = evaluateBuild(
+      amumu,
+      15,
+      { itemIds: ["unending_despair"], keystoneId: "none", keystoneStacks: 0 },
+      items,
+      runes,
+      dummy,
+      threat
+    );
+    const evNoDrain = evaluateBuild(
+      amumu,
+      15,
+      { itemIds: ["unending_no_drain"], keystoneId: "none", keystoneStacks: 0 },
+      [unendingNoDrain],
+      runes,
+      dummy,
+      threat
+    );
+    expect(evDrain.weightedEHP).toBeGreaterThan(evNoDrain.weightedEHP);
+
+    // 2. Sunfire Aegis and Hollow Radiance conflict via "immolate" unique group
+    const sunfire = itemMap.get("sunfire_aegis")!;
+    const hollow = itemMap.get("hollow_radiance")!;
+    expect(sunfire.uniqueGroups).toContain("immolate");
+    expect(hollow.uniqueGroups).toContain("immolate");
+    const immolateConflict = getItemRestrictionReason(hollow, amumu, [sunfire]);
+    expect(immolateConflict).not.toBeNull();
+    expect(immolateConflict).toContain("Immolate Aura");
+    const bothImmolateEval = evaluateBuild(
+      amumu,
+      15,
+      { itemIds: ["sunfire_aegis", "hollow_radiance"], keystoneId: "none", keystoneStacks: 0 },
+      items,
+      runes,
+      dummy,
+      threat
+    );
+    expect(bothImmolateEval.stats.warnings.some((w) => w.includes('"immolate"'))).toBe(true);
+
+    // 3. Brand, Mordekaiser, and Amumu Standard Ranked build priorities
+    const brandStd = generateStarterBuilds(brand, items, runes, dummy, threat)[0];
+    expect(
+      brandStd.build.itemIds.slice(0, 2).some((id) => id === "blackfire_torch" || id === "liandrys_torment")
+    ).toBe(true);
+    expect(brandStd.build.itemIds).toContain("blackfire_torch");
+    expect(brandStd.build.itemIds).toContain("liandrys_torment");
+    expect(brandStd.evaluation.dotDps).toBeGreaterThan(0);
+
+    const mordeStd = generateStarterBuilds(mordekaiser, items, runes, dummy, threat)[0];
+    expect(mordeStd.build.itemIds.slice(0, 2)).toContain("liandrys_torment");
+    expect(mordeStd.build.itemIds.slice(0, 2)).toContain("riftmaker");
+    for (const itemId of mordeStd.build.itemIds) {
+      const it = itemMap.get(itemId)!;
+      expect(it.stats.mana ?? 0, `Mordekaiser must not build mana item ${itemId}`).toBe(0);
+    }
+    expect(mordeStd.build.itemIds).not.toContain("blackfire_torch");
+    expect(mordeStd.build.itemIds).not.toContain("malignance");
+
+    const amumuPhysStd = generateStarterBuilds(amumu, items, runes, dummy, {
+      magicShare: 0.35,
+      incomingBurst: 2800,
+      enemyComposition: "Balanced",
+    })[0];
+    expect(amumuPhysStd.build.itemIds).toContain("sunfire_aegis");
+    expect(amumuPhysStd.build.itemIds).not.toContain("hollow_radiance");
+    expect(amumuPhysStd.build.itemIds).toContain("unending_despair");
+    expect(amumuPhysStd.build.itemIds).toContain("liandrys_torment");
+
+    const amumuMagicStd = generateStarterBuilds(amumu, items, runes, dummy, {
+      magicShare: 0.6,
+      incomingBurst: 2800,
+      enemyComposition: "Balanced",
+    })[0];
+    expect(amumuMagicStd.build.itemIds).toContain("hollow_radiance");
+    expect(amumuMagicStd.build.itemIds).not.toContain("sunfire_aegis");
+    expect(amumuMagicStd.build.itemIds).toContain("unending_despair");
+  });
 });

@@ -2925,9 +2925,10 @@
     },
     {
       "id": "unending_despair",
+      "cnEquipId": "2803",
       "name": "Unending Despair",
       "category": "Tank / Survival",
-      "cost": 2800,
+      "cost": 3000,
       "uniqueGroups": [],
       "stats": {
         "hp": 300,
@@ -2938,7 +2939,143 @@
       "utilityTags": [
         "Sustain",
         "Frontline"
+      ],
+      "passives": [
+        {
+          "type": "drainAura",
+          "intervalSec": 4,
+          "bonusHpRatio": 0.03,
+          "healMult": 2.5
+        }
       ]
+    },
+    {
+      "id": "liandrys_torment",
+      "cnEquipId": "2141",
+      "name": "Liandry's Torment",
+      "category": "AP / Mage",
+      "cost": 3000,
+      "uniqueGroups": [],
+      "stats": {
+        "ap": 60,
+        "hp": 300,
+        "percentMagicPen": 0.07
+      },
+      "utilityTags": [],
+      "passives": [
+        {
+          "type": "burnDot",
+          "targetMaxHpPerSec": 0.015,
+          "durationSec": 3
+        },
+        {
+          "type": "damageAmp",
+          "pct": 0.06
+        }
+      ]
+    },
+    {
+      "id": "blackfire_torch",
+      "cnEquipId": "2804",
+      "name": "Blackfire Torch",
+      "category": "AP / Mage",
+      "cost": 2800,
+      "uniqueGroups": [],
+      "stats": {
+        "ap": 80,
+        "mana": 500,
+        "abilityHaste": 20
+      },
+      "utilityTags": [],
+      "passives": [
+        {
+          "type": "burnDot",
+          "baseDps": 20,
+          "apDpsRatio": 0.02,
+          "durationSec": 3,
+          "apPctPerTarget": 0.04
+        }
+      ]
+    },
+    {
+      "id": "malignance",
+      "cnEquipId": "2180",
+      "name": "Malignance",
+      "category": "AP / Mage",
+      "cost": 2700,
+      "uniqueGroups": [],
+      "stats": {
+        "ap": 90,
+        "mana": 500,
+        "abilityHaste": 15
+      },
+      "utilityTags": [
+        "Team Shred"
+      ],
+      "passives": [
+        {
+          "type": "burnDot",
+          "baseDps": 60,
+          "apDpsRatio": 0.05,
+          "durationSec": 3,
+          "flatMrReduction": 10,
+          "ultHaste": 20
+        }
+      ]
+    },
+    {
+      "id": "sunfire_aegis",
+      "cnEquipId": "2341",
+      "name": "Sunfire Aegis",
+      "category": "Tank / Survival",
+      "cost": 2900,
+      "uniqueGroups": [
+        "immolate"
+      ],
+      "stats": {
+        "hp": 350,
+        "armor": 40,
+        "abilityHaste": 15
+      },
+      "utilityTags": [
+        "Frontline"
+      ],
+      "passives": [
+        {
+          "type": "immolateAura",
+          "baseDpsMin": 20,
+          "baseDpsMax": 20,
+          "bonusHpDpsRatio": 0.015
+        }
+      ],
+      "teamImpactBonus": 18
+    },
+    {
+      "id": "hollow_radiance",
+      "cnEquipId": "2183",
+      "name": "Hollow Radiance",
+      "category": "Tank / Survival",
+      "cost": 2800,
+      "uniqueGroups": [
+        "immolate"
+      ],
+      "stats": {
+        "hp": 400,
+        "mr": 40,
+        "abilityHaste": 15
+      },
+      "utilityTags": [
+        "Frontline"
+      ],
+      "passives": [
+        {
+          "type": "immolateAura",
+          "baseDpsMin": 20,
+          "baseDpsMax": 30,
+          "bonusHpDpsRatio": 0.01
+        }
+      ],
+      "teamImpactBonus": 18
     },
     {
       "id": "spear_of_shojin",

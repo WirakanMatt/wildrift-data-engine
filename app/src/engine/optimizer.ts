@@ -81,6 +81,9 @@ const TRUE_SLOT_1_SPIKE_IDS = new Set([
   "lich_bane",
   "heartsteel",
   "sunfire_aegis",
+  "hollow_radiance",
+  "liandrys_torment",
+  "blackfire_torch",
   "zekes_convergence",
   "echoes_of_helia",
   "harmonic_echo",
@@ -191,6 +194,7 @@ const PURE_TANK_ARMOR_IDS = new Set([
   "randuins_omen",
   "frozen_heart",
   "sunfire_aegis",
+  "hollow_radiance",
   "heartsteel",
   "dawnshroud",
 ]);
@@ -386,7 +390,66 @@ const RESIST_DAMAGE_ITEM_IDS = new Set([
   "thornmail",
   "abyssal_mask",
   "sunfire_aegis",
+  "hollow_radiance",
 ]);
+
+const BURN_DOT_PRIORITY_CHAMPION_IDS = new Set([
+  "brand",
+  "mordekaiser",
+  "lillia",
+  "rumble",
+  "swain",
+  "singed",
+  "teemo",
+  "amumu",
+]);
+
+const IMMOLATE_TANK_IDS = new Set([
+  "amumu",
+  "ornn",
+  "sion",
+  "shen",
+]);
+
+const MANA_BURN_ITEM_IDS = new Set([
+  "blackfire_torch",
+  "malignance",
+]);
+
+const MANALESS_CHAMPION_IDS = new Set([
+  "mordekaiser",
+  "rumble",
+  "garen",
+  "katarina",
+  "akali",
+  "zed",
+  "shen",
+  "kennen",
+  "yasuo",
+  "yone",
+  "riven",
+  "renekton",
+  "aatrox",
+  "vladimir",
+  "dr_mundo",
+  "drmundo",
+  "shyvana",
+  "sett",
+  "viego",
+  "ambessa",
+  "gnar",
+  "lee_sin",
+  "leesin",
+  "rengar",
+  "tryndamere",
+]);
+
+function isManalessChampion(champion: Champion): boolean {
+  return (
+    (champion.stats.mana.base <= 100 && champion.stats.mana.perLevel === 0) ||
+    MANALESS_CHAMPION_IDS.has(champion.id.toLowerCase())
+  );
+}
 
 const ZERO_RESIST_PURE_HP_IDS = new Set([
   "warmogs_armor",
@@ -961,6 +1024,14 @@ function isItemAllowedForArchetype(
   if (item.meleePreferred && (champion.isRanged || archetype === "Enchanter")) {
     return false;
   }
+  if (
+    isManalessChampion(champion) &&
+    ((item.stats.mana ?? 0) > 0 ||
+      item.uniqueGroups.includes("tear") ||
+      MANA_BURN_ITEM_IDS.has(item.id))
+  ) {
+    return false;
+  }
 
   // AD Artillery Casters (e.g. Jayce): hard-block pure tank zero-AD items, BORK, and Divine Sunderer
   // across ALL 4 modes, and save % Pen slot for Serylda's / LDR in Standard & Burst.
@@ -1118,6 +1189,12 @@ function isItemAllowedForArchetype(
       return false;
     }
     case "VanguardTank": {
+      if (
+        item.id === "liandrys_torment" &&
+        (cid === "amumu" || kit.burnAffinity >= 0.75)
+      ) {
+        return focus !== "Survivability";
+      }
       if (PURE_AP_GLASS_CANNON_IDS.has(item.id)) return false;
       if (cat === "Tank / Survival") return true;
       if (cat === "Support") return true;
@@ -1544,11 +1621,92 @@ function scoreEvaluation(
     }
   }
 
+  const burnAffinity = kit?.burnAffinity ?? 0;
+  const isBattlemage = champion?.subclass === "Battlemage";
+  const dotWeight =
+    burnAffinity >= 0.75
+      ? focus === "SustainedDPS"
+        ? 9.0
+        : focus === "Burst"
+        ? 2.5
+        : focus === "Survivability"
+        ? 3.5
+        : 7.5
+      : archetype === "VanguardTank" ||
+        archetype === "APBruiser" ||
+        isBattlemage
+      ? focus === "SustainedDPS"
+        ? 5.5
+        : focus === "Burst"
+        ? 1.5
+        : focus === "Survivability"
+        ? 2.5
+        : 4.0
+      : focus === "SustainedDPS"
+      ? 3.5
+      : 1.5;
+  const dotDpsScore = ev.dotDps * dotWeight;
+
+  let dotAuraSynergyBonus = 0;
+  if (candItem) {
+    const magicShare = evalThreat?.magicShare ?? 0.5;
+    const champIsManaless = champion ? isManalessChampion(champion) : false;
+    if (BURN_DOT_PRIORITY_CHAMPION_IDS.has(cid)) {
+      if (candItem.id === "liandrys_torment") {
+        if (cid === "amumu") {
+          dotAuraSynergyBonus +=
+            focus === "Survivability" ? -100 : slot <= 3 ? 3100 : 1800;
+        } else {
+          dotAuraSynergyBonus += slot <= 1 ? 680 : 360;
+        }
+      } else if (candItem.id === "blackfire_torch" && !champIsManaless) {
+        dotAuraSynergyBonus += slot <= 1 ? 720 : 380;
+      } else if (candItem.id === "malignance" && !champIsManaless) {
+        dotAuraSynergyBonus += slot >= 1 ? 260 : 120;
+      } else if (
+        candItem.id === "riftmaker" &&
+        (cid === "mordekaiser" ||
+          cid === "rumble" ||
+          cid === "swain" ||
+          cid === "singed" ||
+          cid === "lillia")
+      ) {
+        dotAuraSynergyBonus += slot <= 1 ? 620 : 340;
+      }
+    } else if (burnAffinity >= 0.75) {
+      if (candItem.id === "liandrys_torment") {
+        dotAuraSynergyBonus += slot <= 1 ? 450 : 240;
+      } else if (candItem.id === "blackfire_torch" && !champIsManaless) {
+        dotAuraSynergyBonus += slot <= 1 ? 450 : 240;
+      }
+    }
+
+    if (IMMOLATE_TANK_IDS.has(cid)) {
+      if (candItem.id === "hollow_radiance") {
+        dotAuraSynergyBonus +=
+          magicShare >= 0.5 ? (slot <= 1 ? 2100 : 1320) : -150;
+      } else if (candItem.id === "sunfire_aegis") {
+        dotAuraSynergyBonus +=
+          magicShare < 0.5 ? (slot <= 1 ? 2100 : 1320) : -150;
+      } else if (candItem.id === "unending_despair") {
+        dotAuraSynergyBonus += cid === "amumu" ? (slot >= 1 ? 1650 : 600) : 260;
+      }
+    } else if (
+      archetype === "VanguardTank" &&
+      candItem.id === "unending_despair" &&
+      focus !== "Burst"
+    ) {
+      dotAuraSynergyBonus += 180;
+    }
+  }
+
   if (focus === "Burst") {
     return (
       ev.comboBurst * 3.5 +
       ev.autoDps * 0.25 +
       ev.weightedEHP * 0.015 +
+      dotDpsScore +
+      dotAuraSynergyBonus +
       resistTankAdjustment +
       kitAdjustment +
       assassinLethalityBonus
@@ -1643,6 +1801,7 @@ function scoreEvaluation(
       return (
         ev.autoDps * 2.2 +
         sustainedAbilityDps * 1.6 +
+        dotDpsScore * 0.25 +
         ev.peelScore * 10 * peelMult +
         ev.healShieldPerSec * 10 * hsMult +
         ev.teamImpactScore * 8 +
@@ -1677,6 +1836,8 @@ function scoreEvaluation(
       return (
         sixSecSustained * 0.55 +
         ev.autoDps * 2.0 +
+        dotDpsScore +
+        dotAuraSynergyBonus +
         ev.peelScore * 10 * peelMult +
         ev.teamImpactScore * 8 +
         ev.weightedEHP * 0.2 +
@@ -1697,7 +1858,9 @@ function scoreEvaluation(
       ev.stats.abilityHaste * 8 +
       ev.stats.tenacity * 400 * tenMult +
       (ehpShift > 0 && ev.survivesBurst ? 450 * ehpShift : 0) +
-      ev.comboBurst * 0.25;
+      ev.comboBurst * 0.25 +
+      dotDpsScore +
+      dotAuraSynergyBonus;
     if (focus === "Survivability") {
       base +=
         ev.weightedEHP * 0.75 * ehpMult +
@@ -1715,6 +1878,8 @@ function scoreEvaluation(
       return (
         sixSecSustained * 0.65 +
         ev.autoDps * 2.0 +
+        dotDpsScore +
+        dotAuraSynergyBonus +
         ev.onHitPerAuto * 2.2 +
         pctPenTotal * 650 +
         ev.stats.abilityHaste * 10 +
@@ -1733,6 +1898,8 @@ function scoreEvaluation(
     const ehpExponent = 0.55 + ehpShift * 0.55;
     const bruiserCore =
       offense * Math.pow(ev.weightedEHP / 2200, ehpExponent) +
+      dotDpsScore +
+      dotAuraSynergyBonus +
       ev.weightedEHP * 0.5 * ehpShift +
       ev.stats.abilityHaste * 14 +
       ev.stats.tenacity * (250 + 950 * tenShift) * tenShift +
@@ -1768,6 +1935,8 @@ function scoreEvaluation(
     return (
       sixSecSustained * 0.7 +
       ev.autoDps * 2.2 +
+      dotDpsScore +
+      dotAuraSynergyBonus +
       ev.onHitPerAuto * 2.2 +
       pctPenTotal * 650 +
       ev.stats.abilityHaste * 8 +
@@ -1787,6 +1956,8 @@ function scoreEvaluation(
       ev.selfShield * 1.1 +
       (ev.comboBurst * burstMult + ev.autoDps * 1.6 * dpsMult) *
         Math.pow((ev.weightedEHP * ehpMult) / 2200, 0.7) +
+      dotDpsScore +
+      dotAuraSynergyBonus +
       ev.stats.tenacity * 450 * tenMult +
       ev.peelScore * 6 * peelMult +
       ev.teamImpactScore * 6 +
@@ -1808,6 +1979,8 @@ function scoreEvaluation(
   return (
     (ev.comboBurst * burstMult + ev.autoDps * 2.2 * dpsMult) / Math.pow(gold / 3000, 0.15) +
     earlyImpact +
+    dotDpsScore +
+    dotAuraSynergyBonus +
     penTriangleBonus +
     subclassItemBonus +
     bruiserSlotCoreBonus +
@@ -1944,9 +2117,16 @@ function optimizeSingleBuild(
         if (diverSlot1.length > 0) {
           basePool = diverSlot1;
         }
-      } else if (isBruiserWarden && kitAnalysis.sheenAffinity >= 0.3) {
-        const bruiserCorePool = basePool.filter((cand) =>
-          BRUISER_SLOT_1_2_CORE_IDS.has(cand.id)
+      } else if (
+        isBruiserWarden &&
+        kitAnalysis.sheenAffinity >= 0.3 &&
+        kitAnalysis.burnAffinity < 0.75
+      ) {
+        const bruiserCorePool = basePool.filter(
+          (cand) =>
+            BRUISER_SLOT_1_2_CORE_IDS.has(cand.id) ||
+            (IMMOLATE_TANK_IDS.has(champion.id.toLowerCase()) &&
+              (cand.id === "sunfire_aegis" || cand.id === "hollow_radiance"))
         );
         if (bruiserCorePool.length > 0) {
           basePool = bruiserCorePool;
@@ -1958,6 +2138,7 @@ function optimizeSingleBuild(
     if (
       isBruiserWarden &&
       kitAnalysis.sheenAffinity >= 0.3 &&
+      kitAnalysis.burnAffinity < 0.75 &&
       slot === 1 &&
       !isHeavyTankTarget
     ) {
@@ -2359,12 +2540,16 @@ export function generateStarterBuilds(
 ): GeneratedStarterBuild[] {
   const safeThreat = threat ?? { magicShare: 0.5, incomingBurst: 2800 };
   const archetype = inferChampionArchetype(champion);
-  const isManaless =
-    champion.stats.mana.base <= 100 && champion.stats.mana.perLevel === 0;
+  const isManaless = isManalessChampion(champion);
 
   const englishPool = items.filter((it) => {
     if (it.englishVerified === false) return false;
-    if (isManaless && ((it.stats.mana ?? 0) > 0 || it.uniqueGroups.includes("tear"))) {
+    if (
+      isManaless &&
+      ((it.stats.mana ?? 0) > 0 ||
+        it.uniqueGroups.includes("tear") ||
+        MANA_BURN_ITEM_IDS.has(it.id))
+    ) {
       return false;
     }
     return true;
@@ -2599,8 +2784,7 @@ export function generateHybridComparison(
   if (!isHybridChampion(champion)) return null;
 
   const archetype = inferChampionArchetype(champion);
-  const isManaless =
-    champion.stats.mana.base <= 100 && champion.stats.mana.perLevel === 0;
+  const isManaless = isManalessChampion(champion);
   const runeIds = new Set(runes.map((r) => r.id));
   const pickRune = (preferred: string, fallback: string) =>
     runeIds.has(preferred) ? preferred : fallback;
@@ -2612,7 +2796,12 @@ export function generateHybridComparison(
     if (it.meleePreferred && champion.isRanged) return false;
     if (!champion.isRanged && PURE_LETHALITY_IDS.has(it.id)) return false;
     if (ENCHANTER_SUPPORT_IDS.has(it.id)) return false;
-    if (isManaless && ((it.stats.mana ?? 0) > 0 || it.uniqueGroups.includes("tear"))) {
+    if (
+      isManaless &&
+      ((it.stats.mana ?? 0) > 0 ||
+        it.uniqueGroups.includes("tear") ||
+        MANA_BURN_ITEM_IDS.has(it.id))
+    ) {
       return false;
     }
     if (champion.subclass === "Juggernaut") {

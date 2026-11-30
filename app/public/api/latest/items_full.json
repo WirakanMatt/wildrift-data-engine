@@ -82,6 +82,41 @@
     }
   },
   {
+    "id": "liandrys_torment",
+    "cnEquipId": "2141",
+    "name": "Liandry's Torment",
+    "category": "AP / Mage",
+    "cost": 3000,
+    "uniqueGroups": [],
+    "stats": {
+      "ap": 60,
+      "hp": 300,
+      "percentMagicPen": 0.07
+    },
+    "utilityTags": [],
+    "passives": [
+      {
+        "type": "burnDot",
+        "targetMaxHpPerSec": 0.015,
+        "durationSec": 3
+      },
+      {
+        "type": "damageAmp",
+        "pct": 0.06
+      }
+    ],
+    "cnName": "兰德里的苦痛面具",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ldldzm.png",
+    "description": "生命值 +300 最大生命值 法术强度 +70 法术强度 折磨：伤害型技能或强化普攻会灼烧敌人，每秒造成2%敌人最大生命值的魔法伤害，持续3秒。 疯狂：与英雄对战时，每秒造成的伤害增加2%。3秒后，造成伤害最高可增至6%。",
+    "englishDescription": "Torment: Ability damage burns enemies for 1.5% target max HP magic damage per second over 3s and grants up to +6% bonus damage in combat.",
+    "tier": "completed",
+    "cnLiveStats": {
+      "ap": 70.0,
+      "hp": 300.0
+    }
+  },
+  {
     "id": "lich_bane",
     "name": "Lich Bane",
     "category": "AP / Mage",
@@ -504,6 +539,82 @@
       "hp": 400.0,
       "mana": 300.0,
       "abilityHaste": 20.0
+    }
+  },
+  {
+    "id": "malignance",
+    "cnEquipId": "2180",
+    "name": "Malignance",
+    "category": "AP / Mage",
+    "cost": 2700,
+    "uniqueGroups": [],
+    "stats": {
+      "ap": 90,
+      "mana": 500,
+      "abilityHaste": 15
+    },
+    "utilityTags": [
+      "Team Shred"
+    ],
+    "passives": [
+      {
+        "type": "burnDot",
+        "baseDps": 60,
+        "apDpsRatio": 0.05,
+        "durationSec": 3,
+        "flatMrReduction": 10,
+        "ultHaste": 20
+      }
+    ],
+    "cnName": "残疫",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_cy.png",
+    "description": "法术强度 +90 法术强度 法力值 +500 最大法力值 冷却 +15 技能急速 蔑视：增加20终极技能急速。 憎恶之雾：使用终极技能对一个英雄造成伤害时，灼烧其脚下的地面3秒，每秒造成魔法伤害（60+5%法术强度），并削减其10魔法抗性。灼烧半径会基于伤害提升，在800伤害时达到最大值。",
+    "englishDescription": "Hatefog: Ultimate hits burn enemies and shred Magic Resist in a cursed zone.",
+    "tier": "completed",
+    "cnLiveStats": {
+      "ap": 90.0,
+      "mana": 500.0,
+      "mr": 10.0,
+      "abilityHaste": 15.0
+    }
+  },
+  {
+    "id": "hollow_radiance",
+    "name": "Hollow Radiance",
+    "category": "Tank / Survival",
+    "cost": 2800,
+    "uniqueGroups": [
+      "immolate"
+    ],
+    "stats": {
+      "hp": 400,
+      "mr": 40,
+      "abilityHaste": 15
+    },
+    "utilityTags": [
+      "Frontline"
+    ],
+    "passives": [
+      {
+        "type": "immolateAura",
+        "baseDpsMin": 20,
+        "baseDpsMax": 30,
+        "bonusHpDpsRatio": 0.01
+      }
+    ],
+    "teamImpactBonus": 18,
+    "cnEquipId": "2183",
+    "cnName": "璀璨回响",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_cchx.png",
+    "description": "生命值 +400 最大生命值 魔法抗性 +40 魔法抗性 冷却 +15 技能急速 献祭：进入战斗状态后，每秒对附近敌人造成（20-30+1%额外）魔法伤害，持续5秒。对野怪造成125%伤害， 对小兵造成200%伤害。 荒弃：击败一名中立或敌方单位时，会在其周围造成一次（30+2%额外）魔法伤害。",
+    "englishDescription": "Immolate & Desolate: 400 HP, 40 MR, 15 Ability Haste aura dealing 20–30 (+1% bonus HP) magic DPS; defeating units triggers an AoE magic explosion.",
+    "tier": "completed",
+    "cnLiveStats": {
+      "hp": 400.0,
+      "mr": 40.0,
+      "abilityHaste": 15.0
     }
   },
   {
@@ -1356,11 +1467,20 @@
       "immolate"
     ],
     "stats": {
-      "hp": 500,
+      "hp": 350,
+      "armor": 40,
       "abilityHaste": 15
     },
     "utilityTags": [
       "Frontline"
+    ],
+    "passives": [
+      {
+        "type": "immolateAura",
+        "baseDpsMin": 20,
+        "baseDpsMax": 20,
+        "bonusHpDpsRatio": 0.015
+      }
     ],
     "teamImpactBonus": 18,
     "cnEquipId": "2341",
@@ -1368,7 +1488,7 @@
     "englishVerified": true,
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_rydp.png",
     "description": "生命值 +350 最大生命值 护甲 +40 护甲 冷却 +15 技能急速 献祭：进入战斗状态后，每秒对附近敌人造成20+1.5%额外加成的魔法伤害。 献祭可对野怪造成130%伤害，对小兵造成175~250%（随等级成长）伤害。",
-    "englishDescription": "Immolate: 500 HP + 15 Ability Haste aura dealing scaling magic DPS around your champion.",
+    "englishDescription": "Immolate: 350 HP, 40 Armor, 15 Ability Haste aura dealing 20 (+1.5% bonus HP) magic DPS around your champion.",
     "tier": "completed",
     "cnLiveStats": {
       "hp": 350.0,
@@ -2225,6 +2345,7 @@
   },
   {
     "id": "unending_despair",
+    "cnEquipId": "2803",
     "name": "Unending Despair",
     "category": "Tank / Survival",
     "cost": 3000,
@@ -2239,7 +2360,14 @@
       "Frontline",
       "Sustain"
     ],
-    "cnEquipId": "2803",
+    "passives": [
+      {
+        "type": "drainAura",
+        "intervalSec": 4,
+        "bonusHpRatio": 0.03,
+        "healMult": 2.5
+      }
+    ],
     "cnName": "无终恨意",
     "englishVerified": true,
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_wzhy.png",
@@ -2251,6 +2379,40 @@
       "armor": 40.0,
       "mr": 40.0,
       "abilityHaste": 10.0
+    }
+  },
+  {
+    "id": "blackfire_torch",
+    "cnEquipId": "2804",
+    "name": "Blackfire Torch",
+    "category": "AP / Mage",
+    "cost": 2800,
+    "uniqueGroups": [],
+    "stats": {
+      "ap": 80,
+      "mana": 500,
+      "abilityHaste": 20
+    },
+    "utilityTags": [],
+    "passives": [
+      {
+        "type": "burnDot",
+        "baseDps": 20,
+        "apDpsRatio": 0.02,
+        "durationSec": 3,
+        "apPctPerTarget": 0.04
+      }
+    ],
+    "cnName": "黯炎火炬",
+    "englishVerified": true,
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ayhj.png",
+    "description": "法术强度 +80 法术强度 法力值 +500 最大法力值 冷却 +20 技能急速 邪焰：技能伤害使人们灼烧。每秒造成20+2%法术强度的魔法伤害，持续3秒。 对野怪会造成每秒0.5+20%法术强度魔法伤害。 黯炎：被你的邪焰影响的每个敌方英雄和野怪都会为你提供4%法术强度。",
+    "englishDescription": "Baleful Blaze: Abilities burn targets and grant stacking % AP per afflicted champion.",
+    "tier": "completed",
+    "cnLiveStats": {
+      "ap": 80.0,
+      "mana": 500.0,
+      "abilityHaste": 20.0
     }
   },
   {
@@ -2282,32 +2444,6 @@
       "hp": 350.0,
       "abilityHaste": 15.0
     }
-  },
-  {
-    "id": "liandrys_torment",
-    "cnEquipId": "2141",
-    "name": "Liandry's Torment",
-    "cnName": "兰德里的苦痛面具",
-    "cost": 3000,
-    "category": "AP / Mage",
-    "englishVerified": true,
-    "uniqueGroups": [],
-    "stats": {
-      "ap": 70.0,
-      "hp": 300.0
-    },
-    "utilityTags": [],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ldldzm.png",
-    "description": "生命值 +300 最大生命值 法术强度 +70 法术强度 折磨：伤害型技能或强化普攻会灼烧敌人，每秒造成2%敌人最大生命值的魔法伤害，持续3秒。 疯狂：与英雄对战时，每秒造成的伤害增加2%。3秒后，造成伤害最高可增至6%。",
-    "englishDescription": "Torment: Ability damage burns enemies for % max HP magic damage per second over 3s.",
-    "from": [
-      "2123",
-      "2138"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Spell",
-    "tier": "completed"
   },
   {
     "id": "archangels_staff",
@@ -2586,61 +2722,6 @@
     "into": [],
     "tags": "",
     "itemType": "Spell",
-    "tier": "completed"
-  },
-  {
-    "id": "malignance",
-    "cnEquipId": "2180",
-    "name": "Malignance",
-    "cnName": "残疫",
-    "cost": 2700,
-    "category": "AP / Mage",
-    "englishVerified": true,
-    "uniqueGroups": [],
-    "stats": {
-      "ap": 90.0,
-      "mana": 500.0,
-      "mr": 10.0,
-      "abilityHaste": 15.0
-    },
-    "utilityTags": [],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_cy.png",
-    "description": "法术强度 +90 法术强度 法力值 +500 最大法力值 冷却 +15 技能急速 蔑视：增加20终极技能急速。 憎恶之雾：使用终极技能对一个英雄造成伤害时，灼烧其脚下的地面3秒，每秒造成魔法伤害（60+5%法术强度），并削减其10魔法抗性。灼烧半径会基于伤害提升，在800伤害时达到最大值。",
-    "englishDescription": "Hatefog: Ultimate hits burn enemies and shred Magic Resist in a cursed zone.",
-    "from": [
-      "2125",
-      "2127"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Spell",
-    "tier": "completed"
-  },
-  {
-    "id": "searing_crown",
-    "cnEquipId": "2183",
-    "name": "Searing Crown",
-    "cnName": "璀璨回响",
-    "cost": 2800,
-    "category": "Tank / Survival",
-    "englishVerified": true,
-    "uniqueGroups": [],
-    "stats": {
-      "hp": 400.0,
-      "mr": 40.0,
-      "abilityHaste": 15.0
-    },
-    "utilityTags": [],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_cchx.png",
-    "description": "生命值 +400 最大生命值 魔法抗性 +40 魔法抗性 冷却 +15 技能急速 献祭：进入战斗状态后，每秒对附近敌人造成（20-30+1%额外）魔法伤害，持续5秒。对野怪造成125%伤害， 对小兵造成200%伤害。 荒弃：击败一名中立或敌方单位时，会在其周围造成一次（30+2%额外）魔法伤害。",
-    "englishDescription": "Core stats item providing +400 HP, +40 MR, +15 Ability Haste.",
-    "from": [
-      "2307",
-      "2309"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Defence",
     "tier": "completed"
   },
   {
@@ -3609,33 +3690,6 @@
     "from": [
       "2105",
       "2136"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Spell",
-    "tier": "completed"
-  },
-  {
-    "id": "blackfire_torch",
-    "cnEquipId": "2804",
-    "name": "Blackfire Torch",
-    "cnName": "黯炎火炬",
-    "cost": 2800,
-    "category": "AP / Mage",
-    "englishVerified": true,
-    "uniqueGroups": [],
-    "stats": {
-      "ap": 80.0,
-      "mana": 500.0,
-      "abilityHaste": 20.0
-    },
-    "utilityTags": [],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ayhj.png",
-    "description": "法术强度 +80 法术强度 法力值 +500 最大法力值 冷却 +20 技能急速 邪焰：技能伤害使人们灼烧。每秒造成20+2%法术强度的魔法伤害，持续3秒。 对野怪会造成每秒0.5+20%法术强度魔法伤害。 黯炎：被你的邪焰影响的每个敌方英雄和野怪都会为你提供4%法术强度。",
-    "englishDescription": "Baleful Blaze: Abilities burn targets and grant stacking % AP per afflicted champion.",
-    "from": [
-      "2127",
-      "2138"
     ],
     "into": [],
     "tags": "",

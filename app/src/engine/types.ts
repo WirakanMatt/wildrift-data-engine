@@ -78,6 +78,7 @@ export interface ChampionKitAnalysis {
   onHitAffinity: number;          // 0..1
   resistScalingWeight: number;    // 0..1
   hpScalingWeight: number;        // 0..1
+  burnAffinity: number;           // 0..1
   needsAttackSpeed: boolean;
   synergyTags: string[];          // e.g. ["Spellblade Weaving", "Crit-Scaling Q", "Bonus Armor/MR Ratios"]
   trapTags: string[];             // e.g. ["Avoid Pure HP without Resists", "Avoid Attack Speed / On-Hit"]
@@ -237,7 +238,29 @@ export type ItemPassive =
       ap?: number;
       damageType: DamageType;
     }
-  | { type: "allyShieldActive"; flat: number; bonusHpRatio?: number; apRatio?: number };
+  | { type: "allyShieldActive"; flat: number; bonusHpRatio?: number; apRatio?: number }
+  | {
+      type: "burnDot";
+      baseDps?: number;
+      apDpsRatio?: number;
+      targetMaxHpPerSec?: number;
+      durationSec: number;
+      apPctPerTarget?: number;
+      flatMrReduction?: number;
+      ultHaste?: number;
+    }
+  | {
+      type: "immolateAura";
+      baseDpsMin: number;
+      baseDpsMax: number;
+      bonusHpDpsRatio: number;
+    }
+  | {
+      type: "drainAura";
+      intervalSec: number;
+      bonusHpRatio: number;
+      healMult: number;
+    };
 
 export interface StatConversion {
   from: "maxMana" | "bonusHP";
@@ -364,6 +387,7 @@ export interface ComputedStats {
   flatMagicPen: number;
   percentMagicPen: number;
   percentMagicReduction: number;
+  flatMagicReduction?: number;
   tenacity: number;
   vamp: number;
   healShieldPower: number;
@@ -376,6 +400,8 @@ export interface EvaluationResult {
   archetype: ChampionArchetype;
   avgAutoDamage: number;
   autoDps: number;
+  dotDps: number;
+  dotBurstContribution: number;
   onHitPerAuto: number;
   comboBurst: number;
   effectivePhysicalHP: number;

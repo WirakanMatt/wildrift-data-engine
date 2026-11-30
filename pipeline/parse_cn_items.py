@@ -82,6 +82,11 @@ OVERRIDE_CATEGORY_MAP: dict[str, str] = {
     "randuins_omen": "Tank / Survival",
     "heartsteel": "Tank / Survival",
     "sunfire_aegis": "Tank / Survival",
+    "hollow_radiance": "Tank / Survival",
+    "unending_despair": "Tank / Survival",
+    "liandrys_torment": "AP / Mage",
+    "blackfire_torch": "AP / Mage",
+    "malignance": "AP / Mage",
     "dawnshroud": "Tank / Survival",
     "gargoyle_stoneplate": "Tank / Survival",
     "warmogs_armor": "Tank / Survival",
@@ -182,6 +187,17 @@ LAST_WHISPER_IDS = {
     "terminus",
 }
 RANGED_ONLY_IDS = {"runaans_hurricane"}
+IMMOLATE_IDS = {"sunfire_aegis", "hollow_radiance"}
+PATCH_73G_DOT_AURA_IDS = {
+    "liandrys_torment",
+    "blackfire_torch",
+    "malignance",
+    "sunfire_aegis",
+    "hollow_radiance",
+    "unending_despair",
+}
+REMOVED_ITEM_IDS = {"searing_crown", "searing_crown_alt"}
+REMOVED_CN_ITEM_NAMES = {"灼热王冠"}
 
 
 def infer_unique_groups(
@@ -218,6 +234,8 @@ def infer_unique_groups(
         groups.append("lifeline")
     if any(k in combined for k in ("魔宗", "魔切", "大天使", "炽天使", "凛冬")):
         groups.append("tear")
+    if item_id in IMMOLATE_IDS or any(k in combined for k in ("献祭", "immolate")):
+        groups.append("immolate")
     return sorted(set(groups))
 
 
@@ -502,12 +520,23 @@ def parse_cn_items() -> None:
         if ov is None and translation is not None:
             ov = override_by_id.get(translation[0])
 
+        # Exclude items removed in Patch 7.3 (e.g. Searing Crown)
+        if (
+            cn_name in REMOVED_CN_ITEM_NAMES
+            or (ov is not None and ov["id"] in REMOVED_ITEM_IDS)
+            or (translation is not None and translation[0] in REMOVED_ITEM_IDS)
+        ):
+            continue
+
         if ov is not None and ov["id"] not in seen_ids:
             seen_ids.add(ov["id"])
             matched_override_ids.add(ov["id"])
             combined_tags = sorted(set(ov.get("utilityTags", []) + utility_tags))
             category = str(ov.get("category") or (translation[2] if translation else infer_override_category(ov)))
-            item_cost = ov["cost"] if ov["id"] in support_tank_ids else (price if price > 0 else ov["cost"])
+            preserve_override_cost = (
+                ov["id"] in support_tank_ids or ov["id"] in PATCH_73G_DOT_AURA_IDS
+            )
+            item_cost = ov["cost"] if preserve_override_cost else (price if price > 0 else ov["cost"])
             # Merge inferred unique groups with override unique groups
             inferred_groups = infer_unique_groups(cn_name, full_desc, stats, item_id=ov["id"])
             if is_t3_boot and "boots" not in inferred_groups:
@@ -609,6 +638,8 @@ def parse_cn_items() -> None:
 
     manual_only_overrides: list[dict[str, Any]] = []
     for ov in override_items:
+        if ov["id"] in REMOVED_ITEM_IDS:
+            continue
         if ov["id"] not in matched_override_ids and ov["id"] not in seen_ids:
             seen_ids.add(ov["id"])
             ov_tags = ov.get("utilityTags", [])
