@@ -132,6 +132,25 @@ const DEDICATED_DEFENSIVE_IDS = new Set([
   "radiant_virtue",
 ]);
 
+const AP_DEFENSIVE_RESISTS_IDS = new Set([
+  "amaranths_twinguard",
+  "rylais_crystal_scepter",
+  "crystalline_reflector",
+  "banshees_veil",
+  "zhonyas_hourglass",
+]);
+
+const AP_BATTLEMAGE_ICEBORN_BLOCKED_IDS = new Set([
+  "lillia",
+  "swain",
+  "brand",
+  "rumble",
+  "zyra",
+  "morgana",
+  "aurelion_sol",
+  "aurelionsol",
+]);
+
 const T3_BOOT_IDS = new Set([
   "chainlaced_crushers",
   "armored_advance",
@@ -1096,6 +1115,18 @@ function isItemAllowedForArchetype(
     return false;
   }
 
+  // AP Battlemage Iceborn Guardrail: block Iceborn Gauntlet on AP Mages and ranged/burn-focused Battlemages
+  if (
+    item.id === "iceborn_gauntlet" &&
+    (archetype === "APMage" ||
+      champion.isRanged ||
+      champion.subclass === "Battlemage" ||
+      (archetype === "APBruiser" && kit.burnAffinity >= 0.75) ||
+      AP_BATTLEMAGE_ICEBORN_BLOCKED_IDS.has(cid))
+  ) {
+    return false;
+  }
+
   if (ENCHANTER_SUPPORT_IDS.has(item.id) && archetype !== "Enchanter") {
     return false;
   }
@@ -1414,8 +1445,21 @@ export function isCandidateAllowedAtSlot(
   archetype: ChampionArchetype,
   _focus: StrategyFocus,
   evalTarget?: TargetDummy,
-  champion?: Champion
+  champion?: Champion,
+  chosenItems: Item[] = [],
+  kitAnalysis?: ChampionKitAnalysis
 ): boolean {
+  if (cand.id === "infinity_edge") {
+    const chosenCritChance = chosenItems.reduce(
+      (sum, it) => sum + (it.stats.critChance ?? 0),
+      0
+    );
+    const resolvedKit =
+      kitAnalysis ?? (champion ? analyzeChampionKit(champion) : undefined);
+    if (chosenCritChance < 0.15 && (resolvedKit?.critAffinity ?? 0) < 0.85) {
+      return false;
+    }
+  }
   const allowBonusResistItem =
     Boolean(champion && hasBonusResistAbilityScaling(champion)) &&
     RESIST_DAMAGE_ITEM_IDS.has(cand.id);
@@ -2056,15 +2100,35 @@ function optimizeSingleBuild(
         !cand.uniqueGroups.some((g) => usedGroups.has(g)) &&
         !(hasArmorPenShred && ARMOR_PEN_SHRED_IDS.has(cand.id))
     );
+    const chosenCritChance = chosenItems.reduce(
+      (sum, it) => sum + (it.stats.critChance ?? 0),
+      0
+    );
+    const allowInfinityEdge =
+      chosenCritChance >= 0.15 || kitAnalysis.critAffinity >= 0.85;
+    const critSafeAvailable = available.filter(
+      (cand) => cand.id !== "infinity_edge" || allowInfinityEdge
+    );
+    const effectiveAvailable =
+      critSafeAvailable.length > 0 ? critSafeAvailable : available;
     const preferDuskOverSunderer =
       (archetype === "APBruiser" ||
         isHybridChampion(champion) ||
         options.enforceBruiserFloors) &&
       evalTarget.maxHP < 3600 &&
-      available.some((c) => c.id === "dusk_and_dawn");
-    const stagedPool = available.filter(
+      effectiveAvailable.some((c) => c.id === "dusk_and_dawn");
+    const stagedPool = effectiveAvailable.filter(
       (cand) =>
-        isCandidateAllowedAtSlot(cand, slot, archetype, focus, evalTarget, champion) &&
+        isCandidateAllowedAtSlot(
+          cand,
+          slot,
+          archetype,
+          focus,
+          evalTarget,
+          champion,
+          chosenItems,
+          kitAnalysis
+        ) &&
         !hasSplitPenConflict(cand, archetype, chosenItems, champion) &&
         !(preferDuskOverSunderer && cand.id === "divine_sunderer") &&
         !(
@@ -2075,7 +2139,7 @@ function optimizeSingleBuild(
           cand.id === "black_cleaver"
         )
     );
-    let basePool = stagedPool.length > 0 ? stagedPool : available;
+    let basePool = stagedPool.length > 0 ? stagedPool : effectiveAvailable;
 
     if (isResistWarden) {
       const resistOnlyPool = basePool.filter(
@@ -2185,13 +2249,16 @@ function optimizeSingleBuild(
         }
       }
     }
+    const isApDefensivePick = (it: Item) =>
+      DEDICATED_DEFENSIVE_IDS.has(it.id) ||
+      (archetype === "APBruiser" && AP_DEFENSIVE_RESISTS_IDS.has(it.id));
     if (
       isBruiserOrHybrid &&
       slot === 4 &&
       evalThreat.incomingBurst >= 2000 &&
-      !chosenItems.some((it) => DEDICATED_DEFENSIVE_IDS.has(it.id))
+      !chosenItems.some(isApDefensivePick)
     ) {
-      const defPool = basePool.filter((c) => DEDICATED_DEFENSIVE_IDS.has(c.id));
+      const defPool = basePool.filter(isApDefensivePick);
       if (defPool.length > 0) {
         basePool = defPool;
       }
@@ -2882,6 +2949,7 @@ export function generateHybridComparison(
   const adEval = evaluateBuild(champion, 15, adConfig, items, runes, target, threat);
 
   const apPool = nonBootPool.filter((it) => {
+    if (it.id === "iceborn_gauntlet") return false;
     const cat = it.category ?? "";
     return (cat === "AP / Mage" || cat === "Tank / Survival") && !isPureAdItem(it);
   });

@@ -6,6 +6,7 @@ import {
   analyzeChampionKit,
   computeCounterTriangleContext,
   computeEffectiveResist,
+  computeSimulatedWPA,
   cumulativeGrowthMultiplier,
   evaluateBuild,
   getChampionLevelTable,
@@ -3109,5 +3110,159 @@ describe("Wild Rift Combat Math Engine", () => {
     expect(amumuMagicStd.build.itemIds).toContain("hollow_radiance");
     expect(amumuMagicStd.build.itemIds).not.toContain("sunfire_aegis");
     expect(amumuMagicStd.build.itemIds).toContain("unending_despair");
+  });
+
+  it("Test 32: computes Simulated WPA favoring burst survival under Menacing AP Threats, enforces IE 50% crit floor on Jayce, and blocks Iceborn on AP Battlemages", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const champMap = new Map(champions.map((c) => [c.id, c]));
+    const itemMap = new Map(items.map((i) => [i.id, i]));
+
+    const jayce = champMap.get("jayce")!;
+    const lillia = champMap.get("lillia")!;
+    const swain = champMap.get("swain")!;
+    const jinx = champMap.get("jinx")!;
+    expect(jayce).toBeDefined();
+    expect(lillia).toBeDefined();
+    expect(swain).toBeDefined();
+    expect(jinx).toBeDefined();
+
+    const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 125, mr: 75 };
+    const standardThreat: ThreatProfile = {
+      label: "Standard Balanced",
+      physicalShare: 0.5,
+      magicShare: 0.5,
+      incomingBurst: 2800,
+      enemyArmorPenPct: 0.1,
+      enemyMagicPenPct: 0.1,
+    };
+    const menacingApThreat: ThreatProfile = {
+      label: "2–3 Fed AP Threats",
+      physicalShare: 0.2,
+      magicShare: 0.8,
+      incomingBurst: 4600,
+      enemyArmorPenPct: 0.1,
+      enemyMagicPenPct: 0.35,
+    };
+
+    // 1. evaluateBuild populates wpa and rewards burst-surviving MR/HP builds over glass-cannon greed under Menacing AP Threat
+    const glassEval = evaluateBuild(
+      jayce,
+      15,
+      {
+        itemIds: [
+          "youmuus_ghostblade",
+          "duskblade_of_draktharr",
+          "the_collector",
+          "infinity_edge",
+          "seryldas_grudge",
+          "armorcrusher_boots",
+        ],
+        keystoneId: "first_strike",
+        keystoneStacks: 1,
+      },
+      items,
+      runes,
+      dummy,
+      menacingApThreat
+    );
+    const surviveEval = evaluateBuild(
+      jayce,
+      15,
+      {
+        itemIds: [
+          "eclipse",
+          "black_cleaver",
+          "maw_of_malmortius",
+          "amaranths_twinguard",
+          "edge_of_night",
+          "chainlaced_crushers",
+        ],
+        keystoneId: "conqueror",
+        keystoneStacks: 6,
+      },
+      items,
+      runes,
+      dummy,
+      menacingApThreat
+    );
+
+    expect(glassEval.wpa).toBeDefined();
+    expect(surviveEval.wpa).toBeDefined();
+    expect(glassEval.survivesBurst).toBe(false);
+    expect(surviveEval.survivesBurst).toBe(true);
+    expect(surviveEval.wpa!.baselineWinProb).toBeGreaterThanOrEqual(30);
+    expect(surviveEval.wpa!.baselineWinProb).toBeLessThanOrEqual(38);
+    expect(surviveEval.wpa!.postBuildWinProb).toBeGreaterThanOrEqual(0);
+    expect(surviveEval.wpa!.postBuildWinProb).toBeLessThanOrEqual(100);
+    expect(surviveEval.wpa!.wpaPoints).toBeCloseTo(
+      surviveEval.wpa!.postBuildWinProb - surviveEval.wpa!.baselineWinProb,
+      1
+    );
+    expect(surviveEval.wpa!.wpaPoints).toBeGreaterThan(glassEval.wpa!.wpaPoints);
+    expect(glassEval.wpa!.verdictTag).toBe("Win-More / Greed");
+    expect(surviveEval.wpa!.verdictTag).toBe("High-WPA Counter");
+
+    const stdEval = evaluateBuild(
+      jayce,
+      15,
+      {
+        itemIds: [
+          "eclipse",
+          "black_cleaver",
+          "maw_of_malmortius",
+          "amaranths_twinguard",
+          "edge_of_night",
+          "chainlaced_crushers",
+        ],
+        keystoneId: "conqueror",
+        keystoneStacks: 6,
+      },
+      items,
+      runes,
+      dummy,
+      standardThreat
+    );
+    expect(stdEval.wpa).toBeDefined();
+    expect(stdEval.wpa!.baselineWinProb).toBeGreaterThanOrEqual(47);
+    expect(stdEval.wpa!.baselineWinProb).toBeLessThanOrEqual(53);
+    const directWpa = computeSimulatedWPA(jayce, 15, stdEval, standardThreat);
+    expect(directWpa).toEqual(stdEval.wpa);
+
+    // 2. Jayce Standard Ranked does not equip infinity_edge with < 50% total Crit Chance
+    const jayceStd = generateStarterBuilds(jayce, items, runes, dummy, standardThreat)[0];
+    expect(
+      jayceStd.build.itemIds.includes("infinity_edge") &&
+        jayceStd.evaluation.stats.critChance < 0.5
+    ).toBe(false);
+
+    const infinityEdge = itemMap.get("infinity_edge")!;
+    const collector = itemMap.get("the_collector")!;
+    const eclipse = itemMap.get("eclipse")!;
+    expect(
+      isCandidateAllowedAtSlot(infinityEdge, 4, "ADFighter", "Standard", dummy, jayce, [eclipse])
+    ).toBe(false);
+    expect(
+      isCandidateAllowedAtSlot(infinityEdge, 4, "ADFighter", "Standard", dummy, jayce, [collector])
+    ).toBe(true);
+    expect(
+      isCandidateAllowedAtSlot(infinityEdge, 4, "CritMarksman", "Standard", dummy, jinx, [])
+    ).toBe(true);
+
+    // 3. Lillia, Swain, and AP Battlemages do not equip iceborn_gauntlet in Standard Ranked
+    const lilliaStd = generateStarterBuilds(lillia, items, runes, dummy, standardThreat)[0];
+    const swainStd = generateStarterBuilds(swain, items, runes, dummy, standardThreat)[0];
+    expect(lilliaStd.build.itemIds).not.toContain("iceborn_gauntlet");
+    expect(swainStd.build.itemIds).not.toContain("iceborn_gauntlet");
+
+    for (const mageId of ["brand", "rumble", "zyra", "morgana", "aurelion_sol", "aurelionsol"]) {
+      const ch = champMap.get(mageId);
+      if (!ch) continue;
+      const std = generateStarterBuilds(ch, items, runes, dummy, standardThreat)[0];
+      expect(std.build.itemIds, `${mageId} must not equip iceborn_gauntlet`).not.toContain(
+        "iceborn_gauntlet"
+      );
+    }
   });
 });

@@ -212,8 +212,6 @@ export default function App() {
     keystoneStacks: 0,
   });
 
-  const initializedChampRef = useRef<string | null>(null);
-
   useEffect(() => {
     async function loadApi() {
       try {
@@ -241,8 +239,23 @@ export default function App() {
           setPresets(await pRes.json());
         }
         if (c.length > 0) {
-          const jayce = c.find((ch: Champion) => ch.id === "jayce");
-          setChampId(jayce ? jayce.id : c[0].id);
+          const initialChamp =
+            c.find((ch: Champion) => ch.id === "jayce") ?? c[0];
+          setChampId(initialChamp.id);
+          if (i.length > 0 && r.length > 0) {
+            const initialStarters = generateStarterBuilds(
+              initialChamp,
+              i,
+              r,
+              DUMMY_PRESETS.Bruiser,
+              STANDARD_THREAT_PRESETS[0].value
+            );
+            const defaults = pickDefaultBuilds(initialChamp, initialStarters);
+            if (defaults) {
+              setBuildA(defaults.a);
+              setBuildB(defaults.b);
+            }
+          }
         }
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load static API.");
@@ -277,17 +290,24 @@ export default function App() {
     [champion, items, runes, dummy, threat]
   );
 
-  useEffect(() => {
-    if (!champion || starterBuilds.length === 0) return;
-    if (initializedChampRef.current !== champion.id) {
-      const defaults = pickDefaultBuilds(champion, starterBuilds);
+  function handleSelectChampion(nextChampId: string) {
+    setChampId(nextChampId);
+    const nextChamp = champions.find((c) => c.id === nextChampId);
+    if (nextChamp && items.length > 0 && runes.length > 0) {
+      const nextStarters = generateStarterBuilds(
+        nextChamp,
+        items,
+        runes,
+        dummy,
+        threat
+      );
+      const defaults = pickDefaultBuilds(nextChamp, nextStarters);
       if (defaults) {
         setBuildA(defaults.a);
         setBuildB(defaults.b);
-        initializedChampRef.current = champion.id;
       }
     }
-  }, [champion, starterBuilds]);
+  }
 
   const hybridComparison = useMemo(
     () =>
@@ -442,12 +462,14 @@ export default function App() {
                     c.name.toLowerCase().includes(q) ||
                     c.id.toLowerCase().includes(q)
                 );
-                if (match) setChampId(match.id);
+                if (match && match.id !== champId) {
+                  handleSelectChampion(match.id);
+                }
               }
             }}
             style={{ width: 160 }}
           />
-          <select value={champId} onChange={(e) => setChampId(e.target.value)}>
+          <select value={champId} onChange={(e) => handleSelectChampion(e.target.value)}>
             {filteredChampions.map((c) => {
               const roleLabel = formatChampionRoles(c.roles);
               const wr =
@@ -765,7 +787,7 @@ export default function App() {
           <CombatTriangle
             champions={champions}
             selectedChampion={champion}
-            onSelectChampion={setChampId}
+            onSelectChampion={handleSelectChampion}
             enemyComposition={threat.enemyComposition ?? "Balanced"}
             onChangeEnemyComposition={(comp) =>
               setThreat((prev) => ({ ...prev, enemyComposition: comp }))
@@ -1181,6 +1203,11 @@ export default function App() {
         buildLabel={pickerTarget?.build ?? "A"}
         champion={champion}
         equippedItemIds={pickerEquippedIds}
+        activeBuild={pickerTarget?.build === "B" ? buildB : buildA}
+        level={level}
+        dummy={dummy}
+        threat={threat}
+        runes={runes}
         items={items}
         onSelect={handleSlotSelect}
         onClear={handleSlotSelect.bind(null, "")}

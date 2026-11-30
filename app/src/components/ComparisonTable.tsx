@@ -1,4 +1,4 @@
-import type { EvaluationResult } from "../engine/types";
+import type { EvaluationResult, SimulatedWPASummary } from "../engine/types";
 
 interface ComparisonTableProps {
   evalA: EvaluationResult;
@@ -12,8 +12,17 @@ interface MetricRow {
   displayA?: string;
   displayB?: string;
   lowerIsBetter?: boolean;
+  higherIsBetter?: boolean;
+  isSummaryKey?: boolean;
+  summaryName?: string;
   isBurstRow?: boolean;
   decimals?: number;
+}
+
+function formatWpaDisplay(wpa?: SimulatedWPASummary): string {
+  if (!wpa) return "—";
+  const sign = wpa.wpaPoints >= 0 ? "+" : "";
+  return `${sign}${wpa.wpaPoints.toFixed(1)} pp (${wpa.verdictTag})`;
 }
 
 function pctDiff(base: number, target: number): number {
@@ -70,6 +79,15 @@ export function ComparisonTable({ evalA, evalB }: ComparisonTableProps) {
     else if (advB >= thresholdPct) winsB.push(`${name} +${advB.toFixed(1)}%`);
   };
 
+  if (evalA.wpa && evalB.wpa) {
+    const wpaDiff = evalA.wpa.wpaPoints - evalB.wpa.wpaPoints;
+    if (wpaDiff >= 0.5) {
+      winsA.push(`Simulated WPA (+${wpaDiff.toFixed(1)} pp)`);
+    } else if (wpaDiff <= -0.5) {
+      winsB.push(`Simulated WPA (+${Math.abs(wpaDiff).toFixed(1)} pp)`);
+    }
+  }
+
   checkCategory("Combo Burst", evalA.comboBurst, evalB.comboBurst);
   checkCategory("Sustained Auto DPS", evalA.autoDps, evalB.autoDps);
   checkCategory("Burn / Aura DPS", evalA.dotDps, evalB.dotDps);
@@ -86,6 +104,17 @@ export function ComparisonTable({ evalA, evalB }: ComparisonTableProps) {
   const showShield = evalA.selfShield > 0 || evalB.selfShield > 0;
 
   const rows: MetricRow[] = [
+    {
+      label: "Simulated WPA (Δ Win Prob)",
+      a: evalA.wpa?.wpaPoints ?? 0,
+      b: evalB.wpa?.wpaPoints ?? 0,
+      displayA: formatWpaDisplay(evalA.wpa),
+      displayB: formatWpaDisplay(evalB.wpa),
+      higherIsBetter: true,
+      isSummaryKey: true,
+      summaryName: "Simulated WPA",
+      decimals: 1,
+    },
     {
       label: "Total Gold",
       a: evalA.stats.totalGold,
@@ -261,7 +290,7 @@ export function ComparisonTable({ evalA, evalB }: ComparisonTableProps) {
               let badgeText = "Even";
               let detailText = "No difference";
 
-              if (row.lowerIsBetter) {
+              if (row.lowerIsBetter && !row.higherIsBetter) {
                 if (diff >= 50) {
                   winner = "A";
                   badgeText = `Build A Wins`;
@@ -272,6 +301,18 @@ export function ComparisonTable({ evalA, evalB }: ComparisonTableProps) {
                   detailText = `Saves ${Math.abs(diff).toFixed(0)}g`;
                 } else if (absDiff >= 1) {
                   detailText = diff > 0 ? `B costs +${diff.toFixed(0)}g` : `A costs +${Math.abs(diff).toFixed(0)}g`;
+                }
+              } else if (row.isSummaryKey) {
+                if (absDiff >= 0.1) {
+                  if (row.a > row.b) {
+                    winner = "A";
+                    badgeText = `Build A Wins`;
+                    detailText = `A ahead by +${absDiff.toFixed(dec)} pp`;
+                  } else {
+                    winner = "B";
+                    badgeText = `Build B Wins`;
+                    detailText = `B ahead by +${absDiff.toFixed(dec)} pp`;
+                  }
                 }
               } else {
                 const maxMag = Math.max(Math.abs(row.a), Math.abs(row.b));
@@ -291,9 +332,15 @@ export function ComparisonTable({ evalA, evalB }: ComparisonTableProps) {
                 }
               }
 
-              const barMax = Math.max(0.01, row.a, row.b);
-              const pctBarA = row.a > 0 ? Math.min(100, (row.a / barMax) * 100) : 0;
-              const pctBarB = row.b > 0 ? Math.min(100, (row.b / barMax) * 100) : 0;
+              const barA = row.isSummaryKey
+                ? evalA.wpa?.postBuildWinProb ?? Math.max(0, row.a)
+                : row.a;
+              const barB = row.isSummaryKey
+                ? evalB.wpa?.postBuildWinProb ?? Math.max(0, row.b)
+                : row.b;
+              const barMax = Math.max(0.01, barA, barB);
+              const pctBarA = barA > 0 ? Math.min(100, (barA / barMax) * 100) : 0;
+              const pctBarB = barB > 0 ? Math.min(100, (barB / barMax) * 100) : 0;
 
               const pillStyle =
                 winner === "A"
@@ -303,8 +350,17 @@ export function ComparisonTable({ evalA, evalB }: ComparisonTableProps) {
                   : { background: "#1e293b", color: "#94a3b8", border: "1px solid #475569" };
 
               return (
-                <tr key={row.label} style={{ borderBottom: "1px solid #334155" }}>
-                  <td style={{ padding: "12px 14px", fontWeight: 600 }}>{row.label}</td>
+                <tr
+                  key={row.label}
+                  data-summary-name={row.summaryName}
+                  style={{
+                    borderBottom: "1px solid #334155",
+                    background: row.isSummaryKey ? "rgba(56, 189, 248, 0.08)" : undefined,
+                  }}
+                >
+                  <td style={{ padding: "12px 14px", fontWeight: row.isSummaryKey ? 700 : 600 }}>
+                    {row.label}
+                  </td>
                   <td
                     style={{
                       padding: "12px 14px",

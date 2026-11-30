@@ -395,6 +395,19 @@ export interface ComputedStats {
   warnings: string[];
 }
 
+export type WPAVerdictTag =
+  | "Core Spike"
+  | "High-WPA Counter"
+  | "Balanced"
+  | "Win-More / Greed";
+
+export interface SimulatedWPASummary {
+  baselineWinProb: number;
+  postBuildWinProb: number;
+  wpaPoints: number;
+  verdictTag: WPAVerdictTag;
+}
+
 export interface EvaluationResult {
   stats: ComputedStats;
   archetype: ChampionArchetype;
@@ -417,6 +430,7 @@ export interface EvaluationResult {
   peelScore: number;
   teamImpactScore: number;
   abilityBreakdown: Array<{ name: string; damage: number; cooldown: number }>;
+  wpa?: SimulatedWPASummary;
 }
 
 export interface LevelStatRow {

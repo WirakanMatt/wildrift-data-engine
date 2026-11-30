@@ -1,7 +1,14 @@
 import { useMemo, useState } from "react";
 import { formatItemStatsSummary } from "../engine/format";
-import { getItemRestrictionReason } from "../engine/calculator";
-import type { Champion, Item } from "../engine/types";
+import { evaluateBuild, getItemRestrictionReason } from "../engine/calculator";
+import type {
+  BuildConfig,
+  Champion,
+  Item,
+  Rune,
+  TargetDummy,
+  ThreatProfile,
+} from "../engine/types";
 import { GameIcon } from "./GameIcon";
 
 interface ItemPickerModalProps {
@@ -10,11 +17,20 @@ interface ItemPickerModalProps {
   buildLabel: string;
   champion: Champion;
   equippedItemIds: string[];
+  activeBuild?: BuildConfig;
+  level?: number;
+  dummy?: TargetDummy;
+  threat?: ThreatProfile;
+  runes?: Rune[];
   items: Item[];
   onSelect: (itemId: string) => void;
   onClear: () => void;
   onClose: () => void;
 }
+
+const DEFAULT_MODAL_DUMMY: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 125, mr: 70 };
+const DEFAULT_MODAL_THREAT: ThreatProfile = { magicShare: 0.5, incomingBurst: 2800 };
+const EMPTY_RUNES: Rune[] = [];
 
 const CATEGORIES = [
   "All",
@@ -33,6 +49,11 @@ export function ItemPickerModal({
   buildLabel,
   champion,
   equippedItemIds,
+  activeBuild,
+  level = 13,
+  dummy = DEFAULT_MODAL_DUMMY,
+  threat = DEFAULT_MODAL_THREAT,
+  runes = EMPTY_RUNES,
   items,
   onSelect,
   onClear,
@@ -40,15 +61,42 @@ export function ItemPickerModal({
 }: ItemPickerModalProps) {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("All");
+  const [sortByWpa, setSortByWpa] = useState<boolean>(false);
 
   // Build the list of other-slot items (exclude the slot being edited)
+  const otherItemIds = useMemo(
+    () => equippedItemIds.filter((_, idx) => idx !== slotIndex),
+    [equippedItemIds, slotIndex]
+  );
+
   const otherEquippedItems = useMemo<Item[]>(() => {
     const itemMap = new Map(items.map((i) => [i.id, i]));
-    return equippedItemIds
-      .filter((_, idx) => idx !== slotIndex)
+    return otherItemIds
       .map((id) => itemMap.get(id))
       .filter((i): i is Item => Boolean(i));
-  }, [items, equippedItemIds, slotIndex]);
+  }, [items, otherItemIds]);
+
+  const baseBuild = useMemo<BuildConfig>(
+    () =>
+      activeBuild
+        ? { ...activeBuild, itemIds: otherItemIds }
+        : { itemIds: otherItemIds, keystoneId: "none", keystoneStacks: 0 },
+    [activeBuild, otherItemIds]
+  );
+
+  const baseWpaPoints = useMemo(() => {
+    if (!isOpen) return 0;
+    const baseEval = evaluateBuild(
+      champion,
+      level,
+      baseBuild,
+      items,
+      runes,
+      dummy,
+      threat
+    );
+    return baseEval.wpa?.wpaPoints ?? 0;
+  }, [isOpen, champion, level, baseBuild, items, runes, dummy, threat]);
 
   const filteredItems = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -68,19 +116,60 @@ export function ItemPickerModal({
     });
   }, [items, search, activeCategory]);
 
-  // Annotate items with restriction reason, then sort: available first
+  // Annotate items with restriction reason + live Marginal WPA, then sort
   const annotated = useMemo(() => {
+    if (!isOpen) return [];
     return filteredItems
-      .map((item) => ({
-        item,
-        restriction: getItemRestrictionReason(item, champion, otherEquippedItems),
-      }))
+      .map((item) => {
+        const restriction = getItemRestrictionReason(
+          item,
+          champion,
+          otherEquippedItems
+        );
+        let marginalWpa: number | null = null;
+        if (restriction === null) {
+          const candEval = evaluateBuild(
+            champion,
+            level,
+            { ...baseBuild, itemIds: [...otherItemIds, item.id] },
+            items,
+            runes,
+            dummy,
+            threat
+          );
+          marginalWpa =
+            Math.round(((candEval.wpa?.wpaPoints ?? 0) - baseWpaPoints) * 10) /
+            10;
+        }
+        return {
+          item,
+          restriction,
+          marginalWpa,
+        };
+      })
       .sort((a, b) => {
         if (!a.restriction && b.restriction) return -1;
         if (a.restriction && !b.restriction) return 1;
+        if (sortByWpa) {
+          return (b.marginalWpa ?? -Infinity) - (a.marginalWpa ?? -Infinity);
+        }
         return 0;
       });
-  }, [filteredItems, champion, otherEquippedItems]);
+  }, [
+    isOpen,
+    filteredItems,
+    champion,
+    otherEquippedItems,
+    level,
+    baseBuild,
+    otherItemIds,
+    items,
+    runes,
+    dummy,
+    threat,
+    baseWpaPoints,
+    sortByWpa,
+  ]);
 
   if (!isOpen) return null;
 
@@ -156,7 +245,7 @@ export function ItemPickerModal({
           style={{ width: "100%", padding: "8px 10px" }}
         />
 
-        <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+        <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
           {CATEGORIES.map((cat) => {
             const active = activeCategory === cat;
             return (
@@ -176,6 +265,22 @@ export function ItemPickerModal({
               </button>
             );
           })}
+          <button
+            type="button"
+            aria-pressed={sortByWpa}
+            onClick={() => setSortByWpa((prev) => !prev)}
+            style={{
+              fontSize: 12,
+              cursor: "pointer",
+              marginLeft: "auto",
+              background: sortByWpa ? "#14532d" : "#1e293b",
+              borderColor: sortByWpa ? "#22c55e" : "#475569",
+              color: sortByWpa ? "#4ade80" : "#cbd5e1",
+              fontWeight: sortByWpa ? 700 : 500,
+            }}
+          >
+            {sortByWpa ? "Sort by WPA: ON" : "Sort by WPA"}
+          </button>
         </div>
 
         <div
@@ -187,7 +292,7 @@ export function ItemPickerModal({
             paddingRight: 4,
           }}
         >
-          {annotated.map(({ item, restriction }) => {
+          {annotated.map(({ item, restriction, marginalWpa }) => {
             const disabled = restriction !== null;
             return (
               <button
@@ -241,8 +346,52 @@ export function ItemPickerModal({
                         {item.cost}g
                       </span>
                     </div>
-                    <div style={{ fontSize: 12, color: "#94a3b8" }}>
-                      {item.category ?? "Item"}
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        gap: 6,
+                        marginTop: 2,
+                      }}
+                    >
+                      <span style={{ fontSize: 12, color: "#94a3b8" }}>
+                        {item.category ?? "Item"}
+                      </span>
+                      {marginalWpa !== null && (
+                        <span
+                          title="Live Marginal Win Probability Added for this slot"
+                          style={{
+                            padding: "1px 7px",
+                            borderRadius: 999,
+                            fontSize: 11.5,
+                            fontWeight: 700,
+                            flexShrink: 0,
+                            background:
+                              marginalWpa > 0
+                                ? "#14532d"
+                                : marginalWpa < 0
+                                ? "#7f1d1d"
+                                : "#0f172a",
+                            border: `1px solid ${
+                              marginalWpa > 0
+                                ? "#22c55e"
+                                : marginalWpa < 0
+                                ? "#ef4444"
+                                : "#475569"
+                            }`,
+                            color:
+                              marginalWpa > 0
+                                ? "#4ade80"
+                                : marginalWpa < 0
+                                ? "#fca5a5"
+                                : "#cbd5e1",
+                          }}
+                        >
+                          {marginalWpa >= 0 ? "+" : ""}
+                          {marginalWpa.toFixed(1)} pp
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
