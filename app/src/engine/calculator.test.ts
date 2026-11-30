@@ -3265,4 +3265,76 @@ describe("Wild Rift Combat Math Engine", () => {
       );
     }
   });
+
+  it("Test 33: blocks Nashor's Tooth & Bloodletter's on Burst Mages, fixes auto-attack Marksmen boots/Shojin, and caps Double-Crit Skirmishers at 2 Crit items", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const champMap = new Map(champions.map((c) => [c.id, c]));
+    const itemMap = new Map(items.map((i) => [i.id, i]));
+
+    const ahri = champMap.get("ahri")!;
+    const syndra = champMap.get("syndra")!;
+    const jinx = champMap.get("jinx")!;
+    const kaisa = (champMap.get("kaisa") ?? champMap.get("kai_sa"))!;
+    const yasuo = champMap.get("yasuo")!;
+    expect(ahri).toBeDefined();
+    expect(syndra).toBeDefined();
+    expect(jinx).toBeDefined();
+    expect(kaisa).toBeDefined();
+    expect(yasuo).toBeDefined();
+
+    const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 125, mr: 75 };
+    const standardThreat: ThreatProfile = {
+      magicShare: 0.45,
+      incomingBurst: 2800,
+      enemyComposition: "Balanced",
+    };
+
+    // 1. Ahri and Syndra Standard Ranked do NOT build Nashor's Tooth and build real Burst Mage items
+    const burstMageCore = [
+      "ludens_echo",
+      "malignance",
+      "infinity_orb",
+      "rabadons_deathcap",
+      "void_staff",
+    ];
+    for (const mage of [ahri, syndra]) {
+      const std = generateStarterBuilds(mage, items, runes, dummy, standardThreat)[0];
+      expect(std.archetype).toBe("APMage");
+      expect(std.build.itemIds).not.toContain("nashors_tooth");
+      expect(std.build.itemIds).not.toContain("dusk_and_dawn");
+      expect(std.build.itemIds).not.toContain("bloodletters_curse");
+      expect(
+        std.build.itemIds.filter((id) => burstMageCore.includes(id)).length,
+        `${mage.id} should build core Burst Mage items, got ${std.build.itemIds.join(", ")}`
+      ).toBeGreaterThanOrEqual(3);
+    }
+
+    // 2. Jinx and Kai'Sa Standard Ranked do NOT build Spear of Shojin or Armorcrusher Boots and equip Gunmetal Greaves
+    for (const adc of [jinx, kaisa]) {
+      const std = generateStarterBuilds(adc, items, runes, dummy, standardThreat)[0];
+      expect(std.build.itemIds).not.toContain("spear_of_shojin");
+      expect(std.build.itemIds).not.toContain("black_cleaver");
+      expect(std.build.itemIds).not.toContain("armorcrusher_boots");
+      expect(std.build.itemIds[5]).toBe("gunmetal_greaves");
+    }
+
+    // 3. Yasuo Standard Ranked equips at most 2 Crit items and never builds Trinity Force or Armorcrusher Boots
+    const yasuoStd = generateStarterBuilds(yasuo, items, runes, dummy, standardThreat)[0];
+    const yasuoCritCount = yasuoStd.build.itemIds.filter(
+      (id) => (itemMap.get(id)?.stats.critChance ?? 0) > 0
+    ).length;
+    expect(yasuoCritCount).toBeLessThanOrEqual(2);
+    expect(yasuoStd.build.itemIds).not.toContain("trinity_force");
+    expect(yasuoStd.build.itemIds).not.toContain("armorcrusher_boots");
+    expect([
+      "gunmetal_greaves",
+      "immortal_treads",
+      "armored_advance",
+      "chainlaced_crushers",
+      "plated_steelcaps",
+      "mercurys_treads",
+    ]).toContain(yasuoStd.build.itemIds[5]);
+  });
 });

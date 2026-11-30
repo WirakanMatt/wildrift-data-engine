@@ -377,6 +377,71 @@ const CRIT_SKIRMISHER_IDS = new Set([
   "nilah",
 ]);
 
+const BURST_MAGE_PRIORITY_IDS = new Set([
+  "ludens_echo",
+  "malignance",
+  "infinity_orb",
+  "horizon_focus",
+  "rabadons_deathcap",
+  "void_staff",
+]);
+
+const MARKSMAN_AUTO_PRIORITY_IDS = new Set([
+  "runaans_hurricane",
+  "phantom_dancer",
+  "bloodthirster",
+  "infinity_edge",
+  "terminus",
+  "guinsoos_rageblade",
+  "blade_of_the_ruined_king",
+  "stormrazor",
+  "rapid_firecannon",
+  "mortal_reminder",
+  "lord_dominiks_regards",
+  "immortal_shieldbow",
+  "kraken_slayer",
+  "hexoptics_c44",
+  "yun_tal_wildarrows",
+  "fiendhunter_bolts",
+  "the_collector",
+]);
+
+const MARKSMAN_AUTO_BRUISER_PENALTY_IDS = new Set([
+  "trinity_force",
+  "divine_sunderer",
+  "sundered_sky",
+  "eclipse",
+  "stridebreaker",
+  "goredrinker",
+  "hullbreaker",
+  "overlords_bloodmail",
+  "titanic_hydra",
+  "experimental_hexplate",
+  "youmuus_ghostblade",
+  "duskblade_of_draktharr",
+  "serpents_fang",
+  "edge_of_night",
+  "hubris",
+]);
+
+const DOUBLE_CRIT_PRIORITY_IDS = new Set([
+  "blade_of_the_ruined_king",
+  "immortal_shieldbow",
+  "bloodthirster",
+  "infinity_edge",
+  "deaths_dance",
+  "wits_end",
+]);
+
+function isDoubleCritChampion(champion: Champion): boolean {
+  const cid = champion.id.toLowerCase();
+  return (
+    cid === "yasuo" ||
+    cid === "yone" ||
+    Boolean(champion.passive?.mechanics?.doubleCritChance)
+  );
+}
+
 const CRIT_DUELIST_ITEM_IDS = new Set([
   "infinity_edge",
   "immortal_shieldbow",
@@ -1086,6 +1151,45 @@ function isItemAllowedForArchetype(
     return false;
   }
 
+  // Auto-Attack / On-Hit Marksmen (e.g. Jinx, Kai'Sa, Vayne, Caitlyn, Ashe, Tristana):
+  // hard-block Spear of Shojin and Black Cleaver (reserved for AD casters/bruisers).
+  if (
+    (archetype === "CritMarksman" ||
+      kit.playstyleTag === "On-Hit Hypercarry Marksman") &&
+    kit.needsAttackSpeed &&
+    (item.id === "spear_of_shojin" || item.id === "black_cleaver")
+  ) {
+    return false;
+  }
+
+  // Double-Crit Melee Skirmishers (Yasuo, Yone): hard-block Trinity Force, Spear of Shojin, and Black Cleaver.
+  if (
+    isDoubleCritChampion(champion) &&
+    (item.id === "trinity_force" ||
+      item.id === "spear_of_shojin" ||
+      item.id === "black_cleaver")
+  ) {
+    return false;
+  }
+
+  // Burst Mages (APMage with low on-hit affinity): hard-block Nashor's Tooth & Dusk and Dawn,
+  // and block Bloodletter's Curse outside Survivability on single-rotation burst mages.
+  if (
+    archetype === "APMage" &&
+    kit.onHitAffinity < 0.45 &&
+    (item.id === "nashors_tooth" || item.id === "dusk_and_dawn")
+  ) {
+    return false;
+  }
+  if (
+    archetype === "APMage" &&
+    kit.burnAffinity < 0.7 &&
+    focus !== "Survivability" &&
+    item.id === "bloodletters_curse"
+  ) {
+    return false;
+  }
+
   // AD-Combo Caster Divers: hard-block Trinity Force / Dusk & Dawn always, and Divine Sunderer / BORK
   // in Standard, Balanced, Survive, and TeamImpact modes.
   if (isAdComboCasterDiver(champion, archetype, kit)) {
@@ -1251,6 +1355,13 @@ function isItemAllowedForArchetype(
       if (cat === "Crit / Marksman" || cat === "AD / Fighter" || cat === "Lethality") {
         return true;
       }
+      if (
+        item.id === "nashors_tooth" &&
+        isHybridChampion(champion) &&
+        kit.onHitAffinity >= 0.65
+      ) {
+        return true;
+      }
       if (focus === "Survivability" && cat === "Tank / Survival") {
         return (item.stats.armor ?? 0) + (item.stats.mr ?? 0) > 0;
       }
@@ -1325,6 +1436,22 @@ export function isBootAllowedForArchetype(
   if (champion?.subclass === "Juggernaut" && JUGGERNAUT_FORBIDDEN_BOOT_IDS.has(boot.id)) {
     return false;
   }
+  if (champion && isDoubleCritChampion(champion)) {
+    if (boot.id === "armorcrusher_boots") {
+      return false;
+    }
+    if (focus === "Survivability" || focus === "Survive") {
+      return (
+        boot.id === "immortal_treads" || DEFENSIVE_BOOT_IDS.has(boot.id)
+      );
+    }
+    return (
+      boot.id === "gunmetal_greaves" ||
+      boot.id === "berserkers_greaves" ||
+      boot.id === "immortal_treads" ||
+      DEFENSIVE_BOOT_IDS.has(boot.id)
+    );
+  }
   if (isMeleeBruiserFighterOrTank(archetype, champion)) {
     // Keep Gunmetal Greaves / Berserker's Greaves strictly on ranged marksmen / pure on-hit duelists
     if (boot.id === "gunmetal_greaves" || boot.id === "berserkers_greaves") {
@@ -1392,8 +1519,16 @@ export function isBootAllowedForArchetype(
         boot.id === "immortal_treads"
       );
     case "CritMarksman": {
-      const casterNoAs =
-        champion && !analyzeChampionKit(champion).needsAttackSpeed;
+      const kit = champion ? analyzeChampionKit(champion) : undefined;
+      if (kit?.needsAttackSpeed) {
+        if (focus === "Survivability" || focus === "Survive") {
+          return (
+            boot.id === "immortal_treads" || DEFENSIVE_BOOT_IDS.has(boot.id)
+          );
+        }
+        return boot.id === "gunmetal_greaves";
+      }
+      const casterNoAs = Boolean(champion && !kit?.needsAttackSpeed);
       return (
         boot.id === "berserkers_greaves" ||
         boot.id === "gunmetal_greaves" ||
@@ -1405,7 +1540,7 @@ export function isBootAllowedForArchetype(
         boot.id === "armored_advance" ||
         boot.id === "boots_of_dynamism" ||
         boot.id === "armorcrusher_boots" ||
-        (Boolean(casterNoAs) &&
+        (casterNoAs &&
           (boot.id === "crimson_lucidity" || boot.id === "ionian_boots"))
       );
     }
@@ -1449,6 +1584,18 @@ export function isCandidateAllowedAtSlot(
   chosenItems: Item[] = [],
   kitAnalysis?: ChampionKitAnalysis
 ): boolean {
+  if (
+    champion &&
+    isDoubleCritChampion(champion) &&
+    (cand.stats.critChance ?? 0) > 0
+  ) {
+    const chosenCritItems = chosenItems.filter(
+      (it) => (it.stats.critChance ?? 0) > 0
+    ).length;
+    if (chosenCritItems >= 2) {
+      return false;
+    }
+  }
   if (cand.id === "infinity_edge") {
     const chosenCritChance = chosenItems.reduce(
       (sum, it) => sum + (it.stats.critChance ?? 0),
@@ -1607,6 +1754,43 @@ function scoreEvaluation(
         kitAdjustment -= 2500;
       } else if ((candItem.stats.attackSpeedPct ?? 0) >= 20) {
         kitAdjustment -= 650;
+      }
+    } else if (champion && isDoubleCritChampion(champion)) {
+      if (DOUBLE_CRIT_PRIORITY_IDS.has(candItem.id)) {
+        kitAdjustment += 520;
+      } else if (
+        focus !== "Survivability" &&
+        (candItem.id === "youmuus_ghostblade" ||
+          candItem.id === "duskblade_of_draktharr" ||
+          candItem.id === "serpents_fang" ||
+          candItem.id === "edge_of_night" ||
+          candItem.id === "hubris" ||
+          candItem.id === "divine_sunderer")
+      ) {
+        kitAdjustment -= 350;
+      }
+    } else if (archetype === "CritMarksman" && kit.needsAttackSpeed) {
+      if (focus !== "Survivability") {
+        if (MARKSMAN_AUTO_PRIORITY_IDS.has(candItem.id)) {
+          kitAdjustment += 260;
+        } else if (MARKSMAN_AUTO_BRUISER_PENALTY_IDS.has(candItem.id)) {
+          kitAdjustment -= 250;
+        }
+      }
+    } else if (archetype === "APMage" && kit.onHitAffinity < 0.45) {
+      if (focus !== "Survivability") {
+        if (BURST_MAGE_PRIORITY_IDS.has(candItem.id)) {
+          kitAdjustment += slot === 0 ? 420 : 380;
+        }
+        if (kit.burnAffinity < 0.7) {
+          if (candItem.id === "void_staff") {
+            kitAdjustment += 140;
+          } else if (candItem.id === "cryptbloom") {
+            kitAdjustment += 260;
+          } else if (candItem.id === "bloodletters_curse") {
+            kitAdjustment -= 500;
+          }
+        }
       }
     }
   }
