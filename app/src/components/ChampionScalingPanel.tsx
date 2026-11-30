@@ -37,6 +37,48 @@ const KEY_BADGE_STYLE: CSSProperties = {
   border: "1px solid #0284c7",
 };
 
+function findAbilityIndexForSlot(
+  abilities: Champion["abilities"],
+  key: "Q" | "W" | "E" | "R"
+): number {
+  const keyLower = key.toLowerCase();
+  const isPassiveEntry = (a: Champion["abilities"][number]) => {
+    const idLower = a.id.toLowerCase();
+    const nameLower = (a.name ?? "").toLowerCase();
+    const slotLower = ((a as { slot?: string }).slot ?? "").trim().toLowerCase();
+    return (
+      slotLower === "p" ||
+      slotLower === "passive" ||
+      idLower.includes("_passive") ||
+      idLower === "passive" ||
+      nameLower.includes("(passive") ||
+      nameLower === "passive"
+    );
+  };
+
+  return abilities.findIndex((a) => {
+    if (isPassiveEntry(a)) return false;
+    const slotLower = ((a as { slot?: string }).slot ?? "").trim().toLowerCase();
+    if (slotLower === keyLower) return true;
+    const idLower = a.id.toLowerCase();
+    if (
+      idLower === keyLower ||
+      idLower.endsWith(`_${keyLower}`) ||
+      idLower.includes(`_${keyLower}_`) ||
+      idLower.includes(`_${keyLower}1`) ||
+      idLower.includes(`_${keyLower}2`)
+    ) {
+      return true;
+    }
+    const nameLower = (a.name ?? "").toLowerCase();
+    return (
+      nameLower.includes(`(${keyLower})`) ||
+      nameLower.includes(`(${keyLower} `) ||
+      nameLower.startsWith(`${keyLower}:`)
+    );
+  });
+}
+
 function findRawSkillForSlot(
   champion: Champion,
   key: "P" | "Q" | "W" | "E" | "R",
@@ -632,12 +674,7 @@ export function ChampionScalingPanel({
           {/* Cards 2-5: Q, W, E, R */}
           {ABILITY_KEYS.map((keyLabel, slotIdx) => {
             const rawSkill = findRawSkillForSlot(champion, keyLabel, slotIdx + 1);
-            const abIdx =
-              champion.abilities.length === 4
-                ? slotIdx
-                : champion.abilities.findIndex((a) =>
-                    a.id.toLowerCase().includes(`_${keyLabel.toLowerCase()}`)
-                  );
+            const abIdx = findAbilityIndexForSlot(champion.abilities, keyLabel);
             const ab =
               abIdx >= 0 && abIdx < champion.abilities.length
                 ? champion.abilities[abIdx]
@@ -645,13 +682,9 @@ export function ChampionScalingPanel({
 
             const badge = ab ? damageTypeBadgeStyle(ab.damageType) : null;
             const breakdownA =
-              ab && abIdx >= 0
-                ? evalA.abilityBreakdown[abIdx]
-                : evalA.abilityBreakdown[slotIdx];
+              ab && abIdx >= 0 ? evalA.abilityBreakdown[abIdx] : undefined;
             const breakdownB =
-              ab && abIdx >= 0
-                ? evalB.abilityBreakdown[abIdx]
-                : evalB.abilityBreakdown[slotIdx];
+              ab && abIdx >= 0 ? evalB.abilityBreakdown[abIdx] : undefined;
 
             const title =
               ab?.name && !hasCJK(ab.name)

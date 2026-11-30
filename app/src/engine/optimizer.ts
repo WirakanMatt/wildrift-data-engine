@@ -432,6 +432,85 @@ function isApBurstAssassin(
   return resolvedKit.playstyleTag === "AP Burst Assassin";
 }
 
+const ON_HIT_MARKSMAN_IDS = new Set([
+  "kaisa",
+  "kai_sa",
+  "vayne",
+  "varus",
+  "kalista",
+  "kog_maw",
+  "kogmaw",
+  "zeri",
+  "akshan",
+]);
+
+const PURE_CRIT_BLOCKED_ONHIT_IDS = new Set([
+  "guinsoos_rageblade",
+  "wits_end",
+  "nashors_tooth",
+  "terminus",
+]);
+
+const PURE_CRIT_BORK_ALLOWED_IDS = new Set([
+  "ashe",
+  "twitch",
+  "lucian",
+]);
+
+const PURE_CRIT_ANCHOR_PRIORITY_IDS = new Set([
+  "infinity_edge",
+  "bloodthirster",
+  "the_collector",
+  "stormrazor",
+  "phantom_dancer",
+  "runaans_hurricane",
+  "lord_dominiks_regards",
+  "mortal_reminder",
+  "rapid_firecannon",
+  "immortal_shieldbow",
+  "yun_tal_wildarrows",
+  "fiendhunter_bolts",
+  "hexoptics_c44",
+]);
+
+const ON_HIT_MARKSMAN_CORE_IDS = new Set([
+  "blade_of_the_ruined_king",
+  "terminus",
+  "guinsoos_rageblade",
+  "wits_end",
+  "nashors_tooth",
+  "runaans_hurricane",
+  "kraken_slayer",
+]);
+
+const GALIO_MR_AP_TANK_PRIORITY_IDS = new Set([
+  "hollow_radiance",
+  "abyssal_mask",
+  "amaranths_twinguard",
+  "force_of_nature",
+  "rod_of_ages",
+  "riftmaker",
+  "gargoyle_stoneplate",
+  "chainlaced_crushers",
+]);
+
+const GALIO_PURE_ARMOR_PENALTY_IDS = new Set([
+  "frozen_heart",
+  "randuins_omen",
+  "dead_mans_plate",
+]);
+
+const SYLAS_PRIORITY_IDS = new Set([
+  "lich_bane",
+  "dusk_and_dawn",
+  "riftmaker",
+  "rabadons_deathcap",
+  "cosmic_drive",
+  "void_staff",
+  "zhonyas_hourglass",
+  "amaranths_twinguard",
+]);
+
 const MARKSMAN_AUTO_PRIORITY_IDS = new Set([
   "runaans_hurricane",
   "phantom_dancer",
@@ -1368,6 +1447,23 @@ export function isItemAllowedForArchetype(
     }
   }
 
+  if (cid === "galio") {
+    if (item.id === "iceborn_gauntlet") return false;
+    if (GALIO_MR_AP_TANK_PRIORITY_IDS.has(item.id)) return true;
+  }
+  if (cid === "sylas") {
+    if (item.id === "malignance") return false;
+    if (SYLAS_PRIORITY_IDS.has(item.id)) return true;
+  }
+  if (
+    archetype === "CritMarksman" &&
+    !ON_HIT_MARKSMAN_IDS.has(cid) &&
+    (focus === "Standard" || focus === "Burst") &&
+    PURE_CRIT_BLOCKED_ONHIT_IDS.has(item.id)
+  ) {
+    return false;
+  }
+
   // Champions whose abilities scale with bonusArmor/bonusMR (e.g. K'Sante, Ornn, Rammus, Malphite, Galio)
   // retain high-resist damage items across variants including Pure Burst rather than forcing low-synergy AD/AP items.
   if (
@@ -1912,12 +2008,41 @@ function scoreEvaluationCore(
       ) {
         kitAdjustment -= 350;
       }
-    } else if (archetype === "CritMarksman" && kit.needsAttackSpeed) {
+    } else if (archetype === "CritMarksman" && ON_HIT_MARKSMAN_IDS.has(cid)) {
       if (focus !== "Survivability") {
-        if (MARKSMAN_AUTO_PRIORITY_IDS.has(candItem.id)) {
+        if (ON_HIT_MARKSMAN_CORE_IDS.has(candItem.id)) {
+          kitAdjustment += 420;
+        } else if (MARKSMAN_AUTO_PRIORITY_IDS.has(candItem.id)) {
           kitAdjustment += 260;
         } else if (MARKSMAN_AUTO_BRUISER_PENALTY_IDS.has(candItem.id)) {
-          kitAdjustment -= 250;
+          kitAdjustment -= 900;
+        }
+      }
+    } else if (archetype === "CritMarksman") {
+      if (focus !== "Survivability") {
+        if (
+          candItem.id === "blade_of_the_ruined_king" &&
+          !PURE_CRIT_BORK_ALLOWED_IDS.has(cid)
+        ) {
+          kitAdjustment -= 1500;
+        } else if (PURE_CRIT_ANCHOR_PRIORITY_IDS.has(candItem.id)) {
+          kitAdjustment += 520;
+          if (candItem.id === "infinity_edge" && slot >= 1) {
+            kitAdjustment += 350;
+          } else if (
+            slot === 0 &&
+            (candItem.id === "bloodthirster" ||
+              candItem.id === "stormrazor" ||
+              candItem.id === "the_collector" ||
+              candItem.id === "yun_tal_wildarrows" ||
+              candItem.id === "essence_reaver")
+          ) {
+            kitAdjustment += 320;
+          }
+        } else if ((candItem.stats.critChance ?? 0) > 0) {
+          kitAdjustment += 320;
+        } else if (MARKSMAN_AUTO_BRUISER_PENALTY_IDS.has(candItem.id)) {
+          kitAdjustment -= 1200;
         }
       }
     } else if (archetype === "APMage" && kit.onHitAffinity < 0.45) {
@@ -1956,6 +2081,25 @@ function scoreEvaluationCore(
             }
           }
         }
+      }
+    }
+    if (cid === "galio" && (evalThreat?.magicShare ?? 0.5) >= 0.2) {
+      if (GALIO_MR_AP_TANK_PRIORITY_IDS.has(candItem.id)) {
+        kitAdjustment += slot <= 1 ? 750 : 520;
+      } else if (GALIO_PURE_ARMOR_PENALTY_IDS.has(candItem.id)) {
+        kitAdjustment -= 750;
+      }
+    }
+    if (cid === "sylas") {
+      if (candItem.id === "lich_bane") {
+        kitAdjustment += slot === 0 ? 900 : slot === 1 ? 650 : 420;
+      } else if (
+        (candItem.id === "dusk_and_dawn" || candItem.id === "riftmaker") &&
+        slot <= 1
+      ) {
+        kitAdjustment += 450;
+      } else if (SYLAS_PRIORITY_IDS.has(candItem.id)) {
+        kitAdjustment += 380;
       }
     }
   }
@@ -2729,6 +2873,7 @@ function optimizeSingleBuild(
     const useDefBootTiebreak = !isSnowballBootMode(focus);
     if (useDefBootTiebreak && isMeleeBruiser) {
       const highApOrCc =
+        (champion.id.toLowerCase() === "galio" && evalThreat.magicShare >= 0.2) ||
         evalThreat.magicShare >= 0.45 ||
         counterCtx.tenacityWeightMultiplier > 1 ||
         (evalThreat.enemyMagicPenPct ?? 0) >= 0.25;

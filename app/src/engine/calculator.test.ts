@@ -3568,4 +3568,73 @@ describe("Wild Rift Combat Math Engine", () => {
       expect(Number.isFinite(variant.evaluation.wpa!.wpaPoints)).toBe(true);
     }
   });
+
+  it("Test 36: fixes Galio anti-AP MR-tank itemization, Sylas Lich Bane priority & Malignance block, and splits Pure Crit vs On-Hit Marksmen", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const champMap = new Map(champions.map((c) => [c.id, c]));
+    const itemMap = new Map(items.map((it) => [it.id, it]));
+
+    const dummy: TargetDummy = { maxHP: 2600, bonusHP: 600, armor: 110, mr: 70 };
+    const threat: ThreatProfile = {
+      magicShare: 0.5,
+      incomingBurst: 3000,
+      enemyComposition: "Balanced",
+    };
+
+    // 1. Galio: blocks iceborn_gauntlet and slots >= 2 MR / anti-AP items
+    const galio = champMap.get("galio")!;
+    expect(galio).toBeDefined();
+    const galioStd = generateStarterBuilds(galio, items, runes, dummy, threat)[0];
+    expect(galioStd.build.itemIds).not.toContain("iceborn_gauntlet");
+    const galioMrPool = new Set([
+      "hollow_radiance",
+      "abyssal_mask",
+      "amaranths_twinguard",
+      "force_of_nature",
+      "chainlaced_crushers",
+    ]);
+    const galioMrCount = galioStd.build.itemIds.filter((id) => galioMrPool.has(id)).length;
+    expect(galioMrCount).toBeGreaterThanOrEqual(2);
+
+    // 2. Sylas: blocks malignance and includes lich_bane in Standard Ranked
+    const sylas = champMap.get("sylas")!;
+    expect(sylas).toBeDefined();
+    const sylasStd = generateStarterBuilds(sylas, items, runes, dummy, threat)[0];
+    expect(sylasStd.build.itemIds).not.toContain("malignance");
+    expect(sylasStd.build.itemIds).toContain("lich_bane");
+
+    // 3. Pure Crit ADCs build >= 3 Crit items including infinity_edge and never build on-hit items
+    for (const adcId of ["jinx", "caitlyn", "tristana", "xayah"]) {
+      const adc = champMap.get(adcId)!;
+      expect(adc).toBeDefined();
+      const adcStd = generateStarterBuilds(adc, items, runes, dummy, threat)[0];
+      const critCount = adcStd.build.itemIds.filter(
+        (id) => (itemMap.get(id)?.stats.critChance ?? 0) > 0
+      ).length;
+      expect(critCount).toBeGreaterThanOrEqual(3);
+      expect(adcStd.build.itemIds).toContain("infinity_edge");
+      expect(adcStd.build.itemIds).not.toContain("guinsoos_rageblade");
+      expect(adcStd.build.itemIds).not.toContain("terminus");
+      expect(adcStd.build.itemIds).not.toContain("wits_end");
+    }
+
+    // On-Hit Marksmen (Kai'Sa, Vayne) still build On-Hit items
+    const onHitPool = new Set([
+      "blade_of_the_ruined_king",
+      "terminus",
+      "guinsoos_rageblade",
+      "wits_end",
+      "nashors_tooth",
+    ]);
+    const kaisa = (champMap.get("kai_sa") ?? champMap.get("kaisa"))!;
+    const vayne = champMap.get("vayne")!;
+    expect(kaisa).toBeDefined();
+    expect(vayne).toBeDefined();
+    for (const onHitAdc of [kaisa, vayne]) {
+      const std = generateStarterBuilds(onHitAdc, items, runes, dummy, threat)[0];
+      expect(std.build.itemIds.some((id) => onHitPool.has(id))).toBe(true);
+    }
+  });
 });
