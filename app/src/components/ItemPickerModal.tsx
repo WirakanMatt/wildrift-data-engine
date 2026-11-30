@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
 import { formatItemStatsSummary } from "../engine/format";
-import { evaluateBuild, getItemRestrictionReason } from "../engine/calculator";
+import { computeSlotWPAAnalysis, getItemRestrictionReason } from "../engine/calculator";
 import type {
   BuildConfig,
   Champion,
   Item,
   Rune,
+  SlotCandidateWPA,
   TargetDummy,
   ThreatProfile,
 } from "../engine/types";
@@ -50,7 +51,6 @@ export function ItemPickerModal({
   champion,
   equippedItemIds,
   activeBuild,
-  level = 13,
   dummy = DEFAULT_MODAL_DUMMY,
   threat = DEFAULT_MODAL_THREAT,
   runes = EMPTY_RUNES,
@@ -76,27 +76,34 @@ export function ItemPickerModal({
       .filter((i): i is Item => Boolean(i));
   }, [items, otherItemIds]);
 
-  const baseBuild = useMemo<BuildConfig>(
+  const slotBuild = useMemo<BuildConfig>(
     () =>
       activeBuild
-        ? { ...activeBuild, itemIds: otherItemIds }
-        : { itemIds: otherItemIds, keystoneId: "none", keystoneStacks: 0 },
-    [activeBuild, otherItemIds]
+        ? { ...activeBuild, itemIds: equippedItemIds }
+        : { itemIds: equippedItemIds, keystoneId: "none", keystoneStacks: 0 },
+    [activeBuild, equippedItemIds]
   );
 
-  const baseWpaPoints = useMemo(() => {
-    if (!isOpen) return 0;
-    const baseEval = evaluateBuild(
+  const slotAnalysis = useMemo(() => {
+    if (!isOpen) return null;
+    return computeSlotWPAAnalysis(
       champion,
-      level,
-      baseBuild,
+      slotBuild,
+      slotIndex,
       items,
       runes,
       dummy,
       threat
     );
-    return baseEval.wpa?.wpaPoints ?? 0;
-  }, [isOpen, champion, level, baseBuild, items, runes, dummy, threat]);
+  }, [isOpen, champion, slotBuild, slotIndex, items, runes, dummy, threat]);
+
+  const candidateWpaMap = useMemo(() => {
+    const map = new Map<string, SlotCandidateWPA>();
+    for (const c of slotAnalysis?.candidates ?? []) {
+      map.set(c.itemId, c);
+    }
+    return map;
+  }, [slotAnalysis]);
 
   const filteredItems = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -116,7 +123,7 @@ export function ItemPickerModal({
     });
   }, [items, search, activeCategory]);
 
-  // Annotate items with restriction reason + live Marginal WPA, then sort
+  // Annotate items with restriction reason + slotWinProb + marginalWpa, then sort
   const annotated = useMemo(() => {
     if (!isOpen) return [];
     return filteredItems
@@ -126,50 +133,30 @@ export function ItemPickerModal({
           champion,
           otherEquippedItems
         );
-        let marginalWpa: number | null = null;
-        if (restriction === null) {
-          const candEval = evaluateBuild(
-            champion,
-            level,
-            { ...baseBuild, itemIds: [...otherItemIds, item.id] },
-            items,
-            runes,
-            dummy,
-            threat
-          );
-          marginalWpa =
-            Math.round(((candEval.wpa?.wpaPoints ?? 0) - baseWpaPoints) * 10) /
-            10;
-        }
+        const slotCandidate =
+          restriction === null ? candidateWpaMap.get(item.id) ?? null : null;
         return {
           item,
           restriction,
-          marginalWpa,
+          slotCandidate,
         };
       })
       .sort((a, b) => {
         if (!a.restriction && b.restriction) return -1;
         if (a.restriction && !b.restriction) return 1;
         if (sortByWpa) {
-          return (b.marginalWpa ?? -Infinity) - (a.marginalWpa ?? -Infinity);
+          const probDiff =
+            (b.slotCandidate?.slotWinProb ?? -Infinity) -
+            (a.slotCandidate?.slotWinProb ?? -Infinity);
+          if (Math.abs(probDiff) > 1e-9) return probDiff;
+          return (
+            (b.slotCandidate?.marginalWpa ?? -Infinity) -
+            (a.slotCandidate?.marginalWpa ?? -Infinity)
+          );
         }
         return 0;
       });
-  }, [
-    isOpen,
-    filteredItems,
-    champion,
-    otherEquippedItems,
-    level,
-    baseBuild,
-    otherItemIds,
-    items,
-    runes,
-    dummy,
-    threat,
-    baseWpaPoints,
-    sortByWpa,
-  ]);
+  }, [isOpen, filteredItems, champion, otherEquippedItems, candidateWpaMap, sortByWpa]);
 
   if (!isOpen) return null;
 
@@ -212,7 +199,8 @@ export function ItemPickerModal({
           <h3 style={{ margin: 0 }}>
             Select Item — {buildLabel} Slot {slotIndex + 1}{" "}
             <span style={{ fontSize: 13, fontWeight: 400, color: "#94a3b8" }}>
-              ({champion.name} · {champion.isRanged ? "Ranged" : "Melee"})
+              ({champion.name} · {champion.isRanged ? "Ranged" : "Melee"}
+              {slotAnalysis ? ` · ${slotAnalysis.stageLabel}` : ""})
             </span>
           </h3>
           <div style={{ display: "flex", gap: 8 }}>
@@ -279,7 +267,7 @@ export function ItemPickerModal({
               fontWeight: sortByWpa ? 700 : 500,
             }}
           >
-            {sortByWpa ? "Sort by WPA: ON" : "Sort by WPA"}
+            {sortByWpa ? "Sort by Slot Win Prob / WPA: ON" : "Sort by Slot Win Prob / WPA"}
           </button>
         </div>
 
@@ -292,8 +280,10 @@ export function ItemPickerModal({
             paddingRight: 4,
           }}
         >
-          {annotated.map(({ item, restriction, marginalWpa }) => {
+          {annotated.map(({ item, restriction, slotCandidate }) => {
             const disabled = restriction !== null;
+            const marginalWpa = slotCandidate?.marginalWpa ?? null;
+            const slotWinProb = slotCandidate?.slotWinProb ?? null;
             return (
               <button
                 key={item.id}
@@ -358,39 +348,58 @@ export function ItemPickerModal({
                       <span style={{ fontSize: 12, color: "#94a3b8" }}>
                         {item.category ?? "Item"}
                       </span>
-                      {marginalWpa !== null && (
-                        <span
-                          title="Live Marginal Win Probability Added for this slot"
-                          style={{
-                            padding: "1px 7px",
-                            borderRadius: 999,
-                            fontSize: 11.5,
-                            fontWeight: 700,
-                            flexShrink: 0,
-                            background:
-                              marginalWpa > 0
-                                ? "#14532d"
-                                : marginalWpa < 0
-                                ? "#7f1d1d"
-                                : "#0f172a",
-                            border: `1px solid ${
-                              marginalWpa > 0
-                                ? "#22c55e"
-                                : marginalWpa < 0
-                                ? "#ef4444"
-                                : "#475569"
-                            }`,
-                            color:
-                              marginalWpa > 0
-                                ? "#4ade80"
-                                : marginalWpa < 0
-                                ? "#fca5a5"
-                                : "#cbd5e1",
-                          }}
-                        >
-                          {marginalWpa >= 0 ? "+" : ""}
-                          {marginalWpa.toFixed(1)} pp
-                        </span>
+                      {slotCandidate && (
+                        <div style={{ display: "flex", alignItems: "center", gap: 4, flexShrink: 0 }}>
+                          {slotWinProb !== null && (
+                            <span
+                              title="Normalized relative Slot Win Probability across legal candidates"
+                              style={{
+                                padding: "1px 7px",
+                                borderRadius: 999,
+                                fontSize: 11.5,
+                                fontWeight: 700,
+                                background: "#082f49",
+                                border: "1px solid #0284c7",
+                                color: "#38bdf8",
+                              }}
+                            >
+                              {slotWinProb.toFixed(1)}% edge
+                            </span>
+                          )}
+                          {marginalWpa !== null && (
+                            <span
+                              title={`Marginal Win Probability Added at ${slotAnalysis?.stageLabel ?? `Slot ${slotIndex + 1}`}`}
+                              style={{
+                                padding: "1px 7px",
+                                borderRadius: 999,
+                                fontSize: 11.5,
+                                fontWeight: 700,
+                                background:
+                                  marginalWpa > 0
+                                    ? "#14532d"
+                                    : marginalWpa < 0
+                                    ? "#7f1d1d"
+                                    : "#0f172a",
+                                border: `1px solid ${
+                                  marginalWpa > 0
+                                    ? "#22c55e"
+                                    : marginalWpa < 0
+                                    ? "#ef4444"
+                                    : "#475569"
+                                }`,
+                                color:
+                                  marginalWpa > 0
+                                    ? "#4ade80"
+                                    : marginalWpa < 0
+                                    ? "#fca5a5"
+                                    : "#cbd5e1",
+                              }}
+                            >
+                              {marginalWpa >= 0 ? "+" : ""}
+                              {marginalWpa.toFixed(1)} pp
+                            </span>
+                          )}
+                        </div>
                       )}
                     </div>
                   </div>

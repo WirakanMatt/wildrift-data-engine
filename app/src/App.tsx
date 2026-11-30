@@ -13,7 +13,11 @@ import {
   type SavedCookedBuild,
 } from "./components/PresetBenchmarkBar";
 import { RunePageSelector } from "./components/RunePageSelector";
-import { evaluateBuild, inferChampionArchetype } from "./engine/calculator";
+import {
+  computeSlotWPAAnalysis,
+  evaluateBuild,
+  inferChampionArchetype,
+} from "./engine/calculator";
 import { formatChampionRoles, formatItemStatsSummary } from "./engine/format";
 import {
   generateHybridComparison,
@@ -25,6 +29,7 @@ import type {
   EvaluationResult,
   Item,
   Rune,
+  SlotWPABreakdown,
   TargetDummy,
   ThreatProfile,
 } from "./engine/types";
@@ -325,6 +330,26 @@ export default function App() {
   const evalB: EvaluationResult | null = useMemo(
     () => (champion ? evaluateBuild(champion, level, buildB, items, runes, dummy, threat) : null),
     [champion, level, buildB, items, runes, dummy, threat]
+  );
+
+  const slotWpaA: SlotWPABreakdown[] = useMemo(
+    () =>
+      champion && items.length > 0
+        ? [0, 1, 2, 3, 4, 5].map((slot) =>
+            computeSlotWPAAnalysis(champion, buildA, slot, items, runes, dummy, threat)
+          )
+        : [],
+    [champion, buildA, items, runes, dummy, threat]
+  );
+
+  const slotWpaB: SlotWPABreakdown[] = useMemo(
+    () =>
+      champion && items.length > 0
+        ? [0, 1, 2, 3, 4, 5].map((slot) =>
+            computeSlotWPAAnalysis(champion, buildB, slot, items, runes, dummy, threat)
+          )
+        : [],
+    [champion, buildB, items, runes, dummy, threat]
   );
 
   if (error) {
@@ -1036,6 +1061,7 @@ export default function App() {
           onSaveCooked={handleSaveCooked}
           runes={runes}
           saveButtonLabel="Save Build A"
+          slotWpa={slotWpaA}
           title="Build A"
           warnings={evalA.stats.warnings}
         />
@@ -1097,6 +1123,7 @@ export default function App() {
           onSaveCooked={handleSaveCooked}
           runes={runes}
           saveButtonLabel="Save Build B"
+          slotWpa={slotWpaB}
           title="Build B"
           warnings={evalB.stats.warnings}
         />
@@ -1133,7 +1160,13 @@ export default function App() {
 
       {activeTab === "stats" && (
         <>
-          <ComparisonTable evalA={evalA} evalB={evalB} />
+          <ComparisonTable
+            evalA={evalA}
+            evalB={evalB}
+            itemMap={itemMap}
+            slotWpaA={slotWpaA}
+            slotWpaB={slotWpaB}
+          />
 
           <section
             style={{
@@ -1229,6 +1262,7 @@ function BuildEditor({
   onSaveCooked,
   itemMap,
   runes,
+  slotWpa,
   warnings,
 }: {
   title: string;
@@ -1242,6 +1276,7 @@ function BuildEditor({
   onSaveCooked: (label: string, config: BuildConfig) => void;
   itemMap: Map<string, Item>;
   runes: Rune[];
+  slotWpa?: SlotWPABreakdown[];
   warnings: string[];
 }) {
   const [cookName, setCookName] = useState("");
@@ -1313,6 +1348,41 @@ function BuildEditor({
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 12 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
           <h3 style={{ margin: 0 }}>{title}</h3>
+          {evalResult.wpa && (
+            <span
+              title="Simulated Win Probability Added (Baseline -> Post-Build Win Prob)"
+              style={{
+                fontSize: 12,
+                fontWeight: 700,
+                padding: "2px 9px",
+                borderRadius: 999,
+                background:
+                  evalResult.wpa.wpaPoints > 0
+                    ? "#14532d"
+                    : evalResult.wpa.wpaPoints < 0
+                    ? "#7f1d1d"
+                    : "#0f172a",
+                border: `1px solid ${
+                  evalResult.wpa.wpaPoints > 0
+                    ? "#22c55e"
+                    : evalResult.wpa.wpaPoints < 0
+                    ? "#ef4444"
+                    : "#475569"
+                }`,
+                color:
+                  evalResult.wpa.wpaPoints > 0
+                    ? "#4ade80"
+                    : evalResult.wpa.wpaPoints < 0
+                    ? "#fca5a5"
+                    : "#cbd5e1",
+              }}
+            >
+              WPA {evalResult.wpa.wpaPoints >= 0 ? "+" : ""}
+              {evalResult.wpa.wpaPoints.toFixed(1)} pp (
+              {evalResult.wpa.baselineWinProb.toFixed(1)}% →{" "}
+              {evalResult.wpa.postBuildWinProb.toFixed(1)}%)
+            </span>
+          )}
           <button
             type="button"
             onClick={handleCopyBuild}
@@ -1371,6 +1441,11 @@ function BuildEditor({
         {[0, 1, 2, 3, 4, 5].map((slot) => {
           const itemId = config.itemIds[slot];
           const item = itemId ? itemMap.get(itemId) : undefined;
+          const slotBreakdown = slotWpa?.[slot];
+          const selectedCandidate =
+            item && slotBreakdown
+              ? slotBreakdown.candidates.find((c) => c.itemId === item.id)
+              : undefined;
           return (
             <div
               key={slot}
@@ -1394,8 +1469,48 @@ function BuildEditor({
             >
               {item && <GameIcon src={item.icon} alt={item.name} size={40} />}
               <div style={{ minWidth: 0, flex: 1 }}>
-                <div style={{ fontSize: 12, color: "#94a3b8" }}>
-                  Slot {slot + 1} {item ? `• ${item.cost}g` : ""}
+                <div
+                  style={{
+                    fontSize: 12,
+                    color: "#94a3b8",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 6,
+                    flexWrap: "wrap",
+                  }}
+                >
+                  <span>
+                    Slot {slot + 1} {item ? `• ${item.cost}g` : ""}
+                  </span>
+                  {item && slotBreakdown && (
+                    <span
+                      style={{
+                        fontSize: 11,
+                        fontWeight: 700,
+                        padding: "0px 6px",
+                        borderRadius: 999,
+                        background:
+                          slotBreakdown.selectedMarginalWpa > 0
+                            ? "#14532d"
+                            : slotBreakdown.selectedMarginalWpa < 0
+                            ? "#7f1d1d"
+                            : "#1e293b",
+                        color:
+                          slotBreakdown.selectedMarginalWpa > 0
+                            ? "#4ade80"
+                            : slotBreakdown.selectedMarginalWpa < 0
+                            ? "#fca5a5"
+                            : "#cbd5e1",
+                        border: "1px solid #334155",
+                      }}
+                    >
+                      {slotBreakdown.selectedMarginalWpa >= 0 ? "+" : ""}
+                      {slotBreakdown.selectedMarginalWpa.toFixed(1)} pp
+                      {selectedCandidate
+                        ? ` · ${selectedCandidate.slotWinProb.toFixed(1)}%`
+                        : ""}
+                    </span>
+                  )}
                 </div>
                 <div
                   style={{

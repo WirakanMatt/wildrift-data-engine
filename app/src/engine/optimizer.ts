@@ -1,6 +1,7 @@
 import {
   analyzeChampionKit,
   computeCounterTriangleContext,
+  computeSlotWPAAnalysis,
   evaluateBuild,
   inferChampionArchetype,
   isHybridChampion,
@@ -15,6 +16,7 @@ import type {
   Item,
   Rune,
   RunePage,
+  SlotCandidateWPA,
   TargetDummy,
   ThreatProfile,
 } from "./types";
@@ -1194,11 +1196,11 @@ export function isItemAllowedForArchetype(
     }
   }
 
-  // AD Assassins (e.g. Shadow Kayn, Zed, Talon, Kha'Zix): block Black Cleaver in Standard and Burst
-  // so Lethality pairs with Serylda's Grudge instead of bruiser Cleaver.
+  // AD Assassins (e.g. Shadow Kayn, Zed, Talon, Kha'Zix): block Black Cleaver and Terminus in Standard and Burst
+  // so Lethality pairs with Serylda's Grudge instead of bruiser Cleaver or on-hit Terminus.
   if (
     archetype === "ADAssassin" &&
-    item.id === "black_cleaver" &&
+    (item.id === "black_cleaver" || item.id === "terminus") &&
     (focus === "Standard" || focus === "Burst")
   ) {
     return false;
@@ -1209,7 +1211,10 @@ export function isItemAllowedForArchetype(
   if (cid === "smolder" && SMOLDER_FORBIDDEN_ITEM_IDS.has(item.id)) {
     return false;
   }
-  if (archetype === "CritMarksman" && item.id === "black_cleaver") {
+  if (
+    archetype === "CritMarksman" &&
+    (item.id === "black_cleaver" || item.id === "chempunk_chainsword")
+  ) {
     return false;
   }
 
@@ -1724,7 +1729,64 @@ export function isCandidateAllowedAtSlot(
   return true;
 }
 
+function computeWpaScoreAdjustment(
+  ev: EvaluationResult,
+  focus: StrategyFocus,
+  slotMarginalWpa = 0,
+  evalThreat?: ThreatProfile
+): number {
+  const wpaPoints = ev.wpa?.wpaPoints ?? 0;
+  const verdict = ev.wpa?.verdictTag;
+  const highThreat = (evalThreat?.incomingBurst ?? 0) >= 3500;
+
+  if (focus === "Burst") {
+    return wpaPoints * 14 + slotMarginalWpa * 18;
+  }
+  if (focus === "SustainedDPS") {
+    return wpaPoints * 24 + slotMarginalWpa * 30;
+  }
+  if (focus === "Survivability") {
+    let bonus = wpaPoints * 40 + slotMarginalWpa * 50;
+    if (verdict === "High-WPA Counter") bonus += 160;
+    if (verdict === "Win-More / Greed") bonus -= 220;
+    return bonus;
+  }
+  let bonus = wpaPoints * 32 + slotMarginalWpa * 42;
+  if (verdict === "Core Spike") bonus += 90;
+  if (verdict === "High-WPA Counter") bonus += highThreat ? 140 : 80;
+  if (verdict === "Win-More / Greed" && highThreat) bonus -= 160;
+  return bonus;
+}
+
 function scoreEvaluation(
+  ev: EvaluationResult,
+  archetype: ChampionArchetype,
+  focus: StrategyFocus,
+  slot: number,
+  counterCtx?: CounterTriangleContext,
+  champion?: Champion,
+  candItem?: Item,
+  evalThreat?: ThreatProfile,
+  chosenItems: Item[] = [],
+  kitAnalysis?: ChampionKitAnalysis,
+  slotMarginalWpa = 0
+): number {
+  const coreScore = scoreEvaluationCore(
+    ev,
+    archetype,
+    focus,
+    slot,
+    counterCtx,
+    champion,
+    candItem,
+    evalThreat,
+    chosenItems,
+    kitAnalysis
+  );
+  return coreScore + computeWpaScoreAdjustment(ev, focus, slotMarginalWpa, evalThreat);
+}
+
+function scoreEvaluationCore(
   ev: EvaluationResult,
   archetype: ChampionArchetype,
   focus: StrategyFocus,
@@ -1909,46 +1971,55 @@ function scoreEvaluation(
   }
 
   let antiHealBonus = 0;
-  if (candItem && GRIEVOUS_WOUNDS_IDS.has(candItem.id) && focus !== "Burst") {
+  if (candItem && focus !== "Burst") {
     const alreadyHasAntiHeal = chosenItems.some(
       (it) =>
         GRIEVOUS_WOUNDS_IDS.has(it.id) ||
         (it.utilityTags ?? []).includes("Anti-Heal")
     );
-    if (evalThreat?.hasHeavyHealing) {
-      if (!alreadyHasAntiHeal) {
-        if (candItem.id === "thornmail") {
-          antiHealBonus =
-            archetype === "VanguardTank"
-              ? 1200
-              : archetype === "ADFighter" || archetype === "APBruiser"
-              ? 1050
-              : 300;
-        } else if (candItem.id === "mortal_reminder") {
-          antiHealBonus =
-            archetype === "CritMarksman" || archetype === "ADAssassin"
-              ? 1450
-              : archetype === "ADFighter"
-              ? 650
-              : 0;
-        } else if (candItem.id === "morellonomicon") {
-          antiHealBonus =
-            archetype === "APMage" || archetype === "APBruiser"
-              ? 1400
-              : archetype === "Enchanter"
-              ? 950
-              : 0;
-        } else if (candItem.id === "chempunk_chainsword") {
-          antiHealBonus =
-            archetype === "ADFighter"
-              ? 1050
-              : archetype === "ADAssassin"
-              ? 600
-              : 0;
+    if (
+      candItem.id === "lord_dominiks_regards" &&
+      evalThreat?.hasHeavyHealing &&
+      !alreadyHasAntiHeal &&
+      (archetype === "CritMarksman" || archetype === "ADAssassin")
+    ) {
+      antiHealBonus = -2500;
+    } else if (GRIEVOUS_WOUNDS_IDS.has(candItem.id)) {
+      if (evalThreat?.hasHeavyHealing) {
+        if (!alreadyHasAntiHeal) {
+          if (candItem.id === "thornmail") {
+            antiHealBonus =
+              archetype === "VanguardTank"
+                ? 1200
+                : archetype === "ADFighter" || archetype === "APBruiser"
+                ? 1050
+                : 300;
+          } else if (candItem.id === "mortal_reminder") {
+            antiHealBonus =
+              archetype === "CritMarksman" || archetype === "ADAssassin"
+                ? 2600
+                : archetype === "ADFighter"
+                ? 650
+                : 0;
+          } else if (candItem.id === "morellonomicon") {
+            antiHealBonus =
+              archetype === "APMage" || archetype === "APBruiser"
+                ? 1400
+                : archetype === "Enchanter"
+                ? 950
+                : 0;
+          } else if (candItem.id === "chempunk_chainsword") {
+            antiHealBonus =
+              archetype === "ADFighter"
+                ? 1050
+                : archetype === "ADAssassin"
+                ? 600
+                : 0;
+          }
         }
+      } else {
+        antiHealBonus = -80;
       }
-    } else {
-      antiHealBonus = -80;
     }
   }
 
@@ -2323,7 +2394,7 @@ function scoreEvaluation(
 
 interface OptimizeCustomOptions {
   runeOverride?: { keystoneId: string; keystoneStacks: number; runePage: RunePage };
-  customScorer?: (ev: EvaluationResult, slot: number) => number;
+  customScorer?: (ev: EvaluationResult, slot: number, slotMarginalWpa?: number) => number;
   slotConstraint?: (
     cand: Item,
     slot: number,
@@ -2558,6 +2629,22 @@ function optimizeSingleBuild(
       : basePool;
     const candidates = constrainedPool.length > 0 ? constrainedPool : basePool;
 
+    const baseSlotEval = evaluateBuild(
+      champion,
+      evalLevel,
+      {
+        itemIds: [...chosenIds],
+        keystoneId,
+        keystoneStacks,
+        runePage,
+      },
+      allItems,
+      allRunes,
+      evalTarget,
+      evalThreat
+    );
+    const baseSlotWpa = baseSlotEval.wpa?.wpaPoints ?? 0;
+
     for (const cand of candidates) {
       const candidateBuild: BuildConfig = {
         itemIds: [...chosenIds, cand.id],
@@ -2574,8 +2661,9 @@ function optimizeSingleBuild(
         evalTarget,
         evalThreat
       );
+      const slotMarginalWpa = (ev.wpa?.wpaPoints ?? 0) - baseSlotWpa;
       const score = options.customScorer
-        ? options.customScorer(ev, slot)
+        ? options.customScorer(ev, slot, slotMarginalWpa)
         : scoreEvaluation(
             ev,
             archetype,
@@ -2586,7 +2674,8 @@ function optimizeSingleBuild(
             cand,
             evalThreat,
             chosenItems,
-            kitAnalysis
+            kitAnalysis,
+            slotMarginalWpa
           );
       if (score > bestScore) {
         bestScore = score;
@@ -2644,11 +2733,11 @@ function optimizeSingleBuild(
         counterCtx.tenacityWeightMultiplier > 1 ||
         (evalThreat.enemyMagicPenPct ?? 0) >= 0.25;
       if (highApOrCc) {
-        if (boot.id === "chainlaced_crushers") bonus += 400;
-        else if (boot.id === "mercurys_treads") bonus += 200;
+        if (boot.id === "chainlaced_crushers") bonus += 1500;
+        else if (boot.id === "mercurys_treads") bonus += 750;
       } else {
-        if (boot.id === "armored_advance") bonus += 400;
-        else if (boot.id === "plated_steelcaps") bonus += 200;
+        if (boot.id === "armored_advance") bonus += 1500;
+        else if (boot.id === "plated_steelcaps") bonus += 750;
       }
     } else if (useDefBootTiebreak && (!isAdArtillery || focus === "Survivability")) {
       if (boot.id === "chainlaced_crushers" && evalThreat.magicShare >= 0.45) bonus += 45;
@@ -2657,7 +2746,7 @@ function optimizeSingleBuild(
     }
     if (boot.id === "spellslingers_shoes" && (archetype === "APMage" || archetype === "APBruiser")) {
       bonus +=
-        isApBurstAssassin(champion, kitAnalysis) &&
+        isApBurstAssassin(champion, analyzeChampionKit(champion)) &&
         (focus === "Standard" || focus === "Burst")
           ? 120
           : 30;
@@ -2681,6 +2770,22 @@ function optimizeSingleBuild(
     return bonus;
   };
 
+  const baseBootEval = evaluateBuild(
+    champion,
+    15,
+    {
+      itemIds: [...chosenIds],
+      keystoneId,
+      keystoneStacks,
+      runePage,
+    },
+    allItems,
+    allRunes,
+    evalTarget,
+    evalThreat
+  );
+  const baseBootWpa = baseBootEval.wpa?.wpaPoints ?? 0;
+
   let bestBoot: Item | null = null;
   let bestBootScore = -Infinity;
   for (const boot of bootCandidates) {
@@ -2700,8 +2805,9 @@ function optimizeSingleBuild(
       evalTarget,
       evalThreat
     );
+    const slotMarginalWpa = (ev.wpa?.wpaPoints ?? 0) - baseBootWpa;
     const baseScore = options.customScorer
-      ? options.customScorer(ev, 5)
+      ? options.customScorer(ev, 5, slotMarginalWpa)
       : scoreEvaluation(
           ev,
           archetype,
@@ -2712,7 +2818,8 @@ function optimizeSingleBuild(
           boot,
           evalThreat,
           chosenItems,
-          kitAnalysis
+          kitAnalysis,
+          slotMarginalWpa
         );
     const score = baseScore + bootThreatBonus(boot);
     if (Number.isFinite(score) && score > bestBootScore) {
@@ -2739,8 +2846,9 @@ function optimizeSingleBuild(
         evalTarget,
         evalThreat
       );
+      const slotMarginalWpa = (ev.wpa?.wpaPoints ?? 0) - baseBootWpa;
       const baseScore = options.customScorer
-        ? options.customScorer(ev, 5)
+        ? options.customScorer(ev, 5, slotMarginalWpa)
         : scoreEvaluation(
             ev,
             archetype,
@@ -2751,7 +2859,8 @@ function optimizeSingleBuild(
             boot,
             evalThreat,
             chosenItems,
-            kitAnalysis
+            kitAnalysis,
+            slotMarginalWpa
           );
       const t3Bonus = boot.name.includes("(T3)") ? 5 : 0;
       const score = baseScore + t3Bonus;
@@ -3016,6 +3125,8 @@ export function generateStarterBuilds(
       const candidateKeystones =
         archetype === "VanguardTank" || hasBonusResistAbilityScaling(champion)
           ? ["ice_overlord", "electrocute", "first_strike"]
+          : isApBurstAssassin(champion, analyzeChampionKit(champion))
+          ? ["electrocute"]
           : ["first_strike", "electrocute", "empowerment"];
 
       for (const ksId of candidateKeystones) {
@@ -3225,10 +3336,12 @@ export function generateHybridComparison(
     {
       runeOverride: adRunes,
       bootFilterArchetype: champion.isRanged ? "CritMarksman" : "ADFighter",
-      customScorer: (ev) =>
+      customScorer: (ev, _slot, slotMarginalWpa = 0) =>
         (ev.comboBurst + ev.autoDps * 2.2) * Math.pow(ev.weightedEHP / 2200, 0.45) +
         ev.stats.abilityHaste * 10 +
-        (ev.survivesBurst ? 250 : 0),
+        (ev.survivesBurst ? 250 : 0) +
+        (ev.wpa?.wpaPoints ?? 0) * 30 +
+        slotMarginalWpa * 40,
       slotConstraint: (cand, slot, chosen) => {
         if (cand.id === "amaranths_twinguard" && slot < 2) return false;
         const adCount = chosen.filter(isAdItem).length;
@@ -3276,10 +3389,12 @@ export function generateHybridComparison(
     {
       runeOverride: apRunes,
       bootFilterArchetype: "APMage",
-      customScorer: (ev) =>
+      customScorer: (ev, _slot, slotMarginalWpa = 0) =>
         (ev.comboBurst + ev.autoDps * 2.2) * Math.pow(ev.weightedEHP / 2200, 0.45) +
         ev.stats.abilityHaste * 10 +
-        (ev.survivesBurst ? 250 : 0),
+        (ev.survivesBurst ? 250 : 0) +
+        (ev.wpa?.wpaPoints ?? 0) * 30 +
+        slotMarginalWpa * 40,
       slotConstraint: (cand, slot, chosen) => {
         if (cand.id === "amaranths_twinguard" && slot < 2) return false;
         const apCount = chosen.filter((it) => (it.stats.ap ?? 0) > 0).length;
@@ -3322,10 +3437,12 @@ export function generateHybridComparison(
       runeOverride: hybridRunes,
       bootFilterArchetype: "ALL",
       enforceBruiserFloors: !champion.isRanged,
-      customScorer: (ev) =>
+      customScorer: (ev, _slot, slotMarginalWpa = 0) =>
         (ev.comboBurst + ev.autoDps * 2.2) * Math.pow(ev.weightedEHP / 2400, 0.55) +
         ev.stats.abilityHaste * 12 +
-        ev.teamImpactScore * 5,
+        ev.teamImpactScore * 5 +
+        (ev.wpa?.wpaPoints ?? 0) * 30 +
+        slotMarginalWpa * 40,
       slotConstraint: (cand, slot, chosen) => {
         if (cand.id === "amaranths_twinguard" && slot < 2) return false;
         const apMet = chosen.some(hasApCore);
@@ -3383,4 +3500,30 @@ export function generateHybridComparison(
       evaluation: hybridEval,
     },
   };
+}
+
+/**
+ * Compares and ranks legal candidate items for a specific build slot by marginal WPA
+ * and normalized relative slot win probability.
+ */
+export function compareItemsForSlot(
+  champion: Champion,
+  build: BuildConfig,
+  slotIndex: number,
+  items: Item[],
+  runes: Rune[],
+  target: TargetDummy,
+  threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 3000 },
+  candidateItemIds?: string[]
+): SlotCandidateWPA[] {
+  return computeSlotWPAAnalysis(
+    champion,
+    build,
+    slotIndex,
+    items,
+    runes,
+    target,
+    threat,
+    candidateItemIds
+  ).candidates;
 }

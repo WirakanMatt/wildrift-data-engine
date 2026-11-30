@@ -7,6 +7,7 @@ import {
   computeCounterTriangleContext,
   computeEffectiveResist,
   computeSimulatedWPA,
+  computeSlotWPAAnalysis,
   cumulativeGrowthMultiplier,
   evaluateBuild,
   getChampionLevelTable,
@@ -14,6 +15,7 @@ import {
   inferChampionArchetype,
 } from "./calculator";
 import {
+  compareItemsForSlot,
   generateHybridComparison,
   generateStarterBuilds,
   isBootAllowedForArchetype,
@@ -3452,6 +3454,118 @@ describe("Wild Rift Combat Math Engine", () => {
       const ch = champMap.get(enchanterId);
       if (!ch) continue;
       expect(isItemAllowedForArchetype(warmogs, ch, "Enchanter", "Standard")).toBe(false);
+    }
+  });
+
+  it("Test 35: computes Slot-level Marginal WPA, normalized slotWinProb for Jax Slot 1 (Trinity Force vs BORK), and WPA-integrated builds", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const champMap = new Map(champions.map((c) => [c.id, c]));
+
+    const jax = champMap.get("jax")!;
+    expect(jax).toBeDefined();
+
+    const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 125, mr: 75 };
+    const threat: ThreatProfile = {
+      magicShare: 0.45,
+      incomingBurst: 2800,
+      enemyComposition: "Balanced",
+    };
+    const baseBuild = {
+      itemIds: [],
+      keystoneId: "conqueror",
+      keystoneStacks: 6,
+    };
+
+    // 1. Head-to-head Slot 1 comparison on Jax: Trinity Force vs Blade of the Ruined King
+    const slot1H2H = computeSlotWPAAnalysis(
+      jax,
+      baseBuild,
+      0,
+      items,
+      runes,
+      dummy,
+      threat,
+      ["trinity_force", "blade_of_the_ruined_king"]
+    );
+    expect(slot1H2H.slotIndex).toBe(0);
+    expect(slot1H2H.level).toBe(7);
+    expect(slot1H2H.candidates).toHaveLength(2);
+
+    const h2hSum = slot1H2H.candidates.reduce((s, c) => s + c.slotWinProb, 0);
+    expect(h2hSum).toBeCloseTo(100, 1);
+
+    const trinity = slot1H2H.candidates.find((c) => c.itemId === "trinity_force")!;
+    const bork = slot1H2H.candidates.find((c) => c.itemId === "blade_of_the_ruined_king")!;
+    expect(trinity).toBeDefined();
+    expect(bork).toBeDefined();
+    for (const cand of slot1H2H.candidates) {
+      expect(Number.isFinite(cand.marginalWpa)).toBe(true);
+      expect(Number.isFinite(cand.burstDelta)).toBe(true);
+      expect(Number.isFinite(cand.dpsDelta)).toBe(true);
+      expect(Number.isFinite(cand.ehpDelta)).toBe(true);
+      expect(cand.slotWinProb).toBeGreaterThan(0);
+      expect(cand.slotWinProb).toBeLessThan(100);
+    }
+    expect(trinity.marginalWpa).toBeGreaterThan(bork.marginalWpa);
+    expect(trinity.slotWinProb).toBeGreaterThan(bork.slotWinProb);
+
+    // 2. compareItemsForSlot helper matches computeSlotWPAAnalysis candidates and supports full catalog
+    const compared = compareItemsForSlot(
+      jax,
+      baseBuild,
+      0,
+      items,
+      runes,
+      dummy,
+      threat,
+      ["trinity_force", "blade_of_the_ruined_king"]
+    );
+    expect(compared).toEqual(slot1H2H.candidates);
+
+    const fullSlot1 = computeSlotWPAAnalysis(jax, baseBuild, 0, items, runes, dummy, threat);
+    expect(fullSlot1.candidates.length).toBeGreaterThan(10);
+    expect(fullSlot1.candidates.reduce((s, c) => s + c.slotWinProb, 0)).toBeCloseTo(100, 1);
+
+    // 3. Generated starter & hybrid builds integrate WPA and evaluate cleanly across all 6 slots
+    const starters = generateStarterBuilds(jax, items, runes, dummy, threat);
+    expect(starters.length).toBe(4);
+    for (const starter of starters) {
+      expect(starter.evaluation.wpa).toBeDefined();
+      expect(Number.isFinite(starter.evaluation.wpa!.wpaPoints)).toBe(true);
+      expect(starter.evaluation.wpa!.baselineWinProb).toBeGreaterThanOrEqual(0);
+      expect(starter.evaluation.wpa!.baselineWinProb).toBeLessThanOrEqual(100);
+      expect(starter.evaluation.wpa!.postBuildWinProb).toBeGreaterThanOrEqual(0);
+      expect(starter.evaluation.wpa!.postBuildWinProb).toBeLessThanOrEqual(100);
+    }
+
+    const jaxStd = starters[0];
+    expect(jaxStd.evaluation.wpa!.wpaPoints).toBeGreaterThan(0);
+
+    const expectedLevels = [7, 9, 11, 13, 14, 15];
+    for (let slot = 0; slot < 6; slot++) {
+      const breakdown = computeSlotWPAAnalysis(
+        jax,
+        jaxStd.build,
+        slot,
+        items,
+        runes,
+        dummy,
+        threat
+      );
+      expect(breakdown.level).toBe(expectedLevels[slot]);
+      expect(breakdown.selectedItemId).toBe(jaxStd.build.itemIds[slot]);
+      expect(Number.isFinite(breakdown.selectedMarginalWpa)).toBe(true);
+      expect(Number.isFinite(breakdown.cumulativeWpa)).toBe(true);
+      expect(breakdown.candidates.reduce((s, c) => s + c.slotWinProb, 0)).toBeCloseTo(100, 1);
+    }
+
+    const hybridCmp = generateHybridComparison(jax, items, runes, dummy, threat);
+    expect(hybridCmp).not.toBeNull();
+    for (const variant of [hybridCmp!.adBuild, hybridCmp!.apBuild, hybridCmp!.hybridBuild]) {
+      expect(variant.evaluation.wpa).toBeDefined();
+      expect(Number.isFinite(variant.evaluation.wpa!.wpaPoints)).toBe(true);
     }
   });
 });

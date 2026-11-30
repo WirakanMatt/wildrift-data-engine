@@ -408,6 +408,27 @@ export interface SimulatedWPASummary {
   verdictTag: WPAVerdictTag;
 }
 
+export interface SlotCandidateWPA {
+  itemId: string;
+  itemName: string;
+  marginalWpa: number;
+  slotWinProb: number;
+  burstDelta: number;
+  dpsDelta: number;
+  ehpDelta: number;
+  verdictTag: WPAVerdictTag;
+}
+
+export interface SlotWPABreakdown {
+  slotIndex: number;
+  stageLabel: string;
+  level: number;
+  selectedItemId: string | null;
+  selectedMarginalWpa: number;
+  cumulativeWpa: number;
+  candidates: SlotCandidateWPA[];
+}
+
 export interface EvaluationResult {
   stats: ComputedStats;
   archetype: ChampionArchetype;

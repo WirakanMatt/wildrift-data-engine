@@ -1,8 +1,17 @@
-import type { EvaluationResult, SimulatedWPASummary } from "../engine/types";
+import { useState } from "react";
+import type {
+  EvaluationResult,
+  Item,
+  SimulatedWPASummary,
+  SlotWPABreakdown,
+} from "../engine/types";
 
 interface ComparisonTableProps {
   evalA: EvaluationResult;
   evalB: EvaluationResult;
+  slotWpaA?: SlotWPABreakdown[];
+  slotWpaB?: SlotWPABreakdown[];
+  itemMap?: Map<string, Item>;
 }
 
 interface MetricRow {
@@ -22,7 +31,7 @@ interface MetricRow {
 function formatWpaDisplay(wpa?: SimulatedWPASummary): string {
   if (!wpa) return "—";
   const sign = wpa.wpaPoints >= 0 ? "+" : "";
-  return `${sign}${wpa.wpaPoints.toFixed(1)} pp (${wpa.verdictTag})`;
+  return `${sign}${wpa.wpaPoints.toFixed(1)} pp (${wpa.baselineWinProb.toFixed(1)}% → ${wpa.postBuildWinProb.toFixed(1)}%) · ${wpa.verdictTag}`;
 }
 
 function pctDiff(base: number, target: number): number {
@@ -48,7 +57,14 @@ function BurstSurvivalBadge({ survives }: { survives: boolean }) {
   );
 }
 
-export function ComparisonTable({ evalA, evalB }: ComparisonTableProps) {
+export function ComparisonTable({
+  evalA,
+  evalB,
+  slotWpaA,
+  slotWpaB,
+  itemMap,
+}: ComparisonTableProps) {
+  const [activeSlotBuild, setActiveSlotBuild] = useState<"A" | "B">("A");
   const winsA: string[] = [];
   const winsB: string[] = [];
 
@@ -441,6 +457,209 @@ export function ComparisonTable({ evalA, evalB }: ComparisonTableProps) {
           </tbody>
         </table>
       </div>
+
+      {/* Slot-by-Slot WPA Breakdown */}
+      {(slotWpaA || slotWpaB) && (
+        <section
+          style={{
+            background: "#0f172a",
+            border: "1px solid #334155",
+            borderRadius: 10,
+            padding: 16,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: 12,
+              flexWrap: "wrap",
+              marginBottom: 12,
+            }}
+          >
+            <div>
+              <div style={{ fontSize: 15, fontWeight: 700, color: "#f8fafc" }}>
+                Slot-by-Slot WPA Breakdown
+              </div>
+              <div style={{ fontSize: 12.5, color: "#94a3b8" }}>
+                Stage-scaled marginal WPA, cumulative win probability added, and top legal slot alternatives.
+              </div>
+            </div>
+            <div style={{ display: "flex", gap: 6 }}>
+              {(["A", "B"] as const).map((key) => {
+                const active = activeSlotBuild === key;
+                const wpa = key === "A" ? evalA.wpa : evalB.wpa;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setActiveSlotBuild(key)}
+                    style={{
+                      fontSize: 12.5,
+                      padding: "4px 12px",
+                      minHeight: 30,
+                      cursor: "pointer",
+                      background: active
+                        ? key === "A"
+                          ? "#14532d"
+                          : "#082f49"
+                        : "#1e293b",
+                      borderColor: active
+                        ? key === "A"
+                          ? "#22c55e"
+                          : "#38bdf8"
+                        : "#475569",
+                      color: active
+                        ? key === "A"
+                          ? "#4ade80"
+                          : "#38bdf8"
+                        : "#cbd5e1",
+                      fontWeight: active ? 700 : 500,
+                    }}
+                  >
+                    Build {key}
+                    {wpa ? ` (${wpa.wpaPoints >= 0 ? "+" : ""}${wpa.wpaPoints.toFixed(1)} pp)` : ""}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))",
+              gap: 10,
+            }}
+          >
+            {(activeSlotBuild === "A" ? slotWpaA ?? slotWpaB ?? [] : slotWpaB ?? slotWpaA ?? []).map(
+              (slot) => {
+                const equippedName = slot.selectedItemId
+                  ? itemMap?.get(slot.selectedItemId)?.name ?? slot.selectedItemId
+                  : "Empty Slot";
+                const topAlternatives = slot.candidates.slice(0, 3);
+                return (
+                  <div
+                    key={slot.slotIndex}
+                    style={{
+                      background: "#1e293b",
+                      border: "1px solid #334155",
+                      borderRadius: 8,
+                      padding: "10px 12px",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 6,
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        gap: 8,
+                      }}
+                    >
+                      <span style={{ fontSize: 12, fontWeight: 700, color: "#94a3b8" }}>
+                        {slot.stageLabel}
+                      </span>
+                      <span
+                        style={{
+                          fontSize: 11.5,
+                          fontWeight: 700,
+                          padding: "1px 7px",
+                          borderRadius: 999,
+                          background:
+                            slot.selectedMarginalWpa > 0
+                              ? "#14532d"
+                              : slot.selectedMarginalWpa < 0
+                              ? "#7f1d1d"
+                              : "#0f172a",
+                          border: `1px solid ${
+                            slot.selectedMarginalWpa > 0
+                              ? "#22c55e"
+                              : slot.selectedMarginalWpa < 0
+                              ? "#ef4444"
+                              : "#475569"
+                          }`,
+                          color:
+                            slot.selectedMarginalWpa > 0
+                              ? "#4ade80"
+                              : slot.selectedMarginalWpa < 0
+                              ? "#fca5a5"
+                              : "#cbd5e1",
+                        }}
+                      >
+                        {slot.selectedItemId
+                          ? `${slot.selectedMarginalWpa >= 0 ? "+" : ""}${slot.selectedMarginalWpa.toFixed(1)} pp`
+                          : "—"}
+                      </span>
+                    </div>
+
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "baseline",
+                        gap: 8,
+                      }}
+                    >
+                      <span style={{ fontSize: 14, fontWeight: 700, color: "#f8fafc" }}>
+                        {equippedName}
+                      </span>
+                      <span style={{ fontSize: 12, color: "#94a3b8", flexShrink: 0 }}>
+                        Cum. {slot.cumulativeWpa >= 0 ? "+" : ""}
+                        {slot.cumulativeWpa.toFixed(1)} pp
+                      </span>
+                    </div>
+
+                    {topAlternatives.length > 0 && (
+                      <div style={{ display: "flex", flexDirection: "column", gap: 3, marginTop: 2 }}>
+                        <div style={{ fontSize: 11, color: "#94a3b8", fontWeight: 600 }}>
+                          Top Slot Candidates
+                        </div>
+                        {topAlternatives.map((cand) => {
+                          const isEquipped = cand.itemId === slot.selectedItemId;
+                          return (
+                            <div
+                              key={cand.itemId}
+                              style={{
+                                display: "flex",
+                                justifyContent: "space-between",
+                                alignItems: "center",
+                                gap: 8,
+                                fontSize: 12,
+                                color: isEquipped ? "#4ade80" : "#cbd5e1",
+                                fontWeight: isEquipped ? 700 : 400,
+                              }}
+                            >
+                              <span
+                                style={{
+                                  overflow: "hidden",
+                                  textOverflow: "ellipsis",
+                                  whiteSpace: "nowrap",
+                                }}
+                              >
+                                {isEquipped ? "★ " : ""}
+                                {cand.itemName}
+                              </span>
+                              <span style={{ flexShrink: 0, color: "#38bdf8" }}>
+                                {cand.slotWinProb.toFixed(1)}% ·{" "}
+                                {cand.marginalWpa >= 0 ? "+" : ""}
+                                {cand.marginalWpa.toFixed(1)} pp
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+            )}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
