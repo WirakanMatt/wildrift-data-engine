@@ -386,6 +386,50 @@ const BURST_MAGE_PRIORITY_IDS = new Set([
   "void_staff",
 ]);
 
+const MELEE_AP_ASSASSIN_IDS = new Set([
+  "akali",
+  "katarina",
+  "evelynn",
+  "fizz",
+  "ekko",
+  "kassadin",
+]);
+
+const AP_ASSASSIN_COSMIC_BLOCKED_IDS = new Set([
+  "akali",
+  "katarina",
+  "evelynn",
+]);
+
+const AP_ASSASSIN_LICH_BANE_IDS = new Set([
+  "evelynn",
+  "fizz",
+  "ekko",
+  "akali",
+]);
+
+const AP_ASSASSIN_RIFTMAKER_IDS = new Set([
+  "akali",
+  "katarina",
+]);
+
+const AP_ASSASSIN_PRIORITY_IDS = new Set([
+  "infinity_orb",
+  "rabadons_deathcap",
+  "void_staff",
+]);
+
+function isApBurstAssassin(
+  champion?: Champion,
+  kit?: ChampionKitAnalysis
+): boolean {
+  if (!champion) return false;
+  const cid = champion.id.toLowerCase();
+  if (MELEE_AP_ASSASSIN_IDS.has(cid) || cid === "leblanc") return true;
+  const resolvedKit = kit ?? analyzeChampionKit(champion);
+  return resolvedKit.playstyleTag === "AP Burst Assassin";
+}
+
 const MARKSMAN_AUTO_PRIORITY_IDS = new Set([
   "runaans_hurricane",
   "phantom_dancer",
@@ -967,36 +1011,54 @@ function defaultRuneTemplate(
       };
     }
   } else if (archetype === "APMage") {
-    keystoneId =
-      focus === "Survivability"
-        ? pick("first_strike", pick("arcane_comet", "conqueror"))
-        : focus === "Burst"
-        ? pick("electrocute", pick("first_strike", "arcane_comet"))
-        : focus === "SustainedDPS"
-        ? pick("conqueror", pick("arcane_comet", "first_strike"))
-        : pick("arcane_comet", pick("first_strike", "conqueror"));
-    const useResolveSec =
-      focus === "Survivability" &&
-      (runeIds.has("perseverance") || runeIds.has("overgrowth"));
-    const useDomSec = !useResolveSec && runeIds.has("cheap_shot");
-    runePage = {
-      primaryTree: "Sorcery",
-      primaryRow1: isManaless
-        ? pick("axiom_arcanist", "botanist")
-        : pick("manaflow_band", "axiom_arcanist"),
-      primaryRow2: pick("transcendence", "absolute_focus"),
-      primaryRow3: pick("gathering_storm", "scorch"),
-      secondaryTree: useResolveSec
-        ? "Resolve"
-        : useDomSec
-        ? "Domination"
-        : "Precision",
-      secondaryRune: useResolveSec
-        ? pick("perseverance", "overgrowth")
-        : useDomSec
-        ? pick("cheap_shot", "eyeball_collector")
-        : pick("cut_down", "coup_de_grace"),
-    };
+    if (isApBurstAssassin(champion, resolvedKit)) {
+      keystoneId =
+        focus === "Survivability" || focus === "SustainedDPS"
+          ? pick("conqueror", pick("electrocute", "first_strike"))
+          : pick("electrocute", pick("first_strike", "conqueror"));
+      runePage = {
+        primaryTree: "Domination",
+        primaryRow1: pick("sudden_impact", "cheap_shot"),
+        primaryRow2: pick("chain_assault", "tyrant"),
+        primaryRow3: pick("eyeball_collector", "relentless_hunter"),
+        secondaryTree: focus === "Survivability" ? "Resolve" : "Precision",
+        secondaryRune:
+          focus === "Survivability"
+            ? pick("bone_plating", "overgrowth")
+            : pick("coup_de_grace", "cut_down"),
+      };
+    } else {
+      keystoneId =
+        focus === "Survivability"
+          ? pick("first_strike", pick("arcane_comet", "conqueror"))
+          : focus === "Burst"
+          ? pick("electrocute", pick("first_strike", "arcane_comet"))
+          : focus === "SustainedDPS"
+          ? pick("conqueror", pick("arcane_comet", "first_strike"))
+          : pick("arcane_comet", pick("first_strike", "conqueror"));
+      const useResolveSec =
+        focus === "Survivability" &&
+        (runeIds.has("perseverance") || runeIds.has("overgrowth"));
+      const useDomSec = !useResolveSec && runeIds.has("cheap_shot");
+      runePage = {
+        primaryTree: "Sorcery",
+        primaryRow1: isManaless
+          ? pick("axiom_arcanist", "botanist")
+          : pick("manaflow_band", "axiom_arcanist"),
+        primaryRow2: pick("transcendence", "absolute_focus"),
+        primaryRow3: pick("gathering_storm", "scorch"),
+        secondaryTree: useResolveSec
+          ? "Resolve"
+          : useDomSec
+          ? "Domination"
+          : "Precision",
+        secondaryRune: useResolveSec
+          ? pick("perseverance", "overgrowth")
+          : useDomSec
+          ? pick("cheap_shot", "eyeball_collector")
+          : pick("cut_down", "coup_de_grace"),
+      };
+    }
   } else {
     // ADFighter
     keystoneId = pick("conqueror", "empowerment");
@@ -1091,7 +1153,7 @@ function hasSplitPenConflict(
   return false;
 }
 
-function isItemAllowedForArchetype(
+export function isItemAllowedForArchetype(
   item: Item,
   champion: Champion,
   archetype: ChampionArchetype,
@@ -1170,6 +1232,22 @@ function isItemAllowedForArchetype(
       item.id === "black_cleaver")
   ) {
     return false;
+  }
+
+  // Melee AP Assassins (Akali, Katarina, Evelynn, Fizz, Ekko, Kassadin):
+  // hard-block long-range poke Horizon Focus and ult-zone Malignance,
+  // and block Cosmic Drive in Standard / Burst on Akali, Katarina, and Evelynn.
+  if (MELEE_AP_ASSASSIN_IDS.has(cid)) {
+    if (item.id === "horizon_focus" || item.id === "malignance") {
+      return false;
+    }
+    if (
+      AP_ASSASSIN_COSMIC_BLOCKED_IDS.has(cid) &&
+      item.id === "cosmic_drive" &&
+      (focus === "Standard" || focus === "Burst")
+    ) {
+      return false;
+    }
   }
 
   // Burst Mages (APMage with low on-hit affinity): hard-block Nashor's Tooth & Dusk and Dawn,
@@ -1296,6 +1374,9 @@ function isItemAllowedForArchetype(
 
   switch (archetype) {
     case "Enchanter": {
+      if (item.id === "warmogs_armor" && cid !== "soraka") {
+        return false;
+      }
       if (
         item.id === "void_staff" ||
         item.id === "infinity_orb" ||
@@ -1779,16 +1860,38 @@ function scoreEvaluation(
       }
     } else if (archetype === "APMage" && kit.onHitAffinity < 0.45) {
       if (focus !== "Survivability") {
-        if (BURST_MAGE_PRIORITY_IDS.has(candItem.id)) {
-          kitAdjustment += slot === 0 ? 420 : 380;
-        }
-        if (kit.burnAffinity < 0.7) {
-          if (candItem.id === "void_staff") {
-            kitAdjustment += 140;
+        if (isApBurstAssassin(champion, kit)) {
+          if (AP_ASSASSIN_PRIORITY_IDS.has(candItem.id)) {
+            kitAdjustment += 480;
+          } else if (
+            AP_ASSASSIN_LICH_BANE_IDS.has(cid) &&
+            candItem.id === "lich_bane"
+          ) {
+            kitAdjustment += slot === 0 ? 540 : 480;
+          } else if (
+            AP_ASSASSIN_RIFTMAKER_IDS.has(cid) &&
+            candItem.id === "riftmaker"
+          ) {
+            kitAdjustment += slot === 0 ? 540 : 480;
+          } else if (candItem.id === "spellslingers_shoes") {
+            kitAdjustment += 380;
           } else if (candItem.id === "cryptbloom") {
-            kitAdjustment += 260;
+            kitAdjustment += 80;
           } else if (candItem.id === "bloodletters_curse") {
             kitAdjustment -= 500;
+          }
+        } else {
+          if (BURST_MAGE_PRIORITY_IDS.has(candItem.id)) {
+            kitAdjustment += slot === 0 ? 420 : 380;
+          }
+          if (kit.burnAffinity < 0.7) {
+            if (candItem.id === "void_staff") {
+              kitAdjustment += 140;
+            } else if (candItem.id === "cryptbloom") {
+              kitAdjustment += 260;
+            } else if (candItem.id === "bloodletters_curse") {
+              kitAdjustment -= 500;
+            }
           }
         }
       }
@@ -2552,7 +2655,13 @@ function optimizeSingleBuild(
       if (boot.id === "armored_advance" && evalThreat.magicShare < 0.45) bonus += 45;
       if (boot.id === "immortal_treads" && options.enforceBruiserFloors) bonus += 30;
     }
-    if (boot.id === "spellslingers_shoes" && (archetype === "APMage" || archetype === "APBruiser")) bonus += 30;
+    if (boot.id === "spellslingers_shoes" && (archetype === "APMage" || archetype === "APBruiser")) {
+      bonus +=
+        isApBurstAssassin(champion, kitAnalysis) &&
+        (focus === "Standard" || focus === "Burst")
+          ? 120
+          : 30;
+    }
     if (
       boot.id === "armorcrusher_boots" &&
       (archetype === "ADAssassin" ||

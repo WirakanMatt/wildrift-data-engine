@@ -18,6 +18,7 @@ import {
   generateStarterBuilds,
   isBootAllowedForArchetype,
   isCandidateAllowedAtSlot,
+  isItemAllowedForArchetype,
 } from "./optimizer";
 import type { Champion, Item, Rune, TargetDummy, ThreatProfile } from "./types";
 
@@ -3336,5 +3337,121 @@ describe("Wild Rift Combat Math Engine", () => {
       "plated_steelcaps",
       "mercurys_treads",
     ]).toContain(yasuoStd.build.itemIds[5]);
+  });
+
+  it("Test 34: separates melee AP Assassins from ranged Burst Mages and blocks Warmog's Armor on non-Soraka Enchanters", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const champMap = new Map(champions.map((c) => [c.id, c]));
+    const itemMap = new Map(items.map((i) => [i.id, i]));
+
+    const akali = champMap.get("akali")!;
+    const katarina = champMap.get("katarina")!;
+    const evelynn = champMap.get("evelynn")!;
+    const lulu = champMap.get("lulu")!;
+    const soraka = champMap.get("soraka")!;
+    const warmogs = itemMap.get("warmogs_armor")!;
+    expect(akali).toBeDefined();
+    expect(katarina).toBeDefined();
+    expect(evelynn).toBeDefined();
+    expect(lulu).toBeDefined();
+    expect(soraka).toBeDefined();
+    expect(warmogs).toBeDefined();
+
+    const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 125, mr: 75 };
+    const standardThreat: ThreatProfile = {
+      magicShare: 0.45,
+      incomingBurst: 2800,
+      enemyComposition: "Balanced",
+    };
+
+    // 1. Akali, Katarina, and Evelynn kit analysis & Standard Ranked AP Assassin builds
+    const apAssassinBurstPool = [
+      "infinity_orb",
+      "lich_bane",
+      "riftmaker",
+      "rabadons_deathcap",
+      "void_staff",
+    ];
+    for (const assassin of [akali, katarina, evelynn]) {
+      const kit = analyzeChampionKit(assassin);
+      expect(kit.playstyleTag).toBe("AP Burst Assassin");
+      expect(kit.synergyTags).toEqual([
+        "High AP Burst Ratios",
+        "Flat Magic Pen & Execute",
+        "Electrocute / First Strike",
+      ]);
+      expect(kit.trapTags).toEqual([
+        "Avoid Long-Range Poke Items (Horizon Focus)",
+        "Avoid Mana Items on Manaless Kits",
+      ]);
+
+      const starters = generateStarterBuilds(assassin, items, runes, dummy, standardThreat);
+      const std = starters[0];
+      const burst = starters[1];
+
+      expect(std.build.keystoneId).toBe("electrocute");
+      expect(std.build.keystoneId).not.toBe("arcane_comet");
+      expect(std.build.runePage?.primaryTree).toBe("Domination");
+      expect(std.build.runePage?.primaryRow1).toBe("sudden_impact");
+      expect(std.build.runePage?.primaryRow2).toBe("chain_assault");
+      expect(std.build.runePage?.primaryRow3).toBe("eyeball_collector");
+      expect(std.build.runePage?.secondaryTree).toBe("Precision");
+      expect(["coup_de_grace", "cut_down"]).toContain(std.build.runePage?.secondaryRune);
+
+      expect(burst.build.keystoneId).toBe("electrocute");
+      expect(burst.build.keystoneId).not.toBe("arcane_comet");
+
+      for (const starter of starters) {
+        expect(starter.build.itemIds).not.toContain("horizon_focus");
+        expect(starter.build.itemIds).not.toContain("malignance");
+      }
+      expect(std.build.itemIds).not.toContain("cosmic_drive");
+      expect(burst.build.itemIds).not.toContain("cosmic_drive");
+
+      expect(std.build.itemIds).toContain("infinity_orb");
+      expect(std.build.itemIds).toContain("rabadons_deathcap");
+      expect(std.build.itemIds).toContain("void_staff");
+      expect(std.build.itemIds[5]).toBe("spellslingers_shoes");
+      expect(
+        std.build.itemIds.filter((id) => apAssassinBurstPool.includes(id)).length
+      ).toBeGreaterThanOrEqual(4);
+    }
+    const akaliStd = generateStarterBuilds(akali, items, runes, dummy, standardThreat)[0];
+    const katarinaStd = generateStarterBuilds(katarina, items, runes, dummy, standardThreat)[0];
+    const evelynnStd = generateStarterBuilds(evelynn, items, runes, dummy, standardThreat)[0];
+    expect(akaliStd.build.itemIds).toContain("lich_bane");
+    expect(akaliStd.build.itemIds).toContain("riftmaker");
+    expect(katarinaStd.build.itemIds).toContain("riftmaker");
+    expect(evelynnStd.build.itemIds).toContain("lich_bane");
+
+    // 2. Lulu Standard Ranked does NOT build Warmog's Armor, while Soraka is still allowed to
+    const luluStarters = generateStarterBuilds(lulu, items, runes, dummy, standardThreat);
+    const luluStd = luluStarters[0];
+    expect(luluStd.archetype).toBe("Enchanter");
+    expect(luluStd.build.itemIds).not.toContain("warmogs_armor");
+    expect(isItemAllowedForArchetype(warmogs, lulu, "Enchanter", "Standard")).toBe(false);
+    expect(isItemAllowedForArchetype(warmogs, soraka, "Enchanter", "Standard")).toBe(true);
+
+    const enchanterCorePool = [
+      "echoes_of_helia",
+      "harmonic_echo",
+      "redemption",
+      "ardent_censer",
+      "staff_of_flowing_waters",
+      "diadem_of_songs",
+      "imperial_mandate",
+      "locket_of_the_iron_solari",
+    ];
+    expect(
+      luluStd.build.itemIds.filter((id) => enchanterCorePool.includes(id)).length
+    ).toBeGreaterThanOrEqual(4);
+
+    for (const enchanterId of ["nami", "janna", "yuumi", "sona", "milio", "karma", "seraphine"]) {
+      const ch = champMap.get(enchanterId);
+      if (!ch) continue;
+      expect(isItemAllowedForArchetype(warmogs, ch, "Enchanter", "Standard")).toBe(false);
+    }
   });
 });

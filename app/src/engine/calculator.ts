@@ -138,6 +138,16 @@ const AP_ASSASSIN_IDS = new Set([
   "nidalee",
 ]);
 
+const AP_BURST_ASSASSIN_IDS = new Set([
+  "akali",
+  "katarina",
+  "evelynn",
+  "fizz",
+  "ekko",
+  "kassadin",
+  "leblanc",
+]);
+
 export const HYBRID_CHAMPION_IDS = new Set([
   "volibear",
   "jax",
@@ -813,7 +823,13 @@ export function analyzeChampionKit(champion: Champion): ChampionKitAnalysis {
       : 0.2;
   const sheenAffinity =
     archetype === "Enchanter" || archetype === "APMage"
-      ? cid === "lich_bane" || cid === "ekko" || cid === "fizz" || cid === "twisted_fate" || cid === "twistedfate"
+      ? cid === "lich_bane" ||
+        cid === "ekko" ||
+        cid === "fizz" ||
+        cid === "evelynn" ||
+        cid === "akali" ||
+        cid === "twisted_fate" ||
+        cid === "twistedfate"
         ? 0.75
         : 0.25
       : minBasicCd <= 5.5 || hasOnHitAbility
@@ -848,8 +864,21 @@ export function analyzeChampionKit(champion: Champion): ChampionKitAnalysis {
   const needsAttackSpeed =
     rawAuto >= 0.75 || onHitAffinity >= 0.65 || hasPassiveAs;
 
+  const magicShare = champion.damageProfile?.magic ?? 0;
+  const apRatioShare =
+    totalAdAbility + totalApRatio > 0
+      ? totalApRatio / (totalAdAbility + totalApRatio)
+      : archetype === "APMage" || archetype === "APBruiser"
+      ? 1
+      : 0;
+  const apAffinity = Math.max(magicShare, apRatioShare);
+  const isApBurstAssassin =
+    AP_BURST_ASSASSIN_IDS.has(cid) ||
+    (sub === "Assassin" && apAffinity >= 0.55);
+
   let playstyleTag = "Balanced Fighter";
-  if (archetype === "Enchanter") playstyleTag = "Utility Enchanter";
+  if (isApBurstAssassin) playstyleTag = "AP Burst Assassin";
+  else if (archetype === "Enchanter") playstyleTag = "Utility Enchanter";
   else if (archetype === "VanguardTank") playstyleTag = "Frontline CC Vanguard";
   else if (archetype === "APBruiser") playstyleTag = "AP Drain / Skirmish Bruiser";
   else if (archetype === "APMage")
@@ -861,33 +890,48 @@ export function analyzeChampionKit(champion: Champion): ChampionKitAnalysis {
   else if (sub === "Diver") playstyleTag = "Backline Dive Fighter";
   else if (sub === "Skirmisher") playstyleTag = "Sustained Melee Skirmisher";
 
-  const synergyTags: string[] = [];
-  if (rawCaster >= 0.75) synergyTags.push("Ability Rotation & Haste");
-  if (sheenAffinity >= 0.65) synergyTags.push("Spellblade Weaving");
-  if (critAffinity >= 0.7) synergyTags.push("Critical Strike Scaling");
-  if (onHitAffinity >= 0.65) synergyTags.push("On-Hit & Attack Speed");
-  if (resistScalingWeight >= 0.5) synergyTags.push("Armor / MR Frontline EHP");
-  if (hpScalingWeight >= 0.45) synergyTags.push("Bonus HP & Shield Ratios");
-  if (burnAffinity >= 0.75) synergyTags.push("Burn / DoT Specialist");
-  if (synergyTags.length === 0) synergyTags.push(`${archetype} Core Stats`);
+  const synergyTags: string[] = isApBurstAssassin
+    ? [
+        "High AP Burst Ratios",
+        "Flat Magic Pen & Execute",
+        "Electrocute / First Strike",
+      ]
+    : [];
+  if (!isApBurstAssassin) {
+    if (rawCaster >= 0.75) synergyTags.push("Ability Rotation & Haste");
+    if (sheenAffinity >= 0.65) synergyTags.push("Spellblade Weaving");
+    if (critAffinity >= 0.7) synergyTags.push("Critical Strike Scaling");
+    if (onHitAffinity >= 0.65) synergyTags.push("On-Hit & Attack Speed");
+    if (resistScalingWeight >= 0.5) synergyTags.push("Armor / MR Frontline EHP");
+    if (hpScalingWeight >= 0.45) synergyTags.push("Bonus HP & Shield Ratios");
+    if (burnAffinity >= 0.75) synergyTags.push("Burn / DoT Specialist");
+    if (synergyTags.length === 0) synergyTags.push(`${archetype} Core Stats`);
+  }
 
-  const trapTags: string[] = [];
-  if (archetype === "APMage" || archetype === "APBruiser") {
-    trapTags.push("Avoid Physical Armor Pen (Black Cleaver / Serylda's)");
-  } else if (archetype === "ADFighter" && !isHybridChampion(champion)) {
-    trapTags.push("Avoid Pure Crit / Lethality Glass-Cannon Traps");
-  } else if (archetype === "VanguardTank") {
-    trapTags.push("Avoid Zero-EHP Glass-Cannon Carry Items");
-  } else if (archetype === "Enchanter") {
-    trapTags.push("Avoid Selfish Solo-Carry Pen Items (Void Staff)");
-  } else if (!needsAttackSpeed) {
-    trapTags.push("Avoid Low-Synergy Attack Speed Items");
+  const trapTags: string[] = isApBurstAssassin
+    ? [
+        "Avoid Long-Range Poke Items (Horizon Focus)",
+        "Avoid Mana Items on Manaless Kits",
+      ]
+    : [];
+  if (!isApBurstAssassin) {
+    if (archetype === "APMage" || archetype === "APBruiser") {
+      trapTags.push("Avoid Physical Armor Pen (Black Cleaver / Serylda's)");
+    } else if (archetype === "ADFighter" && !isHybridChampion(champion)) {
+      trapTags.push("Avoid Pure Crit / Lethality Glass-Cannon Traps");
+    } else if (archetype === "VanguardTank") {
+      trapTags.push("Avoid Zero-EHP Glass-Cannon Carry Items");
+    } else if (archetype === "Enchanter") {
+      trapTags.push("Avoid Selfish Solo-Carry Pen Items (Void Staff)");
+    } else if (!needsAttackSpeed) {
+      trapTags.push("Avoid Low-Synergy Attack Speed Items");
+    }
   }
 
   return {
     playstyleTag,
     summary: `${champion.name} plays as a ${playstyleTag} (${champion.championClass ?? archetype}${sub ? ` · ${sub}` : ""}), scaling best with ${synergyTags.slice(0, 2).join(" and ").toLowerCase()}.`,
-    abilityCasterWeight: rawCaster,
+    abilityCasterWeight: isApBurstAssassin ? Math.max(0.9, rawCaster) : rawCaster,
     autoAttackWeight: rawAuto,
     sheenAffinity,
     critAffinity,
