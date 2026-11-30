@@ -24,6 +24,11 @@ import {
   isCandidateAllowedAtSlot,
   isItemAllowedForArchetype,
 } from "./optimizer";
+import {
+  evaluateDraftMatchup,
+  evaluateTeamDraft,
+  getChampionDraftVector,
+} from "./draftEvaluator";
 import type { Champion, Item, Rune, TargetDummy, ThreatProfile } from "./types";
 
 const MOCK_JAYCE: Champion = {
@@ -3715,5 +3720,68 @@ describe("Wild Rift Combat Math Engine", () => {
     expect(trapAnalysis.issues.length).toBeGreaterThanOrEqual(2);
     expect(trapAnalysis.slotUpgrades.length).toBeGreaterThan(0);
     expect(trapAnalysis.slotUpgrades[0].wpaGain).toBeGreaterThan(0.15);
+  });
+
+  it("Test 38: evaluates 5v5 draft gaps, Dive vs Poke/Siege counter-triangle, derived ThreatProfile, and role-appropriate recommendations", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const champMap = new Map(champions.map((c) => [c.id, c]));
+
+    // 1. Single-damage-type skew (4 heavy AD picks) & low-waveclear gap alerts
+    const adSkewedPicks = ["fiora", "lee_sin", "zed", "vayne"].map(
+      (id) => champMap.get(id) ?? null
+    );
+    const adSkewEval = evaluateTeamDraft(adSkewedPicks);
+    expect(adSkewEval.physicalPct).toBeGreaterThanOrEqual(75);
+    expect(adSkewEval.gapAlerts.some((a) => a.toLowerCase().includes("physical"))).toBe(true);
+
+    const lowWaveclearPicks = ["leona", "lulu", "soraka"].map(
+      (id) => champMap.get(id) ?? null
+    );
+    const lowWaveclearEval = evaluateTeamDraft(lowWaveclearPicks);
+    expect(lowWaveclearEval.totals.waveclear).toBeLessThanOrEqual(3.0);
+    expect(lowWaveclearEval.gapAlerts.some((a) => a.toLowerCase().includes("waveclear"))).toBe(
+      true
+    );
+
+    // 2. Dive vs. Poke / Siege counter-triangle & derived ThreatProfile
+    const allyDive = ["camille", "vi", "akali", "kaisa", "leona"].map(
+      (id) => champMap.get(id) ?? champMap.get("kai_sa") ?? null
+    );
+    const enemyPokeWithHeal = ["jayce", "ziggs", "lux", "ezreal", "soraka"].map(
+      (id) => champMap.get(id) ?? null
+    );
+
+    const matchup = evaluateDraftMatchup(allyDive, enemyPokeWithHeal, "Mid", champions);
+    expect(matchup.ally.dominantArchetype).toBe("Dive");
+    expect(matchup.enemy.dominantArchetype).toBe("Poke / Siege");
+    expect(matchup.triangleAdvantage).toBe("Ally");
+
+    // Derived ThreatProfile reflects enemy Poke/Siege, heavy healing, and magicShare
+    expect(matchup.enemy.derivedThreatProfile.enemyComposition).toBe("PokeKite");
+    expect(matchup.enemy.derivedThreatProfile.hasHeavyHealing).toBe(true);
+    expect(matchup.enemy.derivedThreatProfile.magicShare).toBeCloseTo(
+      matchup.enemy.magicPct / 100,
+      2
+    );
+
+    // 3. Recommendations for Mid exclude already-picked champions and respect targetRole
+    const pickedIds = new Set(
+      [...allyDive, ...enemyPokeWithHeal].filter((c): c is Champion => c !== null).map((c) => c.id)
+    );
+    const openAllyMid = [
+      champMap.get("ornn") ?? champMap.get("malphite") ?? null,
+      champMap.get("vi") ?? null,
+      null,
+      champMap.get("jinx") ?? null,
+      champMap.get("lulu") ?? null,
+    ];
+    const recMatchup = evaluateDraftMatchup(openAllyMid, enemyPokeWithHeal, "Mid", champions);
+    expect(recMatchup.recommendations.length).toBe(5);
+    for (const rec of recMatchup.recommendations) {
+      expect(pickedIds.has(rec.champion.id)).toBe(false);
+      expect(rec.totalScore).toBeGreaterThan(0);
+      expect(rec.reasons.length).toBeGreaterThanOrEqual(1);
+      expect(getChampionDraftVector(rec.champion).roles).toContain("Mid");
+    }
   });
 });

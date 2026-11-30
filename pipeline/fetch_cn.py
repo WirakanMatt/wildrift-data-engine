@@ -23,7 +23,7 @@ OUT_DIR = ROOT_DIR / "app" / "public" / "api" / "latest"
 
 
 RANK_TIER_MAP: dict[str, str] = {
-    "0": "diamond_plus",
+    "0": "overall",
     "1": "diamond_plus",
     "2": "master_plus",
     "3": "challenger",

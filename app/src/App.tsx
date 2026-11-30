@@ -4,6 +4,7 @@ import { BuildAnalyzerPanel } from "./components/BuildAnalyzerPanel";
 import { ChampionScalingPanel } from "./components/ChampionScalingPanel";
 import { CombatTriangle } from "./components/CombatTriangle";
 import { ComparisonTable } from "./components/ComparisonTable";
+import { DraftAdvisorPanel } from "./components/DraftAdvisorPanel";
 import { GameIcon } from "./components/GameIcon";
 import { ItemPickerModal } from "./components/ItemPickerModal";
 import { MetaStatsPanel } from "./components/MetaStatsPanel";
@@ -197,7 +198,9 @@ export default function App() {
   const [presets, setPresets] = useState<BuildPreset[]>([]);
   const [error, setError] = useState<string | null>(null);
 
-  const [mainView, setMainView] = useState<"optimizer" | "meta">("optimizer");
+  const [mainView, setMainView] = useState<"optimizer" | "draft" | "meta">("optimizer");
+  const [allyPicks, setAllyPicks] = useState<(string | null)[]>([null, null, null, null, null]);
+  const [enemyPicks, setEnemyPicks] = useState<(string | null)[]>([null, null, null, null, null]);
   const [champSearch, setChampSearch] = useState<string>("");
   const [champId, setChampId] = useState<string>("jayce");
   const [level, setLevel] = useState<number>(13);
@@ -305,7 +308,7 @@ export default function App() {
     [champion, items, runes, dummy, threat]
   );
 
-  function handleSelectChampion(nextChampId: string) {
+  function handleSelectChampion(nextChampId: string, overrideThreat?: ThreatProfile) {
     setChampId(nextChampId);
     const nextChamp = champions.find((c) => c.id === nextChampId);
     if (nextChamp && items.length > 0 && runes.length > 0) {
@@ -314,7 +317,7 @@ export default function App() {
         items,
         runes,
         dummy,
-        threat
+        overrideThreat ?? threat
       );
       const defaults = pickDefaultBuilds(nextChamp, nextStarters);
       if (defaults) {
@@ -623,6 +626,21 @@ export default function App() {
         </button>
         <button
           type="button"
+          onClick={() => setMainView("draft")}
+          style={{
+            padding: "8px 16px",
+            cursor: "pointer",
+            borderRadius: 8,
+            background: mainView === "draft" ? "#0284c7" : "#1e293b",
+            borderColor: mainView === "draft" ? "#38bdf8" : "#475569",
+            color: "#f8fafc",
+            fontWeight: mainView === "draft" ? 700 : 500,
+          }}
+        >
+          Draft Advisor (5v5)
+        </button>
+        <button
+          type="button"
           onClick={() => setMainView("meta")}
           style={{
             padding: "8px 16px",
@@ -638,7 +656,22 @@ export default function App() {
         </button>
       </nav>
 
-      {mainView === "meta" ? (
+      {mainView === "draft" ? (
+        <DraftAdvisorPanel
+          champions={champions}
+          metaRanks={metaRanks}
+          allyPicks={allyPicks}
+          enemyPicks={enemyPicks}
+          onChangeAllyPicks={setAllyPicks}
+          onChangeEnemyPicks={setEnemyPicks}
+          selectedChampionId={champId}
+          onSyncToOptimizer={(nextChampId, derivedThreat) => {
+            setThreat(derivedThreat);
+            handleSelectChampion(nextChampId, derivedThreat);
+            setMainView("optimizer");
+          }}
+        />
+      ) : mainView === "meta" ? (
         <MetaStatsPanel
           metaRanks={metaRanks}
           champions={champions}

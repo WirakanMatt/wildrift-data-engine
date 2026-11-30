@@ -198,7 +198,20 @@ export function MetaStatsPanel({
       );
     });
 
-    return [...list].sort((a, b) => {
+    const deduped =
+      lane === "All"
+        ? Array.from(
+            list.reduce((acc, row) => {
+              const existing = acc.get(row.championId);
+              if (!existing || row.pickRate > existing.pickRate) {
+                acc.set(row.championId, row);
+              }
+              return acc;
+            }, new Map<string, CNMetaRankRow>()).values()
+          )
+        : list;
+
+    return [...deduped].sort((a, b) => {
       let cmp = 0;
       if (sortKey === "name") {
         cmp = a.name.localeCompare(b.name);

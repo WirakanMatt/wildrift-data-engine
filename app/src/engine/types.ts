@@ -527,3 +527,71 @@ export interface StarterBuildOption {
   evaluation: EvaluationResult;
   explanation?: BuildExplanation;
 }
+
+export type DraftRole = "Solo" | "Jungle" | "Mid" | "Duo" | "Support";
+
+export type CompArchetype =
+  | "Front-to-Back"
+  | "Dive"
+  | "Poke / Siege"
+  | "Pick / Catch"
+  | "Split-Push";
+
+export interface ChampionDraftVector {
+  championId: string;
+  roles: DraftRole[];
+  archetypes: CompArchetype[];
+  early: number;
+  mid: number;
+  late: number;
+  adShare: number;
+  apShare: number;
+  engage: number;
+  peel: number;
+  frontline: number;
+  waveclear: number;
+  mobility: number;
+  hasHeavyHealing: boolean;
+}
+
+export interface TeamDraftEvaluation {
+  dominantArchetype: CompArchetype;
+  secondaryArchetype: CompArchetype | null;
+  earlyScore: number;
+  midScore: number;
+  lateScore: number;
+  physicalPct: number;
+  magicPct: number;
+  totals: {
+    engage: number;
+    peel: number;
+    frontline: number;
+    waveclear: number;
+    mobility: number;
+  };
+  gapAlerts: string[];
+  strengths: string[];
+  derivedThreatProfile: ThreatProfile;
+}
+
+export interface DraftPickRecommendation {
+  champion: Champion;
+  totalScore: number;
+  gapFillScore: number;
+  synergyScore: number;
+  counterScore: number;
+  metaScore: number;
+  cnWinRate?: number;
+  cnTier?: string;
+  reasons: string[];
+}
+
+export interface DraftMatchupSummary {
+  ally: TeamDraftEvaluation;
+  enemy: TeamDraftEvaluation;
+  triangleAdvantage: "Ally" | "Enemy" | "Even";
+  gamePlan: string;
+  aheadPlan: string;
+  behindPlan: string;
+  recommendations: DraftPickRecommendation[];
+}
