@@ -108,15 +108,16 @@ def build_cn_meta_ranks(
                         hid = str(row.get("hero_id", ""))
                         if not hid:
                             continue
-                        win_rate = float(
-                            row.get("win_rate_float", row.get("win_rate", 0)) or 0
-                        )
-                        pick_rate = float(
-                            row.get("appear_rate_float", row.get("appear_rate", 0)) or 0
-                        )
-                        ban_rate = float(
-                            row.get("forbid_rate_float", row.get("forbid_rate", 0)) or 0
-                        )
+                        def _pct(pct_key: str, dec_key: str) -> float:
+                            raw_pct = row.get(pct_key)
+                            if raw_pct not in (None, ""):
+                                return round(float(raw_pct), 2)
+                            raw_dec = float(row.get(dec_key, 0) or 0)
+                            return round(raw_dec * 100.0 if raw_dec <= 1.0 else raw_dec, 2)
+
+                        win_rate = _pct("win_rate_percent", "win_rate")
+                        pick_rate = _pct("appear_rate_percent", "appear_rate")
+                        ban_rate = _pct("forbid_rate_percent", "forbid_rate")
                         stat_date = str(row.get("dtstatdate", "") or "")
 
                         if hid not in rank_map or (

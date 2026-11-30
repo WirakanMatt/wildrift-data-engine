@@ -105,7 +105,7 @@ export function MetaStatsPanel({
     const q = search.trim().toLowerCase();
     const list = allRows.filter((row) => {
       if (row.rankTier !== rankTier) return false;
-      if (row.lane !== lane) return false;
+      if (lane !== "All" && row.lane !== lane) return false;
       if (!q) return true;
       return (
         row.name.toLowerCase().includes(q) ||
