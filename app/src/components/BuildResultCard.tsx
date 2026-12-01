@@ -23,6 +23,7 @@ export function BuildResultCard({ evaluation, archetype, isSupportRole = false }
 
   return (
     <div
+      className="telemetry-card"
       title={evaluation.roleBenchmarkSummary}
       style={{
         display: "grid",
@@ -37,10 +38,10 @@ export function BuildResultCard({ evaluation, archetype, isSupportRole = false }
         fontSize: 10.5,
       }}
     >
-      <span><strong style={{ color: "#38bdf8" }}>{metricLabel(archetype, isSupportRole)}</strong><br />{leadMetric}</span>
-      <span><strong style={{ color: "#4ade80" }}>Combat Healing &amp; Shields</strong><br />{evaluation.effectiveCombatHealing.toFixed(0)} self • {evaluation.allyHealingAndShielding.toFixed(0)} ally</span>
-      <span><strong style={{ color: "#fbbf24" }}>Proc vs. Multiplier</strong><br />{evaluation.directProcDamage.toFixed(0)} / {evaluation.statMultiplierDamage.toFixed(0)}</span>
-      <span><strong style={{ color: "#f0abfc" }}>Role Impact Grade</strong><br />{evaluation.roleImpactGrade}</span>
+      <span><strong style={{ color: "#38bdf8" }}>{metricLabel(archetype, isSupportRole)}</strong><br />{leadMetric}<i className="telemetry-bar" style={{ width: `${Math.min(100, evaluation.projected20MinDamage / 800)}%` }} /></span>
+      <span><strong style={{ color: "#4ade80" }}>Combat Healing &amp; Shields</strong><br />{evaluation.effectiveCombatHealing.toFixed(0)} self • {evaluation.allyHealingAndShielding.toFixed(0)} ally<i className="telemetry-bar telemetry-bar-green" style={{ width: `${Math.min(100, evaluation.allyHealingAndShielding / 8)}%` }} /></span>
+      <span><strong style={{ color: "#fbbf24" }}>Proc vs. Multiplier</strong><br />{evaluation.directProcDamage.toFixed(0)} / {evaluation.statMultiplierDamage.toFixed(0)}<i className="telemetry-bar telemetry-bar-gold" style={{ width: `${Math.min(100, evaluation.statMultiplierDamage / 35)}%` }} /></span>
+      <span><strong style={{ color: "#f0abfc" }}>Role Impact Grade</strong><br />{evaluation.roleImpactGrade}<i className="telemetry-bar telemetry-bar-pink" style={{ width: `${Math.min(100, evaluation.weightedEHP / 80)}%` }} /></span>
     </div>
   );
 }

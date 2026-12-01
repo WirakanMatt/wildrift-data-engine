@@ -852,23 +852,29 @@ export function evaluateDraftMatchup(
   const scored: DraftPickRecommendation[] = pool.map((champ) => {
     const vec = getChampionDraftVector(champ, metaRows);
     const reasons: string[] = [];
+    const allyReasons: string[] = [];
+    const enemyReasons: string[] = [];
 
     // 1. Gap Fill Score (0-100)
     let gapFill = 40;
     if (ally.physicalPct >= 65 && vec.apShare >= 0.6) {
       gapFill += 32;
       reasons.push("Balances heavy AD comp with AP damage");
+      allyReasons.push("Balances ally damage with AP");
     } else if (ally.magicPct >= 65 && vec.adShare >= 0.6) {
       gapFill += 32;
       reasons.push("Balances heavy AP comp with AD damage");
+      allyReasons.push("Balances ally damage with AD");
     }
     if (ally.totals.engage <= 3 && vec.engage >= 2.0) {
       gapFill += 22;
       reasons.push("Adds needed hard engage");
+      allyReasons.push("Adds frontline engage");
     }
     if (ally.totals.frontline <= 3 && vec.frontline >= 2.0) {
       gapFill += 22;
       reasons.push("Provides durable frontline");
+      allyReasons.push("Provides durable frontline");
     }
     if (ally.totals.waveclear <= 3.5 && vec.waveclear >= 2.0) {
       gapFill += 16;
@@ -877,6 +883,7 @@ export function evaluateDraftMatchup(
     if (ally.totals.peel <= 3 && vec.peel >= 2.0) {
       gapFill += 14;
       reasons.push("Adds backline peel");
+      allyReasons.push("Peels for ally carries");
     }
     gapFill = clamp(gapFill, 0, 100);
 
@@ -885,6 +892,7 @@ export function evaluateDraftMatchup(
     if (vec.archetypes.includes(ally.dominantArchetype)) {
       synergy += 32;
       reasons.push(`Fits ${ally.dominantArchetype} win condition`);
+      allyReasons.push(`Fits ${ally.dominantArchetype} follow-up`);
     } else if (ally.secondaryArchetype && vec.archetypes.includes(ally.secondaryArchetype)) {
       synergy += 18;
     }
@@ -894,6 +902,8 @@ export function evaluateDraftMatchup(
     }
     if (ally.earlyScore < 55 && vec.early >= 2.2) synergy += 10;
     if (ally.lateScore < 55 && vec.late >= 2.3) synergy += 10;
+    if (ally.totals.engage >= 3 && vec.peel >= 2) allyReasons.push("Chains follow-up CC with engage");
+    if (ally.totals.peel < 3 && vec.peel >= 2) allyReasons.push("Protects ally carry windows");
     synergy = clamp(synergy, 0, 100);
 
     // 3. Counter Score (0-100)
@@ -905,16 +915,27 @@ export function evaluateDraftMatchup(
       if (beatsEnemy) {
         counter += 30;
         reasons.push(`Counters enemy ${enemy.dominantArchetype}`);
+        enemyReasons.push(`Counters enemy ${enemy.dominantArchetype}`);
       }
       if (enemy.dominantArchetype === "Dive" && vec.peel >= 2.0) {
         counter += 20;
         if (!reasons.some((r) => r.includes("peel"))) reasons.push("Peels enemy Dive");
+        enemyReasons.push("Denies enemy dives");
       }
       if (enemy.dominantArchetype === "Poke / Siege" && (vec.engage >= 2.0 || vec.mobility >= 2.2)) {
         counter += 18;
+        enemyReasons.push("Closes range against poke");
       }
       if (enemy.totals.frontline >= 5 && vec.late >= 2.2) {
         counter += 15;
+        enemyReasons.push("Scales into enemy frontline");
+      }
+      if (enemy.totals.frontline >= 4 && (vec.late >= 2.2 || vec.adShare >= 0.65)) {
+        enemyReasons.push("Sustains damage into tanks");
+      }
+      if (enemy.derivedThreatProfile.hasHeavyHealing && vec.peel >= 2) {
+        counter += 8;
+        enemyReasons.push("Supports anti-heal and shield disruption");
       }
     }
     counter = clamp(counter, 0, 100);
@@ -946,6 +967,10 @@ export function evaluateDraftMatchup(
       gapFillScore: Math.round(gapFill),
       synergyScore: Math.round(synergy),
       counterScore: Math.round(counter),
+      allySynergyScore: Math.round(clamp(synergy * 0.55 + gapFill * 0.45, 0, 100)),
+      allyReasons: allyReasons.slice(0, 3),
+      enemyCounterScore: Math.round(counter),
+      enemyReasons: enemyReasons.slice(0, 3),
       metaScore: Math.round(metaScore),
       cnWinRate: winRate,
       cnTier: tier,

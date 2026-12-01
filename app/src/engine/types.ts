@@ -593,6 +593,10 @@ export interface DraftPickRecommendation {
   gapFillScore: number;
   synergyScore: number;
   counterScore: number;
+  allySynergyScore: number;
+  allyReasons: string[];
+  enemyCounterScore: number;
+  enemyReasons: string[];
   metaScore: number;
   cnWinRate?: number;
   cnTier?: string;

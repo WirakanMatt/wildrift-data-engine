@@ -2467,11 +2467,31 @@ export function evaluateBuild(
       stats.totalAD * critFactor * physMult * damageAmp * firstStrikeMult
   );
   const directProcDamage = Math.max(0, comboBurst - statMultiplierDamage);
+  // A 20-minute match is not a 1,200-second target dummy. Account for the short,
+  // interrupted windows in which a champion is actually hitting enemy champions.
+  // The range is deliberately role- and kit-weighted: carries get more windows,
+  // while tanks/supports create value through utility rather than raw damage.
+  const kit = analyzeChampionKit(champion);
+  const activeCombatSeconds =
+    archetype === "VanguardTank"
+      ? 48
+      : archetype === "Enchanter"
+        ? 44
+        : champion.isRanged
+          ? 54 + kit.abilityCasterWeight * 5
+          : 58 + kit.autoAttackWeight * 7;
+  const combatRotationDps = Math.max(0, autoDps + dotDps + comboBurst / 8);
+  const roleCalibration =
+    archetype === "VanguardTank"
+      ? 0.72
+      : archetype === "Enchanter"
+        ? 0.62
+        : champion.isRanged
+          ? 0.92
+          : 1;
   const projected20MinDamage = Math.max(
     0,
-    (autoDps + dotDps + comboBurst / 8) *
-      1200 *
-      (0.26 + analyzeChampionKit(champion).autoAttackWeight * 0.18 + analyzeChampionKit(champion).abilityCasterWeight * 0.12)
+    combatRotationDps * activeCombatSeconds * roleCalibration
   );
   const mitigationPct = Math.max(0, Math.min(100, (1 - blendedTakenRatio) * 100));
   const isSupportRole =

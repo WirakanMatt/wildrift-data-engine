@@ -605,9 +605,17 @@ export function DraftAdvisorPanel({
                   <span>• Ctr {rec.counterScore}</span>
                   <span>• Meta {rec.metaScore}</span>
                 </div>
+                <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 8 }}>
+                  <span style={{ padding: "3px 7px", borderRadius: 999, color: "#bae6fd", background: "#082f49", border: "1px solid #0369a1" }} title={rec.allyReasons.join(" • ")}>
+                    Ally Synergy {rec.allySynergyScore}
+                  </span>
+                  <span style={{ padding: "3px 7px", borderRadius: 999, color: "#fecdd3", background: "#4c0519", border: "1px solid #9f1239" }} title={rec.enemyReasons.join(" • ")}>
+                    Enemy Counter {rec.enemyCounterScore}
+                  </span>
+                </div>
 
                 <ul style={{ margin: "8px 0 0", paddingLeft: 16, fontSize: 12, color: "#94a3b8" }}>
-                  {rec.reasons.map((r, i) => (
+                  {[...rec.allyReasons, ...rec.enemyReasons, ...rec.reasons].filter((r, i, all) => all.indexOf(r) === i).slice(0, 3).map((r, i) => (
                     <li key={i}>{r}</li>
                   ))}
                 </ul>

@@ -16,7 +16,23 @@ body {
   min-height: 100vh;
   background-color: #0f172a;
   color: #e2e8f0;
+  background-image: radial-gradient(circle at 15% 0%, rgba(14, 165, 233, .12), transparent 34rem), radial-gradient(circle at 90% 20%, rgba(168, 85, 247, .1), transparent 30rem);
 }
+
+@keyframes fadeSlideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+button, select, input, img { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background-color .18s ease; }
+button:hover, select:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(56, 189, 248, .12); }
+button:active, img:active { transform: scale(.97); }
+.strategy-card, .telemetry-card { animation: fadeSlideUp .42s ease both; background: rgba(15, 23, 42, .82) !important; backdrop-filter: blur(12px); }
+.strategy-card { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.strategy-card:hover { transform: translateY(-4px); border-color: #38bdf8 !important; box-shadow: 0 12px 32px rgba(14, 165, 233, .15); }
+.telemetry-bar { display: block; height: 3px; margin-top: 5px; border-radius: 99px; background: #38bdf8; transform-origin: left; animation: barGrow .65s ease both; }
+.telemetry-bar-green { background: #4ade80; }
+.telemetry-bar-gold { background: #fbbf24; }
+.telemetry-bar-pink { background: #f0abfc; }
+img:hover { box-shadow: 0 0 0 2px rgba(56, 189, 248, .55), 0 0 16px rgba(56, 189, 248, .2); }
 
 h1 {
   font-size: 2.15rem;

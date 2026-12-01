@@ -64,6 +64,26 @@ const BULWARK_SUPPORT_IDS = new Set([
 
 const BLACK_MIST_SUPPORT_IDS = new Set(["zyra", "lux", "senna", "pyke"]);
 
+// Kit-aware mixed-scaling candidates. They stay in the normal four-strategy
+// pool; the optimizer decides whether their AD, AP, on-hit, or durability value
+// beats a single-stat item for the current kit and threat profile.
+const KIT_HYBRID_ITEM_IDS = new Set([
+  "dusk_and_dawn",
+  "riftmaker",
+  "terminus",
+  "nashors_tooth",
+  "blade_of_the_ruined_king",
+  "trinity_force",
+]);
+const NASHORS_HYBRID_IDS = new Set([
+  "jax", "volibear", "kai_sa", "kaisa", "kayle", "katarina", "varus", "corki", "shyvana", "ezreal",
+]);
+
+function isKitHybridCandidate(champion: Champion, item: Item): boolean {
+  return KIT_HYBRID_ITEM_IDS.has(item.id) &&
+    (item.id !== "nashors_tooth" || NASHORS_HYBRID_IDS.has(champion.id.toLowerCase()));
+}
+
 function isSupportChampion(champion: Champion, archetype: ChampionArchetype): boolean {
   return (
     archetype === "Enchanter" ||
@@ -3776,13 +3796,21 @@ export function generateStarterBuilds(
         Boolean(safeThreat.hasHeavyHealing)
       )
     );
-    const corePool = filteredCore.length >= 5 ? filteredCore : nonBootPool;
+    const kitHybridPool = isHybridChampion(champion)
+      ? nonBootPool.filter((it) => isKitHybridCandidate(champion, it))
+      : [];
+    const corePool = Array.from(
+      new Map(
+        [...filteredCore, ...kitHybridPool].map((item) => [item.id, item])
+      ).values()
+    );
+    const usableCorePool = corePool.length >= 5 ? corePool : nonBootPool;
 
     const build = optimizeSingleBuild(
       champion,
       archetype,
       spec.focus,
-      corePool,
+      usableCorePool,
       bootPool,
       items,
       runes,
@@ -3830,8 +3858,15 @@ export function generateStarterBuilds(
           Boolean(safeThreat.hasHeavyHealing)
         )
       );
-      const burstCorePool =
-        filteredBurstCore.length >= 5 ? filteredBurstCore : nonBootPool;
+      const burstHybridPool = isHybridChampion(champion)
+        ? nonBootPool.filter((it) => isKitHybridCandidate(champion, it))
+        : [];
+      const burstCorePool = Array.from(
+        new Map(
+          [...filteredBurstCore, ...burstHybridPool].map((item) => [item.id, item])
+        ).values()
+      );
+      const usableBurstCorePool = burstCorePool.length >= 5 ? burstCorePool : nonBootPool;
 
       const isMeleeHybrid = !champion.isRanged && isHybridChampion(champion);
       const standardRunePage =
@@ -3887,7 +3922,7 @@ export function generateStarterBuilds(
           champion,
           archetype,
           "Burst",
-          burstCorePool,
+          usableBurstCorePool,
           bootPool,
           items,
           runes,
@@ -4420,7 +4455,6 @@ export function explainBuild(
     senna: "Black Mist Scythe in Slot 1 supports adaptive poke and Fleet/Aery spacing, followed by catcher utility and ranged damage scaling.",
   };
   const waveAudit = waveAuditNotes[champion.id.toLowerCase()];
-  if (waveAudit) coreSynergy += ` Wave 1 audit: ${waveAudit}`;
 
   // Threat adaptation
   const apPct = Math.round((threat.magicShare ?? 0.5) * 100);
@@ -4452,18 +4486,18 @@ export function explainBuild(
   const powerCurveNote = `Spikes early on ${slot1Name} → ${slot2Name}, then scales into ${capstoneNames || "late-game capstones"} before completing ${bootName}. ${penNote}`;
 
   // Rune synergy
-  const runeSynergy = `${keystoneName} pairs with ${champion.name}'s kit to drive ${evaluation.comboBurst.toFixed(0)} burst and ${evaluation.autoDps.toFixed(0)} sustained DPS${evaluation.healShieldRotation > 0 ? ` (${evaluation.healShieldRotation.toFixed(0)} rotation H&S)` : ""}.${waveAudit ? ` Hover notes: ${waveAudit}` : ""}`;
+  const runeSynergy = `${keystoneName} reinforces ${champion.name}'s ${kit.playstyleTag.toLowerCase()} pattern.`;
+  const kitEdge = hasSheen
+    ? `${slot1Name}'s Spellblade follows ${champion.name}'s ability weave for repeated empowered hits.`
+    : waveAudit
+      ? waveAudit.split(";")[0].replace(/\.$/, "") + "."
+      : `${keystoneName} amplifies ${kit.synergyTags[0] ?? "the primary ability rotation"} through this item profile.`;
 
   const keyTakeaways: string[] = [
-    `2-Item Core: ${slot1Name} + ${slot2Name} (${evaluation.stats.totalGold}g full build)`,
-    `Combat Output: ${evaluation.comboBurst.toFixed(0)} Burst • ${evaluation.autoDps.toFixed(0)} DPS • ${wpaTag}`,
-    `Survivability: ${evaluation.weightedEHP.toFixed(0)} Weighted EHP (${evaluation.survivesBurst ? "Survives" : "Fails"} ${threat.incomingBurst} burst)`,
+    `Core Spike: ${slot1Name} + ${slot2Name} unlock ${kit.playstyleTag.toLowerCase()} tempo and ${evaluation.stats.abilityHaste} ability haste.`,
+    `Kit Edge: ${kitEdge}`,
+    `Matchup / Boot Call: ${bootName} and the defensive slot ${evaluation.survivesBurst ? "hold through" : "cover"} ${threat.incomingBurst} incoming burst.`,
   ];
-  if (antiHealNames.length > 0) {
-    keyTakeaways.push(`Counter-Tech: ${antiHealNames.join(", ")} + ${bootName}`);
-  } else if (evaluation.teamImpactScore > 0) {
-    keyTakeaways.push(`Team Impact: ${evaluation.teamImpactScore.toFixed(0)} Impact • ${evaluation.peelScore.toFixed(0)} Peel`);
-  }
 
   return {
     headline,

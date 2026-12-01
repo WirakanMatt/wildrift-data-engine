@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
-import { BuildAnalyzerPanel } from "./components/BuildAnalyzerPanel";
 import { BuildResultCard } from "./components/BuildResultCard";
 import { ChampionScalingPanel } from "./components/ChampionScalingPanel";
 import { CombatTriangle } from "./components/CombatTriangle";
@@ -23,11 +22,7 @@ import {
   inferChampionArchetype,
 } from "./engine/calculator";
 import { formatChampionRoles, formatItemStatsSummary } from "./engine/format";
-import {
-  analyzeUserBuild,
-  generateHybridComparison,
-  generateStarterBuilds,
-} from "./engine/optimizer";
+import { generateStarterBuilds } from "./engine/optimizer";
 import type {
   BuildConfig,
   CNMetaRanksPayload,
@@ -309,6 +304,10 @@ export default function App() {
     [champion, items, runes, dummy, threat]
   );
 
+  // Legacy comparison/analyzer panels are intentionally not mounted; hybrid
+  // candidates now flow through the four starter strategies above.
+  const hybridComparison: any = null;
+
   function handleSelectChampion(nextChampId: string, overrideThreat?: ThreatProfile) {
     setChampId(nextChampId);
     const nextChamp = champions.find((c) => c.id === nextChampId);
@@ -327,14 +326,6 @@ export default function App() {
       }
     }
   }
-
-  const hybridComparison = useMemo(
-    () =>
-      champion && items.length > 0 && runes.length > 0
-        ? generateHybridComparison(champion, items, runes, dummy, threat)
-        : null,
-    [champion, items, runes, dummy, threat]
-  );
 
   const evalA: EvaluationResult | null = useMemo(
     () => (champion ? evaluateBuild(champion, level, buildA, items, runes, dummy, threat) : null),
@@ -364,24 +355,6 @@ export default function App() {
           )
         : [],
     [champion, buildB, items, runes, dummy, threat]
-  );
-
-  const optimalRefBuild = starterBuilds[0]?.build;
-
-  const analysisA = useMemo(
-    () =>
-      champion && items.length > 0 && runes.length > 0
-        ? analyzeUserBuild(champion, buildA, items, runes, dummy, threat, optimalRefBuild)
-        : null,
-    [champion, buildA, items, runes, dummy, threat, optimalRefBuild]
-  );
-
-  const analysisB = useMemo(
-    () =>
-      champion && items.length > 0 && runes.length > 0
-        ? analyzeUserBuild(champion, buildB, items, runes, dummy, threat, optimalRefBuild)
-        : null,
-    [champion, buildB, items, runes, dummy, threat, optimalRefBuild]
   );
 
   const selectedCnMeta = useMemo(() => {
@@ -424,21 +397,6 @@ export default function App() {
       next[pickerTarget.slot] = itemId;
     }
     setTarget({ ...targetConfig, itemIds: next });
-  }
-
-  function handleApplyAnalyzerUpgrade(
-    target: "A" | "B",
-    slotIndex: number,
-    recommendedItemId: string
-  ) {
-    const targetConfig = target === "A" ? buildA : buildB;
-    const setTarget = target === "A" ? setBuildA : setBuildB;
-    const next = [...targetConfig.itemIds];
-    while (next.length <= slotIndex) {
-      next.push("");
-    }
-    next[slotIndex] = recommendedItemId;
-    setTarget({ ...targetConfig, itemIds: next.filter(Boolean) });
   }
 
   function handleSaveCooked(label: string, build: BuildConfig) {
@@ -623,7 +581,7 @@ export default function App() {
             fontWeight: mainView === "optimizer" ? 700 : 500,
           }}
         >
-          Build Optimizer &amp; Analyzer
+          Build Optimizer
         </button>
         <button
           type="button"
@@ -998,6 +956,7 @@ export default function App() {
           {starterBuilds.map((sb) => (
             <div
               key={sb.id}
+              className="strategy-card"
               style={{
                 background: "#0f172a",
                 border: "1px solid #334155",
@@ -1057,18 +1016,11 @@ export default function App() {
                     <div style={{ fontWeight: 700, color: "#93c5fd" }}>
                       {sb.explanation.headline}
                     </div>
-                    <div>
-                      <strong style={{ color: "#e2e8f0" }}>Core:</strong>{" "}
-                      {sb.explanation.coreSynergy}
-                    </div>
-                    <div>
-                      <strong style={{ color: "#e2e8f0" }}>Threat:</strong>{" "}
-                      {sb.explanation.threatAdaptation}
-                    </div>
-                    <div>
-                      <strong style={{ color: "#e2e8f0" }}>Curve &amp; Rune:</strong>{" "}
-                      {sb.explanation.powerCurveNote} {sb.explanation.runeSynergy}
-                    </div>
+                    <ul style={{ margin: 0, paddingLeft: 16 }}>
+                      {sb.explanation.keyTakeaways.slice(0, 3).map((takeaway) => (
+                        <li key={takeaway}>{takeaway}</li>
+                      ))}
+                    </ul>
                   </div>
                 )}
               </div>
@@ -1102,7 +1054,7 @@ export default function App() {
         </div>
       </section>
 
-      {hybridComparison && (
+      {false && hybridComparison && (
         <section
           style={{
             padding: 16,
@@ -1192,7 +1144,7 @@ export default function App() {
                     {hb.description}
                   </div>
                   <div style={{ display: "flex", gap: 6, flexWrap: "wrap", margin: "6px 0 8px" }}>
-                    {hb.build.itemIds.map((id, idx) => {
+                    {hb.build.itemIds.map((id: string, idx: number) => {
                       const item = itemMap.get(id);
                       return (
                         <GameIcon
@@ -1206,7 +1158,7 @@ export default function App() {
                   </div>
                   <div style={{ fontSize: 13, color: "#cbd5e1" }}>
                     {hb.build.itemIds
-                      .map((id) => itemMap.get(id)?.name ?? id)
+                      .map((id: string) => itemMap.get(id)?.name ?? id)
                       .join(" → ")}
                   </div>
                 </div>
@@ -1326,16 +1278,6 @@ export default function App() {
           warnings={evalB.stats.warnings}
         />
       </div>
-
-      {analysisA && analysisB && (
-        <BuildAnalyzerPanel
-          championName={champion.name}
-          analysisA={analysisA}
-          analysisB={analysisB}
-          itemMap={itemMap}
-          onApplyUpgrade={handleApplyAnalyzerUpgrade}
-        />
-      )}
 
       <div style={{ display: "flex", gap: 8, marginBottom: 16, flexWrap: "wrap" }}>
         {(
