@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { evaluateDraftMatchup, getChampionDraftVector } from "../engine/draftEvaluator";
+import { evaluateDraft, } from "../engine/draft";
+import { getChampionDraftVector } from "../engine/draftEvaluator";
 import type {
   CNMetaRanksPayload,
   Champion,
@@ -9,7 +10,7 @@ import type {
 import { GameIcon } from "./GameIcon";
 
 const ROLES: DraftRole[] = ["Solo", "Jungle", "Mid", "Duo", "Support"];
-const COMFORT_STORAGE_KEY = "wr_comfort_mains_v1";
+const COMFORT_STORAGE_KEY = "wr_comfort_pool";
 
 interface DraftAdvisorPanelProps {
   champions: Champion[];
@@ -52,6 +53,7 @@ export function DraftAdvisorPanel({
 }: DraftAdvisorPanelProps) {
   const [targetRole, setTargetRole] = useState<DraftRole>("Mid");
   const [comfortIds, setComfortIds] = useState<Set<string>>(() => loadComfortIds());
+  const [comfortEnabled, setComfortEnabled] = useState(true);
   const [pickerSlot, setPickerSlot] = useState<{ side: "ally" | "enemy"; index: number } | null>(
     null
   );
@@ -81,15 +83,13 @@ export function DraftAdvisorPanel({
 
   const summary = useMemo(
     () =>
-      evaluateDraftMatchup(
+      evaluateDraft(
         allyChamps,
         enemyChamps,
-        targetRole,
         champions,
-        metaRows,
-        comfortIds
+        { targetRole, metaRows, comfortChampionIds: comfortEnabled ? Array.from(comfortIds) : [] }
       ),
-    [allyChamps, enemyChamps, targetRole, champions, metaRows, comfortIds]
+    [allyChamps, enemyChamps, targetRole, champions, metaRows, comfortIds, comfortEnabled]
   );
 
   const pickedSet = useMemo(() => {
@@ -268,6 +268,73 @@ export function DraftAdvisorPanel({
           </button>
         </div>
       </section>
+
+      <section
+        style={{
+          padding: "10px 14px",
+          background: "#172033",
+          border: "1px solid #334155",
+          borderRadius: 10,
+          display: "flex",
+          alignItems: "center",
+          gap: 12,
+          flexWrap: "wrap",
+        }}
+      >
+        <label style={{ display: "flex", alignItems: "center", gap: 8, color: "#f8fafc", fontWeight: 700, fontSize: 13 }}>
+          <input type="checkbox" checked={comfortEnabled} onChange={(event) => setComfortEnabled(event.target.checked)} />
+          My Comfort Pool
+        </label>
+        <span style={{ color: "#64748b", fontSize: 12 }}>Star champions to boost familiar picks.</span>
+        <select
+          aria-label="Add champion to comfort pool"
+          value=""
+          onChange={(event) => { if (event.target.value) toggleComfort(event.target.value); }}
+          style={{ minHeight: 32, padding: "4px 8px", fontSize: 12, marginLeft: "auto" }}
+        >
+          <option value="">Add champion…</option>
+          {champions.filter((champion) => !comfortIds.has(champion.id)).slice().sort((a, b) => a.name.localeCompare(b.name)).map((champion) => (
+            <option key={champion.id} value={champion.id}>{champion.name}</option>
+          ))}
+        </select>
+        {Array.from(comfortIds).slice(0, 5).map((id) => {
+          const champion = champMap.get(id);
+          return champion ? <button key={id} type="button" onClick={() => toggleComfort(id)} style={{ padding: "3px 7px", minHeight: 28, borderRadius: 999, fontSize: 11, color: "#fde68a", borderColor: "#a16207", background: "#422006" }}>{champion.name} ×</button> : null;
+        })}
+      </section>
+
+      {allyPicks.some(Boolean) || enemyPicks.some(Boolean) ? (
+        <>
+          <section style={{ padding: 14, background: "#1e293b", border: "1px solid #334155", borderRadius: 10 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+              <strong style={{ color: "#f8fafc" }}>Live Draft Win Probability</strong>
+              <span style={{ color: "#94a3b8", fontSize: 12 }}>CN Diamond+ baseline + comp shape</span>
+            </div>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, fontWeight: 800, marginBottom: 5 }}>
+              <span style={{ color: "#38bdf8" }}>Blue {summary.blueWinProbPct.toFixed(1)}%</span>
+              <span style={{ color: "#fb7185" }}>Red {summary.redWinProbPct.toFixed(1)}%</span>
+            </div>
+            <div style={{ height: 14, display: "flex", overflow: "hidden", borderRadius: 999, background: "#4c0519" }}>
+              <div className="telemetry-bar" style={{ width: `${summary.blueWinProbPct}%`, height: "100%", margin: 0, background: "linear-gradient(90deg, #0284c7, #38bdf8)" }} />
+              <div style={{ flex: 1, background: "linear-gradient(90deg, #fb7185, #be123c)" }} />
+            </div>
+          </section>
+          <section style={{ padding: 14, background: "#1e293b", border: "1px solid #334155", borderRadius: 10 }}>
+            <strong style={{ color: "#f8fafc", fontSize: 14 }}>5-Axis Comp Balance</strong>
+            <div style={{ display: "grid", gap: 7, marginTop: 10 }}>
+              {([[
+                "Damage Split", "physicalMagicBalance"], ["Frontline", "frontlineDurability"], ["Hard CC", "hardCcAndEngage"], ["Sustained DPS", "sustainedDps"], ["Scaling", "scalingTempo"]] as const).map(([label, key]) => (
+                <div key={key} style={{ display: "grid", gridTemplateColumns: "92px 1fr 1fr", gap: 8, alignItems: "center", fontSize: 11 }}>
+                  <span style={{ color: "#cbd5e1" }}>{label}</span>
+                  <div style={{ height: 7, background: "#0c4a6e", borderRadius: 99, overflow: "hidden" }}><div className="telemetry-bar" style={{ width: `${summary.compRadar.blue[key]}%`, height: "100%", margin: 0 }} /></div>
+                  <div style={{ height: 7, background: "#4c0519", borderRadius: 99, overflow: "hidden" }}><div className="telemetry-bar" style={{ width: `${summary.compRadar.red[key]}%`, height: "100%", margin: 0, background: "#fb7185" }} /></div>
+                </div>
+              ))}
+            </div>
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: 12, color: "#94a3b8", fontSize: 11, marginTop: 7 }}><span>▰ Blue</span><span style={{ color: "#fb7185" }}>▰ Red</span></div>
+          </section>
+        </>
+      ) : null}
 
       {/* 5v5 Draft Board */}
       <section
@@ -606,6 +673,9 @@ export function DraftAdvisorPanel({
                   <span>• Meta {rec.metaScore}</span>
                 </div>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 8 }}>
+                  <span style={{ padding: "3px 7px", borderRadius: 999, color: rec.winProbDeltaPct >= 0 ? "#bbf7d0" : "#fecaca", background: rec.winProbDeltaPct >= 0 ? "#052e16" : "#450a0a", border: `1px solid ${rec.winProbDeltaPct >= 0 ? "#166534" : "#991b1b"}` }} title={rec.impactTags.join(" • ")}>
+                    {rec.winProbDeltaPct >= 0 ? "+" : ""}{rec.winProbDeltaPct.toFixed(1)}% Draft Delta
+                  </span>
                   <span style={{ padding: "3px 7px", borderRadius: 999, color: "#bae6fd", background: "#082f49", border: "1px solid #0369a1" }} title={rec.allyReasons.join(" • ")}>
                     Ally Synergy {rec.allySynergyScore}
                   </span>
@@ -613,6 +683,9 @@ export function DraftAdvisorPanel({
                     Enemy Counter {rec.enemyCounterScore}
                   </span>
                 </div>
+                {rec.impactTags.length > 0 && <div style={{ display: "flex", gap: 5, flexWrap: "wrap", marginTop: 6 }}>
+                  {rec.impactTags.map((tag) => <span key={tag} style={{ color: "#cbd5e1", fontSize: 10 }}>• {tag}</span>)}
+                </div>}
 
                 <ul style={{ margin: "8px 0 0", paddingLeft: 16, fontSize: 12, color: "#94a3b8" }}>
                   {[...rec.allyReasons, ...rec.enemyReasons, ...rec.reasons].filter((r, i, all) => all.indexOf(r) === i).slice(0, 3).map((r, i) => (

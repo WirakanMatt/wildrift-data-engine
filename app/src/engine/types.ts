@@ -601,6 +601,16 @@ export interface DraftPickRecommendation {
   cnWinRate?: number;
   cnTier?: string;
   reasons: string[];
+  winProbDeltaPct: number;
+  impactTags: string[];
+}
+
+export interface DraftCompRadar {
+  physicalMagicBalance: number;
+  frontlineDurability: number;
+  hardCcAndEngage: number;
+  sustainedDps: number;
+  scalingTempo: number;
 }
 
 export interface DraftMatchupSummary {
@@ -611,4 +621,7 @@ export interface DraftMatchupSummary {
   aheadPlan: string;
   behindPlan: string;
   recommendations: DraftPickRecommendation[];
+  blueWinProbPct: number;
+  redWinProbPct: number;
+  compRadar: { blue: DraftCompRadar; red: DraftCompRadar };
 }

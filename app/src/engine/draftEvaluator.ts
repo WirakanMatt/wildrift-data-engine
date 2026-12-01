@@ -975,6 +975,8 @@ export function evaluateDraftMatchup(
       cnWinRate: winRate,
       cnTier: tier,
       reasons: reasons.slice(0, 2),
+      winProbDeltaPct: 0,
+      impactTags: [],
     };
   });
 
@@ -988,5 +990,23 @@ export function evaluateDraftMatchup(
     aheadPlan,
     behindPlan,
     recommendations: scored.slice(0, 5),
+    blueWinProbPct: 50,
+    redWinProbPct: 50,
+    compRadar: {
+      blue: {
+        physicalMagicBalance: ally.physicalPct,
+        frontlineDurability: clamp(Math.round((ally.totals.frontline / 11) * 100), 0, 100),
+        hardCcAndEngage: clamp(Math.round((ally.totals.engage / 12) * 100), 0, 100),
+        sustainedDps: clamp(ally.lateScore, 0, 100),
+        scalingTempo: clamp(ally.lateScore, 0, 100),
+      },
+      red: {
+        physicalMagicBalance: enemy.physicalPct,
+        frontlineDurability: clamp(Math.round((enemy.totals.frontline / 11) * 100), 0, 100),
+        hardCcAndEngage: clamp(Math.round((enemy.totals.engage / 12) * 100), 0, 100),
+        sustainedDps: clamp(enemy.lateScore, 0, 100),
+        scalingTempo: clamp(enemy.lateScore, 0, 100),
+      },
+    },
   };
 }

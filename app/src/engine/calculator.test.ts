@@ -29,6 +29,7 @@ import {
   evaluateTeamDraft,
   getChampionDraftVector,
 } from "./draftEvaluator";
+import { evaluateDraft } from "./draft";
 import { getItemKitTooltip } from "./explanations";
 import { getRuneTooltip } from "./runes";
 import type { Champion, Item, Rune, TargetDummy, ThreatProfile } from "./types";
@@ -47,6 +48,42 @@ const MOCK_JAYCE: Champion = {
   },
   abilities: [],
 };
+
+const PUBLISHED_CHAMPIONS = publishedChampionsRaw as unknown as Champion[];
+
+describe("Unit Test 45 — live draft balance meter", () => {
+  it("returns bounded probabilities/radar and rewards mixed damage plus frontline", () => {
+    const find = (id: string) => PUBLISHED_CHAMPIONS.find((champion) => champion.id === id) ?? null;
+    const blue = [find("ornn"), find("vi"), find("orianna"), find("jinx"), find("lulu")];
+    const red = [find("jayce"), find("lee_sin"), find("zed"), find("caitlyn"), find("fiora")];
+    const result = evaluateDraft(blue, red, PUBLISHED_CHAMPIONS);
+    expect(result.blueWinProbPct + result.redWinProbPct).toBeCloseTo(100, 5);
+    expect(result.blueWinProbPct).toBeGreaterThanOrEqual(32);
+    expect(result.blueWinProbPct).toBeLessThanOrEqual(68);
+    for (const radar of [result.compRadar.blue, result.compRadar.red]) {
+      for (const value of Object.values(radar)) expect(value).toBeGreaterThanOrEqual(0);
+      for (const value of Object.values(radar)) expect(value).toBeLessThanOrEqual(100);
+    }
+    expect(result.blueWinProbPct).toBeGreaterThan(result.redWinProbPct);
+  });
+
+  it("boosts comfort recommendations without removing synergy/counter breakdowns", () => {
+    const find = (id: string) => PUBLISHED_CHAMPIONS.find((champion) => champion.id === id) ?? null;
+    const blue = [find("ornn"), find("vi"), null, find("jinx"), find("lulu")];
+    const red = [find("jayce"), find("lee_sin"), find("zed"), find("caitlyn"), find("fiora")];
+    const baseline = evaluateDraft(blue, red, PUBLISHED_CHAMPIONS, { targetRole: "Mid" });
+    const candidate = baseline.recommendations[0];
+    const comfort = evaluateDraft(blue, red, PUBLISHED_CHAMPIONS, {
+      targetRole: "Mid",
+      comfortChampionIds: [candidate.champion.id],
+    });
+    const comfortPick = comfort.recommendations.find((recommendation) => recommendation.champion.id === candidate.champion.id);
+    expect(comfortPick).toBeDefined();
+    expect(comfortPick!.totalScore).toBeGreaterThan(candidate.totalScore);
+    expect(comfortPick!.allySynergyScore).toBeGreaterThanOrEqual(0);
+    expect(comfortPick!.enemyCounterScore).toBeGreaterThanOrEqual(0);
+  });
+});
 
 function normalizeChampionLookup(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "");
