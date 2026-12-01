@@ -114,6 +114,11 @@ const TRUE_SLOT_1_SPIKE_IDS = new Set([
   "sundered_sky",
   "black_cleaver",
   "blade_of_the_ruined_king",
+  "deaths_dance",
+  "steraks_gage",
+  "guinsoos_rageblade",
+  "atma_reckoning",
+  "blade_of_the_ruined_king",
   "ludens_echo",
   "rod_of_ages",
   "riftmaker",
@@ -407,6 +412,8 @@ const DIVER_PRIORITY_IDS = new Set([
   "deaths_dance",
   "steraks_gage",
   "maw_of_malmortius",
+  "dusk_and_dawn",
+  "riftmaker",
 ]);
 
 const CRIT_SKIRMISHER_IDS = new Set([
@@ -751,6 +758,17 @@ const AD_COMBO_CASTER_DIVER_IDS = new Set([
   "kayn_rhaast",
 ]);
 
+const WAVE1_DRAIN_BRUISER_IDS = new Set([
+  "aatrox", "renekton", "olaf", "warwick", "ambessa", "riven",
+]);
+const WAVE1_HYBRID_DIVER_IDS = new Set(["jax", "volibear", "camille", "irelia"]);
+const WAVE1_ON_HIT_BRUISER_IDS = new Set(["gnar", "shyvana", "xin_zhao"]);
+const WAVE1_GRASP_IDS = new Set(["darius", "sett", "garen", "urgot"]);
+const WAVE1_ARMOR_PEN_CORE_IDS = new Set(["seryldas_grudge", "black_cleaver"]);
+const WAVE1_SURVIVABILITY_IDS = new Set([
+  "sundered_sky", "deaths_dance", "steraks_gage", "maw_of_malmortius",
+]);
+
 const RESIST_SCALING_WARDEN_IDS = new Set([
   "ksante",
   "k_sante",
@@ -969,6 +987,45 @@ function defaultRuneTemplate(
       isSpellWeavingCritCaster(champion, resolvedKit) &&
       !resolvedKit.needsAttackSpeed
   );
+
+  const wave1Id = champion?.id.toLowerCase() ?? "";
+  if (champion && (WAVE1_DRAIN_BRUISER_IDS.has(wave1Id) || WAVE1_HYBRID_DIVER_IDS.has(wave1Id) || WAVE1_ON_HIT_BRUISER_IDS.has(wave1Id) || WAVE1_GRASP_IDS.has(wave1Id) || wave1Id === "gnar")) {
+    const keystoneId = pick(
+      wave1Id === "gnar"
+        ? "fleet_footwork"
+        : WAVE1_GRASP_IDS.has(wave1Id)
+        ? "grasp_of_the_undying"
+        : "conqueror",
+      "conqueror"
+    );
+    const grasp = keystoneId === "grasp_of_the_undying";
+    const runePage: RunePage = grasp
+      ? {
+          primaryTree: "Resolve",
+          primaryRow1: pick("unshakeable", "courage_of_the_colossus"),
+          primaryRow2: pick("bone_plating", "second_wind"),
+          primaryRow3: pick("overgrowth", "perseverance"),
+          secondaryTree: "Precision",
+          secondaryRune: pick("legend_haste", "legend_alacrity"),
+        }
+      : {
+          primaryTree: "Precision",
+          primaryRow1: pick("brutal", "triumph"),
+          primaryRow2: pick("last_stand", "cut_down"),
+          primaryRow3: pick(
+            wave1Id === "gnar" ? "legend_alacrity" : "legend_haste",
+            "legend_alacrity"
+          ),
+          secondaryTree: "Resolve",
+          secondaryRune: pick("overgrowth", "bone_plating"),
+        };
+    const keystoneObj = allRunes.find((r) => r.id === keystoneId);
+    return {
+      keystoneId,
+      keystoneStacks: keystoneObj?.maxStacks ?? 0,
+      runePage,
+    };
+  }
 
   let keystoneId = "conqueror";
   let runePage: RunePage;
@@ -2340,6 +2397,14 @@ function scoreEvaluationCore(
     ev.stats.percentMagicReduction;
 
   let subclassItemBonus = 0;
+  if (
+    candItem &&
+    champion &&
+    (WAVE1_DRAIN_BRUISER_IDS.has(cid) || WAVE1_HYBRID_DIVER_IDS.has(cid)) &&
+    WAVE1_SURVIVABILITY_IDS.has(candItem.id)
+  ) {
+    subclassItemBonus += slot <= 2 ? 360 : 140;
+  }
   if (candItem && champion?.subclass === "Juggernaut" && JUGGERNAUT_PRIORITY_IDS.has(candItem.id)) {
     subclassItemBonus = 95;
   } else if (candItem && champion?.subclass === "Diver") {
@@ -2647,7 +2712,12 @@ function optimizeSingleBuild(
         !chosenIds.includes(cand.id) &&
         !chosenNames.has(cand.name) &&
         !cand.uniqueGroups.some((g) => usedGroups.has(g)) &&
-        !(hasArmorPenShred && ARMOR_PEN_SHRED_IDS.has(cand.id))
+        !(hasArmorPenShred && ARMOR_PEN_SHRED_IDS.has(cand.id)) &&
+        !(
+          cand.id === "maw_of_malmortius" &&
+          WAVE1_DRAIN_BRUISER_IDS.has(champion.id.toLowerCase()) &&
+          evalThreat.magicShare < 0.22
+        )
     );
     const chosenCritChance = chosenItems.reduce(
       (sum, it) => sum + (it.stats.critChance ?? 0),
@@ -2752,6 +2822,18 @@ function optimizeSingleBuild(
           basePool = bruiserCorePool;
         }
       }
+    }
+
+    if (slot === 2 && WAVE1_DRAIN_BRUISER_IDS.has(champion.id.toLowerCase())) {
+      const penPool = basePool.filter((cand) => WAVE1_ARMOR_PEN_CORE_IDS.has(cand.id));
+      if (penPool.length > 0) basePool = penPool;
+    }
+
+    if (WAVE1_ON_HIT_BRUISER_IDS.has(champion.id.toLowerCase())) {
+      const onHitPool = basePool.filter((cand) =>
+        ["trinity_force", "blade_of_the_ruined_king", "black_cleaver", "steraks_gage", "guinsoos_rageblade"].includes(cand.id)
+      );
+      if (slot <= 2 && onHitPool.length > 0) basePool = onHitPool;
     }
 
     // Bruisers, Skirmishers & Wardens: lock in a Sheen core in Slot 1-2 against standard targets
@@ -3855,6 +3937,18 @@ export function explainBuild(
     coreSynergy = `${slot1Name} + ${slot2Name} establish ${champion.name}'s core stat profile (${evaluation.comboBurst.toFixed(0)} combo burst, ${evaluation.autoDps.toFixed(0)} auto DPS) aligned with ${kit.synergyTags[0] ?? champion.subclass ?? archetype}.`;
   }
 
+  const waveAuditNotes: Record<string, string> = {
+    aatrox: "Armor penetration lets Q healing scale from post-mitigation damage; pair Serylda's/Black Cleaver with Death's Dance or Sterak's.",
+    renekton: "Black Cleaver/Serylda's by Slot 3 improves Q healing against armor; Sterak's and Death's Dance preserve the second rotation.",
+    jax: "Spellblade autos double-weave with Jax's R passive burst; Riftmaker or Sundered Sky converts that tempo into sustain.",
+    gnar: "Fleet spacing supports Mini form while attack speed and Black Cleaver amplify two-hit Hyper procs; Mega form still values Sterak's.",
+    irelia: "Patch 7.3g base AD/Q buffs favor Trinity or Dusk and Dawn into bruiser sustain and attack-speed follow-through.",
+    garen: "Black Cleaver shreds armor for E's AD scaling; Trinity, Sterak's, and Death's Dance protect the spin-and-execute pattern.",
+    volibear: "Dusk and Dawn/Trinity Spellblade plus Riftmaker or Sterak's supports AP-to-AS, on-hit lightning, and frontline healing.",
+  };
+  const waveAudit = waveAuditNotes[champion.id.toLowerCase()];
+  if (waveAudit) coreSynergy += ` Wave 1 audit: ${waveAudit}`;
+
   // Threat adaptation
   const apPct = Math.round((threat.magicShare ?? 0.5) * 100);
   const adPct = 100 - apPct;
@@ -3885,7 +3979,7 @@ export function explainBuild(
   const powerCurveNote = `Spikes early on ${slot1Name} → ${slot2Name}, then scales into ${capstoneNames || "late-game capstones"} before completing ${bootName}. ${penNote}`;
 
   // Rune synergy
-  const runeSynergy = `${keystoneName} pairs with ${champion.name}'s kit to drive ${evaluation.comboBurst.toFixed(0)} burst and ${evaluation.autoDps.toFixed(0)} sustained DPS${evaluation.healShieldRotation > 0 ? ` (${evaluation.healShieldRotation.toFixed(0)} rotation H&S)` : ""}.`;
+  const runeSynergy = `${keystoneName} pairs with ${champion.name}'s kit to drive ${evaluation.comboBurst.toFixed(0)} burst and ${evaluation.autoDps.toFixed(0)} sustained DPS${evaluation.healShieldRotation > 0 ? ` (${evaluation.healShieldRotation.toFixed(0)} rotation H&S)` : ""}.${waveAudit ? ` Hover notes: ${waveAudit}` : ""}`;
 
   const keyTakeaways: string[] = [
     `2-Item Core: ${slot1Name} + ${slot2Name} (${evaluation.stats.totalGold}g full build)`,

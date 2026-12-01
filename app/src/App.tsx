@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
 import { BuildAnalyzerPanel } from "./components/BuildAnalyzerPanel";
+import { BuildResultCard } from "./components/BuildResultCard";
 import { ChampionScalingPanel } from "./components/ChampionScalingPanel";
 import { CombatTriangle } from "./components/CombatTriangle";
 import { ComparisonTable } from "./components/ComparisonTable";
@@ -1033,6 +1034,11 @@ export default function App() {
                     .map((id) => itemMap.get(id)?.name ?? id)
                     .join(" → ")}
                 </div>
+                <BuildResultCard
+                  evaluation={sb.evaluation}
+                  archetype={sb.archetype}
+                  isSupportRole={champion.championClass === "Controller" || champion.subclass === "Catcher"}
+                />
                 {sb.explanation && (
                   <div
                     style={{

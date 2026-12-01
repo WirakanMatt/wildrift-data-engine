@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { formatRuneScaling } from "../engine/format";
+import { getRuneTooltip } from "../engine/runes";
 import type { BuildConfig, Rune, RunePage, RuneTree } from "../engine/types";
 import { GameIcon } from "./GameIcon";
 
@@ -285,7 +286,7 @@ export function RunePageSelector({
                     <button
                       key={r.id}
                       type="button"
-                      title={r.description}
+                      title={getRuneTooltip(r)}
                       onClick={() => {
                         if (rowNum === 1) updatePage({ ...page, primaryRow1: r.id });
                         else if (rowNum === 2) updatePage({ ...page, primaryRow2: r.id });
@@ -344,7 +345,7 @@ export function RunePageSelector({
                 <button
                   key={r.id}
                   type="button"
-                  title={r.description}
+                title={getRuneTooltip(r)}
                   onClick={() => updatePage({ ...page, secondaryRune: r.id })}
                   style={{
                     fontSize: 14,

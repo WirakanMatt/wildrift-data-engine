@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { formatItemStatsSummary } from "../engine/format";
+import { getItemKitTooltip } from "../engine/explanations";
 import { computeSlotWPAAnalysis, getItemRestrictionReason } from "../engine/calculator";
 import type {
   BuildConfig,
@@ -288,6 +289,7 @@ export function ItemPickerModal({
               <button
                 key={item.id}
                 type="button"
+                title={getItemKitTooltip(item)}
                 disabled={disabled}
                 onClick={() => {
                   if (!disabled) {

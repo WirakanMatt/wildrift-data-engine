@@ -453,6 +453,14 @@ export interface EvaluationResult {
   ehpPer1kGold: number;
   healShieldRotation: number;
   healShieldPerSec: number;
+  allyHealingAndShielding: number;
+  effectiveCombatHealing: number;
+  projected20MinDamage: number;
+  directProcDamage: number;
+  statMultiplierDamage: number;
+  mitigationPct: number;
+  roleImpactGrade: "S+" | "S" | "A" | "B";
+  roleBenchmarkSummary: string;
   peelScore: number;
   teamImpactScore: number;
   abilityBreakdown: Array<{ name: string; damage: number; cooldown: number }>;

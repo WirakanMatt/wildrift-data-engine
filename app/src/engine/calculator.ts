@@ -2456,6 +2456,58 @@ export function evaluateBuild(
     weightedEHP / 220 +
     comboBurst / 120;
 
+  const allyHealingAndShielding = Math.max(0, healShieldPerSec * 20);
+  const effectiveCombatHealing = Math.max(
+    0,
+    (comboBurst + autoDps * 4) * stats.vamp + spellbladeCombatHeal + drainHealFromAura
+  );
+  const statMultiplierDamage = Math.max(
+    0,
+    abilityBreakdown.reduce((sum, ability) => sum + ability.damage, 0) +
+      stats.totalAD * critFactor * physMult * damageAmp * firstStrikeMult
+  );
+  const directProcDamage = Math.max(0, comboBurst - statMultiplierDamage);
+  const projected20MinDamage = Math.max(
+    0,
+    (autoDps + dotDps + comboBurst / 8) *
+      1200 *
+      (0.26 + analyzeChampionKit(champion).autoAttackWeight * 0.18 + analyzeChampionKit(champion).abilityCasterWeight * 0.12)
+  );
+  const mitigationPct = Math.max(0, Math.min(100, (1 - blendedTakenRatio) * 100));
+  const isSupportRole =
+    archetype === "Enchanter" ||
+    champion.championClass === "Controller" ||
+    champion.subclass === "Catcher";
+  const isFrontlineRole =
+    archetype === "VanguardTank" ||
+    champion.championClass === "Tank" ||
+    champion.subclass === "Vanguard" ||
+    champion.subclass === "Warden";
+  let roleImpactScore: number;
+  let roleBenchmarkSummary: string;
+  if (isFrontlineRole) {
+    roleImpactScore =
+      (weightedEHP / 8000) * 0.45 +
+      (mitigationPct / 55) * 0.25 +
+      (peelScore / 100) * 0.3;
+    roleBenchmarkSummary = `Frontline benchmark: ${weightedEHP.toFixed(0)} threat-weighted EHP, ${mitigationPct.toFixed(0)}% mitigation, ${peelScore.toFixed(0)} peel.`;
+  } else if (isSupportRole) {
+    roleImpactScore =
+      (allyHealingAndShielding / 500) * 0.35 +
+      (stats.healShieldPower / 0.2) * 0.2 +
+      (peelScore / 100) * 0.2 +
+      (teamImpactScore / 150) * 0.25;
+    roleBenchmarkSummary = `Support benchmark: ${allyHealingAndShielding.toFixed(0)} ally heal/shield, ${peelScore.toFixed(0)} peel, ${teamImpactScore.toFixed(0)} team impact.`;
+  } else {
+    roleImpactScore =
+      (projected20MinDamage / 50000) * 0.65 +
+      Math.min(1.2, effectiveCombatHealing / 500) * 0.15 +
+      Math.min(1.2, weightedEHP / 7000) * 0.2;
+    roleBenchmarkSummary = `Carry benchmark: ${projected20MinDamage.toFixed(0)} projected 20-minute damage, ${effectiveCombatHealing.toFixed(0)} combat healing, ${weightedEHP.toFixed(0)} weighted EHP.`;
+  }
+  const roleImpactGrade: EvaluationResult["roleImpactGrade"] =
+    roleImpactScore >= 1.2 ? "S+" : roleImpactScore >= 0.95 ? "S" : roleImpactScore >= 0.68 ? "A" : "B";
+
   const partialResult: Omit<EvaluationResult, "wpa"> = {
     stats,
     archetype,
@@ -2475,6 +2527,14 @@ export function evaluateBuild(
     ehpPer1kGold: effectivePhysicalHP / goldK,
     healShieldRotation,
     healShieldPerSec,
+    allyHealingAndShielding,
+    effectiveCombatHealing,
+    projected20MinDamage,
+    directProcDamage,
+    statMultiplierDamage,
+    mitigationPct,
+    roleImpactGrade,
+    roleBenchmarkSummary,
     peelScore,
     teamImpactScore,
     abilityBreakdown,

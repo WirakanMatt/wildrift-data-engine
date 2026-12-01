@@ -3834,4 +3834,60 @@ describe("Wild Rift Combat Math Engine", () => {
       }
     }
   });
+
+  it("Test 42: computes universal role telemetry for all champions and audits Wave 1 fighter builds", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const champMap = new Map(champions.map((champion) => [champion.id, champion]));
+    const itemMap = new Map(items.map((item) => [item.id, item]));
+    const target: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 125, mr: 70 };
+    const threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 3000 };
+
+    expect(champions.length).toBe(144);
+    for (const champion of champions) {
+      const evaluation = evaluateBuild(
+        champion,
+        15,
+        { itemIds: [], keystoneId: "none", keystoneStacks: 0 },
+        items,
+        runes,
+        target,
+        threat
+      );
+      for (const metric of [
+        evaluation.projected20MinDamage,
+        evaluation.effectiveCombatHealing,
+        evaluation.directProcDamage,
+        evaluation.statMultiplierDamage,
+      ]) {
+        expect(Number.isFinite(metric), `${champion.id} telemetry NaN`).toBe(true);
+      }
+      expect(["S+", "S", "A", "B"]).toContain(evaluation.roleImpactGrade);
+      expect(evaluation.roleBenchmarkSummary.length).toBeGreaterThan(20);
+    }
+
+    const wave1 = ["aatrox", "jax", "gnar", "garen", "irelia", "renekton"];
+    for (const id of wave1) {
+      const champion = champMap.get(id);
+      expect(champion, `${id} missing from roster`).toBeDefined();
+      const starters = generateStarterBuilds(champion!, items, runes, target, threat);
+      expect(starters.length).toBe(4);
+      for (const starter of starters) {
+        const equipped = starter.build.itemIds
+          .map((itemId) => itemMap.get(itemId))
+          .filter((item): item is Item => Boolean(item));
+        const groups = equipped.flatMap((item) => item.uniqueGroups);
+        expect(new Set(groups).size, `${id} unique-group conflict`).toBe(groups.length);
+        expect(starter.build.runePage).toBeDefined();
+        expect(["conqueror", "grasp_of_the_undying", "fleet_footwork"]).toContain(
+          starter.build.keystoneId
+        );
+        expect(
+          ["legend_haste", "legend_alacrity"].includes(starter.build.runePage!.primaryRow3) ||
+            ["legend_haste", "legend_alacrity"].includes(starter.build.runePage!.secondaryRune)
+        ).toBe(true);
+      }
+    }
+  });
 });
