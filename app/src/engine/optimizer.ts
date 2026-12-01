@@ -52,6 +52,39 @@ const ENCHANTER_SUPPORT_IDS = new Set([
   "whispering_circlet",
 ]);
 
+const SUPPORT_CHAMPION_IDS = new Set([
+  "alistar", "leona", "braum", "thresh", "blitzcrank", "nautilus", "rakan", "rell",
+  "senna", "pyke", "bard", "yuumi", "lulu", "soraka", "nami", "sona", "karma",
+  "janna", "milio", "zyra", "lux",
+]);
+
+const BULWARK_SUPPORT_IDS = new Set([
+  "alistar", "leona", "braum", "thresh", "blitzcrank", "nautilus", "rakan", "rell",
+]);
+
+const BLACK_MIST_SUPPORT_IDS = new Set(["zyra", "lux", "senna", "pyke"]);
+
+function isSupportChampion(champion: Champion, archetype: ChampionArchetype): boolean {
+  return (
+    archetype === "Enchanter" ||
+    champion.championClass === "Controller" ||
+    SUPPORT_CHAMPION_IDS.has(champion.id.toLowerCase())
+  );
+}
+
+function supportQuestItemId(
+  champion: Champion,
+  archetype: ChampionArchetype
+): string | null {
+  if (!isSupportChampion(champion, archetype)) return null;
+  const cid = champion.id.toLowerCase();
+  if (BLACK_MIST_SUPPORT_IDS.has(cid)) return "black_mist_scythe";
+  if (BULWARK_SUPPORT_IDS.has(cid) || champion.subclass === "Vanguard" || champion.subclass === "Warden") {
+    return "bulwark_of_the_mountain";
+  }
+  return "talisman_of_ascension";
+}
+
 const PURE_AP_GLASS_CANNON_IDS = new Set([
   "void_staff",
   "infinity_orb",
@@ -1250,6 +1283,9 @@ export function isItemAllowedForArchetype(
   const kit = kitAnalysis ?? analyzeChampionKit(champion);
   const cat = item.category ?? "";
   if (cat === "Untranslated CN" || item.englishVerified === false) return false;
+  if (item.uniqueGroups.includes("support_quest")) {
+    return isSupportChampion(champion, archetype);
+  }
   if (item.rangedOnly && !champion.isRanged) return false;
   if (item.meleeOnly && champion.isRanged) return false;
   if (item.meleePreferred && (champion.isRanged || archetype === "Enchanter")) {
@@ -1770,6 +1806,12 @@ export function isCandidateAllowedAtSlot(
   chosenItems: Item[] = [],
   kitAnalysis?: ChampionKitAnalysis
 ): boolean {
+  if (
+    cand.uniqueGroups.includes("support_quest") &&
+    chosenItems.some((it) => it.uniqueGroups.includes("support_quest"))
+  ) {
+    return false;
+  }
   if (
     champion &&
     isDoubleCritChampion(champion) &&
@@ -2590,6 +2632,7 @@ function optimizeSingleBuild(
   const isAdComboDiver = isAdComboCasterDiver(champion, archetype, kitAnalysis);
   const isResistWarden = isResistScalingWarden(champion, kitAnalysis);
   const isHeavyTankTarget = evalTarget.armor >= 150 || evalTarget.mr >= 130;
+  const forcedSupportQuestId = supportQuestItemId(champion, archetype);
 
   for (let slot = 0; slot < 5; slot++) {
     const evalLevel = slot === 0 ? 7 : slot === 1 ? 10 : slot === 2 ? 13 : 15;
@@ -2658,18 +2701,24 @@ function optimizeSingleBuild(
 
     // Slot 1 must be a true 1st-item spike when available in the pool
     if (slot === 0) {
+      if (forcedSupportQuestId) {
+        const supportQuest = basePool.filter((cand) => cand.id === forcedSupportQuestId);
+        if (supportQuest.length > 0) {
+          basePool = supportQuest;
+        }
+      }
       const spikePool = basePool.filter((cand) => TRUE_SLOT_1_SPIKE_IDS.has(cand.id));
-      if (spikePool.length > 0) {
+      if (spikePool.length > 0 && !forcedSupportQuestId) {
         basePool = spikePool;
       }
-      if (isSpellCritCaster) {
+      if (!forcedSupportQuestId && isSpellCritCaster) {
         const spellCritSlot1 = basePool.filter(
           (cand) => cand.id === "trinity_force" || cand.id === "essence_reaver"
         );
         if (spellCritSlot1.length > 0) {
           basePool = spellCritSlot1;
         }
-      } else if (isAdArtillery) {
+      } else if (!forcedSupportQuestId && isAdArtillery) {
         const artillerySlot1 = basePool.filter((cand) =>
           focus === "Survivability"
             ? cand.id === "eclipse" ||
@@ -2680,7 +2729,7 @@ function optimizeSingleBuild(
         if (artillerySlot1.length > 0) {
           basePool = artillerySlot1;
         }
-      } else if (isAdComboDiver) {
+      } else if (!forcedSupportQuestId && isAdComboDiver) {
         const diverSlot1 = basePool.filter((cand) =>
           AD_COMBO_DIVER_SLOT1_IDS.has(cand.id)
         );
@@ -2688,6 +2737,7 @@ function optimizeSingleBuild(
           basePool = diverSlot1;
         }
       } else if (
+        !forcedSupportQuestId &&
         isBruiserWarden &&
         kitAnalysis.sheenAffinity >= 0.3 &&
         kitAnalysis.burnAffinity < 0.75
@@ -3174,7 +3224,12 @@ export function generateStarterBuilds(
   });
 
   const bootPool = englishPool.filter(isBootItem);
-  const nonBootPool = englishPool.filter((it) => !isBootItem(it));
+  const isSupport = isSupportChampion(champion, archetype);
+  const nonBootPool = englishPool.filter(
+    (it) =>
+      !isBootItem(it) &&
+      (isSupport || !it.uniqueGroups.includes("support_quest"))
+  );
   const specs = getVariantSpecs(champion, archetype, target, safeThreat);
 
   const results = specs.map((spec) => {

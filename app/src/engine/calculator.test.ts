@@ -3784,4 +3784,54 @@ describe("Wild Rift Combat Math Engine", () => {
       expect(getChampionDraftVector(rec.champion).roles).toContain("Mid");
     }
   });
+
+  it("Test 41: enforces Patch 7.3g Support Quest item identity, Slot 1 placement, and solo-lane exclusion", () => {
+    const items = publishedItemsRaw as unknown as Item[];
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const itemMap = new Map(items.map((item) => [item.id, item]));
+    const questIds = [
+      "bulwark_of_the_mountain",
+      "black_mist_scythe",
+      "talisman_of_ascension",
+    ];
+
+    for (const id of questIds) {
+      const item = itemMap.get(id);
+      expect(item, `${id} missing from items.json`).toBeDefined();
+      expect(item?.englishVerified).toBe(true);
+      expect(item?.uniqueGroups).toContain("support_quest");
+    }
+
+    const target: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 125, mr: 70 };
+    const threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 3000 };
+    const expected: Record<string, string> = {
+      yuumi: "talisman_of_ascension",
+      alistar: "bulwark_of_the_mountain",
+      zyra: "black_mist_scythe",
+    };
+
+    for (const [championId, questId] of Object.entries(expected)) {
+      const champion = champions.find((candidate) => candidate.id === championId);
+      expect(champion, `${championId} missing from champions.json`).toBeDefined();
+      const builds = generateStarterBuilds(champion!, items, runes, target, threat);
+      expect(builds.length).toBeGreaterThan(0);
+      for (const starter of builds) {
+        expect(starter.build.itemIds[0], `${championId} quest slot`).toBe(questId);
+        const questCount = starter.build.itemIds.filter((id) =>
+          itemMap.get(id)?.uniqueGroups.includes("support_quest")
+        ).length;
+        expect(questCount, `${championId} duplicate quest item`).toBe(1);
+      }
+    }
+
+    for (const championId of ["jax", "jayce"]) {
+      const champion = champions.find((candidate) => candidate.id === championId);
+      expect(champion).toBeDefined();
+      const builds = generateStarterBuilds(champion!, items, runes, target, threat);
+      for (const starter of builds) {
+        expect(starter.build.itemIds.some((id) => questIds.includes(id))).toBe(false);
+      }
+    }
+  });
 });

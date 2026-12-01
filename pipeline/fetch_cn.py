@@ -86,6 +86,7 @@ def build_cn_meta_ranks(
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     rank_map: dict[str, Any] = {}
     meta_rows: list[dict[str, Any]] = []
+    seen_meta_rows: set[tuple[str, str, str]] = set()
     champ_by_cn_id = {
         str(c.get("cnHeroId", "")): c for c in champions_full if c.get("cnHeroId")
     }
@@ -132,6 +133,10 @@ def build_cn_meta_ranks(
 
                         champ = champ_by_cn_id.get(hid)
                         if champ:
+                            row_key = (str(champ["id"]), lane, rank_tier)
+                            if row_key in seen_meta_rows:
+                                continue
+                            seen_meta_rows.add(row_key)
                             meta_rows.append(
                                 {
                                     "championId": champ["id"],
@@ -166,6 +171,10 @@ def build_cn_meta_ranks(
             hid = str(champ.get("cnHeroId", ""))
             if hid and hid not in rank_map:
                 rank_map[hid] = stats
+            row_key = (str(champ["id"]), "All", "diamond_plus")
+            if row_key in seen_meta_rows:
+                continue
+            seen_meta_rows.add(row_key)
             meta_rows.append(
                 {
                     "championId": champ["id"],

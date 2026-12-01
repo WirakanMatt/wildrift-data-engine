@@ -198,18 +198,20 @@ export function MetaStatsPanel({
       );
     });
 
-    const deduped =
-      lane === "All"
-        ? Array.from(
-            list.reduce((acc, row) => {
-              const existing = acc.get(row.championId);
-              if (!existing || row.pickRate > existing.pickRate) {
-                acc.set(row.championId, row);
-              }
-              return acc;
-            }, new Map<string, CNMetaRankRow>()).values()
-          )
-        : list;
+    const deduped = Array.from(
+      list.reduce((acc, row) => {
+        const key = lane === "All" ? row.championId : `${row.championId}:${row.lane}`;
+        const existing = acc.get(key);
+        if (
+          !existing ||
+          row.pickRate > existing.pickRate ||
+          (row.pickRate === existing.pickRate && row.winRate > existing.winRate)
+        ) {
+          acc.set(key, row);
+        }
+        return acc;
+      }, new Map<string, CNMetaRankRow>()).values()
+    );
 
     return [...deduped].sort((a, b) => {
       let cmp = 0;
@@ -223,7 +225,7 @@ export function MetaStatsPanel({
       }
       return sortDir === "desc" ? -cmp : cmp;
     });
-  }, [activeScopeRows, search, sortKey, sortDir]);
+  }, [activeScopeRows, lane, search, sortKey, sortDir]);
 
   function toggleSort(key: SortKey) {
     if (sortKey === key) {

@@ -444,6 +444,70 @@
     }
   },
   {
+    "id": "black_mist_scythe",
+    "name": "Black Mist Scythe",
+    "category": "Support",
+    "tier": "completed",
+    "englishVerified": true,
+    "cost": 500,
+    "uniqueGroups": [
+      "support_quest"
+    ],
+    "stats": {
+      "ad": 20,
+      "ap": 40,
+      "abilityHaste": 15
+    },
+    "utilityTags": [
+      "Ally Buff",
+      "Poke"
+    ],
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hwjl.png",
+    "description": "冷却 +10 技能急速 适应之力：获得14攻击力或28法术强度（自适应） 铸魂：每60秒获得75金币、25生命值，以及2攻击力或4法术强度（自适应），最多获得250生命值以及20攻击力或40法术强度（自适应）。 对被神谕透镜、控制守卫和占卜花朵显形的侦查守卫伤害增加2。 脱离战斗状态下，朝向最佳拍档移动获得10%移速加成，与最佳拍档的距离大于2500时，此加成提高到30%。",
+    "teamImpactBonus": 20,
+    "cnEquipId": "2164",
+    "cnName": "黑雾巨镰",
+    "englishDescription": "Adaptive poke and Spellthief charges plus Patch 7.3g Soulcast: gain 60g per minute.",
+    "cnLiveStats": {
+      "ad": 14.0,
+      "ap": 28.0,
+      "hp": 25.0,
+      "abilityHaste": 10.0
+    }
+  },
+  {
+    "id": "bulwark_of_the_mountain",
+    "name": "Bulwark of the Mountain",
+    "category": "Support",
+    "tier": "completed",
+    "englishVerified": true,
+    "cost": 500,
+    "uniqueGroups": [
+      "support_quest"
+    ],
+    "stats": {
+      "hp": 250,
+      "abilityHaste": 15,
+      "healShieldPower": 0.05
+    },
+    "utilityTags": [
+      "Ally Heal / Shield",
+      "Frontline"
+    ],
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_smbl.png",
+    "description": "生命值 +175 最大生命值 冷却 +10 技能急速 铸魂：每60秒获得75金币、25生命值，以及2攻击力或4法术强度（自适应），最多获得250生命值以及20攻击力或40法术强度（自适应）。 对被神谕透镜、控制守卫和占卜花朵显形的侦查守卫伤害增加2。 脱离战斗状态下，朝向最佳拍档移动获得10%移速加成，与最佳拍档的距离大于2500时，此加成提高到30%。",
+    "teamImpactBonus": 22,
+    "cnEquipId": "2165",
+    "cnName": "山脉壁垒",
+    "englishDescription": "Patch 7.3g Soulcast: gain 60g per minute; consuming ally charges heals or shields your best partner.",
+    "cnLiveStats": {
+      "hp": 175.0,
+      "ad": 2.0,
+      "ap": 4.0,
+      "abilityHaste": 10.0
+    }
+  },
+  {
     "id": "cosmic_drive",
     "name": "Cosmic Drive",
     "category": "AP / Mage",
@@ -2446,6 +2510,31 @@
     }
   },
   {
+    "id": "talisman_of_ascension",
+    "name": "Talisman of Ascension",
+    "category": "Support",
+    "tier": "completed",
+    "englishVerified": true,
+    "cost": 500,
+    "uniqueGroups": [
+      "support_quest"
+    ],
+    "stats": {
+      "hp": 200,
+      "ap": 35,
+      "abilityHaste": 15,
+      "healShieldPower": 0.08
+    },
+    "utilityTags": [
+      "Coin Pickup",
+      "Ally Heal / Shield"
+    ],
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fssj.png",
+    "description": "Coin pickup grants support income and ally sustain. Patch 7.3g Soulcast grants 60 gold per minute.",
+    "teamImpactBonus": 22,
+    "englishDescription": "Coin pickup and Patch 7.3g Soulcast grant support income at 60g per minute and strengthen ally healing and shielding."
+  },
+  {
     "id": "archangels_staff",
     "cnEquipId": "2142",
     "name": "Archangel's Staff",
@@ -2588,60 +2677,6 @@
     "into": [],
     "tags": "",
     "itemType": "Spell",
-    "tier": "completed"
-  },
-  {
-    "id": "black_mist_scythe",
-    "cnEquipId": "2164",
-    "name": "Black Mist Scythe",
-    "cnName": "黑雾巨镰",
-    "cost": 500,
-    "category": "Support",
-    "englishVerified": true,
-    "uniqueGroups": [],
-    "stats": {
-      "ad": 14.0,
-      "ap": 28.0,
-      "hp": 25.0,
-      "abilityHaste": 10.0
-    },
-    "utilityTags": [],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hwjl.png",
-    "description": "冷却 +10 技能急速 适应之力：获得14攻击力或28法术强度（自适应） 铸魂：每60秒获得75金币、25生命值，以及2攻击力或4法术强度（自适应），最多获得250生命值以及20攻击力或40法术强度（自适应）。 对被神谕透镜、控制守卫和占卜花朵显形的侦查守卫伤害增加2。 脱离战斗状态下，朝向最佳拍档移动获得10%移速加成，与最佳拍档的距离大于2500时，此加成提高到30%。",
-    "englishDescription": "Quest Support Enchanter Upgrade: Grants Ability Haste and adaptive AD/AP.",
-    "from": [
-      "2111"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Support",
-    "tier": "completed"
-  },
-  {
-    "id": "bulwark_of_the_mountain",
-    "cnEquipId": "2165",
-    "name": "Bulwark of the Mountain",
-    "cnName": "山脉壁垒",
-    "cost": 500,
-    "category": "Support",
-    "englishVerified": true,
-    "uniqueGroups": [],
-    "stats": {
-      "hp": 175.0,
-      "ad": 2.0,
-      "ap": 4.0,
-      "abilityHaste": 10.0
-    },
-    "utilityTags": [],
-    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_smbl.png",
-    "description": "生命值 +175 最大生命值 冷却 +10 技能急速 铸魂：每60秒获得75金币、25生命值，以及2攻击力或4法术强度（自适应），最多获得250生命值以及20攻击力或40法术强度（自适应）。 对被神谕透镜、控制守卫和占卜花朵显形的侦查守卫伤害增加2。 脱离战斗状态下，朝向最佳拍档移动获得10%移速加成，与最佳拍档的距离大于2500时，此加成提高到30%。",
-    "englishDescription": "Quest Support Tank Upgrade: Grants HP, Ability Haste, and adaptive stats.",
-    "from": [
-      "2107"
-    ],
-    "into": [],
-    "tags": "",
-    "itemType": "Support",
     "tier": "completed"
   },
   {

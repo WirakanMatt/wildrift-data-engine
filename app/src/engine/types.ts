@@ -289,6 +289,11 @@ export interface Item {
   teamImpactBonus?: number;
 }
 
+export type SupportQuestItemId =
+  | "bulwark_of_the_mountain"
+  | "black_mist_scythe"
+  | "talisman_of_ascension";
+
 export type RuneTree = "Domination" | "Precision" | "Resolve" | "Sorcery";
 
 export interface RunePage {

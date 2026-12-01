@@ -1272,6 +1272,7 @@ const UNIQUE_GROUP_LABELS: Record<string, string> = {
   cleaver: "Armor Shred (Black Cleaver / Terminus)",
   deathcap: "Deathcap",
   immolate: "Immolate Aura (1 max: Sunfire Aegis or Hollow Radiance)",
+  support_quest: "Support Quest (1 max)",
 };
 
 export function getItemRestrictionReason(
