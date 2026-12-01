@@ -29,6 +29,8 @@ import {
   evaluateTeamDraft,
   getChampionDraftVector,
 } from "./draftEvaluator";
+import { getItemKitTooltip } from "./explanations";
+import { getRuneTooltip } from "./runes";
 import type { Champion, Item, Rune, TargetDummy, ThreatProfile } from "./types";
 
 const MOCK_JAYCE: Champion = {
@@ -45,6 +47,20 @@ const MOCK_JAYCE: Champion = {
   },
   abilities: [],
 };
+
+function normalizeChampionLookup(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function findChampionByLookup(champions: Champion[], query: string): Champion | undefined {
+  const normalized = normalizeChampionLookup(query);
+  return champions.find(
+    (champion) =>
+      champion.id === query ||
+      normalizeChampionLookup(champion.id) === normalized ||
+      normalizeChampionLookup(champion.name) === normalized
+  );
+}
 
 describe("Wild Rift Combat Math Engine", () => {
   it("applies % reduction, % pen, then flat pen in strict order", () => {
@@ -3887,6 +3903,120 @@ describe("Wild Rift Combat Math Engine", () => {
           ["legend_haste", "legend_alacrity"].includes(starter.build.runePage!.primaryRow3) ||
             ["legend_haste", "legend_alacrity"].includes(starter.build.runePage!.secondaryRune)
         ).toBe(true);
+      }
+    }
+  });
+
+  it("Test 43: audits Wave 2 skirmishers/assassins and Wave 3 marksmen/artillery", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const itemMap = new Map(items.map((item) => [item.id, item]));
+    const runeMap = new Map(runes.map((rune) => [rune.id, rune]));
+    const target: TargetDummy = { maxHP: 3000, bonusHP: 900, armor: 125, mr: 75 };
+    const threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 3200 };
+    const wave23 = ["yasuo", "akali", "zed", "gwen", "jayce", "kaisa", "jinx", "vayne", "smolder"];
+
+    for (const query of wave23) {
+      const champion = findChampionByLookup(champions, query);
+      expect(champion, `${query} missing from roster`).toBeDefined();
+      const starters = generateStarterBuilds(champion!, items, runes, target, threat);
+      expect(starters.length).toBe(4);
+      for (const starter of starters) {
+        const equipped = starter.build.itemIds
+          .map((itemId) => itemMap.get(itemId))
+          .filter((item): item is Item => Boolean(item));
+        const groups = equipped.flatMap((item) => item.uniqueGroups);
+        expect(new Set(groups).size, `${query} unique-group conflict`).toBe(groups.length);
+        expect(equipped.every((item) => getItemKitTooltip(item).trim().length > 0)).toBe(true);
+        expect(starter.build.runePage).toBeDefined();
+        const selectedRunes = [
+          starter.build.keystoneId,
+          starter.build.runePage?.primaryRow1,
+          starter.build.runePage?.primaryRow2,
+          starter.build.runePage?.primaryRow3,
+          starter.build.runePage?.secondaryRune,
+        ].filter((id): id is string => Boolean(id));
+        expect(selectedRunes.every((id) => runeMap.has(id))).toBe(true);
+        expect(selectedRunes.every((id) => getRuneTooltip(runeMap.get(id)!).trim().length > 0)).toBe(true);
+      }
+    }
+
+    for (const query of ["yasuo", "yone"]) {
+      const champion = findChampionByLookup(champions, query)!;
+      for (const starter of generateStarterBuilds(champion, items, runes, target, threat)) {
+        const critCount = starter.build.itemIds.filter(
+          (itemId) => (itemMap.get(itemId)?.stats.critChance ?? 0) > 0
+        ).length;
+        expect(critCount, `${query} crit cap`).toBeLessThanOrEqual(2);
+      }
+    }
+
+    for (const query of ["akali", "fizz"]) {
+      const champion = findChampionByLookup(champions, query)!;
+      for (const starter of generateStarterBuilds(champion, items, runes, target, threat)) {
+        expect(starter.build.itemIds).not.toContain("nashors_tooth");
+      }
+    }
+  });
+
+  it("Test 44: validates complete six-slot builds and Wave 4-6 role guardrails across all 144 champions", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const itemMap = new Map(items.map((item) => [item.id, item]));
+    const runeMap = new Map(runes.map((rune) => [rune.id, rune]));
+    const target: TargetDummy = { maxHP: 3000, bonusHP: 900, armor: 130, mr: 80 };
+    const threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 3200 };
+    expect(champions.length).toBe(144);
+    for (const champion of champions) {
+      const starters = generateStarterBuilds(champion, items, runes, target, threat);
+      expect(starters.length, `${champion.id} starter variants`).toBe(4);
+      for (const starter of starters) {
+        expect(starter.build.itemIds.length, `${champion.id} six slots`).toBe(6);
+        const equipped = starter.build.itemIds
+          .map((itemId) => itemMap.get(itemId))
+          .filter((item): item is Item => Boolean(item));
+        expect(equipped.length, `${champion.id} item lookup`).toBe(6);
+        expect(new Set(starter.build.itemIds).size, `${champion.id} duplicate items`).toBe(6);
+        const groups = equipped.flatMap((item) => item.uniqueGroups);
+        expect(new Set(groups).size, `${champion.id} unique groups`).toBe(groups.length);
+        expect(equipped[5].category === "Boots" || equipped[5].uniqueGroups.includes("boots")).toBe(true);
+        expect(starter.build.runePage).toBeDefined();
+        const selectedRunes = [
+          starter.build.keystoneId,
+          starter.build.runePage?.primaryRow1,
+          starter.build.runePage?.primaryRow2,
+          starter.build.runePage?.primaryRow3,
+          starter.build.runePage?.secondaryRune,
+        ].filter((id): id is string => Boolean(id));
+        expect(selectedRunes.every((id) => runeMap.has(id)), `${champion.id} rune page`).toBe(true);
+        expect(equipped.every((item) => getItemKitTooltip(item).trim().length > 0)).toBe(true);
+        expect(selectedRunes.every((id) => getRuneTooltip(runeMap.get(id)!).trim().length > 0)).toBe(true);
+      }
+    }
+
+    const roleChecks: Array<{ query: string; quest: string; archetype: string }> = [
+      { query: "zyra", quest: "black_mist_scythe", archetype: "APMage" },
+      { query: "sylas", quest: "", archetype: "APBruiser" },
+      { query: "galio", quest: "", archetype: "VanguardTank" },
+      { query: "ksante", quest: "", archetype: "VanguardTank" },
+      { query: "leona", quest: "bulwark_of_the_mountain", archetype: "VanguardTank" },
+      { query: "soraka", quest: "talisman_of_ascension", archetype: "Enchanter" },
+      { query: "lulu", quest: "talisman_of_ascension", archetype: "Enchanter" },
+      { query: "senna", quest: "black_mist_scythe", archetype: "Enchanter" },
+    ];
+    for (const check of roleChecks) {
+      const champion = findChampionByLookup(champions, check.query)!;
+      expect(inferChampionArchetype(champion)).toBe(check.archetype);
+      const standard = generateStarterBuilds(champion, items, runes, target, threat)[0];
+      if (check.quest) expect(standard.build.itemIds[0]).toBe(check.quest);
+      if (check.query === "sylas") {
+        expect(standard.build.itemIds).not.toContain("malignance");
+        expect(standard.build.itemIds).not.toContain("iceborn_gauntlet");
+      }
+      if (check.query === "ksante") {
+        expect(standard.build.itemIds.slice(0, 3)).not.toContain("warmogs_armor");
       }
     }
   });

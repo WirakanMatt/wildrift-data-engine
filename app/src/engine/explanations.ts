@@ -36,6 +36,37 @@ const WAVE2_3_ITEM_TOOLTIPS: Record<string, string> = {
   essence_reaver: "Caster marksmen: ability haste and crit sustain Lucian, Jhin, Ezreal, and spell-weaving rotations between autos.",
 };
 
+const WAVE4_6_ITEM_TOOLTIPS: Record<string, string> = {
+  blackfire_torch: "Zyra/Brand/Morgana/Rumble/Aurelion Sol/Heimerdinger: burn amplification stacks with Liandry's and Rylai's zone control while plants, pets, and pools keep targets affected.",
+  liandrys_torment: "Double-burn mages: percent-health damage extends through long zones and DoT uptime, complementing Blackfire Torch and Rylai's Crystal Scepter.",
+  rylais_crystal_scepter: "Zyra/Brand/Morgana and control mages: spell and pet damage slows targets so roots, plants, pools, and burn zones keep connecting.",
+  ludens_echo: "Burst mages: stored shots convert the first spell rotation into front-loaded damage for Orianna, Syndra, Ahri, Lux, Annie, Veigar, and Zoe.",
+  malignance: "Burst and ultimate mages: repeated ultimate zones lower resistance or add damage during Viktor, Ahri, Annie, Lissandra, and control-mage kill windows; Sylas blocks it.",
+  cosmic_drive: "Battlemages: haste and movement speed let Vladimir, Swain, Ryze, Sylas, and Lissandra cast repeatedly while kiting through extended fights.",
+  rod_of_ages: "Scaling battlemages: health, mana, and AP stabilize Vladimir, Swain, Ryze, and Lissandra before Deathcap and Void Staff multiply their ratios.",
+  bloodletters_curse: "Sustained AP mages: repeated spell damage shreds MR for Swain, Ryze, Vladimir, and Sylas; it is favored over Iceborn on AP battlemages.",
+  crown_of_the_shattered_queen: "AP battlemage defense: the damage reduction window lets Vladimir, Swain, Sylas, and Lissandra reach a second rotation before resistances and healing take over.",
+  spirit_visage: "Drain mages and tanks: health, MR, and healing amplification improve Vladimir/Swain sustain and preserve the low-health recovery window.",
+  kaenic_rookern: "Galio and MR tanks: large magic shielding and MR complement Galio's MR-scaling shield/taunt pattern against AP-heavy threats.",
+  abyssal_mask: "Galio and engage tanks: MR, health, and nearby magic-resistance reduction amplify Galio's magic damage while helping allies focus his taunted target.",
+  heartsteel: "Solo tanks: health stacking creates the HP base for Sion, Cho'Gath, Mundo, Shen, and tank scaling, but K'Sante prioritizes resist-scaling items first.",
+  sunfire_aegis: "Frontline tanks: armor/health and persistent burn reward Amumu, Malphite, Sion, Ornn, and Maokai staying in the enemy formation.",
+  iceborn_gauntlet: "Tank control: armor, haste, and the Spellblade slow help tanks hold targets in peel zones; Sylas and AP burst profiles block it.",
+  amaranths_twinguard: "Vanguards and wardens: resist scaling multiplies threat-weighted EHP and peel uptime; K'Sante prefers it over pure Warmog health.",
+  thornmail: "Armor and anti-heal: punishes attacking carries while preserving tank durability for Rammus, Amumu, Leona, and frontline supports.",
+  randuins_omen: "Physical-threat tanking: HP and crit reduction stabilize Rammus, Malphite, Sion, and support frontliners against crit carries.",
+  force_of_nature: "Magic-threat tanking: MR and movement speed preserve engage/peel uptime for Galio, Ornn, Maokai, and other vanguards.",
+  zekes_convergence: "Tank supports: engage-triggered burn and ally damage amplify turns after Bulwark, especially for Alistar, Leona, Nautilus, and Rell.",
+  protectors_vow: "Tank supports: ally-linked damage reduction protects the carry during the same engage window created by Bulwark and Aftershock/Ice Overlord.",
+  harmonic_echo: "Enchanters: charge-based bounce healing/shielding gains value from Heal & Shield Power and haste, multiplying Nami, Lulu, Yuumi, and Sona rotations.",
+  ardent_censer: "Enchanters: healing or shielding grants the ally attack-speed and adaptive damage, making Lulu, Nami, Janna, and Milio's buffs translate into carry DPS.",
+  staff_of_flowing_waters: "Enchanters: heal/shield casts grant allied AP and haste, amplifying spell-heavy carries while preserving Soraka, Karma, and Seraphine utility.",
+  redemption: "Support sustain: global/area healing and Heal & Shield Power extend Soraka, Yuumi, Sona, and Nami teamfight impact beyond their basic rotation.",
+  imperial_mandate: "Catcher/enchanter control: slowing or immobilizing a target marks it for ally burst, matching Rakan, Senna, Zyra, Lux, and Karma pick setups.",
+  echoes_of_helia: "Enchanter combat healing: damage and ally healing generate additional shards, rewarding aggressive Nami, Sona, Karma, and Seraphine spell cycles.",
+  warmogs_armor: "Soraka exception: high HP unlocks safe sustain and threshold-based regeneration; other enchanters block Warmog's because Heal & Shield Power and haste are higher-value.",
+};
+
 export function getItemKitTooltip(item: Item): string {
-  return WAVE1_ITEM_TOOLTIPS[item.id] ?? WAVE2_3_ITEM_TOOLTIPS[item.id] ?? item.englishDescription ?? item.description ?? "Item stats and passive interaction.";
+  return WAVE1_ITEM_TOOLTIPS[item.id] ?? WAVE2_3_ITEM_TOOLTIPS[item.id] ?? WAVE4_6_ITEM_TOOLTIPS[item.id] ?? item.englishDescription ?? item.description ?? "Item stats and passive interaction.";
 }

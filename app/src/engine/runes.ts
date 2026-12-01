@@ -20,6 +20,18 @@ const WAVE2_3_RUNE_TOOLTIPS: Record<string, string> = {
   legend_alacrity: "On-hit marksmen: attack-speed stacks increase Kai'Sa/Vayne/Varus/Ashe hit cadence and multi-target proc frequency.",
 };
 
+const WAVE4_6_RUNE_TOOLTIPS: Record<string, string> = {
+  arcane_comet: "Zone mages: repeated spells and plants/pets refresh poke pressure while Zyra, Brand, Morgana, and control mages keep targets inside burn zones.",
+  phase_rush: "Battlemages: three damaging hits grant the movement burst needed for Vladimir, Swain, Ryze, Sylas, and Lissandra to exit after their rotation.",
+  guardian: "Enchanters and engage supports: shields the ally on the first hostile trade, improving Soraka/Yuumi/Lulu protection and tank-support entry survival.",
+  glacial_augment: "Catchers: immobilizing CC creates a slow field that extends Rakan, Bard, Senna, Zyra, and Lux peel or pick windows.",
+  font_of_life: "Tank supports: CC marks let allied attacks heal the team, matching Alistar, Leona, Nautilus, Thresh, and Rell engage patterns.",
+  aftershock: "Vanguards: hard CC grants resistances and a delayed shockwave, converting Leona/Nautilus/Alistar initiation into a survivable frontline trade.",
+  ice_overlord: "Tank alternative keystone: rewards close-range control with defensive stats and an engage slow when Aftershock is unavailable in the published rune set.",
+  revitalize: "Enchanters: increases low-health healing and shielding, amplifying Heal & Shield Power on Soraka, Yuumi, Sona, Nami, and Lulu.",
+  manaflow_band: "Control and artillery mages: repeated spell hits solve mana pressure so Blackfire/Liandry or Luden rotations can continue through zone control.",
+};
+
 export function getRuneTooltip(rune: Rune): string {
-  return WAVE1_RUNE_TOOLTIPS[rune.id] ?? WAVE2_3_RUNE_TOOLTIPS[rune.id] ?? rune.description ?? "Kit interaction and scaling details.";
+  return WAVE1_RUNE_TOOLTIPS[rune.id] ?? WAVE2_3_RUNE_TOOLTIPS[rune.id] ?? WAVE4_6_RUNE_TOOLTIPS[rune.id] ?? rune.description ?? "Kit interaction and scaling details.";
 }

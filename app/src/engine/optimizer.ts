@@ -820,6 +820,46 @@ const WAVE3_CRIT_CORE_IDS = new Set([
   "the_collector",
 ]);
 
+const WAVE4_BURN_ZONE_IDS = new Set([
+  "zyra", "brand", "morgana", "rumble", "aurelion_sol", "heimerdinger",
+]);
+const WAVE4_BATTLEMAGE_IDS = new Set([
+  "vladimir", "swain", "ryze", "sylas", "lissandra",
+]);
+const WAVE4_BURST_MAGE_IDS = new Set([
+  "orianna", "viktor", "syndra", "ahri", "vex", "zoe", "lux", "annie",
+  "veigar", "ziggs", "velkoz", "aurora", "hwei", "mel", "norra",
+]);
+const WAVE4_BURN_CORE_IDS = new Set([
+  "blackfire_torch", "liandrys_torment", "rylais_crystal_scepter",
+  "rabadons_deathcap", "void_staff",
+]);
+const WAVE4_BATTLEMAGE_CORE_IDS = new Set([
+  "riftmaker", "rod_of_ages", "cosmic_drive", "lich_bane", "rabadons_deathcap",
+  "void_staff", "bloodletters_curse", "spirit_visage",
+]);
+const WAVE4_BURST_CORE_IDS = new Set([
+  "ludens_echo", "malignance", "infinity_orb", "rabadons_deathcap", "void_staff",
+  "spellslingers_shoes",
+]);
+const WAVE5_TANK_CORE_IDS = new Set([
+  "heartsteel", "sunfire_aegis", "iceborn_gauntlet", "amaranths_twinguard",
+  "unending_despair", "thornmail", "randuins_omen", "kaenic_rookern", "force_of_nature",
+]);
+const WAVE5_SUPPORT_CORE_IDS = new Set([
+  "zekes_convergence", "protectors_vow", "thornmail", "amaranths_twinguard",
+]);
+const WAVE6_ENCHANTER_CORE_IDS = new Set([
+  "harmonic_echo", "ardent_censer", "staff_of_flowing_waters", "redemption",
+  "imperial_mandate", "echoes_of_helia",
+]);
+const WAVE6_ENCHANTER_IDS = new Set([
+  "yuumi", "lulu", "soraka", "nami", "sona", "karma", "janna", "milio", "seraphine",
+]);
+const WAVE5_TANK_SUPPORT_IDS = new Set([
+  "alistar", "leona", "braum", "thresh", "blitzcrank", "nautilus", "rell", "rakan",
+]);
+
 const AD_COMBO_CASTER_DIVER_IDS = new Set([
   "renekton",
   "aatrox",
@@ -1162,6 +1202,100 @@ function defaultRuneTemplate(
           primaryRow3: pick("legend_alacrity", "legend_haste"),
           secondaryTree: "Resolve",
           secondaryRune: pick("bone_plating", "overgrowth"),
+        },
+      };
+    }
+
+    if (WAVE5_TANK_SUPPORT_IDS.has(cid)) {
+      const keystoneId = pick("aftershock", pick("ice_overlord", "guardian"));
+      return {
+        keystoneId,
+        keystoneStacks: allRunes.find((r) => r.id === keystoneId)?.maxStacks ?? 0,
+        runePage: {
+          primaryTree: "Resolve",
+          primaryRow1: pick("font_of_life", "unshakeable"),
+          primaryRow2: pick("bone_plating", "second_wind"),
+          primaryRow3: pick("overgrowth", "perseverance"),
+          secondaryTree: "Sorcery",
+          secondaryRune: pick("glacial_augment", "revitalize"),
+        },
+      };
+    }
+    if (WAVE6_ENCHANTER_IDS.has(cid)) {
+      const keystoneId = pick(focus === "Survivability" ? "guardian" : "aery", "arcane_comet");
+      return {
+        keystoneId,
+        keystoneStacks: allRunes.find((r) => r.id === keystoneId)?.maxStacks ?? 0,
+        runePage: {
+          primaryTree: "Sorcery",
+          primaryRow1: pick("manaflow_band", "font_of_life"),
+          primaryRow2: pick("transcendence", "celerity"),
+          primaryRow3: pick("gathering_storm", "scorch"),
+          secondaryTree: "Resolve",
+          secondaryRune: pick("revitalize", "bone_plating"),
+        },
+      };
+    }
+    if (cid === "rakan" || cid === "bard" || cid === "senna" || cid === "zyra" || cid === "lux") {
+      const keystoneId = pick(
+        cid === "senna" ? "fleet_footwork" : "glacial_augment",
+        pick(cid === "senna" ? "aery" : "guardian", "arcane_comet")
+      );
+      return {
+        keystoneId,
+        keystoneStacks: allRunes.find((r) => r.id === keystoneId)?.maxStacks ?? 0,
+        runePage: {
+          primaryTree: cid === "senna" ? "Precision" : "Resolve",
+          primaryRow1: pick("font_of_life", "sudden_impact"),
+          primaryRow2: pick("bone_plating", "second_wind"),
+          primaryRow3: pick("revitalize", "overgrowth"),
+          secondaryTree: "Sorcery",
+          secondaryRune: pick("aery", "transcendence"),
+        },
+      };
+    }
+    if (WAVE4_BURN_ZONE_IDS.has(cid)) {
+      const keystoneId = pick("arcane_comet", pick("electrocute", "first_strike"));
+      return {
+        keystoneId,
+        keystoneStacks: allRunes.find((r) => r.id === keystoneId)?.maxStacks ?? 0,
+        runePage: {
+          primaryTree: "Sorcery",
+          primaryRow1: pick("manaflow_band", "axiom_arcanist"),
+          primaryRow2: pick("transcendence", "absolute_focus"),
+          primaryRow3: pick("scorch", "gathering_storm"),
+          secondaryTree: "Domination",
+          secondaryRune: pick("cheap_shot", "eyeball_collector"),
+        },
+      };
+    }
+    if (WAVE4_BATTLEMAGE_IDS.has(cid)) {
+      const keystoneId = pick("conqueror", pick("phase_rush", "first_strike"));
+      return {
+        keystoneId,
+        keystoneStacks: allRunes.find((r) => r.id === keystoneId)?.maxStacks ?? 0,
+        runePage: {
+          primaryTree: keystoneId === "phase_rush" ? "Sorcery" : "Precision",
+          primaryRow1: pick("battle_zeal", "brutal"),
+          primaryRow2: pick("last_stand", "cut_down"),
+          primaryRow3: pick("legend_haste", "transcendence"),
+          secondaryTree: "Resolve",
+          secondaryRune: pick("bone_plating", "overgrowth"),
+        },
+      };
+    }
+    if (WAVE4_BURST_MAGE_IDS.has(cid)) {
+      const keystoneId = pick(focus === "Burst" ? "electrocute" : "first_strike", pick("arcane_comet", "conqueror"));
+      return {
+        keystoneId,
+        keystoneStacks: allRunes.find((r) => r.id === keystoneId)?.maxStacks ?? 0,
+        runePage: {
+          primaryTree: keystoneId === "electrocute" ? "Domination" : "Sorcery",
+          primaryRow1: pick("manaflow_band", "sudden_impact"),
+          primaryRow2: pick("transcendence", "absolute_focus"),
+          primaryRow3: pick("scorch", "gathering_storm"),
+          secondaryTree: "Precision",
+          secondaryRune: pick("cut_down", "coup_de_grace"),
         },
       };
     }
@@ -1575,6 +1709,19 @@ export function isItemAllowedForArchetype(
   }
 
   if (WAVE2_BURST_AP_IDS.has(cid) && item.id === "nashors_tooth") {
+    return false;
+  }
+
+  if (
+    (WAVE4_BURN_ZONE_IDS.has(cid) || WAVE4_BURST_MAGE_IDS.has(cid)) &&
+    item.id === "nashors_tooth"
+  ) {
+    return false;
+  }
+  if (
+    cid === "sylas" &&
+    (item.id === "iceborn_gauntlet" || item.id === "malignance")
+  ) {
     return false;
   }
 
@@ -2408,6 +2555,25 @@ function scoreEvaluationCore(
         kitAdjustment += slot <= 2 ? 430 : 220;
       }
     }
+
+    if (WAVE4_BURN_ZONE_IDS.has(cid) && WAVE4_BURN_CORE_IDS.has(candItem.id)) {
+      kitAdjustment += slot <= 2 ? 540 : 280;
+    }
+    if (WAVE4_BATTLEMAGE_IDS.has(cid) && WAVE4_BATTLEMAGE_CORE_IDS.has(candItem.id)) {
+      kitAdjustment += slot <= 2 ? 480 : 260;
+    }
+    if (WAVE4_BURST_MAGE_IDS.has(cid) && WAVE4_BURST_CORE_IDS.has(candItem.id)) {
+      kitAdjustment += slot <= 2 ? 500 : 260;
+    }
+    if (archetype === "VanguardTank") {
+      const tankPriority = WAVE5_TANK_SUPPORT_IDS.has(cid)
+        ? WAVE5_SUPPORT_CORE_IDS
+        : WAVE5_TANK_CORE_IDS;
+      if (tankPriority.has(candItem.id)) kitAdjustment += slot <= 2 ? 460 : 240;
+    }
+    if (archetype === "Enchanter" && WAVE6_ENCHANTER_CORE_IDS.has(candItem.id)) {
+      kitAdjustment += slot <= 2 ? 420 : 220;
+    }
   }
 
   let antiHealBonus = 0;
@@ -3041,6 +3207,60 @@ function optimizeSingleBuild(
       if (critCorePool.length > 0) basePool = critCorePool;
     }
 
+    const cid = champion.id.toLowerCase();
+    if (slot <= 2 && WAVE4_BURN_ZONE_IDS.has(cid) && !forcedSupportQuestId) {
+      const burnPool = basePool.filter((cand) =>
+        slot === 0
+          ? cand.id === "blackfire_torch" || cand.id === "liandrys_torment"
+          : slot === 1
+          ? cand.id === "liandrys_torment" || cand.id === "rylais_crystal_scepter"
+          : WAVE4_BURN_CORE_IDS.has(cand.id)
+      );
+      if (burnPool.length > 0) basePool = burnPool;
+    }
+    if (slot <= 2 && WAVE4_BATTLEMAGE_IDS.has(cid) && !forcedSupportQuestId) {
+      const battlemagePool = basePool.filter((cand) =>
+        slot === 0
+          ? cand.id === "riftmaker" || cand.id === "rod_of_ages" || cand.id === "cosmic_drive"
+          : WAVE4_BATTLEMAGE_CORE_IDS.has(cand.id)
+      );
+      if (battlemagePool.length > 0) basePool = battlemagePool;
+    }
+    if (slot <= 2 && WAVE4_BURST_MAGE_IDS.has(cid) && !forcedSupportQuestId) {
+      const burstPool = basePool.filter((cand) =>
+        slot === 0
+          ? cand.id === "ludens_echo" || cand.id === "malignance"
+          : slot === 1
+          ? cand.id === "infinity_orb" || cand.id === "rabadons_deathcap"
+          : WAVE4_BURST_CORE_IDS.has(cand.id)
+      );
+      if (burstPool.length > 0) basePool = burstPool;
+    }
+    if (archetype === "VanguardTank" && slot <= 2) {
+      const tankPool = basePool.filter((cand) =>
+        WAVE5_TANK_SUPPORT_IDS.has(cid)
+          ? WAVE5_SUPPORT_CORE_IDS.has(cand.id)
+          : WAVE5_TANK_CORE_IDS.has(cand.id)
+      );
+      if (tankPool.length > 0) basePool = tankPool;
+    }
+    if (cid === "amumu" && slot <= 1) {
+      const amumuCandidates = [
+        ...basePool,
+        ...available.filter((candidate) => !basePool.some((item) => item.id === candidate.id)),
+      ];
+      const amumuDotPool = amumuCandidates.filter((cand) =>
+        slot === 0
+          ? cand.id === (evalThreat.magicShare >= 0.5 ? "hollow_radiance" : "sunfire_aegis")
+          : cand.id === "liandrys_torment"
+      );
+      if (amumuDotPool.length > 0) basePool = amumuDotPool;
+    }
+    if (archetype === "Enchanter" && slot >= 1 && slot <= 3) {
+      const enchanterPool = basePool.filter((cand) => WAVE6_ENCHANTER_CORE_IDS.has(cand.id));
+      if (enchanterPool.length > 0) basePool = enchanterPool;
+    }
+
     if (isAdArtillery && slot === 1) {
       const manaCorePool = basePool.filter((cand) => cand.id === "muramana");
       if (manaCorePool.length > 0) basePool = manaCorePool;
@@ -3096,7 +3316,11 @@ function optimizeSingleBuild(
       const needHP = curHP < 550;
       const needAH = curAH < 25;
       if (needHP || needAH) {
-        const bothFloor = basePool.filter(
+        const floorCandidates = [
+          ...basePool,
+          ...available.filter((candidate) => !basePool.some((item) => item.id === candidate.id)),
+        ];
+        const bothFloor = floorCandidates.filter(
           (c) =>
             (!needHP || curHP + (c.stats.hp ?? 0) >= 550) &&
             (!needAH || curAH + (c.stats.abilityHaste ?? 0) >= 25)
@@ -3104,7 +3328,7 @@ function optimizeSingleBuild(
         if (bothFloor.length > 0) {
           basePool = bothFloor;
         } else {
-          const partialFloor = basePool.filter(
+          const partialFloor = floorCandidates.filter(
             (c) =>
               (needHP && (c.stats.hp ?? 0) > 0) ||
               (needAH && (c.stats.abilityHaste ?? 0) > 0)
@@ -4185,6 +4409,15 @@ export function explainBuild(
     vayne: "Blade and Terminus amplify Silver Bolts while Runaan's spreads hit cadence; Lethal Tempo supports the three-hit shred cycle.",
     smolder: "Muramana, percent penetration, and Spear of Shojin accelerate Q stack farming and empowered spell weaving while on-hit/Runaan's traps stay blocked.",
     jinx: "Infinity Edge plus a 50–75% crit floor scales rockets and minigun uptime before defensive boots or lifesteal.",
+    zyra: "Blackfire Torch plus Liandry's and Rylai's keeps plants and roots inside a double-burn slow zone; Nashor's Tooth is blocked.",
+    brand: "Blackfire/Liandry burn stacks with Rylai's slow so Brand's passive and ultimate keep ticking through grouped targets.",
+    sylas: "Riftmaker/Rod/Cosmic haste and Lich Bane improve stolen-ultimate and empowered-auto rotations; Iceborn and Malignance are blocked.",
+    galio: "Kaenic, Abyssal Mask, Force of Nature, and Amaranth's convert MR into shield/taunt durability while preserving magic damage.",
+    ksante: "Amaranth's and balanced armor/MR are prioritized for resist-scaling abilities before pure HP; Warmog's is not allowed to crowd out resists.",
+    leona: "Bulwark in Slot 1 leads into Zeke's/Protector's and tank resistances; Aftershock or Ice Overlord turns Zenith Blade/ultimate entry into peel.",
+    soraka: "Talisman in Slot 1 leads into Heal & Shield Power and haste; Warmog's remains the intentional HP threshold exception for Starcall sustain.",
+    lulu: "Talisman, Harmonic Echo, Ardent, and Staff amplify Pix trades and ally shields while Aery/Revitalize convert casts into carry protection.",
+    senna: "Black Mist Scythe in Slot 1 supports adaptive poke and Fleet/Aery spacing, followed by catcher utility and ranged damage scaling.",
   };
   const waveAudit = waveAuditNotes[champion.id.toLowerCase()];
   if (waveAudit) coreSynergy += ` Wave 1 audit: ${waveAudit}`;
