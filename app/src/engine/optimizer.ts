@@ -461,9 +461,57 @@ const AP_ASSASSIN_RIFTMAKER_IDS = new Set([
 
 const AP_ASSASSIN_PRIORITY_IDS = new Set([
   "infinity_orb",
+  "lich_bane",
   "rabadons_deathcap",
   "void_staff",
 ]);
+
+const WAVE2_DOUBLE_CRIT_IDS = new Set([
+  "infinity_edge",
+  "immortal_shieldbow",
+  "bloodthirster",
+  "mortal_reminder",
+  "solari_chargeblade",
+  "phantom_dancer",
+  "stormrazor",
+  "runaans_hurricane",
+  "rapid_firecannon",
+]);
+
+const WAVE2_DOUBLE_CRIT_SURVIVAL_IDS = new Set([
+  "deaths_dance",
+  "guardian_angel",
+  "wits_end",
+  "maw_of_malmortius",
+]);
+
+const KAYN_RHAAST_CORE_IDS = new Set([
+  "eclipse",
+  "black_cleaver",
+  "sundered_sky",
+  "deaths_dance",
+  "steraks_gage",
+]);
+
+const KAYN_SHADOW_CORE_IDS = new Set([
+  "youmuus_ghostblade",
+  "opportunity",
+  "seryldas_grudge",
+  "edge_of_night",
+  "guardian_angel",
+]);
+
+const WAVE2_AD_ASSASSIN_CORE_IDS = new Set([
+  "youmuus_ghostblade",
+  "duskblade_of_draktharr",
+  "opportunity",
+  "seryldas_grudge",
+  "edge_of_night",
+  "guardian_angel",
+]);
+
+const WAVE2_SUSTAINED_AP_IDS = new Set(["gwen", "lillia", "diana"]);
+const WAVE2_BURST_AP_IDS = new Set(["akali", "fizz", "evelynn", "kassadin"]);
 
 function isApBurstAssassin(
   champion?: Champion,
@@ -722,6 +770,9 @@ const RESIST_HASTE_TANK_PRIORITY_IDS = new Set([
 const SPELL_WEAVING_CRIT_PRIORITY_IDS = new Set([
   "trinity_force",
   "essence_reaver",
+  "muramana",
+  "seryldas_grudge",
+  "lord_dominiks_regards",
   "spear_of_shojin",
   "infinity_edge",
   "the_collector",
@@ -747,6 +798,26 @@ const SPELL_WEAVING_CRIT_CASTER_IDS = new Set([
   "jhin",
   "lucian",
   "corki",
+]);
+
+const WAVE3_ON_HIT_CORE_IDS = new Set([
+  "blade_of_the_ruined_king",
+  "terminus",
+  "runaans_hurricane",
+  "guinsoos_rageblade",
+  "wits_end",
+  "riftmaker",
+]);
+
+const WAVE3_CRIT_CORE_IDS = new Set([
+  "infinity_edge",
+  "bloodthirster",
+  "mortal_reminder",
+  "lord_dominiks_regards",
+  "runaans_hurricane",
+  "rapid_firecannon",
+  "essence_reaver",
+  "the_collector",
 ]);
 
 const AD_COMBO_CASTER_DIVER_IDS = new Set([
@@ -1025,6 +1096,75 @@ function defaultRuneTemplate(
       keystoneStacks: keystoneObj?.maxStacks ?? 0,
       runePage,
     };
+  }
+
+  if (champion) {
+    const cid = champion.id.toLowerCase();
+    const wave2DoubleCrit = CRIT_SKIRMISHER_IDS.has(cid);
+    const wave3OnHit = ON_HIT_MARKSMAN_IDS.has(cid);
+    if (cid === "kayn_rhaast") {
+      const keystoneId = pick("conqueror", "first_strike");
+      return {
+        keystoneId,
+        keystoneStacks: allRunes.find((r) => r.id === keystoneId)?.maxStacks ?? 0,
+        runePage: {
+          primaryTree: "Precision",
+          primaryRow1: pick("battle_zeal", "brutal"),
+          primaryRow2: pick("last_stand", "cut_down"),
+          primaryRow3: pick("legend_haste", "legend_alacrity"),
+          secondaryTree: "Resolve",
+          secondaryRune: pick("bone_plating", "overgrowth"),
+        },
+      };
+    }
+    if (cid === "kayn_shadow") {
+      const keystoneId = pick(
+        focus === "Burst" ? "electrocute" : "first_strike",
+        "conqueror"
+      );
+      return {
+        keystoneId,
+        keystoneStacks: allRunes.find((r) => r.id === keystoneId)?.maxStacks ?? 0,
+        runePage: {
+          primaryTree: keystoneId === "first_strike" ? "Sorcery" : "Domination",
+          primaryRow1: pick("sudden_impact", "cheap_shot"),
+          primaryRow2: pick("chain_assault", "tyrant"),
+          primaryRow3: pick("eyeball_collector", "relentless_hunter"),
+          secondaryTree: "Precision",
+          secondaryRune: pick("cut_down", "legend_haste"),
+        },
+      };
+    }
+    if (wave2DoubleCrit) {
+      const keystoneId = pick("conqueror", "lethal_tempo");
+      return {
+        keystoneId,
+        keystoneStacks: allRunes.find((r) => r.id === keystoneId)?.maxStacks ?? 0,
+        runePage: {
+          primaryTree: "Precision",
+          primaryRow1: pick("brutal", "triumph"),
+          primaryRow2: pick("last_stand", "cut_down"),
+          primaryRow3: pick("legend_alacrity", "legend_haste"),
+          secondaryTree: "Resolve",
+          secondaryRune: pick("bone_plating", "overgrowth"),
+        },
+      };
+    }
+    if (wave3OnHit) {
+      const keystoneId = pick("lethal_tempo", pick("empowerment", "conqueror"));
+      return {
+        keystoneId,
+        keystoneStacks: allRunes.find((r) => r.id === keystoneId)?.maxStacks ?? 0,
+        runePage: {
+          primaryTree: "Precision",
+          primaryRow1: pick("brutal", "triumph"),
+          primaryRow2: pick("cut_down", "coup_de_grace"),
+          primaryRow3: pick("legend_alacrity", "legend_haste"),
+          secondaryTree: "Resolve",
+          secondaryRune: pick("bone_plating", "overgrowth"),
+        },
+      };
+    }
   }
 
   let keystoneId = "conqueror";
@@ -1370,6 +1510,9 @@ export function isItemAllowedForArchetype(
     ) {
       return false;
     }
+    if (item.id === "spear_of_shojin" && cid !== "smolder") {
+      return false;
+    }
   }
 
   // AD Assassins (e.g. Shadow Kayn, Zed, Talon, Kha'Zix): block Black Cleaver and Terminus in Standard and Burst
@@ -1429,6 +1572,10 @@ export function isItemAllowedForArchetype(
     ) {
       return false;
     }
+  }
+
+  if (WAVE2_BURST_AP_IDS.has(cid) && item.id === "nashors_tooth") {
+    return false;
   }
 
   // Burst Mages (APMage with low on-hit affinity): hard-block Nashor's Tooth & Dusk and Dawn,
@@ -1888,7 +2035,11 @@ export function isCandidateAllowedAtSlot(
     );
     const resolvedKit =
       kitAnalysis ?? (champion ? analyzeChampionKit(champion) : undefined);
-    if (chosenCritChance < 0.15 && (resolvedKit?.critAffinity ?? 0) < 0.85) {
+    if (
+      chosenCritChance < 0.15 &&
+      (resolvedKit?.critAffinity ?? 0) < 0.85 &&
+      !(champion && isDoubleCritChampion(champion))
+    ) {
       return false;
     }
   }
@@ -1913,7 +2064,8 @@ export function isCandidateAllowedAtSlot(
   }
   if (
     slot === 0 &&
-    (EARLY_TRAP_SLOT_1_IDS.has(cand.id) || PURE_PCT_PEN_IDS.has(cand.id))
+    (EARLY_TRAP_SLOT_1_IDS.has(cand.id) || PURE_PCT_PEN_IDS.has(cand.id)) &&
+    !(champion && isDoubleCritChampion(champion) && cand.id === "infinity_edge")
   ) {
     return false;
   }
@@ -2215,6 +2367,47 @@ function scoreEvaluationCore(
     (candItem.category === "Lethality" || (candItem.stats.flatArmorPen ?? 0) > 0)
   ) {
     assassinLethalityBonus = 280;
+  }
+
+  if (champion && candItem) {
+    if (cid === "kayn_rhaast") {
+      if (KAYN_RHAAST_CORE_IDS.has(candItem.id)) {
+        kitAdjustment += slot <= 1 ? 620 : 360;
+      }
+    } else if (cid === "kayn_shadow") {
+      if (KAYN_SHADOW_CORE_IDS.has(candItem.id)) {
+        kitAdjustment += slot <= 1 ? 620 : 360;
+      }
+    } else if (archetype === "ADAssassin" && WAVE2_AD_ASSASSIN_CORE_IDS.has(candItem.id)) {
+      kitAdjustment += slot <= 1 ? 540 : 300;
+    }
+
+    if (CRIT_SKIRMISHER_IDS.has(cid)) {
+      if (WAVE2_DOUBLE_CRIT_SURVIVAL_IDS.has(candItem.id) && slot >= 2) {
+        kitAdjustment += 360;
+      }
+      if (candItem.id === "infinity_edge" && slot === 0) kitAdjustment += 900;
+      if (candItem.id === "immortal_shieldbow" || candItem.id === "bloodthirster") {
+        kitAdjustment += slot === 1 ? 700 : 260;
+      }
+    }
+
+    if (WAVE2_SUSTAINED_AP_IDS.has(cid)) {
+      if (candItem.id === "riftmaker" || candItem.id === "void_staff") {
+        kitAdjustment += slot <= 1 ? 560 : 300;
+      }
+      if (candItem.id === "lich_bane" || candItem.id === "infinity_orb") {
+        kitAdjustment += 360;
+      }
+    }
+
+    if (archetype === "CritMarksman") {
+      if (ON_HIT_MARKSMAN_IDS.has(cid) && WAVE3_ON_HIT_CORE_IDS.has(candItem.id)) {
+        kitAdjustment += slot <= 1 ? 500 : 280;
+      } else if (!ON_HIT_MARKSMAN_IDS.has(cid) && WAVE3_CRIT_CORE_IDS.has(candItem.id)) {
+        kitAdjustment += slot <= 2 ? 430 : 220;
+      }
+    }
   }
 
   let antiHealBonus = 0;
@@ -2724,7 +2917,9 @@ function optimizeSingleBuild(
       0
     );
     const allowInfinityEdge =
-      chosenCritChance >= 0.15 || kitAnalysis.critAffinity >= 0.85;
+      chosenCritChance >= 0.15 ||
+      kitAnalysis.critAffinity >= 0.85 ||
+      isDoubleCritChampion(champion);
     const critSafeAvailable = available.filter(
       (cand) => cand.id !== "infinity_edge" || allowInfinityEdge
     );
@@ -2781,6 +2976,10 @@ function optimizeSingleBuild(
       if (spikePool.length > 0 && !forcedSupportQuestId) {
         basePool = spikePool;
       }
+      if (!forcedSupportQuestId && CRIT_SKIRMISHER_IDS.has(champion.id.toLowerCase())) {
+        const infinityEdgePool = basePool.filter((cand) => cand.id === "infinity_edge");
+        if (infinityEdgePool.length > 0) basePool = infinityEdgePool;
+      }
       if (!forcedSupportQuestId && isSpellCritCaster) {
         const spellCritSlot1 = basePool.filter(
           (cand) => cand.id === "trinity_force" || cand.id === "essence_reaver"
@@ -2822,6 +3021,35 @@ function optimizeSingleBuild(
           basePool = bruiserCorePool;
         }
       }
+    }
+
+    if (
+      slot === 1 &&
+      CRIT_SKIRMISHER_IDS.has(champion.id.toLowerCase())
+    ) {
+      const secondCritPool = basePool.filter((cand) => WAVE2_DOUBLE_CRIT_IDS.has(cand.id));
+      if (secondCritPool.length > 0) basePool = secondCritPool;
+    }
+
+    if (
+      archetype === "CritMarksman" &&
+      !ON_HIT_MARKSMAN_IDS.has(champion.id.toLowerCase()) &&
+      !isSpellCritCaster &&
+      slot < 3
+    ) {
+      const critCorePool = basePool.filter((cand) => WAVE3_CRIT_CORE_IDS.has(cand.id));
+      if (critCorePool.length > 0) basePool = critCorePool;
+    }
+
+    if (isAdArtillery && slot === 1) {
+      const manaCorePool = basePool.filter((cand) => cand.id === "muramana");
+      if (manaCorePool.length > 0) basePool = manaCorePool;
+    }
+    if (isAdArtillery && slot === 2) {
+      const artilleryPenPool = basePool.filter((cand) =>
+        ["seryldas_grudge", "lord_dominiks_regards", "mortal_reminder"].includes(cand.id)
+      );
+      if (artilleryPenPool.length > 0) basePool = artilleryPenPool;
     }
 
     if (slot === 2 && WAVE1_DRAIN_BRUISER_IDS.has(champion.id.toLowerCase())) {
@@ -3945,6 +4173,18 @@ export function explainBuild(
     irelia: "Patch 7.3g base AD/Q buffs favor Trinity or Dusk and Dawn into bruiser sustain and attack-speed follow-through.",
     garen: "Black Cleaver shreds armor for E's AD scaling; Trinity, Sterak's, and Death's Dance protect the spin-and-execute pattern.",
     volibear: "Dusk and Dawn/Trinity Spellblade plus Riftmaker or Sterak's supports AP-to-AS, on-hit lightning, and frontline healing.",
+    yasuo: "Infinity Edge plus one second crit item reaches the two-item 100% crit conversion; Death's Dance or Wit's End follows for skirmish durability.",
+    yone: "Two crit items are capped deliberately so Infinity Edge damage transitions into Guardian Angel, Death's Dance, or Wit's End rather than wasted crit.",
+    kayn_rhaast: "Rhaast uses Eclipse/Black Cleaver/Sundered Sky into Death's Dance or Sterak's so post-mitigation Q healing scales through armor.",
+    kayn_shadow: "Shadow Assassin uses Youmuu's/Opportunity/Serylda's/Edge of Night for lethality and percent-pen flank burst with First Strike or Electrocute.",
+    akali: "Infinity Orb plus Lich Bane and Rabadon's amplify dash-to-empowered-auto burst; Nashor's Tooth is blocked for the pure burst profile.",
+    zed: "Lethality, Serylda's, and Sudden Impact/Electrocute keep the mark-pop rotation front-loaded without bruiser Cleaver dilution.",
+    gwen: "Riftmaker or Void Staff follows AP burst pieces so repeated Q/R needle damage and mist healing remain effective into MR.",
+    jayce: "Muramana Shock plus Serylda's/LDR percent penetration creates the ranged gate burst; Spear of Shojin is deliberately reserved for Smolder.",
+    kaisa: "Blade/Terminus with Runaan's or Guinsoo's accelerates passive stacks while hybrid AP preserves Q/W/E evolution thresholds.",
+    vayne: "Blade and Terminus amplify Silver Bolts while Runaan's spreads hit cadence; Lethal Tempo supports the three-hit shred cycle.",
+    smolder: "Muramana, percent penetration, and Spear of Shojin accelerate Q stack farming and empowered spell weaving while on-hit/Runaan's traps stay blocked.",
+    jinx: "Infinity Edge plus a 50–75% crit floor scales rockets and minigun uptime before defensive boots or lifesteal.",
   };
   const waveAudit = waveAuditNotes[champion.id.toLowerCase()];
   if (waveAudit) coreSynergy += ` Wave 1 audit: ${waveAudit}`;
