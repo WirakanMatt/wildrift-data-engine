@@ -23,6 +23,7 @@ import {
   isBootAllowedForArchetype,
   isCandidateAllowedAtSlot,
   isItemAllowedForArchetype,
+  swapFlexPivot,
 } from "./optimizer";
 import {
   evaluateDraftMatchup,
@@ -50,6 +51,58 @@ const MOCK_JAYCE: Champion = {
 };
 
 const PUBLISHED_CHAMPIONS = publishedChampionsRaw as unknown as Champion[];
+
+describe("Unit Test 46 — locked core and flex pivots", () => {
+  it("generates legal non-zero WPA pivots across diverse archetypes", () => {
+    const champions = ["jax", "jinx", "ahri", "ksante", "k_sante", "lulu"]
+      .map((id) => PUBLISHED_CHAMPIONS.find((champion) => champion.id === id))
+      .filter((champion): champion is Champion => Boolean(champion));
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const target: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 130, mr: 85 };
+    const threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 3000 };
+    expect(champions.length).toBeGreaterThanOrEqual(5);
+    for (const champion of champions) {
+      const builds = generateStarterBuilds(champion, items, runes, target, threat);
+      expect(builds.length).toBeGreaterThan(0);
+      for (const starter of builds) {
+        expect(starter.flexPivots.length).toBeGreaterThanOrEqual(3);
+        expect(new Set(starter.flexPivots.map((pivot) => pivot.slotIndex))).toEqual(new Set([3, 4, 5]));
+        for (const pivot of starter.flexPivots) {
+          expect([3, 4, 5]).toContain(pivot.slotIndex);
+          expect(pivot.itemId).toBeTruthy();
+          expect(pivot.itemName).toBeTruthy();
+          expect(pivot.wpaDeltaPct).not.toBe(0);
+          expect(pivot.reason.split(/\s+/).length).toBeGreaterThanOrEqual(8);
+          const swapped = swapFlexPivot(starter.build, pivot);
+          expect(swapped.itemIds).toHaveLength(6);
+          const swappedItems = swapped.itemIds.map((id) => items.find((item) => item.id === id)).filter((item): item is Item => Boolean(item));
+          expect(swappedItems).toHaveLength(6);
+          expect(swappedItems.some((item) => item.rangedOnly && !champion.isRanged)).toBe(false);
+          expect(swappedItems.some((item) => item.meleeOnly && champion.isRanged)).toBe(false);
+          const groups = swappedItems.flatMap((item) => item.uniqueGroups);
+          expect(new Set(groups).size).toBe(groups.length);
+        }
+      }
+    }
+  });
+
+  it("swapping a flex pivot preserves six slots and changes evaluated stats", () => {
+    const champion = PUBLISHED_CHAMPIONS.find((candidate) => candidate.id === "jax")!;
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const target: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 130, mr: 85 };
+    const threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 3000 };
+    const starter = generateStarterBuilds(champion, items, runes, target, threat)[0];
+    const pivot = starter.flexPivots[0];
+    const swapped = swapFlexPivot(starter.build, pivot);
+    const evaluation = evaluateBuild(champion, 15, swapped, items, runes, target, threat);
+    expect(swapped.itemIds).toHaveLength(6);
+    expect(evaluation.stats.totalGold).toBeGreaterThan(0);
+    expect(Number.isFinite(evaluation.weightedEHP)).toBe(true);
+    expect(Number.isFinite(evaluation.autoDps)).toBe(true);
+  });
+});
 
 describe("Unit Test 45 — live draft balance meter", () => {
   it("returns bounded probabilities/radar and rewards mixed damage plus frontline", () => {

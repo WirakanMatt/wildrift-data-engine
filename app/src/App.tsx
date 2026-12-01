@@ -975,28 +975,16 @@ export default function App() {
                 <div style={{ fontSize: 11, color: "#94a3b8", marginBottom: 4 }}>
                   {sb.description}
                 </div>
-                <div style={{ display: "flex", gap: 5, flexWrap: "wrap", margin: "6px 0 8px" }}>
-                  {sb.build.itemIds.map((id, idx) => {
-                    const item = itemMap.get(id);
-                    return (
-                      <GameIcon
-                        key={`${id}-${idx}`}
-                        src={item?.icon}
-                        alt={item?.name ?? id}
-                        size={28}
-                      />
-                    );
-                  })}
-                </div>
-                <div style={{ fontSize: 13, color: "#cbd5e1" }}>
-                  {sb.build.itemIds
-                    .map((id) => itemMap.get(id)?.name ?? id)
-                    .join(" → ")}
-                </div>
                 <BuildResultCard
                   evaluation={sb.evaluation}
                   archetype={sb.archetype}
                   isSupportRole={champion.championClass === "Controller" || champion.subclass === "Catcher"}
+                  starterBuild={sb}
+                  champion={champion}
+                  items={items}
+                  runes={runes}
+                  target={dummy}
+                  threat={threat}
                 />
                 {sb.explanation && (
                   <div

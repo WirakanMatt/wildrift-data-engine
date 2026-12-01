@@ -509,6 +509,15 @@ export interface BuildExplanation {
   keyTakeaways: string[];
 }
 
+export interface FlexPivot {
+  slotIndex: 3 | 4 | 5;
+  scenarioLabel: string;
+  itemId: string;
+  itemName: string;
+  wpaDeltaPct: number;
+  reason: string;
+}
+
 export interface SlotUpgradeSuggestion {
   slotIndex: number;
   currentItemId: string;
