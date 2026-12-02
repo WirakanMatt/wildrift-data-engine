@@ -33,6 +33,7 @@ import {
 import { evaluateDraft } from "./draft";
 import { getItemKitTooltip } from "./explanations";
 import { getRuneTooltip } from "./runes";
+import { formatItemStatsSummary } from "./format";
 import type { Champion, Item, Rune, TargetDummy, ThreatProfile } from "./types";
 
 const MOCK_JAYCE: Champion = {
@@ -51,6 +52,26 @@ const MOCK_JAYCE: Champion = {
 };
 
 const PUBLISHED_CHAMPIONS = publishedChampionsRaw as unknown as Champion[];
+
+describe("Unit Test 48 — Patch 7.3g item data and formatting", () => {
+  it("keeps Statikk Shiv and Nashor's Tooth accurate", () => {
+    const items = publishedItemsRaw as unknown as Item[];
+    const shiv = items.find((item) => item.id === "statikk_shiv")!;
+    const nashor = items.find((item) => item.id === "nashors_tooth")!;
+    expect(shiv.stats).toMatchObject({ ad: 40, ap: 40, attackSpeedPct: 30, moveSpeedPct: 4 });
+    expect(getItemKitTooltip(shiv)).toMatch(/Electrospark|on-hit/i);
+    expect(nashor.stats).toMatchObject({ ap: 80, attackSpeedPct: 50, abilityHaste: 15 });
+    expect(getItemKitTooltip(nashor)).toMatch(/Gnaw|on-hit/i);
+  });
+
+  it("gives every complete item readable passive text without zero stat labels", () => {
+    const items = publishedItemsRaw as unknown as Item[];
+    for (const item of items.filter((candidate) => candidate.englishVerified !== false)) {
+      expect(getItemKitTooltip(item).trim().length).toBeGreaterThan(0);
+      expect(formatItemStatsSummary(item).split(" • ").some((label) => /\+0(?:%|\b)/.test(label))).toBe(false);
+    }
+  });
+});
 
 describe("Unit Test 46 — locked core and flex pivots", () => {
   it("generates legal non-zero WPA pivots across diverse archetypes", () => {

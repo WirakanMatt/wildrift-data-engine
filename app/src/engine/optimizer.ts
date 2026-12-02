@@ -533,7 +533,6 @@ const WAVE2_AD_ASSASSIN_CORE_IDS = new Set([
 ]);
 
 const WAVE2_SUSTAINED_AP_IDS = new Set(["gwen", "lillia", "diana"]);
-const WAVE2_BURST_AP_IDS = new Set(["akali", "fizz", "evelynn", "kassadin"]);
 
 function isApBurstAssassin(
   champion?: Champion,
@@ -1730,7 +1729,7 @@ export function isItemAllowedForArchetype(
     }
   }
 
-  if (WAVE2_BURST_AP_IDS.has(cid) && item.id === "nashors_tooth") {
+  if (MELEE_AP_ASSASSIN_IDS.has(cid) && item.id === "nashors_tooth") {
     return false;
   }
 
@@ -2474,6 +2473,11 @@ function scoreEvaluationCore(
         if (isApBurstAssassin(champion, kit)) {
           if (AP_ASSASSIN_PRIORITY_IDS.has(candItem.id)) {
             kitAdjustment += 480;
+            if (candItem.id === "infinity_orb") {
+              // Flat magic penetration plus the low-health crit execute is the
+              // defining second-item burst breakpoint for melee AP assassins.
+              kitAdjustment += slot === 1 ? 900 : 420;
+            }
           } else if (
             AP_ASSASSIN_LICH_BANE_IDS.has(cid) &&
             candItem.id === "lich_bane"

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { formatItemStatsSummary } from "../engine/format";
 import { getItemKitTooltip } from "../engine/explanations";
-import { computeSlotWPAAnalysis, getItemRestrictionReason } from "../engine/calculator";
+import { computeSlotWPAAnalysis, evaluateBuild, getItemRestrictionReason } from "../engine/calculator";
 import type {
   BuildConfig,
   Champion,
@@ -34,6 +34,33 @@ const DEFAULT_MODAL_DUMMY: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 125
 const DEFAULT_MODAL_THREAT: ThreatProfile = { magicShare: 0.5, incomingBurst: 2800 };
 const EMPTY_RUNES: Rune[] = [];
 
+function itemStatPills(item: Item): string[] {
+  const s = item.stats;
+  return [
+    s.ad ? `+${s.ad} AD` : "",
+    s.ap ? `+${s.ap} AP` : "",
+    s.hp ? `+${s.hp} HP` : "",
+    s.mana ? `+${s.mana} Mana` : "",
+    s.armor ? `+${s.armor} Armor` : "",
+    s.mr ? `+${s.mr} MR` : "",
+    s.attackSpeedPct ? `+${s.attackSpeedPct}% AS` : "",
+    s.moveSpeedPct ? `+${s.moveSpeedPct}% MS` : "",
+    s.abilityHaste ? `+${s.abilityHaste} Haste` : "",
+    s.critChance ? `+${Math.round(s.critChance * 100)}% Crit` : "",
+    s.flatArmorPen ? `+${s.flatArmorPen} Pen` : "",
+    s.percentArmorPen ? `+${Math.round(s.percentArmorPen * 100)}% AR Pen` : "",
+    s.flatMagicPen ? `+${s.flatMagicPen} Magic Pen` : "",
+    s.percentMagicPen ? `+${Math.round(s.percentMagicPen * 100)}% MR Pen` : "",
+    s.tenacity ? `+${Math.round(s.tenacity * 100)}% Tenacity` : "",
+    s.vamp ? `+${Math.round(s.vamp * 100)}% Omnivamp` : "",
+    s.healShieldPower ? `+${Math.round(s.healShieldPower * 100)}% H&S Power` : "",
+  ].filter(Boolean);
+}
+
+function deltaLabel(value: number, suffix: string): string {
+  return `${value >= 0 ? "+" : ""}${value.toFixed(1)} ${suffix}`;
+}
+
 const CATEGORIES = [
   "All",
   "AD / Fighter",
@@ -52,6 +79,7 @@ export function ItemPickerModal({
   champion,
   equippedItemIds,
   activeBuild,
+  level,
   dummy = DEFAULT_MODAL_DUMMY,
   threat = DEFAULT_MODAL_THREAT,
   runes = EMPTY_RUNES,
@@ -63,6 +91,7 @@ export function ItemPickerModal({
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [sortByWpa, setSortByWpa] = useState<boolean>(false);
+  const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
 
   // Build the list of other-slot items (exclude the slot being edited)
   const otherItemIds = useMemo(
@@ -159,6 +188,24 @@ export function ItemPickerModal({
       });
   }, [isOpen, filteredItems, champion, otherEquippedItems, candidateWpaMap, sortByWpa]);
 
+  const selectedItem = useMemo(
+    () => annotated.find(({ item }) => item.id === selectedItemId)?.item ?? annotated.find(({ restriction }) => !restriction)?.item ?? annotated[0]?.item ?? null,
+    [annotated, selectedItemId]
+  );
+  const inspectorDelta = useMemo(() => {
+    if (!selectedItem) return null;
+    const current = evaluateBuild(champion, level ?? 15, slotBuild, items, runes, dummy, threat);
+    const nextBuild = { ...slotBuild, itemIds: equippedItemIds.map((id, index) => index === slotIndex ? selectedItem.id : id) };
+    const next = evaluateBuild(champion, level ?? 15, nextBuild, items, runes, dummy, threat);
+    return {
+      burst: next.comboBurst - current.comboBurst,
+      dps: next.autoDps - current.autoDps,
+      ehp: next.weightedEHP - current.weightedEHP,
+      sustain: (next.healShieldRotation + next.effectiveCombatHealing) - (current.healShieldRotation + current.effectiveCombatHealing),
+      wpa: (next.wpa?.wpaPoints ?? 0) - (current.wpa?.wpaPoints ?? 0),
+    };
+  }, [champion, dummy, equippedItemIds, items, level, runes, selectedItem, slotBuild, slotIndex, threat]);
+
   if (!isOpen) return null;
 
   return (
@@ -178,7 +225,7 @@ export function ItemPickerModal({
       <div
         onClick={(e) => e.stopPropagation()}
         style={{
-          width: "min(960px, 100%)",
+          width: "min(1180px, 100%)",
           maxHeight: "88vh",
           background: "#0f172a",
           border: "1px solid #475569",
@@ -272,24 +319,18 @@ export function ItemPickerModal({
           </button>
         </div>
 
-        <div
-          style={{
-            overflowY: "auto",
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(275px, 1fr))",
-            gap: 12,
-            paddingRight: 4,
-          }}
-        >
+        <div className="item-picker-split">
+        <div className="item-picker-grid">
           {annotated.map(({ item, restriction, slotCandidate }) => {
             const disabled = restriction !== null;
             const marginalWpa = slotCandidate?.marginalWpa ?? null;
-            const slotWinProb = slotCandidate?.slotWinProb ?? null;
             return (
               <button
                 key={item.id}
                 type="button"
                 title={getItemKitTooltip(item)}
+                onMouseEnter={() => setSelectedItemId(item.id)}
+                onFocus={() => setSelectedItemId(item.id)}
                 disabled={disabled}
                 onClick={() => {
                   if (!disabled) {
@@ -338,36 +379,9 @@ export function ItemPickerModal({
                         {item.cost}g
                       </span>
                     </div>
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        gap: 6,
-                        marginTop: 2,
-                      }}
-                    >
-                      <span style={{ fontSize: 12, color: "#94a3b8" }}>
-                        {item.category ?? "Item"}
-                      </span>
+                    <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 6, marginTop: 2 }}>
                       {slotCandidate && (
                         <div style={{ display: "flex", alignItems: "center", gap: 4, flexShrink: 0 }}>
-                          {slotWinProb !== null && (
-                            <span
-                              title="Normalized relative Slot Win Probability across legal candidates"
-                              style={{
-                                padding: "1px 7px",
-                                borderRadius: 999,
-                                fontSize: 11.5,
-                                fontWeight: 700,
-                                background: "#082f49",
-                                border: "1px solid #0284c7",
-                                color: "#38bdf8",
-                              }}
-                            >
-                              {slotWinProb.toFixed(1)}% edge
-                            </span>
-                          )}
                           {marginalWpa !== null && (
                             <span
                               title={`Marginal Win Probability Added at ${slotAnalysis?.stageLabel ?? `Slot ${slotIndex + 1}`}`}
@@ -422,24 +436,7 @@ export function ItemPickerModal({
                     🚫 {restriction}
                   </div>
                 )}
-                <div style={{ fontSize: 13.5, color: "#93c5fd" }}>
-                  {formatItemStatsSummary(item)}
-                </div>
-                {item.englishDescription && (
-                  <div
-                    style={{
-                      fontSize: 13.5,
-                      color: "#cbd5e1",
-                      lineHeight: 1.4,
-                      display: "-webkit-box",
-                      WebkitLineClamp: 2,
-                      WebkitBoxOrient: "vertical",
-                      overflow: "hidden",
-                    }}
-                  >
-                    {item.englishDescription}
-                  </div>
-                )}
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>{itemStatPills(item).slice(0, 4).map((stat) => <span key={stat} style={{ padding: "2px 6px", borderRadius: 999, background: "#0f172a", border: "1px solid #334155", color: "#bae6fd", fontSize: 10.5 }}>{stat}</span>)}</div>
                 {item.utilityTags && item.utilityTags.length > 0 && (
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginTop: 2 }}>
                     {item.utilityTags.map((tag) => (
@@ -467,6 +464,17 @@ export function ItemPickerModal({
               No English items matched "{search}".
             </div>
           )}
+        </div>
+        <aside className="item-picker-inspector">
+          {selectedItem ? <>
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}><GameIcon src={selectedItem.icon} alt={selectedItem.name} size={58} /><div><div style={{ fontSize: 18, fontWeight: 800, color: "#f8fafc" }}>{selectedItem.name}</div><div style={{ color: "#fbbf24", fontWeight: 700 }}>{selectedItem.cost}g</div></div></div>
+            <div style={{ display: "flex", gap: 5, flexWrap: "wrap", marginTop: 8 }}><span className="item-inspector-pill">{selectedItem.category ?? "Item"}</span>{selectedItem.uniqueGroups?.length ? <span className="item-inspector-pill">Unique: {selectedItem.uniqueGroups.join(", ")}</span> : null}</div>
+            <h4>Stats</h4><div className="item-inspector-stats">{itemStatPills(selectedItem).map((stat) => <span key={stat}>{stat}</span>)}</div>
+            <h4>Unique Passive(s)</h4><p className="item-inspector-copy">{getItemKitTooltip(selectedItem, champion)}</p>
+            <h4>Champion Kit Synergy</h4><p className="item-inspector-callout">{getItemKitTooltip(selectedItem, champion)}</p>
+            {inspectorDelta && <><h4>Live Swap Delta</h4><div className="item-inspector-deltas">{[["Burst", inspectorDelta.burst], ["DPS", inspectorDelta.dps], ["EHP", inspectorDelta.ehp], ["Heal/Shield", inspectorDelta.sustain], ["WPA", inspectorDelta.wpa]].map(([label, value]) => <span key={String(label)} className={Number(value) >= 0 ? "delta-positive" : "delta-negative"}>{label} {deltaLabel(Number(value), label === "WPA" ? "pp" : "")}</span>)}</div></>}
+          </> : <div style={{ color: "#94a3b8" }}>Hover or focus an item to inspect it.</div>}
+        </aside>
         </div>
       </div>
     </div>

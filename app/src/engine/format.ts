@@ -30,8 +30,9 @@ export function formatItemStatsSummary(item: Item): string {
   if (s.armor) parts.push(`+${s.armor} Armor`);
   if (s.mr) parts.push(`+${s.mr} MR`);
   if (s.attackSpeedPct) parts.push(`+${s.attackSpeedPct}% AS`);
+  if (s.moveSpeedPct) parts.push(`+${s.moveSpeedPct}% MS`);
   if (s.abilityHaste) parts.push(`+${s.abilityHaste} Haste`);
-  if (s.critChance) parts.push(`+${Math.round(s.critChance * 100)}% Crit`);
+  if (s.critChance && Math.round(s.critChance * 100) > 0) parts.push(`+${Math.round(s.critChance * 100)}% Crit`);
   if (s.flatArmorPen) parts.push(`+${s.flatArmorPen} Flat Pen`);
   if (s.percentArmorPen) parts.push(`+${Math.round(s.percentArmorPen * 100)}% AR Pen`);
   if (s.percentArmorReduction) parts.push(`${Math.round(s.percentArmorReduction * 100)}% Shred`);

@@ -1,4 +1,4 @@
-import type { Item } from "./types";
+import type { Champion, Item } from "./types";
 
 const WAVE1_ITEM_TOOLTIPS: Record<string, string> = {
   dusk_and_dawn: "Jax/Volibear/Irelia: Spellblade is timed with ability weaving; Jax also adds his R passive burst to the double-hit window.",
@@ -67,6 +67,27 @@ const WAVE4_6_ITEM_TOOLTIPS: Record<string, string> = {
   warmogs_armor: "Soraka exception: high HP unlocks safe sustain and threshold-based regeneration; other enchanters block Warmog's because Heal & Shield Power and haste are higher-value.",
 };
 
-export function getItemKitTooltip(item: Item): string {
-  return WAVE1_ITEM_TOOLTIPS[item.id] ?? WAVE2_3_ITEM_TOOLTIPS[item.id] ?? WAVE4_6_ITEM_TOOLTIPS[item.id] ?? item.englishDescription ?? item.description ?? "Item stats and passive interaction.";
+const PATCH_73G_ITEM_TOOLTIPS: Record<string, string> = {
+  statikk_shiv: "Energized & ElectroShock: Moving and attacking builds Energized stacks (+7 bonus stacks per attack). Electrospark: Energized attacks fire chain lightning to 3/4/5/6 targets (Lv 1/5/9/13) for 60 magic damage (90 to minions/monsters) and apply on-hit effects to secondary bounce targets.",
+  nashors_tooth: "Gnaw: Basic attacks deal 15 (+25% AP) bonus magic damage on-hit.",
+  hexoptics_c44: "C44 Calibration: Critical attacks and champion takedowns grant adaptive targeting data, improving follow-up ranged damage and attack cadence.",
+  fiendhunter_bolts: "Fiendhunter: Attacks against marked or wounded champions gain bonus physical damage and improve the next critical strike window.",
+  yun_tal_wildarrows: "Yun Tal: Critical attacks cause a short bleed and grant attack momentum; the bleed scales with attack damage and can critically strike.",
+  whispering_circlet: "Mana Resonance: Grants Heal & Shield Power and converts maximum mana into additional healing and shielding for allies.",
+  diadem_of_songs: "Triumph: Evolves from Whispering Circlet, granting bonus mana and an aura that heals nearby allies based on your maximum mana.",
+  dusk_and_dawn: "Spellblade: After using an ability, your next attack deals bonus magic damage and heals you; the effect is amplified by ability weaving.",
+  blackfire_torch: "Baleful Blaze: Ability damage burns enemies and grants stacking Ability Power while champions remain afflicted.",
+  bloodletters_curse: "Vile Decay: Dealing magic damage shreds the target's Magic Resist per stack, up to 30% reduction for your team.",
+  bulwark_of_the_mountain: "Soulcast: Gain support income over time; consuming ally charges heals or shields your best partner and empowers the next support trade.",
+  black_mist_scythe: "Soulcast: Gain support income over time; adaptive poke and Spellthief charges reward repeated ranged harassment and ward control.",
+  talisman_of_ascension: "Soulcast: Gain support income over time; coin pickups and healing or shielding improve ally sustain and team movement windows.",
+};
+
+export function getItemKitTooltip(item: Item, champion?: Champion): string {
+  const base = PATCH_73G_ITEM_TOOLTIPS[item.id] ?? WAVE1_ITEM_TOOLTIPS[item.id] ?? WAVE2_3_ITEM_TOOLTIPS[item.id] ?? WAVE4_6_ITEM_TOOLTIPS[item.id] ?? item.englishDescription ?? item.description ?? "Item stats and passive interaction.";
+  if (!champion) return base;
+  if (champion.id === "volibear" && (item.id === "statikk_shiv" || item.id === "nashors_tooth")) {
+    return `${base} Volibear synergy: his passive attack-speed ramp and W/E ability weaving keep these on-hit procs active through extended trades.`;
+  }
+  return `${base} ${champion.name} kit synergy: ${champion.subclass ?? champion.championClass ?? "champion"} patterns benefit when this item's stats and passive align with the current build.`;
 }

@@ -29,7 +29,7 @@
     "englishVerified": true,
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_eyth.png",
     "description": "生命值 +200 最大生命值 法力值 +500 最大法力值 +50% 基础法力回复 和谐：获得0.25%最大法力值的额外治疗护盾强度，当你释放技能时返还25%法力消耗。 法力积攒：每次消耗法力增加14最大法力值，最多增加700最大法力值，每10秒最多触发3次。此时该装备将自动升级为歌之权冠。",
-    "englishDescription": "Tier 2 Mana-to-Heal Support Core: Grants +6% Heal & Shield Power plus +2.5% extra H&S Power per 1,000 max Mana.",
+    "englishDescription": "Mana Resonance: Grants Heal & Shield Power and converts maximum mana into additional healing and shielding for allies.",
     "tier": "completed",
     "cnLiveStats": {
       "hp": 200.0,
@@ -74,7 +74,7 @@
     "englishVerified": true,
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_gzqg.png",
     "description": "生命值 +200 最大生命值 法力值 +1200 最大法力值 +50% 基础法力回复 和谐：获得0.25%最大法力值的额外治疗护盾强度，当你释放技能时返还25%法力消耗。 权冠：如果你或最近3秒内你所治疗或提供护盾的友军任意一方，处于与敌方英雄战斗状态中，则每秒治疗附近（800距离）血量最低的友军，治疗量等于你0.8%最大法力值。",
-    "englishDescription": "Triumph: Stacked evolution of Whispering Circlet (+1,200 Mana). Emits a 4s AoE aura healing nearby allies for 0.8% of your max Mana per second.",
+    "englishDescription": "Triumph: Evolves from Whispering Circlet, granting bonus mana and an aura that heals nearby allies based on your maximum mana.",
     "tier": "completed",
     "cnLiveStats": {
       "hp": 200.0,
@@ -286,7 +286,7 @@
       {
         "type": "onHitMagic",
         "flat": 15,
-        "apRatio": 0.2
+        "apRatio": 0.25
       }
     ],
     "cnEquipId": "2151",
@@ -294,7 +294,7 @@
     "englishVerified": true,
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_nszy.png",
     "description": "攻击速度 +50% 攻击速度 法术强度 +80 法术强度 冷却 +15 技能急速 啃噬：普攻造成（15+20%额外 法术强度）的魔法伤害攻击特效。",
-    "englishDescription": "Gnaw: Basic attacks deal bonus adaptive on-hit damage scaling with AD or AP.",
+    "englishDescription": "Gnaw: Basic attacks deal 15 (+25% AP) bonus magic damage on-hit.",
     "tier": "completed",
     "cnLiveStats": {
       "ap": 80.0,
@@ -467,7 +467,7 @@
     "teamImpactBonus": 20,
     "cnEquipId": "2164",
     "cnName": "黑雾巨镰",
-    "englishDescription": "Adaptive poke and Spellthief charges plus Patch 7.3g Soulcast: gain 60g per minute.",
+    "englishDescription": "Soulcast: Gain support income over time; adaptive poke and Spellthief charges reward repeated ranged harassment and ward control.",
     "cnLiveStats": {
       "ad": 14.0,
       "ap": 28.0,
@@ -499,7 +499,7 @@
     "teamImpactBonus": 22,
     "cnEquipId": "2165",
     "cnName": "山脉壁垒",
-    "englishDescription": "Patch 7.3g Soulcast: gain 60g per minute; consuming ally charges heals or shields your best partner.",
+    "englishDescription": "Soulcast: Gain support income over time; consuming ally charges heals or shields your best partner and empowers the next support trade.",
     "cnLiveStats": {
       "hp": 175.0,
       "ad": 2.0,
@@ -714,7 +714,7 @@
     "englishVerified": true,
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hhylm.png",
     "description": "生命值 +300 最大生命值 攻击速度 +20% 攻击速度 法术强度 +60 法术强度 冷却 +20 技能急速 咒刃：施放技能后，你的下一次攻击会造成（75%基础 攻击力+10%法术强度）额外魔法伤害并恢复自身3%额外 +10%法术强度的生命值，短暂时间后对目标施加额外的一次攻击特效。（1.5秒冷却时间） 对建筑伤害降低。",
-    "englishDescription": "Spellblade: After using an ability, next attack deals bonus magic damage (100% base AD + 50% AP) and heals you.",
+    "englishDescription": "Spellblade: After using an ability, your next attack deals bonus magic damage and heals you; the effect is amplified by ability weaving.",
     "tier": "completed",
     "cnLiveStats": {
       "ap": 60.0,
@@ -2471,7 +2471,7 @@
     "englishVerified": true,
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ayhj.png",
     "description": "法术强度 +80 法术强度 法力值 +500 最大法力值 冷却 +20 技能急速 邪焰：技能伤害使人们灼烧。每秒造成20+2%法术强度的魔法伤害，持续3秒。 对野怪会造成每秒0.5+20%法术强度魔法伤害。 黯炎：被你的邪焰影响的每个敌方英雄和野怪都会为你提供4%法术强度。",
-    "englishDescription": "Baleful Blaze: Abilities burn targets and grant stacking % AP per afflicted champion.",
+    "englishDescription": "Baleful Blaze: Ability damage burns enemies and grants stacking Ability Power while champions remain afflicted.",
     "tier": "completed",
     "cnLiveStats": {
       "ap": 80.0,
@@ -2498,7 +2498,7 @@
     "englishVerified": true,
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fxzdzz_new.png",
     "description": "生命值 +350 最大生命值 法术强度 +65 法术强度 冷却 +15 技能急速 恶劣衰朽：用技能或被动对英雄造成魔法伤害时，会对其造成持续6秒的7.5%魔法抗性削减，至多可叠加至30%。",
-    "englishDescription": "Vile Decay: Dealing magic damage shreds target Magic Resist per stack (up to 30% MR reduction for your whole team).",
+    "englishDescription": "Vile Decay: Dealing magic damage shreds the target's Magic Resist per stack, up to 30% reduction for your team.",
     "utilityTags": [
       "Team Shred"
     ],
@@ -2532,7 +2532,7 @@
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_fssj.png",
     "description": "Coin pickup grants support income and ally sustain. Patch 7.3g Soulcast grants 60 gold per minute.",
     "teamImpactBonus": 22,
-    "englishDescription": "Coin pickup and Patch 7.3g Soulcast grant support income at 60g per minute and strengthen ally healing and shielding."
+    "englishDescription": "Soulcast: Gain support income over time; coin pickups and healing or shielding improve ally sustain and team movement windows."
   },
   {
     "id": "archangels_staff",
@@ -2778,7 +2778,7 @@
     "utilityTags": [],
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_hksjp.png",
     "description": "攻击力 +55 攻击力 暴击率 +25% 暴击率 高倍望远镜：攻击造成0~10%额外伤害，基于敌人离自身的距离（在550距离时达到最大伤害）。 奥术瞄准：当一名你在3秒内造成过伤害的英雄阵亡时，获得持续8秒的100额外攻击距离。",
-    "englishDescription": "Core stats item providing +55 AD, +25% Crit.",
+    "englishDescription": "C44 Calibration: Critical attacks and champion takedowns grant adaptive targeting data, improving follow-up ranged damage and attack cadence.",
     "from": [
       "2201",
       "2233",
@@ -2806,7 +2806,7 @@
     "utilityTags": [],
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yetehyj.png",
     "description": "攻击力 +50 攻击力 攻击速度 +35% 攻击速度 熟能生巧：普攻时永久获得暴击率，每次普攻获得近战0.4%/远程0.2%暴击率，上限为25%。 疾风骤雨：普攻命中一名敌方英雄时，获得持续6秒的35%攻击速度（25秒冷却时间）。每次普攻可使冷却时间缩短1秒，该缩减值在暴击时提升至2秒。",
-    "englishDescription": "Core stats item providing +50 AD, +35% AS, +0.2% Crit.",
+    "englishDescription": "Yun Tal: Critical attacks cause a short bleed and grant attack momentum; the bleed scales with attack damage and can critically strike.",
     "from": [
       "2224",
       "2231"
@@ -2832,7 +2832,7 @@
     "utilityTags": [],
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_lmrnj.png",
     "description": "暴击率 +25% 暴击率 攻击速度 +45% 攻击速度 移动速度 +4% 移动速度 守夜：获得20终极技能急速。 开战弹幕：在施放你的终极技能后，你的下3次普攻获得50%攻击速度并且必定产生暴击，造成你的85%常规暴击伤害，持续8秒。如果一次普攻本应暴击，则此攻击转而造成17.5%额外真实伤害。（45秒冷却时间）",
-    "englishDescription": "Core stats item providing +45% AS, +25% Crit.",
+    "englishDescription": "Fiendhunter: Attacks against marked or wounded champions gain bonus physical damage and improve the next critical strike window.",
     "from": [
       "2222",
       "2231"
@@ -2854,12 +2854,13 @@
     "stats": {
       "ad": 40.0,
       "ap": 40.0,
-      "attackSpeedPct": 30.0
+      "attackSpeedPct": 30.0,
+      "moveSpeedPct": 4.0
     },
     "utilityTags": [],
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sttkdr_new.png",
     "description": "攻击力 +40 攻击力 攻击速度 +30% 攻击速度 法术强度 +40 法术强度 移动速度 +4% 移动速度 电疗：普通攻击提供7点额外盈能层数。 电火花：移动和普攻会生成一次盈能攻击，会发射连锁闪电，对4~7（随等级成长）个目标造成60魔法伤害，攻击小兵和野怪时提升至90魔法伤害。附带攻击特效至次级弹射目标们。",
-    "englishDescription": "Core stats item providing +40 AD, +40 AP, +30% AS.",
+    "englishDescription": "Energized & ElectroShock: Moving and attacking builds Energized stacks (+7 bonus stacks per attack). Electrospark: Energized attacks fire chain lightning to 3/4/5/6 targets (Lv 1/5/9/13) for 60 magic damage (90 to minions/monsters) and apply on-hit effects to secondary bounce targets.",
     "from": [
       "2105",
       "2231",

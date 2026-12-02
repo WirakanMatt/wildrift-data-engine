@@ -153,6 +153,7 @@ export interface ItemStats {
   armor?: number;
   mr?: number;
   attackSpeedPct?: number;
+  moveSpeedPct?: number;
   abilityHaste?: number;
   critChance?: number;
   bonusCritMultiplier?: number;

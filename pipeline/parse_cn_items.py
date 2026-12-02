@@ -196,6 +196,39 @@ PATCH_73G_DOT_AURA_IDS = {
     "hollow_radiance",
     "unending_despair",
 }
+
+PATCH_73G_ITEM_DATA: dict[str, dict[str, Any]] = {
+    "statikk_shiv": {
+        "stats": {"ad": 40, "ap": 40, "attackSpeedPct": 30, "moveSpeedPct": 4},
+        "englishDescription": "Energized & ElectroShock: Moving and attacking builds Energized stacks (+7 bonus stacks per attack). Electrospark: Energized attacks fire chain lightning to 3/4/5/6 targets (Lv 1/5/9/13) for 60 magic damage (90 to minions/monsters) and apply on-hit effects to secondary bounce targets.",
+    },
+    "nashors_tooth": {
+        "stats": {"ap": 80, "attackSpeedPct": 50, "abilityHaste": 15},
+        "passives": [{"type": "onHitMagic", "flat": 15, "apRatio": 0.25}],
+        "englishDescription": "Gnaw: Basic attacks deal 15 (+25% AP) bonus magic damage on-hit.",
+    },
+    "hexoptics_c44": {"englishDescription": "C44 Calibration: Critical attacks and champion takedowns grant adaptive targeting data, improving follow-up ranged damage and attack cadence."},
+    "fiendhunter_bolts": {"englishDescription": "Fiendhunter: Attacks against marked or wounded champions gain bonus physical damage and improve the next critical strike window."},
+    "yun_tal_wildarrows": {"englishDescription": "Yun Tal: Critical attacks cause a short bleed and grant attack momentum; the bleed scales with attack damage and can critically strike."},
+    "whispering_circlet": {"englishDescription": "Mana Resonance: Grants Heal & Shield Power and converts maximum mana into additional healing and shielding for allies."},
+    "diadem_of_songs": {"englishDescription": "Triumph: Evolves from Whispering Circlet, granting bonus mana and an aura that heals nearby allies based on your maximum mana."},
+    "dusk_and_dawn": {"englishDescription": "Spellblade: After using an ability, your next attack deals bonus magic damage and heals you; the effect is amplified by ability weaving."},
+    "blackfire_torch": {"englishDescription": "Baleful Blaze: Ability damage burns enemies and grants stacking Ability Power while champions remain afflicted."},
+    "bloodletters_curse": {"englishDescription": "Vile Decay: Dealing magic damage shreds the target's Magic Resist per stack, up to 30% reduction for your team."},
+    "bulwark_of_the_mountain": {"englishDescription": "Soulcast: Gain support income over time; consuming ally charges heals or shields your best partner and empowers the next support trade."},
+    "black_mist_scythe": {"englishDescription": "Soulcast: Gain support income over time; adaptive poke and Spellthief charges reward repeated ranged harassment and ward control."},
+    "talisman_of_ascension": {"englishDescription": "Soulcast: Gain support income over time; coin pickups and healing or shielding improve ally sustain and team movement windows."},
+}
+
+
+def apply_patch_73g_item_data(item: dict[str, Any]) -> dict[str, Any]:
+    patch = PATCH_73G_ITEM_DATA.get(item.get("id"))
+    if not patch:
+        return item
+    merged = {**item, **patch}
+    if "stats" in patch:
+        merged["stats"] = {**item.get("stats", {}), **patch["stats"]}
+    return merged
 REMOVED_ITEM_IDS = {"searing_crown", "searing_crown_alt"}
 REMOVED_CN_ITEM_NAMES = {"灼热王冠"}
 
@@ -657,7 +690,10 @@ def parse_cn_items() -> None:
                 }
             )
 
-    final_items = matched_overrides + manual_only_overrides + translated_cn + untranslated_cn
+    final_items = [
+        apply_patch_73g_item_data(item)
+        for item in matched_overrides + manual_only_overrides + translated_cn + untranslated_cn
+    ]
 
     out_path = GENERATED_DIR / "items_full.json"
     out_path.write_text(
