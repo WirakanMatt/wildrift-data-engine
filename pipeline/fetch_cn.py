@@ -309,3 +309,9 @@ def build_static_api() -> None:
 
 if __name__ == "__main__":
     build_static_api()
+from build_presets import main as build_presets_main
+import atexit
+from build_matchups_json import main as build_matchups_main
+
+atexit.register(build_presets_main)
+atexit.register(build_matchups_main)

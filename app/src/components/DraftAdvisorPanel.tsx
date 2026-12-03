@@ -6,7 +6,9 @@ import type {
   Champion,
   DraftRole,
   ThreatProfile,
+  WildRiftMatchupDatabase,
 } from "../engine/types";
+import { getRoleMatchupProfile } from "../engine/matchups";
 import { GameIcon } from "./GameIcon";
 
 const ROLES: DraftRole[] = ["Solo", "Jungle", "Mid", "Duo", "Support"];
@@ -20,6 +22,7 @@ interface DraftAdvisorPanelProps {
   onChangeAllyPicks: (next: (string | null)[]) => void;
   onChangeEnemyPicks: (next: (string | null)[]) => void;
   selectedChampionId: string;
+  matchupDb?: WildRiftMatchupDatabase | null;
   onSyncToOptimizer: (championId: string, derivedThreat: ThreatProfile, enemyLanerId?: string) => void;
 }
 
@@ -49,6 +52,7 @@ export function DraftAdvisorPanel({
   onChangeAllyPicks,
   onChangeEnemyPicks,
   selectedChampionId,
+  matchupDb,
   onSyncToOptimizer,
 }: DraftAdvisorPanelProps) {
   const [targetRole, setTargetRole] = useState<DraftRole>("Mid");
@@ -95,9 +99,9 @@ export function DraftAdvisorPanel({
         allyChamps,
         enemyChamps,
         champions,
-        { targetRole, metaRows, comfortChampionIds: comfortEnabled ? Array.from(comfortIds) : [] }
+        { targetRole, metaRows, comfortChampionIds: comfortEnabled ? Array.from(comfortIds) : [], matchupDb }
       ),
-    [allyChamps, enemyChamps, targetRole, champions, metaRows, comfortIds, comfortEnabled]
+    [allyChamps, enemyChamps, targetRole, champions, metaRows, comfortIds, comfortEnabled, matchupDb]
   );
 
   const pickedSet = useMemo(() => {
@@ -177,6 +181,8 @@ export function DraftAdvisorPanel({
   const targetRoleIndex = ROLES.indexOf(targetRole);
   const optimizerChampId = allyPicks[targetRoleIndex] ?? selectedChampionId;
   const enemyLanerId = enemyPicks[targetRoleIndex] ?? undefined;
+  const laneIntelChampion = allyChamps[targetRoleIndex] ?? enemyChamps[targetRoleIndex];
+  const laneIntelProfile = laneIntelChampion ? getRoleMatchupProfile(matchupDb, targetRole, laneIntelChampion.id) : null;
 
   const triangleBadge =
     summary.triangleAdvantage === "Ally"
@@ -188,6 +194,17 @@ export function DraftAdvisorPanel({
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
       {/* Top Controls */}
+      {laneIntelProfile && (
+        <section style={{ padding: 12, background: "#0f172a", border: "1px solid #38bdf8", borderRadius: 8 }}>
+          <strong style={{ color: "#bae6fd" }}>Lane Matchup Intel · {laneIntelProfile.name} ({targetRole})</strong>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8, marginTop: 8 }}>
+            {([["Hard Counters", laneIntelProfile.hardCounters, "#fca5a5"], ["Even Matchups", laneIntelProfile.evenMatchups, "#fde68a"], ["Advantageous Matchups", laneIntelProfile.advantageousMatchups, "#86efac"]] as const).map(([label, entries, color]) => (
+              <div key={label}><div style={{ color, fontWeight: 700, fontSize: 12 }}>{label}</div><div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginTop: 4 }}>{entries.map((entry) => <button key={entry.championId} type="button" title={`${entry.winRateDelta > 0 ? "+" : ""}${entry.winRateDelta.toFixed(1)}% · ${entry.reason}`} onClick={() => assignSlot("ally", targetRoleIndex, entry.championId)} style={{ padding: "3px 6px", fontSize: 11, cursor: "pointer" }}>{entry.name}</button>)}</div></div>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section
         style={{
           padding: 14,
@@ -686,6 +703,7 @@ export function DraftAdvisorPanel({
                   <span style={{ padding: "3px 7px", borderRadius: 999, color: rec.winProbDeltaPct >= 0 ? "#bbf7d0" : "#fecaca", background: rec.winProbDeltaPct >= 0 ? "#052e16" : "#450a0a", border: `1px solid ${rec.winProbDeltaPct >= 0 ? "#166534" : "#991b1b"}` }} title={rec.impactTags.join(" • ")}>
                     {rec.winProbDeltaPct >= 0 ? "+" : ""}{rec.winProbDeltaPct.toFixed(1)}% Draft Delta
                   </span>
+                  {rec.laneMatchup && <span style={{ padding: "3px 7px", borderRadius: 999, color: rec.laneMatchup.winRateDelta >= 0 ? "#bbf7d0" : "#fecaca", background: "#082f49", border: "1px solid #0369a1" }} title={rec.laneMatchup.reason}>{rec.laneMatchup.winRateDelta >= 0 ? "+" : ""}{rec.laneMatchup.winRateDelta.toFixed(1)}% Lane Counter</span>}
                   <span style={{ padding: "3px 7px", borderRadius: 999, color: "#bae6fd", background: "#082f49", border: "1px solid #0369a1" }} title={rec.allyReasons.join(" • ")}>
                     Ally Synergy {rec.allySynergyScore}
                   </span>

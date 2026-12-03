@@ -56,6 +56,34 @@ const MOCK_JAYCE: Champion = {
 
 const PUBLISHED_CHAMPIONS = publishedChampionsRaw as unknown as Champion[];
 
+describe("Unit Test 54 — complete multi-source benchmark roster", () => {
+  it("covers every champion with four legal external builds and finite evaluation metrics", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const itemIds = new Set(items.map((item) => item.id));
+    const runeIds = new Set(runes.map((rune) => rune.id));
+    const sources = new Set(["WildRiftFire", "WildRiftCore", "WR-META", "Wild Legends"]);
+    const rows = publishedPresetsRaw as unknown as Array<{ championId: string; source: string; build: BuildConfig }>;
+    for (const champion of champions) {
+      const external = rows.filter((row) => row.championId === champion.id && sources.has(row.source));
+      expect(new Set(external.map((row) => row.source)), `${champion.id} external sources`).toEqual(sources);
+      for (const row of external) {
+        expect(row.build.itemIds.every((id: string) => itemIds.has(id)), `${champion.id} item IDs`).toBe(true);
+        expect(runeIds.has(row.build.keystoneId), `${champion.id} keystone`).toBe(true);
+        const equipped = row.build.itemIds.map((id) => items.find((item) => item.id === id)).filter((item): item is Item => Boolean(item));
+        const groups = equipped.flatMap((item) => item.uniqueGroups);
+        expect(new Set(groups).size, `${champion.id} unique groups`).toBe(groups.length);
+        const evaluation = evaluateBuild(champion, 15, row.build, items, runes, { maxHP: 2800, bonusHP: 800, armor: 125, mr: 70 }, { magicShare: 0.5, incomingBurst: 3000 });
+        expect(evaluation.stats.warnings, `${champion.id} warnings`).toEqual([]);
+        expect(Number.isFinite(evaluation.projected20MinDamage)).toBe(true);
+        expect(Number.isFinite(evaluation.comboBurst)).toBe(true);
+        expect(Number.isFinite(evaluation.weightedEHP)).toBe(true);
+      }
+    }
+  });
+});
+
 describe("Unit Test 48 — Patch 7.3g item data and formatting", () => {
   it("keeps Statikk Shiv and Nashor's Tooth accurate", () => {
     const items = publishedItemsRaw as unknown as Item[];

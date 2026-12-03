@@ -37,6 +37,7 @@ import type {
   TargetDummy,
   ThreatProfile,
   DraftRole,
+  WildRiftMatchupDatabase,
 } from "./engine/types";
 import { computeCalibrationProfile, loadMatchHistory, type CalibrationProfile } from "./engine/matchLog";
 
@@ -193,6 +194,7 @@ function pickDefaultBuilds(
 export default function App() {
   const [meta, setMeta] = useState<ApiMeta | null>(null);
   const [metaRanks, setMetaRanks] = useState<CNMetaRanksPayload | null>(null);
+  const [matchupDb, setMatchupDb] = useState<WildRiftMatchupDatabase | null>(null);
   const [champions, setChampions] = useState<Champion[]>([]);
   const [items, setItems] = useState<Item[]>([]);
   const [runes, setRunes] = useState<Rune[]>([]);
@@ -237,13 +239,14 @@ export default function App() {
   useEffect(() => {
     async function loadApi() {
       try {
-        const [mRes, cRes, iRes, rRes, pRes, mrRes] = await Promise.all([
+        const [mRes, cRes, iRes, rRes, pRes, mrRes, matchupRes] = await Promise.all([
           fetch("./api/latest/meta.json"),
           fetch("./api/latest/champions.json"),
           fetch("./api/latest/items.json"),
           fetch("./api/latest/runes.json"),
           fetch("./api/latest/presets.json"),
           fetch("./api/latest/meta_ranks.json").catch(() => null),
+          fetch("./api/latest/matchups_wr.json").catch(() => null),
         ]);
         if (!mRes.ok || !cRes.ok || !iRes.ok || !rRes.ok) {
           throw new Error("Run `python3 pipeline/fetch_cn.py` first to generate API JSON.");
@@ -263,6 +266,9 @@ export default function App() {
         }
         if (mrRes && mrRes.ok) {
           setMetaRanks(await mrRes.json());
+        }
+        if (matchupRes && matchupRes.ok) {
+          setMatchupDb(await matchupRes.json());
         }
         // Optional parser output is merged on startup; malformed files never
         // prevent the normal champion/item/rune catalog from loading.
@@ -662,6 +668,7 @@ export default function App() {
         <DraftAdvisorPanel
           champions={champions}
           metaRanks={metaRanks}
+          matchupDb={matchupDb}
           allyPicks={allyPicks}
           enemyPicks={enemyPicks}
           onChangeAllyPicks={setAllyPicks}
@@ -942,8 +949,10 @@ export default function App() {
         build={buildA}
         items={items}
         threat={threat}
+        matchupDb={matchupDb}
+        lane={role}
         onThreatChange={setThreat}
-        onEnemyChange={(enemyLanerId) => {
+        onEnemyChange={(enemyLanerId: string | undefined) => {
           const enemyLaner = enemyLanerId ? champions.find((candidate) => candidate.id === enemyLanerId) : undefined;
           setThreat((current) => ({
             ...current,

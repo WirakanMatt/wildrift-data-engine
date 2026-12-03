@@ -4,13 +4,16 @@ import type {
   DraftCompRadar,
   DraftMatchupSummary,
   DraftRole,
+  WildRiftMatchupDatabase,
 } from "./types";
 import { evaluateDraftMatchup, getAntiDiveBonus, getArchetypeEdge, getChampionDraftVector } from "./draftEvaluator";
+import { lookupRoleMatchup } from "./matchups";
 
 export interface DraftEvaluationOptions {
   targetRole?: DraftRole;
   metaRows?: CNMetaRankRow[];
   comfortChampionIds?: string[];
+  matchupDb?: WildRiftMatchupDatabase | null;
 }
 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
@@ -57,7 +60,7 @@ function radarEdge(blue: DraftCompRadar, red: DraftCompRadar): number {
     + (blue.scalingTempo - red.scalingTempo) * 0.01;
 }
 
-function addRecommendationDeltas(summary: DraftMatchupSummary, comfortIds: Set<string>): DraftMatchupSummary {
+function addRecommendationDeltas(summary: DraftMatchupSummary, comfortIds: Set<string>, matchupDb?: WildRiftMatchupDatabase | null, lane?: DraftRole, enemyLanerId?: string): DraftMatchupSummary {
   const ally = summary.ally;
   const enemy = summary.enemy;
   const recommendations = summary.recommendations.map((recommendation) => {
@@ -70,9 +73,14 @@ function addRecommendationDeltas(summary: DraftMatchupSummary, comfortIds: Set<s
     if (ally.totals.engage >= 3 && vector.peel >= 2) { delta += 1.5; impactTags.push("Chains CC with Ally"); }
     if (ally.totals.frontline <= 3 && vector.frontline >= 2) { delta += 2.2; impactTags.push("Adds Frontline"); }
     if (comfortIds.has(recommendation.champion.id)) { delta += 1.8; impactTags.push("Comfort Pick"); }
-    return { ...recommendation, winProbDeltaPct: Number(delta.toFixed(1)), impactTags: impactTags.slice(0, 3) };
+    const laneMatchup = matchupDb && lane && enemyLanerId ? lookupRoleMatchup(matchupDb, lane, recommendation.champion.id, enemyLanerId) : null;
+    const empiricalDelta = laneMatchup ? laneMatchup.winRateDelta * 0.25 : 0;
+    const factors = laneMatchup ? { ...recommendation.factors, laneCounter: Number((recommendation.factors.laneCounter + empiricalDelta).toFixed(1)) } : recommendation.factors;
+    const totalScore = laneMatchup ? Number(Object.values(factors).reduce((sum, points) => sum + points, 0).toFixed(1)) : recommendation.totalScore;
+    if (laneMatchup && laneMatchup.bucket === "advantageous") impactTags.push(`+${laneMatchup.winRateDelta.toFixed(1)}% Lane Counter`);
+    return { ...recommendation, factors, totalScore, laneMatchup: laneMatchup ?? undefined, winProbDeltaPct: Number((delta + empiricalDelta).toFixed(1)), impactTags: impactTags.slice(0, 3) };
   });
-  return { ...summary, recommendations };
+  return { ...summary, recommendations: recommendations.sort((a, b) => b.totalScore - a.totalScore) };
 }
 
 export function evaluateDraft(
@@ -111,5 +119,7 @@ export function evaluateDraft(
     blueWinProbPct,
     redWinProbPct: Number((100 - blueWinProbPct).toFixed(1)),
     compRadar: { blue: blueRadar, red: redRadar },
-  }, comfortIds);
+  }, comfortIds, options.matchupDb, options.targetRole ?? "Mid", redPicks[ROLES.indexOf(options.targetRole ?? "Mid")]?.id ?? undefined);
 }
+
+const ROLES: DraftRole[] = ["Solo", "Jungle", "Mid", "Duo", "Support"];

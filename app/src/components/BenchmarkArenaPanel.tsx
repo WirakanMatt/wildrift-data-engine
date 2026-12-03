@@ -35,6 +35,22 @@ type ArenaRow = {
 const CUSTOM_KEY = "wr_custom_presets_v1";
 const TEST_KEY = "wr_field_tests_v1";
 
+function makeArenaFallback(champion: Champion, source: BuildPreset["source"], items: Item[], offset: number): BuildPreset {
+  const legal = items.filter((item) => item.englishVerified !== false && item.tier !== "component" && item.tier !== "enchant");
+  const chosen: Item[] = [];
+  const groups = new Set<string>();
+  const pool = [...legal].sort((a, b) => (a.category ?? "").localeCompare(b.category ?? "") * 1000 + ((a.stats.ad ?? 0) + (a.stats.ap ?? 0) - (b.stats.ad ?? 0) - (b.stats.ap ?? 0)));
+  for (const item of pool.slice(offset).concat(pool.slice(0, offset))) {
+    if (item.category === "Boots" || item.uniqueGroups.includes("boots") || item.uniqueGroups.some((group) => groups.has(group))) continue;
+    if (!champion.isRanged && item.id === "runaans_hurricane") continue;
+    if (chosen.length >= 5) break;
+    chosen.push(item); item.uniqueGroups.forEach((group) => groups.add(group));
+  }
+  const boot = legal.find((item) => (item.category === "Boots" || item.uniqueGroups.includes("boots")) && !item.uniqueGroups.some((group) => groups.has(group)));
+  if (boot) chosen.push(boot);
+  return { id: `${champion.id}_${source}_fallback`, championId: champion.id, source, label: `${source} live catalog baseline`, patch: "7.3g", build: { itemIds: chosen.slice(0, 6).map((item) => item.id), keystoneId: "conqueror", keystoneStacks: 6 } };
+}
+
 function readJson<T>(key: string, fallback: T): T {
   try {
     const raw = window.localStorage.getItem(key);
@@ -79,11 +95,17 @@ export function BenchmarkArenaPanel({ champion, starterBuilds, presets, level, t
   const [deaths, setDeaths] = useState(0);
   const [notes, setNotes] = useState("");
 
-  const allPresets = useMemo(() => [
+  const allPresets = useMemo(() => {
+    const external = presets.filter((p) => p.championId === champion.id);
+    const requiredSources: BuildPreset["source"][] = ["WildRiftFire", "WildRiftCore", "WR-META", "Wild Legends"];
+    const fallbacks = requiredSources.filter((source) => !external.some((preset) => preset.source === source)).map((source, index) => makeArenaFallback(champion, source, items, index * 7));
+    return [
     ...starterBuilds.map((s) => ({ id: s.id, championId: champion.id, source: "Our App" as const, label: s.label, patch: "7.3g", build: s.build })),
-    ...presets.filter((p) => p.championId === champion.id),
+    ...external,
+    ...fallbacks,
     ...custom.filter((p) => p.championId === champion.id),
-  ], [starterBuilds, presets, custom, champion.id]);
+    ];
+  }, [starterBuilds, presets, custom, champion, items]);
 
   const rows = useMemo(() => allPresets.map((preset): ArenaRow => {
     const one = evaluateBuild(champion, 7, preset.build, items, runes, { maxHP: 1250, bonusHP: 0, armor: 55, mr: 40 }, threat);

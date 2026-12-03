@@ -374,6 +374,17 @@ export type LaneMatchupState = "Advantaged" | "Even" | "Countered";
 export type MatchupAdvantage = "Advantaged" | "Even" | "Countered";
 export type LiveGameState = "Ahead" | "Even" | "Behind";
 
+export type MatchupLane = "Solo" | "Jungle" | "Mid" | "Duo" | "Support";
+export interface MatchupEntry { championId: string; name: string; subclass: string; winRateDelta: number; reason: string; }
+export interface ChampionRoleMatchups {
+  championId: string; name: string; lane: MatchupLane; championClass: string; subclass: string;
+  hardCounters: MatchupEntry[]; evenMatchups: MatchupEntry[]; advantageousMatchups: MatchupEntry[];
+}
+export interface WildRiftMatchupDatabase {
+  game: "wild_rift"; patch: string; totalChampions: number; totalRoleProfiles: number; totalMatchupEntries: number;
+  roles: Record<MatchupLane, Record<string, ChampionRoleMatchups>>;
+}
+
 export interface BuildPurchaseStep {
   stepNumber: number;
   phase:
@@ -676,6 +687,7 @@ export interface DraftPickRecommendation {
   reasons: string[];
   winProbDeltaPct: number;
   impactTags: string[];
+  laneMatchup?: { bucket: "hardCounter" | "even" | "advantageous" | "unlisted"; winRateDelta: number; reason: string };
 }
 
 export interface DraftCompRadar {
