@@ -718,20 +718,20 @@
     }
   },
   {
-    "id": "chogath_wildriftfire_generated",
+    "id": "chogath_wildriftfire_live",
     "championId": "chogath",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "heartsteel",
+      "unending_despair",
+      "gargoyle_stoneplate",
+      "armored_advance",
+      "thornmail",
+      "amaranths_twinguard"
+    ],
+    "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -1022,22 +1022,22 @@
     }
   },
   {
-    "id": "ornn_wildriftfire_generated",
+    "id": "ornn_wildriftfire_live",
     "championId": "ornn",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "heartsteel",
+      "sunfire_aegis",
+      "thornmail",
+      "armored_advance",
+      "unending_despair",
+      "kaenic_rookern"
+    ],
+    "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "iceborn_gauntlet",
-        "amaranths_twinguard",
-        "steraks_gage",
-        "randuins_omen",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "grasp_of_the_undying",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -1098,22 +1098,22 @@
     }
   },
   {
-    "id": "rumble_wildriftfire_generated",
+    "id": "rumble_wildriftfire_live",
     "championId": "rumble",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "liandrys_torment",
+      "hextech_rocketbelt",
+      "bloodletters_curse",
+      "spellslingers_shoes",
+      "riftmaker",
+      "infinity_orb"
+    ],
+    "keystone": "phase_rush",
     "build": {
-      "itemIds": [
-        "riftmaker",
-        "liandrys_torment",
-        "rabadons_deathcap",
-        "infinity_orb",
-        "morellonomicon",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -1174,20 +1174,21 @@
     }
   },
   {
-    "id": "sett_wildriftfire_generated",
+    "id": "sett_wildriftfire_live",
     "championId": "sett",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "heartsteel",
+      "overlords_bloodmail",
+      "stridebreaker",
+      "armored_advance",
+      "galeforce",
+      "black_cleaver",
+      "spear_of_shojin"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -1250,22 +1251,22 @@
     }
   },
   {
-    "id": "sion_wildriftfire_generated",
+    "id": "sion_wildriftfire_live",
     "championId": "sion",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "sunfire_aegis",
+      "thornmail",
+      "unending_despair",
+      "armored_advance",
+      "mantle_of_the_twelfth_hour",
+      "amaranths_twinguard"
+    ],
+    "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [
-        "iceborn_gauntlet",
-        "amaranths_twinguard",
-        "steraks_gage",
-        "randuins_omen",
-        "force_of_nature",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "grasp_of_the_undying",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -1326,20 +1327,20 @@
     }
   },
   {
-    "id": "smolder_wildriftfire_generated",
+    "id": "smolder_wildriftfire_live",
     "championId": "smolder",
     "source": "WildRiftFire",
-    "label": "Duo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "muramana",
+      "trinity_force",
+      "seryldas_grudge",
+      "gluttonous_greaves",
+      "spear_of_shojin",
+      "guardian_angel"
+    ],
+    "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -1402,22 +1403,22 @@
     }
   },
   {
-    "id": "sylas_wildriftfire_generated",
+    "id": "sylas_wildriftfire_live",
     "championId": "sylas",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "lich_bane",
+      "infinity_orb",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "void_staff",
+      "zhonyas_hourglass"
+    ],
+    "keystone": "electrocute",
     "build": {
-      "itemIds": [
-        "riftmaker",
-        "liandrys_torment",
-        "rabadons_deathcap",
-        "infinity_orb",
-        "morellonomicon",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -1478,20 +1479,21 @@
     }
   },
   {
-    "id": "aatrox_wildriftfire_generated",
+    "id": "aatrox_wildriftfire_live",
     "championId": "aatrox",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "eclipse",
+      "deaths_dance",
+      "seryldas_grudge",
+      "armored_advance",
+      "stridebreaker",
+      "spear_of_shojin",
+      "guardian_angel"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -1554,20 +1556,20 @@
     }
   },
   {
-    "id": "ahri_wildriftfire_generated",
+    "id": "ahri_wildriftfire_live",
     "championId": "ahri",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "ludens_echo",
+      "lich_bane",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "infinity_orb",
+      "void_staff"
+    ],
+    "keystone": "electrocute",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -1630,20 +1632,20 @@
     }
   },
   {
-    "id": "akali_wildriftfire_generated",
+    "id": "akali_wildriftfire_live",
     "championId": "akali",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "stormsurge",
+      "infinity_orb",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "void_staff",
+      "zhonyas_hourglass"
+    ],
+    "keystone": "electrocute",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -1706,20 +1708,21 @@
     }
   },
   {
-    "id": "akshan_wildriftfire_generated",
+    "id": "akshan_wildriftfire_live",
     "championId": "akshan",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "the_collector",
+      "stormrazor",
+      "infinity_edge",
+      "armorcrusher_boots",
+      "galeforce",
+      "lord_dominiks_regards",
+      "bloodthirster"
+    ],
+    "keystone": "empowerment",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -1782,22 +1785,22 @@
     }
   },
   {
-    "id": "alistar_wildriftfire_generated",
+    "id": "alistar_wildriftfire_live",
     "championId": "alistar",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "zekes_convergence",
+      "radiant_virtue",
+      "frozen_heart",
+      "armored_advance",
+      "bulwark_of_the_mountain",
+      "amaranths_twinguard"
+    ],
+    "keystone": "ice_overlord",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "iceborn_gauntlet",
-        "amaranths_twinguard",
-        "steraks_gage",
-        "randuins_omen",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "grasp_of_the_undying",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -1858,22 +1861,22 @@
     }
   },
   {
-    "id": "amumu_wildriftfire_generated",
+    "id": "amumu_wildriftfire_live",
     "championId": "amumu",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "hollow_radiance",
+      "thornmail",
+      "amaranths_twinguard",
+      "armored_advance",
+      "dawnshroud",
+      "unending_despair"
+    ],
+    "keystone": "ice_overlord",
     "build": {
-      "itemIds": [
-        "iceborn_gauntlet",
-        "amaranths_twinguard",
-        "steraks_gage",
-        "randuins_omen",
-        "force_of_nature",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "grasp_of_the_undying",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -1934,20 +1937,20 @@
     }
   },
   {
-    "id": "annie_wildriftfire_generated",
+    "id": "annie_wildriftfire_live",
     "championId": "annie",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "malignance",
+      "hextech_rocketbelt",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "void_staff",
+      "infinity_orb"
+    ],
+    "keystone": "electrocute",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2010,20 +2013,21 @@
     }
   },
   {
-    "id": "ashe_wildriftfire_generated",
+    "id": "ashe_wildriftfire_live",
     "championId": "ashe",
     "source": "WildRiftFire",
-    "label": "Duo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "stormrazor",
+      "yun_tal_wildarrows",
+      "lord_dominiks_regards",
+      "gunmetal_greaves",
+      "galeforce",
+      "infinity_edge",
+      "bloodthirster"
+    ],
+    "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2086,20 +2090,20 @@
     }
   },
   {
-    "id": "aurelion_sol_wildriftfire_generated",
+    "id": "aurelion_sol_wildriftfire_live",
     "championId": "aurelion_sol",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "rylais_crystal_scepter",
+      "liandrys_torment",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "cryptbloom",
+      "banshees_veil"
+    ],
+    "keystone": "dark_harvest",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2162,20 +2166,20 @@
     }
   },
   {
-    "id": "aurora_wildriftfire_generated",
+    "id": "aurora_wildriftfire_live",
     "championId": "aurora",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "stormsurge",
+      "infinity_orb",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "void_staff",
+      "banshees_veil"
+    ],
+    "keystone": "electrocute",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2238,22 +2242,22 @@
     }
   },
   {
-    "id": "bard_wildriftfire_generated",
+    "id": "bard_wildriftfire_live",
     "championId": "bard",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "lich_bane",
+      "rabadons_deathcap",
+      "void_staff",
+      "spellslingers_shoes",
+      "black_mist_scythe",
+      "infinity_orb"
+    ],
+    "keystone": "electrocute",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "ardent_censer",
-        "imperial_mandate",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -2314,22 +2318,22 @@
     }
   },
   {
-    "id": "blitzcrank_wildriftfire_generated",
+    "id": "blitzcrank_wildriftfire_live",
     "championId": "blitzcrank",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "yordle_trap",
+      "zekes_convergence",
+      "warmogs_armor",
+      "armored_advance",
+      "bulwark_of_the_mountain",
+      "frozen_heart"
+    ],
+    "keystone": "ice_overlord",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "ardent_censer",
-        "imperial_mandate",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -2390,20 +2394,20 @@
     }
   },
   {
-    "id": "brand_wildriftfire_generated",
+    "id": "brand_wildriftfire_live",
     "championId": "brand",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "blackfire_torch",
+      "liandrys_torment",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "void_staff",
+      "malignance"
+    ],
+    "keystone": "electrocute",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2466,22 +2470,22 @@
     }
   },
   {
-    "id": "braum_wildriftfire_generated",
+    "id": "braum_wildriftfire_live",
     "championId": "braum",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "knights_vow",
+      "radiant_virtue",
+      "warmogs_armor",
+      "armored_advance",
+      "bulwark_of_the_mountain",
+      "amaranths_twinguard"
+    ],
+    "keystone": "guardian",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "iceborn_gauntlet",
-        "amaranths_twinguard",
-        "steraks_gage",
-        "randuins_omen",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "grasp_of_the_undying",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -2542,20 +2546,21 @@
     }
   },
   {
-    "id": "caitlyn_wildriftfire_generated",
+    "id": "caitlyn_wildriftfire_live",
     "championId": "caitlyn",
     "source": "WildRiftFire",
-    "label": "Duo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "the_collector",
+      "hexoptics_c44",
+      "lord_dominiks_regards",
+      "gunmetal_greaves",
+      "galeforce",
+      "infinity_edge",
+      "bloodthirster"
+    ],
+    "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2618,20 +2623,21 @@
     }
   },
   {
-    "id": "camille_wildriftfire_generated",
+    "id": "camille_wildriftfire_live",
     "championId": "camille",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "trinity_force",
+      "hullbreaker",
+      "steraks_gage",
+      "armored_advance",
+      "goredrinker",
+      "deaths_dance",
+      "eclipse"
+    ],
+    "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2694,20 +2700,20 @@
     }
   },
   {
-    "id": "corki_wildriftfire_generated",
+    "id": "corki_wildriftfire_live",
     "championId": "corki",
     "source": "WildRiftFire",
-    "label": "Duo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "essence_reaver",
+      "stormrazor",
+      "lord_dominiks_regards",
+      "gluttonous_greaves",
+      "infinity_edge",
+      "bloodthirster"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2770,20 +2776,20 @@
     }
   },
   {
-    "id": "diana_wildriftfire_generated",
+    "id": "diana_wildriftfire_live",
     "championId": "diana",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "lich_bane",
+      "infinity_orb",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "void_staff",
+      "banshees_veil"
+    ],
+    "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2922,20 +2928,20 @@
     }
   },
   {
-    "id": "draven_wildriftfire_generated",
+    "id": "draven_wildriftfire_live",
     "championId": "draven",
     "source": "WildRiftFire",
-    "label": "Duo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "the_collector",
+      "essence_reaver",
+      "lord_dominiks_regards",
+      "gluttonous_greaves",
+      "infinity_edge",
+      "bloodthirster"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2998,20 +3004,20 @@
     }
   },
   {
-    "id": "ekko_wildriftfire_generated",
+    "id": "ekko_wildriftfire_live",
     "championId": "ekko",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "dusk_and_dawn",
+      "nashors_tooth",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "void_staff",
+      "infinity_orb"
+    ],
+    "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3074,20 +3080,20 @@
     }
   },
   {
-    "id": "evelynn_wildriftfire_generated",
+    "id": "evelynn_wildriftfire_live",
     "championId": "evelynn",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "lich_bane",
+      "stormsurge",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "void_staff",
+      "infinity_orb"
+    ],
+    "keystone": "electrocute",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3150,20 +3156,20 @@
     }
   },
   {
-    "id": "ezreal_wildriftfire_generated",
+    "id": "ezreal_wildriftfire_live",
     "championId": "ezreal",
     "source": "WildRiftFire",
-    "label": "Duo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "muramana",
+      "trinity_force",
+      "seryldas_grudge",
+      "gluttonous_greaves",
+      "blade_of_the_ruined_king",
+      "guardian_angel"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3226,20 +3232,20 @@
     }
   },
   {
-    "id": "fiddlesticks_wildriftfire_generated",
+    "id": "fiddlesticks_wildriftfire_live",
     "championId": "fiddlesticks",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "hextech_rocketbelt",
+      "malignance",
+      "liandrys_torment",
+      "spellslingers_shoes",
+      "bloodletters_curse",
+      "infinity_orb"
+    ],
+    "keystone": "dark_harvest",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3302,20 +3308,21 @@
     }
   },
   {
-    "id": "fiora_wildriftfire_generated",
+    "id": "fiora_wildriftfire_live",
     "championId": "fiora",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "trinity_force",
+      "eclipse",
+      "hullbreaker",
+      "armored_advance",
+      "goredrinker",
+      "deaths_dance",
+      "steraks_gage"
+    ],
+    "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3378,20 +3385,20 @@
     }
   },
   {
-    "id": "fizz_wildriftfire_generated",
+    "id": "fizz_wildriftfire_live",
     "championId": "fizz",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "lich_bane",
+      "rabadons_deathcap",
+      "infinity_orb",
+      "spellslingers_shoes",
+      "void_staff",
+      "zhonyas_hourglass"
+    ],
+    "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3454,22 +3461,22 @@
     }
   },
   {
-    "id": "galio_wildriftfire_generated",
+    "id": "galio_wildriftfire_live",
     "championId": "galio",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "hollow_radiance",
+      "unending_despair",
+      "riftmaker",
+      "chainlaced_crushers",
+      "thornmail",
+      "amaranths_twinguard"
+    ],
+    "keystone": "ice_overlord",
     "build": {
-      "itemIds": [
-        "iceborn_gauntlet",
-        "amaranths_twinguard",
-        "steraks_gage",
-        "randuins_omen",
-        "force_of_nature",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "grasp_of_the_undying",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -3530,20 +3537,20 @@
     }
   },
   {
-    "id": "garen_wildriftfire_generated",
+    "id": "garen_wildriftfire_live",
     "championId": "garen",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "black_cleaver",
+      "hullbreaker",
+      "dead_mans_plate",
+      "armored_advance",
+      "force_of_nature",
+      "steraks_gage"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3606,22 +3613,22 @@
     }
   },
   {
-    "id": "gragas_wildriftfire_generated",
+    "id": "gragas_wildriftfire_live",
     "championId": "gragas",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "lich_bane",
+      "infinity_orb",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "void_staff",
+      "zhonyas_hourglass"
+    ],
+    "keystone": "first_strike",
     "build": {
-      "itemIds": [
-        "iceborn_gauntlet",
-        "amaranths_twinguard",
-        "steraks_gage",
-        "randuins_omen",
-        "force_of_nature",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "grasp_of_the_undying",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -3682,20 +3689,21 @@
     }
   },
   {
-    "id": "graves_wildriftfire_generated",
+    "id": "graves_wildriftfire_live",
     "championId": "graves",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "the_collector",
+      "stormrazor",
+      "lord_dominiks_regards",
+      "gluttonous_greaves",
+      "galeforce",
+      "infinity_edge",
+      "bloodthirster"
+    ],
+    "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3758,20 +3766,20 @@
     }
   },
   {
-    "id": "gwen_wildriftfire_generated",
+    "id": "gwen_wildriftfire_live",
     "championId": "gwen",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "dusk_and_dawn",
+      "nashors_tooth",
+      "rabadons_deathcap",
+      "armored_advance",
+      "infinity_orb",
+      "zhonyas_hourglass"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3834,20 +3842,20 @@
     }
   },
   {
-    "id": "hecarim_wildriftfire_generated",
+    "id": "hecarim_wildriftfire_live",
     "championId": "hecarim",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "muramana",
+      "black_cleaver",
+      "deaths_dance",
+      "crimson_lucidity",
+      "spear_of_shojin",
+      "guardian_angel"
+    ],
+    "keystone": "phase_rush",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3910,20 +3918,20 @@
     }
   },
   {
-    "id": "heimerdinger_wildriftfire_generated",
+    "id": "heimerdinger_wildriftfire_live",
     "championId": "heimerdinger",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "malignance",
+      "stormsurge",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "infinity_orb",
+      "zhonyas_hourglass"
+    ],
+    "keystone": "first_strike",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3986,20 +3994,20 @@
     }
   },
   {
-    "id": "hwei_wildriftfire_generated",
+    "id": "hwei_wildriftfire_live",
     "championId": "hwei",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "blackfire_torch",
+      "infinity_orb",
+      "liandrys_torment",
+      "spellslingers_shoes",
+      "cryptbloom",
+      "rabadons_deathcap"
+    ],
+    "keystone": "arcane_comet",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4062,20 +4070,20 @@
     }
   },
   {
-    "id": "irelia_wildriftfire_generated",
+    "id": "irelia_wildriftfire_live",
     "championId": "irelia",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "blade_of_the_ruined_king",
+      "hullbreaker",
+      "trinity_force",
+      "gluttonous_greaves",
+      "deaths_dance",
+      "guardian_angel"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4138,22 +4146,23 @@
     }
   },
   {
-    "id": "janna_wildriftfire_generated",
+    "id": "janna_wildriftfire_live",
     "championId": "janna",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "harmonic_echo",
+      "whispering_circlet",
+      "crimson_lucidity",
+      "black_mist_scythe",
+      "diadem_of_songs",
+      "ardent_censer",
+      "staff_of_flowing_waters"
+    ],
+    "keystone": "aery",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "ardent_censer",
-        "imperial_mandate",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -4214,20 +4223,21 @@
     }
   },
   {
-    "id": "jarvan_iv_wildriftfire_generated",
+    "id": "jarvan_iv_wildriftfire_live",
     "championId": "jarvan_iv",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "trinity_force",
+      "radiant_virtue",
+      "force_of_nature",
+      "armored_advance",
+      "goredrinker",
+      "frozen_heart",
+      "amaranths_twinguard"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4290,20 +4300,21 @@
     }
   },
   {
-    "id": "jhin_wildriftfire_generated",
+    "id": "jhin_wildriftfire_live",
     "championId": "jhin",
     "source": "WildRiftFire",
-    "label": "Duo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "the_collector",
+      "stormrazor",
+      "lord_dominiks_regards",
+      "armorcrusher_boots",
+      "galeforce",
+      "infinity_edge",
+      "bloodthirster"
+    ],
+    "keystone": "dark_harvest",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4366,20 +4377,21 @@
     }
   },
   {
-    "id": "jinx_wildriftfire_generated",
+    "id": "jinx_wildriftfire_live",
     "championId": "jinx",
     "source": "WildRiftFire",
-    "label": "Duo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "stormrazor",
+      "yun_tal_wildarrows",
+      "lord_dominiks_regards",
+      "gunmetal_greaves",
+      "galeforce",
+      "runaans_hurricane",
+      "bloodthirster"
+    ],
+    "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4442,20 +4454,20 @@
     }
   },
   {
-    "id": "kai_sa_wildriftfire_generated",
+    "id": "kai_sa_wildriftfire_live",
     "championId": "kai_sa",
     "source": "WildRiftFire",
-    "label": "Duo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "kraken_slayer",
+      "guinsoos_rageblade",
+      "terminus",
+      "gunmetal_greaves",
+      "runaans_hurricane",
+      "blade_of_the_ruined_king"
+    ],
+    "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4518,20 +4530,20 @@
     }
   },
   {
-    "id": "kalista_wildriftfire_generated",
+    "id": "kalista_wildriftfire_live",
     "championId": "kalista",
     "source": "WildRiftFire",
-    "label": "Duo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "blade_of_the_ruined_king",
+      "guinsoos_rageblade",
+      "runaans_hurricane",
+      "gunmetal_greaves",
+      "terminus",
+      "amaranths_twinguard"
+    ],
+    "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4594,20 +4606,20 @@
     }
   },
   {
-    "id": "karma_wildriftfire_generated",
+    "id": "karma_wildriftfire_live",
     "championId": "karma",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "ardent_censer",
+      "harmonic_echo",
+      "echoes_of_helia",
+      "crimson_lucidity",
+      "black_mist_scythe",
+      "redemption"
+    ],
+    "keystone": "aery",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4670,20 +4682,20 @@
     }
   },
   {
-    "id": "kassadin_wildriftfire_generated",
+    "id": "kassadin_wildriftfire_live",
     "championId": "kassadin",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "rod_of_ages",
+      "seraphs_embrace",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "malignance",
+      "infinity_orb"
+    ],
+    "keystone": "first_strike",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4746,20 +4758,20 @@
     }
   },
   {
-    "id": "katarina_wildriftfire_generated",
+    "id": "katarina_wildriftfire_live",
     "championId": "katarina",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "infinity_orb",
+      "stormsurge",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "void_staff",
+      "zhonyas_hourglass"
+    ],
+    "keystone": "first_strike",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4822,20 +4834,20 @@
     }
   },
   {
-    "id": "kayle_wildriftfire_generated",
+    "id": "kayle_wildriftfire_live",
     "championId": "kayle",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "nashors_tooth",
+      "dusk_and_dawn",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "void_staff",
+      "infinity_orb"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4898,20 +4910,20 @@
     }
   },
   {
-    "id": "kennen_wildriftfire_generated",
+    "id": "kennen_wildriftfire_live",
     "championId": "kennen",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "stormsurge",
+      "hextech_rocketbelt",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "infinity_orb",
+      "void_staff"
+    ],
+    "keystone": "electrocute",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4974,20 +4986,20 @@
     }
   },
   {
-    "id": "kha_zix_wildriftfire_generated",
+    "id": "kha_zix_wildriftfire_live",
     "championId": "kha_zix",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "youmuus_ghostblade",
+      "serpents_fang",
+      "seryldas_grudge",
+      "gluttonous_greaves",
+      "eclipse",
+      "guardian_angel"
+    ],
+    "keystone": "dark_harvest",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5050,20 +5062,20 @@
     }
   },
   {
-    "id": "kindred_wildriftfire_generated",
+    "id": "kindred_wildriftfire_live",
     "championId": "kindred",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "kraken_slayer",
+      "the_collector",
+      "lord_dominiks_regards",
+      "gunmetal_greaves",
+      "stormrazor",
+      "hexoptics_c44"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5126,20 +5138,20 @@
     }
   },
   {
-    "id": "kogmaw_wildriftfire_generated",
+    "id": "kogmaw_wildriftfire_live",
     "championId": "kogmaw",
     "source": "WildRiftFire",
-    "label": "Duo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "guinsoos_rageblade",
+      "navori_quickblades",
+      "runaans_hurricane",
+      "gunmetal_greaves",
+      "terminus",
+      "blade_of_the_ruined_king"
+    ],
+    "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5202,20 +5214,20 @@
     }
   },
   {
-    "id": "lee_sin_wildriftfire_generated",
+    "id": "lee_sin_wildriftfire_live",
     "championId": "lee_sin",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "youmuus_ghostblade",
+      "trinity_force",
+      "seryldas_grudge",
+      "gluttonous_greaves",
+      "serpents_fang",
+      "guardian_angel"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5278,22 +5290,22 @@
     }
   },
   {
-    "id": "leona_wildriftfire_generated",
+    "id": "leona_wildriftfire_live",
     "championId": "leona",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "warmogs_armor",
+      "radiant_virtue",
+      "dawnshroud",
+      "armored_advance",
+      "bulwark_of_the_mountain",
+      "amaranths_twinguard"
+    ],
+    "keystone": "ice_overlord",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "iceborn_gauntlet",
-        "amaranths_twinguard",
-        "steraks_gage",
-        "randuins_omen",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "grasp_of_the_undying",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -5354,20 +5366,20 @@
     }
   },
   {
-    "id": "lillia_wildriftfire_generated",
+    "id": "lillia_wildriftfire_live",
     "championId": "lillia",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "liandrys_torment",
+      "riftmaker",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "bloodletters_curse",
+      "amaranths_twinguard"
+    ],
+    "keystone": "phase_rush",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5430,20 +5442,20 @@
     }
   },
   {
-    "id": "lissandra_wildriftfire_generated",
+    "id": "lissandra_wildriftfire_live",
     "championId": "lissandra",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "malignance",
+      "cryptbloom",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "infinity_orb",
+      "zhonyas_hourglass"
+    ],
+    "keystone": "electrocute",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5506,20 +5518,21 @@
     }
   },
   {
-    "id": "lucian_wildriftfire_generated",
+    "id": "lucian_wildriftfire_live",
     "championId": "lucian",
     "source": "WildRiftFire",
-    "label": "Duo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "essence_reaver",
+      "stormrazor",
+      "lord_dominiks_regards",
+      "gluttonous_greaves",
+      "galeforce",
+      "infinity_edge",
+      "bloodthirster"
+    ],
+    "keystone": "empowerment",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5582,22 +5595,22 @@
     }
   },
   {
-    "id": "lulu_wildriftfire_generated",
+    "id": "lulu_wildriftfire_live",
     "championId": "lulu",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "ardent_censer",
+      "harmonic_echo",
+      "redemption",
+      "crimson_lucidity",
+      "black_mist_scythe",
+      "knights_vow"
+    ],
+    "keystone": "aery",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "ardent_censer",
-        "imperial_mandate",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -5658,20 +5671,20 @@
     }
   },
   {
-    "id": "lux_wildriftfire_generated",
+    "id": "lux_wildriftfire_live",
     "championId": "lux",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "ludens_echo",
+      "infinity_orb",
+      "void_staff",
+      "spellslingers_shoes",
+      "black_mist_scythe",
+      "rabadons_deathcap"
+    ],
+    "keystone": "arcane_comet",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5734,22 +5747,22 @@
     }
   },
   {
-    "id": "malphite_wildriftfire_generated",
+    "id": "malphite_wildriftfire_live",
     "championId": "malphite",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "iceborn_gauntlet",
+      "thornmail",
+      "frozen_heart",
+      "armored_advance",
+      "force_of_nature",
+      "amaranths_twinguard"
+    ],
+    "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "iceborn_gauntlet",
-        "amaranths_twinguard",
-        "steraks_gage",
-        "randuins_omen",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "grasp_of_the_undying",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -5810,22 +5823,22 @@
     }
   },
   {
-    "id": "maokai_wildriftfire_generated",
+    "id": "maokai_wildriftfire_live",
     "championId": "maokai",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "radiant_virtue",
+      "thornmail",
+      "force_of_nature",
+      "armored_advance",
+      "bulwark_of_the_mountain",
+      "frozen_heart"
+    ],
+    "keystone": "ice_overlord",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "iceborn_gauntlet",
-        "amaranths_twinguard",
-        "steraks_gage",
-        "randuins_omen",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "grasp_of_the_undying",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -5886,20 +5899,20 @@
     }
   },
   {
-    "id": "master_yi_wildriftfire_generated",
+    "id": "master_yi_wildriftfire_live",
     "championId": "master_yi",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "kraken_slayer",
+      "guinsoos_rageblade",
+      "blade_of_the_ruined_king",
+      "gunmetal_greaves",
+      "terminus",
+      "deaths_dance"
+    ],
+    "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5962,20 +5975,20 @@
     }
   },
   {
-    "id": "mel_wildriftfire_generated",
+    "id": "mel_wildriftfire_live",
     "championId": "mel",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "ludens_echo",
+      "infinity_orb",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "cryptbloom",
+      "liandrys_torment"
+    ],
+    "keystone": "arcane_comet",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -6038,22 +6051,22 @@
     }
   },
   {
-    "id": "milio_wildriftfire_generated",
+    "id": "milio_wildriftfire_live",
     "championId": "milio",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "ardent_censer",
+      "harmonic_echo",
+      "redemption",
+      "crimson_lucidity",
+      "bulwark_of_the_mountain",
+      "knights_vow"
+    ],
+    "keystone": "aery",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "ardent_censer",
-        "imperial_mandate",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -6114,20 +6127,20 @@
     }
   },
   {
-    "id": "miss_fortune_wildriftfire_generated",
+    "id": "miss_fortune_wildriftfire_live",
     "championId": "miss_fortune",
     "source": "WildRiftFire",
-    "label": "Duo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "the_collector",
+      "stormrazor",
+      "lord_dominiks_regards",
+      "armorcrusher_boots",
+      "infinity_edge",
+      "bloodthirster"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -6190,20 +6203,20 @@
     }
   },
   {
-    "id": "morgana_wildriftfire_generated",
+    "id": "morgana_wildriftfire_live",
     "championId": "morgana",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "liandrys_torment",
+      "rylais_crystal_scepter",
+      "blackfire_torch",
+      "spellslingers_shoes",
+      "black_mist_scythe",
+      "zhonyas_hourglass"
+    ],
+    "keystone": "arcane_comet",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -6266,22 +6279,23 @@
     }
   },
   {
-    "id": "nami_wildriftfire_generated",
+    "id": "nami_wildriftfire_live",
     "championId": "nami",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "echoes_of_helia",
+      "whispering_circlet",
+      "crimson_lucidity",
+      "black_mist_scythe",
+      "diadem_of_songs",
+      "ardent_censer",
+      "harmonic_echo"
+    ],
+    "keystone": "aery",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "ardent_censer",
-        "imperial_mandate",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -6342,20 +6356,20 @@
     }
   },
   {
-    "id": "nasus_wildriftfire_generated",
+    "id": "nasus_wildriftfire_live",
     "championId": "nasus",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "trinity_force",
+      "sundered_sky",
+      "seryldas_grudge",
+      "crimson_lucidity",
+      "amaranths_twinguard",
+      "kaenic_rookern"
+    ],
+    "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -6418,22 +6432,22 @@
     }
   },
   {
-    "id": "nautilus_wildriftfire_generated",
+    "id": "nautilus_wildriftfire_live",
     "championId": "nautilus",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "warmogs_armor",
+      "frozen_heart",
+      "force_of_nature",
+      "armored_advance",
+      "bulwark_of_the_mountain",
+      "thornmail"
+    ],
+    "keystone": "ice_overlord",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "iceborn_gauntlet",
-        "amaranths_twinguard",
-        "steraks_gage",
-        "randuins_omen",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "grasp_of_the_undying",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -6494,20 +6508,20 @@
     }
   },
   {
-    "id": "nidalee_wildriftfire_generated",
+    "id": "nidalee_wildriftfire_live",
     "championId": "nidalee",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "lich_bane",
+      "infinity_orb",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "void_staff",
+      "zhonyas_hourglass"
+    ],
+    "keystone": "dark_harvest",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -6570,20 +6584,20 @@
     }
   },
   {
-    "id": "nilah_wildriftfire_generated",
+    "id": "nilah_wildriftfire_live",
     "championId": "nilah",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "essence_reaver",
+      "the_collector",
+      "infinity_edge",
+      "gluttonous_greaves",
+      "lord_dominiks_regards",
+      "guardian_angel"
+    ],
+    "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -6646,20 +6660,21 @@
     }
   },
   {
-    "id": "nocturne_wildriftfire_generated",
+    "id": "nocturne_wildriftfire_live",
     "championId": "nocturne",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "duskblade_of_draktharr",
+      "serpents_fang",
+      "seryldas_grudge",
+      "armorcrusher_boots",
+      "stridebreaker",
+      "eclipse",
+      "guardian_angel"
+    ],
+    "keystone": "electrocute",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -6722,20 +6737,20 @@
     }
   },
   {
-    "id": "norra_wildriftfire_generated",
+    "id": "norra_wildriftfire_live",
     "championId": "norra",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "ludens_echo",
+      "stormsurge",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "cryptbloom",
+      "infinity_orb"
+    ],
+    "keystone": "first_strike",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -6874,20 +6889,20 @@
     }
   },
   {
-    "id": "olaf_wildriftfire_generated",
+    "id": "olaf_wildriftfire_live",
     "championId": "olaf",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "trinity_force",
+      "deaths_dance",
+      "force_of_nature",
+      "armored_advance",
+      "steraks_gage",
+      "amaranths_twinguard"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -6950,20 +6965,20 @@
     }
   },
   {
-    "id": "orianna_wildriftfire_generated",
+    "id": "orianna_wildriftfire_live",
     "championId": "orianna",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "seraphs_embrace",
+      "blackfire_torch",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "void_staff",
+      "infinity_orb"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -7026,20 +7041,21 @@
     }
   },
   {
-    "id": "pantheon_wildriftfire_generated",
+    "id": "pantheon_wildriftfire_live",
     "championId": "pantheon",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "youmuus_ghostblade",
+      "blade_of_the_ruined_king",
+      "seryldas_grudge",
+      "armorcrusher_boots",
+      "galeforce",
+      "edge_of_night",
+      "guardian_angel"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -7102,22 +7118,22 @@
     }
   },
   {
-    "id": "poppy_wildriftfire_generated",
+    "id": "poppy_wildriftfire_live",
     "championId": "poppy",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "heartsteel",
+      "sunfire_aegis",
+      "thornmail",
+      "armored_advance",
+      "force_of_nature",
+      "amaranths_twinguard"
+    ],
+    "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [
-        "iceborn_gauntlet",
-        "amaranths_twinguard",
-        "steraks_gage",
-        "randuins_omen",
-        "force_of_nature",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "grasp_of_the_undying",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -7178,20 +7194,20 @@
     }
   },
   {
-    "id": "pyke_wildriftfire_generated",
+    "id": "pyke_wildriftfire_live",
     "championId": "pyke",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "youmuus_ghostblade",
+      "serpents_fang",
+      "edge_of_night",
+      "crimson_lucidity",
+      "black_mist_scythe",
+      "guardian_angel"
+    ],
+    "keystone": "ice_overlord",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -7254,22 +7270,22 @@
     }
   },
   {
-    "id": "rakan_wildriftfire_generated",
+    "id": "rakan_wildriftfire_live",
     "championId": "rakan",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "imperial_mandate",
+      "zekes_convergence",
+      "warmogs_armor",
+      "crimson_lucidity",
+      "bulwark_of_the_mountain",
+      "knights_vow"
+    ],
+    "keystone": "ice_overlord",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "ardent_censer",
-        "imperial_mandate",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -7330,22 +7346,22 @@
     }
   },
   {
-    "id": "rammus_wildriftfire_generated",
+    "id": "rammus_wildriftfire_live",
     "championId": "rammus",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "thornmail",
+      "iceborn_gauntlet",
+      "amaranths_twinguard",
+      "armored_advance",
+      "dawnshroud",
+      "randuins_omen"
+    ],
+    "keystone": "ice_overlord",
     "build": {
-      "itemIds": [
-        "iceborn_gauntlet",
-        "amaranths_twinguard",
-        "steraks_gage",
-        "randuins_omen",
-        "force_of_nature",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "grasp_of_the_undying",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -7406,22 +7422,22 @@
     }
   },
   {
-    "id": "rell_wildriftfire_generated",
+    "id": "rell_wildriftfire_live",
     "championId": "rell",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "warmogs_armor",
+      "radiant_virtue",
+      "thornmail",
+      "armored_advance",
+      "bulwark_of_the_mountain",
+      "amaranths_twinguard"
+    ],
+    "keystone": "ice_overlord",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "iceborn_gauntlet",
-        "amaranths_twinguard",
-        "steraks_gage",
-        "randuins_omen",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "grasp_of_the_undying",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -7482,20 +7498,20 @@
     }
   },
   {
-    "id": "rengar_wildriftfire_generated",
+    "id": "rengar_wildriftfire_live",
     "championId": "rengar",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "essence_reaver",
+      "the_collector",
+      "infinity_edge",
+      "gluttonous_greaves",
+      "lord_dominiks_regards",
+      "guardian_angel"
+    ],
+    "keystone": "first_strike",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -7558,20 +7574,21 @@
     }
   },
   {
-    "id": "riven_wildriftfire_generated",
+    "id": "riven_wildriftfire_live",
     "championId": "riven",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "eclipse",
+      "sundered_sky",
+      "deaths_dance",
+      "armored_advance",
+      "goredrinker",
+      "seryldas_grudge",
+      "guardian_angel"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -7634,20 +7651,20 @@
     }
   },
   {
-    "id": "ryze_wildriftfire_generated",
+    "id": "ryze_wildriftfire_live",
     "championId": "ryze",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "seraphs_embrace",
+      "rod_of_ages",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "infinity_orb",
+      "void_staff"
+    ],
+    "keystone": "phase_rush",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -7786,22 +7803,23 @@
     }
   },
   {
-    "id": "senna_wildriftfire_generated",
+    "id": "senna_wildriftfire_live",
     "championId": "senna",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "statikk_shiv",
+      "hexoptics_c44",
+      "mortal_reminder",
+      "armorcrusher_boots",
+      "galeforce",
+      "black_mist_scythe",
+      "infinity_edge"
+    ],
+    "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "ardent_censer",
-        "imperial_mandate",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -7938,22 +7956,22 @@
     }
   },
   {
-    "id": "shen_wildriftfire_generated",
+    "id": "shen_wildriftfire_live",
     "championId": "shen",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "heartsteel",
+      "sunfire_aegis",
+      "thornmail",
+      "armored_advance",
+      "unending_despair",
+      "dawnshroud"
+    ],
+    "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [
-        "amaranths_twinguard",
-        "steraks_gage",
-        "randuins_omen",
-        "force_of_nature",
-        "unending_despair",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "grasp_of_the_undying",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -8014,20 +8032,20 @@
     }
   },
   {
-    "id": "shyvana_wildriftfire_generated",
+    "id": "shyvana_wildriftfire_live",
     "championId": "shyvana",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "trinity_force",
+      "blade_of_the_ruined_king",
+      "deaths_dance",
+      "gunmetal_greaves",
+      "force_of_nature",
+      "amaranths_twinguard"
+    ],
+    "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8090,20 +8108,20 @@
     }
   },
   {
-    "id": "singed_wildriftfire_generated",
+    "id": "singed_wildriftfire_live",
     "championId": "singed",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "liandrys_torment",
+      "dead_mans_plate",
+      "rylais_crystal_scepter",
+      "spellslingers_shoes",
+      "bloodletters_curse",
+      "riftmaker"
+    ],
+    "keystone": "phase_rush",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8166,20 +8184,20 @@
     }
   },
   {
-    "id": "sivir_wildriftfire_generated",
+    "id": "sivir_wildriftfire_live",
     "championId": "sivir",
     "source": "WildRiftFire",
-    "label": "Duo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "yun_tal_wildarrows",
+      "navori_quickblades",
+      "lord_dominiks_regards",
+      "gluttonous_greaves",
+      "infinity_edge",
+      "bloodthirster"
+    ],
+    "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8242,20 +8260,20 @@
     }
   },
   {
-    "id": "skarner_wildriftfire_generated",
+    "id": "skarner_wildriftfire_live",
     "championId": "skarner",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "unending_despair",
+      "warmogs_armor",
+      "amaranths_twinguard",
+      "armored_advance",
+      "thornmail",
+      "frozen_heart"
+    ],
+    "keystone": "ice_overlord",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8318,22 +8336,23 @@
     }
   },
   {
-    "id": "sona_wildriftfire_generated",
+    "id": "sona_wildriftfire_live",
     "championId": "sona",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "whispering_circlet",
+      "echoes_of_helia",
+      "harmonic_echo",
+      "crimson_lucidity",
+      "black_mist_scythe",
+      "diadem_of_songs",
+      "ardent_censer"
+    ],
+    "keystone": "aery",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "ardent_censer",
-        "imperial_mandate",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -8394,22 +8413,23 @@
     }
   },
   {
-    "id": "soraka_wildriftfire_generated",
+    "id": "soraka_wildriftfire_live",
     "championId": "soraka",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "whispering_circlet",
+      "ardent_censer",
+      "harmonic_echo",
+      "crimson_lucidity",
+      "black_mist_scythe",
+      "diadem_of_songs",
+      "redemption"
+    ],
+    "keystone": "aery",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "ardent_censer",
-        "imperial_mandate",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -8470,20 +8490,20 @@
     }
   },
   {
-    "id": "swain_wildriftfire_generated",
+    "id": "swain_wildriftfire_live",
     "championId": "swain",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "malignance",
+      "rylais_crystal_scepter",
+      "abyssal_mask",
+      "spellslingers_shoes",
+      "bloodletters_curse",
+      "zhonyas_hourglass"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8546,20 +8566,20 @@
     }
   },
   {
-    "id": "syndra_wildriftfire_generated",
+    "id": "syndra_wildriftfire_live",
     "championId": "syndra",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "stormsurge",
+      "infinity_orb",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "cryptbloom",
+      "zhonyas_hourglass"
+    ],
+    "keystone": "electrocute",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8622,20 +8642,20 @@
     }
   },
   {
-    "id": "taliyah_wildriftfire_generated",
+    "id": "taliyah_wildriftfire_live",
     "championId": "taliyah",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "ludens_echo",
+      "infinity_orb",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "void_staff",
+      "zhonyas_hourglass"
+    ],
+    "keystone": "dark_harvest",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8698,20 +8718,20 @@
     }
   },
   {
-    "id": "talon_wildriftfire_generated",
+    "id": "talon_wildriftfire_live",
     "championId": "talon",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "youmuus_ghostblade",
+      "serpents_fang",
+      "seryldas_grudge",
+      "gluttonous_greaves",
+      "trinity_force",
+      "guardian_angel"
+    ],
+    "keystone": "electrocute",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8774,20 +8794,20 @@
     }
   },
   {
-    "id": "teemo_wildriftfire_generated",
+    "id": "teemo_wildriftfire_live",
     "championId": "teemo",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "liandrys_torment",
+      "nashors_tooth",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "void_staff",
+      "stormsurge"
+    ],
+    "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8850,22 +8870,22 @@
     }
   },
   {
-    "id": "thresh_wildriftfire_generated",
+    "id": "thresh_wildriftfire_live",
     "championId": "thresh",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "warmogs_armor",
+      "force_of_nature",
+      "thornmail",
+      "armored_advance",
+      "bulwark_of_the_mountain",
+      "frozen_heart"
+    ],
+    "keystone": "ice_overlord",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "ardent_censer",
-        "imperial_mandate",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -8926,20 +8946,20 @@
     }
   },
   {
-    "id": "tristana_wildriftfire_generated",
+    "id": "tristana_wildriftfire_live",
     "championId": "tristana",
     "source": "WildRiftFire",
-    "label": "Duo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "yun_tal_wildarrows",
+      "infinity_edge",
+      "lord_dominiks_regards",
+      "gunmetal_greaves",
+      "navori_quickblades",
+      "bloodthirster"
+    ],
+    "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9002,20 +9022,20 @@
     }
   },
   {
-    "id": "tryndamere_wildriftfire_generated",
+    "id": "tryndamere_wildriftfire_live",
     "championId": "tryndamere",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "blade_of_the_ruined_king",
+      "stormrazor",
+      "infinity_edge",
+      "gunmetal_greaves",
+      "lord_dominiks_regards",
+      "guardian_angel"
+    ],
+    "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9078,20 +9098,20 @@
     }
   },
   {
-    "id": "twisted_fate_wildriftfire_generated",
+    "id": "twisted_fate_wildriftfire_live",
     "championId": "twisted_fate",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "lich_bane",
+      "nashors_tooth",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "void_staff",
+      "zhonyas_hourglass"
+    ],
+    "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9154,20 +9174,20 @@
     }
   },
   {
-    "id": "twitch_wildriftfire_generated",
+    "id": "twitch_wildriftfire_live",
     "championId": "twitch",
     "source": "WildRiftFire",
-    "label": "Duo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "the_collector",
+      "fiendhunter_bolts",
+      "lord_dominiks_regards",
+      "gunmetal_greaves",
+      "infinity_edge",
+      "runaans_hurricane"
+    ],
+    "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9230,20 +9250,20 @@
     }
   },
   {
-    "id": "urgot_wildriftfire_generated",
+    "id": "urgot_wildriftfire_live",
     "championId": "urgot",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "black_cleaver",
+      "thornmail",
+      "gargoyle_stoneplate",
+      "armored_advance",
+      "amaranths_twinguard",
+      "guardian_angel"
+    ],
+    "keystone": "empowerment",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9306,20 +9326,21 @@
     }
   },
   {
-    "id": "varus_wildriftfire_generated",
+    "id": "varus_wildriftfire_live",
     "championId": "varus",
     "source": "WildRiftFire",
-    "label": "Duo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "statikk_shiv",
+      "guinsoos_rageblade",
+      "terminus",
+      "gunmetal_greaves",
+      "galeforce",
+      "runaans_hurricane",
+      "amaranths_twinguard"
+    ],
+    "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9382,20 +9403,20 @@
     }
   },
   {
-    "id": "vayne_wildriftfire_generated",
+    "id": "vayne_wildriftfire_live",
     "championId": "vayne",
     "source": "WildRiftFire",
-    "label": "Duo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "kraken_slayer",
+      "guinsoos_rageblade",
+      "terminus",
+      "gunmetal_greaves",
+      "blade_of_the_ruined_king",
+      "amaranths_twinguard"
+    ],
+    "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9458,20 +9479,20 @@
     }
   },
   {
-    "id": "veigar_wildriftfire_generated",
+    "id": "veigar_wildriftfire_live",
     "championId": "veigar",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "stormsurge",
+      "rabadons_deathcap",
+      "horizon_focus",
+      "spellslingers_shoes",
+      "cryptbloom",
+      "zhonyas_hourglass"
+    ],
+    "keystone": "electrocute",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9534,20 +9555,20 @@
     }
   },
   {
-    "id": "vel_koz_wildriftfire_generated",
+    "id": "vel_koz_wildriftfire_live",
     "championId": "vel_koz",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "ludens_echo",
+      "infinity_orb",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "void_staff",
+      "zhonyas_hourglass"
+    ],
+    "keystone": "first_strike",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9610,20 +9631,20 @@
     }
   },
   {
-    "id": "vex_wildriftfire_generated",
+    "id": "vex_wildriftfire_live",
     "championId": "vex",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "stormsurge",
+      "infinity_orb",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "void_staff",
+      "zhonyas_hourglass"
+    ],
+    "keystone": "electrocute",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9686,20 +9707,20 @@
     }
   },
   {
-    "id": "vi_wildriftfire_generated",
+    "id": "vi_wildriftfire_live",
     "championId": "vi",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "trinity_force",
+      "sundered_sky",
+      "deaths_dance",
+      "armored_advance",
+      "mortal_reminder",
+      "guardian_angel"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9762,20 +9783,20 @@
     }
   },
   {
-    "id": "viego_wildriftfire_generated",
+    "id": "viego_wildriftfire_live",
     "championId": "viego",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "the_collector",
+      "infinity_edge",
+      "lord_dominiks_regards",
+      "gunmetal_greaves",
+      "immortal_shieldbow",
+      "bloodthirster"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9914,20 +9935,20 @@
     }
   },
   {
-    "id": "vladimir_wildriftfire_generated",
+    "id": "vladimir_wildriftfire_live",
     "championId": "vladimir",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "stormsurge",
+      "infinity_orb",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "void_staff",
+      "cosmic_drive"
+    ],
+    "keystone": "phase_rush",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9990,20 +10011,20 @@
     }
   },
   {
-    "id": "warwick_wildriftfire_generated",
+    "id": "warwick_wildriftfire_live",
     "championId": "warwick",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "kraken_slayer",
+      "blade_of_the_ruined_king",
+      "dusk_and_dawn",
+      "gunmetal_greaves",
+      "terminus",
+      "guardian_angel"
+    ],
+    "keystone": "empowerment",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10066,20 +10087,21 @@
     }
   },
   {
-    "id": "wukong_wildriftfire_generated",
+    "id": "wukong_wildriftfire_live",
     "championId": "wukong",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "trinity_force",
+      "sundered_sky",
+      "black_cleaver",
+      "armored_advance",
+      "stridebreaker",
+      "deaths_dance",
+      "amaranths_twinguard"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10142,20 +10164,21 @@
     }
   },
   {
-    "id": "xayah_wildriftfire_generated",
+    "id": "xayah_wildriftfire_live",
     "championId": "xayah",
     "source": "WildRiftFire",
-    "label": "Duo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "stormrazor",
+      "yun_tal_wildarrows",
+      "lord_dominiks_regards",
+      "gunmetal_greaves",
+      "galeforce",
+      "infinity_edge",
+      "bloodthirster"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10218,20 +10241,21 @@
     }
   },
   {
-    "id": "xin_zhao_wildriftfire_generated",
+    "id": "xin_zhao_wildriftfire_live",
     "championId": "xin_zhao",
     "source": "WildRiftFire",
-    "label": "Jungle WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "trinity_force",
+      "serpents_fang",
+      "mortal_reminder",
+      "gluttonous_greaves",
+      "goredrinker",
+      "deaths_dance",
+      "guardian_angel"
+    ],
+    "keystone": "phase_rush",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10294,20 +10318,21 @@
     }
   },
   {
-    "id": "yasuo_wildriftfire_generated",
+    "id": "yasuo_wildriftfire_live",
     "championId": "yasuo",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "blade_of_the_ruined_king",
+      "immortal_shieldbow",
+      "lord_dominiks_regards",
+      "gunmetal_greaves",
+      "galeforce",
+      "infinity_edge",
+      "guardian_angel"
+    ],
+    "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10370,20 +10395,20 @@
     }
   },
   {
-    "id": "yone_wildriftfire_generated",
+    "id": "yone_wildriftfire_live",
     "championId": "yone",
     "source": "WildRiftFire",
-    "label": "Solo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "blade_of_the_ruined_king",
+      "immortal_shieldbow",
+      "lord_dominiks_regards",
+      "gunmetal_greaves",
+      "infinity_edge",
+      "guardian_angel"
+    ],
+    "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10446,20 +10471,20 @@
     }
   },
   {
-    "id": "yunara_wildriftfire_generated",
+    "id": "yunara_wildriftfire_live",
     "championId": "yunara",
     "source": "WildRiftFire",
-    "label": "Duo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "stormrazor",
+      "yun_tal_wildarrows",
+      "lord_dominiks_regards",
+      "gunmetal_greaves",
+      "infinity_edge",
+      "bloodthirster"
+    ],
+    "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10522,22 +10547,22 @@
     }
   },
   {
-    "id": "yuumi_wildriftfire_generated",
+    "id": "yuumi_wildriftfire_live",
     "championId": "yuumi",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "ardent_censer",
+      "harmonic_echo",
+      "redemption",
+      "crimson_lucidity",
+      "black_mist_scythe",
+      "knights_vow"
+    ],
+    "keystone": "aery",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "ardent_censer",
-        "imperial_mandate",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -10598,20 +10623,20 @@
     }
   },
   {
-    "id": "zed_wildriftfire_generated",
+    "id": "zed_wildriftfire_live",
     "championId": "zed",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "eclipse",
+      "trinity_force",
+      "seryldas_grudge",
+      "crimson_lucidity",
+      "spear_of_shojin",
+      "guardian_angel"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10674,20 +10699,20 @@
     }
   },
   {
-    "id": "zeri_wildriftfire_generated",
+    "id": "zeri_wildriftfire_live",
     "championId": "zeri",
     "source": "WildRiftFire",
-    "label": "Duo WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "essence_reaver",
+      "yun_tal_wildarrows",
+      "lord_dominiks_regards",
+      "gunmetal_greaves",
+      "infinity_edge",
+      "bloodthirster"
+    ],
+    "keystone": "conqueror",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10750,20 +10775,20 @@
     }
   },
   {
-    "id": "ziggs_wildriftfire_generated",
+    "id": "ziggs_wildriftfire_live",
     "championId": "ziggs",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "ludens_echo",
+      "horizon_focus",
+      "rabadons_deathcap",
+      "spellslingers_shoes",
+      "cryptbloom",
+      "liandrys_torment"
+    ],
+    "keystone": "first_strike",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10826,20 +10851,20 @@
     }
   },
   {
-    "id": "zilean_wildriftfire_generated",
+    "id": "zilean_wildriftfire_live",
     "championId": "zilean",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "echoes_of_helia",
+      "ardent_censer",
+      "harmonic_echo",
+      "crimson_lucidity",
+      "black_mist_scythe",
+      "knights_vow"
+    ],
+    "keystone": "aery",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10902,20 +10927,20 @@
     }
   },
   {
-    "id": "zoe_wildriftfire_generated",
+    "id": "zoe_wildriftfire_live",
     "championId": "zoe",
     "source": "WildRiftFire",
-    "label": "Mid WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "lich_bane",
+      "rabadons_deathcap",
+      "infinity_orb",
+      "spellslingers_shoes",
+      "cryptbloom",
+      "zhonyas_hourglass"
+    ],
+    "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [
-        "trinity_force",
-        "black_cleaver",
-        "sundered_sky",
-        "blade_of_the_ruined_king",
-        "steraks_gage",
-        "armorcrusher_boots"
-      ],
+      "itemIds": [],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10978,22 +11003,22 @@
     }
   },
   {
-    "id": "zyra_wildriftfire_generated",
+    "id": "zyra_wildriftfire_live",
     "championId": "zyra",
     "source": "WildRiftFire",
-    "label": "Support WildRiftFire baseline",
-    "patch": "7.3g",
+    "items": [
+      "liandrys_torment",
+      "rylais_crystal_scepter",
+      "cryptbloom",
+      "spellslingers_shoes",
+      "black_mist_scythe",
+      "zhonyas_hourglass"
+    ],
+    "keystone": "aery",
     "build": {
-      "itemIds": [
-        "bulwark_of_the_mountain",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "ardent_censer",
-        "imperial_mandate",
-        "armorcrusher_boots"
-      ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -11051,6 +11076,160 @@
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
+    }
+  },
+  {
+    "id": "ambessa_wildriftfire_live",
+    "championId": "ambessa",
+    "source": "WildRiftFire",
+    "items": [
+      "eclipse",
+      "deaths_dance",
+      "seryldas_grudge",
+      "armored_advance",
+      "goredrinker",
+      "spear_of_shojin",
+      "guardian_angel"
+    ],
+    "keystone": "conqueror",
+    "build": {
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
+    }
+  },
+  {
+    "id": "gnar_wildriftfire_live",
+    "championId": "gnar",
+    "source": "WildRiftFire",
+    "items": [
+      "trinity_force",
+      "black_cleaver",
+      "steraks_gage",
+      "armored_advance",
+      "amaranths_twinguard",
+      "guardian_angel"
+    ],
+    "keystone": "fleet_footwork",
+    "build": {
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
+    }
+  },
+  {
+    "id": "jax_wildriftfire_live",
+    "championId": "jax",
+    "source": "WildRiftFire",
+    "items": [
+      "dusk_and_dawn",
+      "blade_of_the_ruined_king",
+      "hullbreaker",
+      "armored_advance",
+      "zhonyas_hourglass",
+      "amaranths_twinguard"
+    ],
+    "keystone": "grasp_of_the_undying",
+    "build": {
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
+    }
+  },
+  {
+    "id": "jayce_wildriftfire_live",
+    "championId": "jayce",
+    "source": "WildRiftFire",
+    "items": [
+      "muramana",
+      "serpents_fang",
+      "seryldas_grudge",
+      "armorcrusher_boots",
+      "edge_of_night",
+      "guardian_angel"
+    ],
+    "keystone": "first_strike",
+    "build": {
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
+    }
+  },
+  {
+    "id": "ksante_wildriftfire_live",
+    "championId": "ksante",
+    "source": "WildRiftFire",
+    "items": [
+      "iceborn_gauntlet",
+      "unending_despair",
+      "thornmail",
+      "armored_advance",
+      "amaranths_twinguard",
+      "gargoyle_stoneplate"
+    ],
+    "keystone": "grasp_of_the_undying",
+    "build": {
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
+    }
+  },
+  {
+    "id": "renekton_wildriftfire_live",
+    "championId": "renekton",
+    "source": "WildRiftFire",
+    "items": [
+      "blade_of_the_ruined_king",
+      "hullbreaker",
+      "mortal_reminder",
+      "armored_advance",
+      "goredrinker",
+      "steraks_gage",
+      "guardian_angel"
+    ],
+    "keystone": "conqueror",
+    "build": {
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
+    }
+  },
+  {
+    "id": "volibear_wildriftfire_live",
+    "championId": "volibear",
+    "source": "WildRiftFire",
+    "items": [
+      "dusk_and_dawn",
+      "heartsteel",
+      "riftmaker",
+      "armored_advance",
+      "amaranths_twinguard",
+      "thornmail"
+    ],
+    "keystone": "lethal_tempo",
+    "build": {
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
+    }
+  },
+  {
+    "id": "darius_wildriftfire_live",
+    "championId": "darius",
+    "source": "WildRiftFire",
+    "items": [
+      "stridebreaker",
+      "steraks_gage",
+      "amaranths_twinguard",
+      "armored_advance",
+      "force_of_nature",
+      "randuins_omen"
+    ],
+    "keystone": "conqueror",
+    "build": {
+      "itemIds": [],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   }
 ]
