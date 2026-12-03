@@ -191,6 +191,12 @@ function pickDefaultBuilds(
 }
 
 export default function App() {
+  try {
+    window.localStorage.removeItem("wr_latest_match_log_import");
+  } catch {
+    // Browser storage may be unavailable.
+  }
+
   const [meta, setMeta] = useState<ApiMeta | null>(null);
   const [metaRanks, setMetaRanks] = useState<CNMetaRanksPayload | null>(null);
   const [matchupDb, setMatchupDb] = useState<WildRiftMatchupDatabase | null>(null);
@@ -269,15 +275,6 @@ export default function App() {
         if (matchupRes && matchupRes.ok) {
           setMatchupDb(await matchupRes.json());
         }
-        // Optional parser output is merged on startup; malformed files never
-        // prevent the normal champion/item/rune catalog from loading.
-        try {
-          const matchLogRes = await fetch("./api/latest/match_log.json");
-          if (matchLogRes.ok) {
-            const imported = await matchLogRes.json();
-            window.localStorage.setItem("wr_latest_match_log_import", JSON.stringify(imported));
-          }
-        } catch { /* optional endpoint */ }
         setCalibration((current) => computeCalibrationProfile(loadMatchHistory(), c, current.enabled));
         setMatchHistoryReady(true);
         if (c.length > 0) {
@@ -1352,6 +1349,18 @@ export default function App() {
         onClear={handleSlotSelect.bind(null, "")}
         onClose={() => setPickerTarget(null)}
       />
+      <footer
+        style={{
+          marginTop: 24,
+          padding: "16px 0",
+          color: "#94a3b8",
+          fontSize: 12,
+          lineHeight: 1.5,
+          textAlign: "center",
+        }}
+      >
+        Wild Rift Data Engine isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+      </footer>
     </div>
   );
 }

@@ -740,8 +740,8 @@
   {
     "id": "chogath_wildriftcore_generated",
     "championId": "chogath",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -778,8 +778,8 @@
   {
     "id": "chogath_wild_legends_generated",
     "championId": "chogath",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -797,8 +797,8 @@
   {
     "id": "kayn_rhaast_wildriftfire_generated",
     "championId": "kayn_rhaast",
-    "source": "WildRiftFire",
-    "label": "Fallback Baseline (WildRiftFire Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -816,8 +816,8 @@
   {
     "id": "kayn_rhaast_wildriftcore_generated",
     "championId": "kayn_rhaast",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -835,8 +835,8 @@
   {
     "id": "kayn_rhaast_wrmeta_generated",
     "championId": "kayn_rhaast",
-    "source": "WR-META",
-    "label": "Fallback Baseline (WR-META Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -854,8 +854,8 @@
   {
     "id": "kayn_rhaast_wild_legends_generated",
     "championId": "kayn_rhaast",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -873,8 +873,8 @@
   {
     "id": "kayn_shadow_wildriftfire_generated",
     "championId": "kayn_shadow",
-    "source": "WildRiftFire",
-    "label": "Fallback Baseline (WildRiftFire Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -892,8 +892,8 @@
   {
     "id": "kayn_shadow_wildriftcore_generated",
     "championId": "kayn_shadow",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -911,8 +911,8 @@
   {
     "id": "kayn_shadow_wrmeta_generated",
     "championId": "kayn_shadow",
-    "source": "WR-META",
-    "label": "Fallback Baseline (WR-META Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -930,8 +930,8 @@
   {
     "id": "kayn_shadow_wild_legends_generated",
     "championId": "kayn_shadow",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -968,8 +968,8 @@
   {
     "id": "mordekaiser_wildriftcore_generated",
     "championId": "mordekaiser",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1006,8 +1006,8 @@
   {
     "id": "mordekaiser_wild_legends_generated",
     "championId": "mordekaiser",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1044,8 +1044,8 @@
   {
     "id": "ornn_wildriftcore_generated",
     "championId": "ornn",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1082,8 +1082,8 @@
   {
     "id": "ornn_wild_legends_generated",
     "championId": "ornn",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1120,8 +1120,8 @@
   {
     "id": "rumble_wildriftcore_generated",
     "championId": "rumble",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1158,8 +1158,8 @@
   {
     "id": "rumble_wild_legends_generated",
     "championId": "rumble",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1196,8 +1196,8 @@
   {
     "id": "sett_wildriftcore_generated",
     "championId": "sett",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1234,8 +1234,8 @@
   {
     "id": "sett_wild_legends_generated",
     "championId": "sett",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1272,8 +1272,8 @@
   {
     "id": "sion_wildriftcore_generated",
     "championId": "sion",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1310,8 +1310,8 @@
   {
     "id": "sion_wild_legends_generated",
     "championId": "sion",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1348,8 +1348,8 @@
   {
     "id": "smolder_wildriftcore_generated",
     "championId": "smolder",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1386,8 +1386,8 @@
   {
     "id": "smolder_wild_legends_generated",
     "championId": "smolder",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1424,8 +1424,8 @@
   {
     "id": "sylas_wildriftcore_generated",
     "championId": "sylas",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1462,8 +1462,8 @@
   {
     "id": "sylas_wild_legends_generated",
     "championId": "sylas",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1500,8 +1500,8 @@
   {
     "id": "aatrox_wildriftcore_generated",
     "championId": "aatrox",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1538,8 +1538,8 @@
   {
     "id": "aatrox_wild_legends_generated",
     "championId": "aatrox",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1576,8 +1576,8 @@
   {
     "id": "ahri_wildriftcore_generated",
     "championId": "ahri",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1614,8 +1614,8 @@
   {
     "id": "ahri_wild_legends_generated",
     "championId": "ahri",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1652,8 +1652,8 @@
   {
     "id": "akali_wildriftcore_generated",
     "championId": "akali",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1690,8 +1690,8 @@
   {
     "id": "akali_wild_legends_generated",
     "championId": "akali",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1728,8 +1728,8 @@
   {
     "id": "akshan_wildriftcore_generated",
     "championId": "akshan",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1766,8 +1766,8 @@
   {
     "id": "akshan_wild_legends_generated",
     "championId": "akshan",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1804,8 +1804,8 @@
   {
     "id": "alistar_wildriftcore_generated",
     "championId": "alistar",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1842,8 +1842,8 @@
   {
     "id": "alistar_wild_legends_generated",
     "championId": "alistar",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1880,8 +1880,8 @@
   {
     "id": "amumu_wildriftcore_generated",
     "championId": "amumu",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1918,8 +1918,8 @@
   {
     "id": "amumu_wild_legends_generated",
     "championId": "amumu",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1956,8 +1956,8 @@
   {
     "id": "annie_wildriftcore_generated",
     "championId": "annie",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -1994,8 +1994,8 @@
   {
     "id": "annie_wild_legends_generated",
     "championId": "annie",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2032,8 +2032,8 @@
   {
     "id": "ashe_wildriftcore_generated",
     "championId": "ashe",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2070,8 +2070,8 @@
   {
     "id": "ashe_wild_legends_generated",
     "championId": "ashe",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2108,8 +2108,8 @@
   {
     "id": "aurelion_sol_wildriftcore_generated",
     "championId": "aurelion_sol",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2146,8 +2146,8 @@
   {
     "id": "aurelion_sol_wild_legends_generated",
     "championId": "aurelion_sol",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2184,8 +2184,8 @@
   {
     "id": "aurora_wildriftcore_generated",
     "championId": "aurora",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2222,8 +2222,8 @@
   {
     "id": "aurora_wild_legends_generated",
     "championId": "aurora",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2260,8 +2260,8 @@
   {
     "id": "bard_wildriftcore_generated",
     "championId": "bard",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2298,8 +2298,8 @@
   {
     "id": "bard_wild_legends_generated",
     "championId": "bard",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2336,8 +2336,8 @@
   {
     "id": "blitzcrank_wildriftcore_generated",
     "championId": "blitzcrank",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2374,8 +2374,8 @@
   {
     "id": "blitzcrank_wild_legends_generated",
     "championId": "blitzcrank",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2412,8 +2412,8 @@
   {
     "id": "brand_wildriftcore_generated",
     "championId": "brand",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2450,8 +2450,8 @@
   {
     "id": "brand_wild_legends_generated",
     "championId": "brand",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2488,8 +2488,8 @@
   {
     "id": "braum_wildriftcore_generated",
     "championId": "braum",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2526,8 +2526,8 @@
   {
     "id": "braum_wild_legends_generated",
     "championId": "braum",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2564,8 +2564,8 @@
   {
     "id": "caitlyn_wildriftcore_generated",
     "championId": "caitlyn",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2602,8 +2602,8 @@
   {
     "id": "caitlyn_wild_legends_generated",
     "championId": "caitlyn",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2640,8 +2640,8 @@
   {
     "id": "camille_wildriftcore_generated",
     "championId": "camille",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2678,8 +2678,8 @@
   {
     "id": "camille_wild_legends_generated",
     "championId": "camille",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2716,8 +2716,8 @@
   {
     "id": "corki_wildriftcore_generated",
     "championId": "corki",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2754,8 +2754,8 @@
   {
     "id": "corki_wild_legends_generated",
     "championId": "corki",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2792,8 +2792,8 @@
   {
     "id": "diana_wildriftcore_generated",
     "championId": "diana",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2830,8 +2830,8 @@
   {
     "id": "diana_wild_legends_generated",
     "championId": "diana",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2849,8 +2849,8 @@
   {
     "id": "dr_mundo_wildriftfire_generated",
     "championId": "dr_mundo",
-    "source": "WildRiftFire",
-    "label": "Fallback Baseline (WildRiftFire Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2868,8 +2868,8 @@
   {
     "id": "dr_mundo_wildriftcore_generated",
     "championId": "dr_mundo",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2906,8 +2906,8 @@
   {
     "id": "dr_mundo_wild_legends_generated",
     "championId": "dr_mundo",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2944,8 +2944,8 @@
   {
     "id": "draven_wildriftcore_generated",
     "championId": "draven",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -2982,8 +2982,8 @@
   {
     "id": "draven_wild_legends_generated",
     "championId": "draven",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3020,8 +3020,8 @@
   {
     "id": "ekko_wildriftcore_generated",
     "championId": "ekko",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3058,8 +3058,8 @@
   {
     "id": "ekko_wild_legends_generated",
     "championId": "ekko",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3096,8 +3096,8 @@
   {
     "id": "evelynn_wildriftcore_generated",
     "championId": "evelynn",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3134,8 +3134,8 @@
   {
     "id": "evelynn_wild_legends_generated",
     "championId": "evelynn",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3172,8 +3172,8 @@
   {
     "id": "ezreal_wildriftcore_generated",
     "championId": "ezreal",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3210,8 +3210,8 @@
   {
     "id": "ezreal_wild_legends_generated",
     "championId": "ezreal",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3248,8 +3248,8 @@
   {
     "id": "fiddlesticks_wildriftcore_generated",
     "championId": "fiddlesticks",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3286,8 +3286,8 @@
   {
     "id": "fiddlesticks_wild_legends_generated",
     "championId": "fiddlesticks",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3324,8 +3324,8 @@
   {
     "id": "fiora_wildriftcore_generated",
     "championId": "fiora",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3362,8 +3362,8 @@
   {
     "id": "fiora_wild_legends_generated",
     "championId": "fiora",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3400,8 +3400,8 @@
   {
     "id": "fizz_wildriftcore_generated",
     "championId": "fizz",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3438,8 +3438,8 @@
   {
     "id": "fizz_wild_legends_generated",
     "championId": "fizz",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3476,8 +3476,8 @@
   {
     "id": "galio_wildriftcore_generated",
     "championId": "galio",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3514,8 +3514,8 @@
   {
     "id": "galio_wild_legends_generated",
     "championId": "galio",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3552,8 +3552,8 @@
   {
     "id": "garen_wildriftcore_generated",
     "championId": "garen",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3590,8 +3590,8 @@
   {
     "id": "garen_wild_legends_generated",
     "championId": "garen",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3628,8 +3628,8 @@
   {
     "id": "gragas_wildriftcore_generated",
     "championId": "gragas",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3666,8 +3666,8 @@
   {
     "id": "gragas_wild_legends_generated",
     "championId": "gragas",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3704,8 +3704,8 @@
   {
     "id": "graves_wildriftcore_generated",
     "championId": "graves",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3742,8 +3742,8 @@
   {
     "id": "graves_wild_legends_generated",
     "championId": "graves",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3780,8 +3780,8 @@
   {
     "id": "gwen_wildriftcore_generated",
     "championId": "gwen",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3818,8 +3818,8 @@
   {
     "id": "gwen_wild_legends_generated",
     "championId": "gwen",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3856,8 +3856,8 @@
   {
     "id": "hecarim_wildriftcore_generated",
     "championId": "hecarim",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3894,8 +3894,8 @@
   {
     "id": "hecarim_wild_legends_generated",
     "championId": "hecarim",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3932,8 +3932,8 @@
   {
     "id": "heimerdinger_wildriftcore_generated",
     "championId": "heimerdinger",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -3970,8 +3970,8 @@
   {
     "id": "heimerdinger_wild_legends_generated",
     "championId": "heimerdinger",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4008,8 +4008,8 @@
   {
     "id": "hwei_wildriftcore_generated",
     "championId": "hwei",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4046,8 +4046,8 @@
   {
     "id": "hwei_wild_legends_generated",
     "championId": "hwei",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4084,8 +4084,8 @@
   {
     "id": "irelia_wildriftcore_generated",
     "championId": "irelia",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4122,8 +4122,8 @@
   {
     "id": "irelia_wild_legends_generated",
     "championId": "irelia",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4160,8 +4160,8 @@
   {
     "id": "janna_wildriftcore_generated",
     "championId": "janna",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4198,8 +4198,8 @@
   {
     "id": "janna_wild_legends_generated",
     "championId": "janna",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4236,8 +4236,8 @@
   {
     "id": "jarvan_iv_wildriftcore_generated",
     "championId": "jarvan_iv",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4274,8 +4274,8 @@
   {
     "id": "jarvan_iv_wild_legends_generated",
     "championId": "jarvan_iv",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4312,8 +4312,8 @@
   {
     "id": "jhin_wildriftcore_generated",
     "championId": "jhin",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4350,8 +4350,8 @@
   {
     "id": "jhin_wild_legends_generated",
     "championId": "jhin",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4388,8 +4388,8 @@
   {
     "id": "jinx_wildriftcore_generated",
     "championId": "jinx",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4426,8 +4426,8 @@
   {
     "id": "jinx_wild_legends_generated",
     "championId": "jinx",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4471,8 +4471,8 @@
   {
     "id": "kai_sa_wildriftcore_generated",
     "championId": "kai_sa",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4509,8 +4509,8 @@
   {
     "id": "kai_sa_wild_legends_generated",
     "championId": "kai_sa",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4547,8 +4547,8 @@
   {
     "id": "kalista_wildriftcore_generated",
     "championId": "kalista",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4585,8 +4585,8 @@
   {
     "id": "kalista_wild_legends_generated",
     "championId": "kalista",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4623,8 +4623,8 @@
   {
     "id": "karma_wildriftcore_generated",
     "championId": "karma",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4661,8 +4661,8 @@
   {
     "id": "karma_wild_legends_generated",
     "championId": "karma",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4699,8 +4699,8 @@
   {
     "id": "kassadin_wildriftcore_generated",
     "championId": "kassadin",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4737,8 +4737,8 @@
   {
     "id": "kassadin_wild_legends_generated",
     "championId": "kassadin",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4775,8 +4775,8 @@
   {
     "id": "katarina_wildriftcore_generated",
     "championId": "katarina",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4813,8 +4813,8 @@
   {
     "id": "katarina_wild_legends_generated",
     "championId": "katarina",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4851,8 +4851,8 @@
   {
     "id": "kayle_wildriftcore_generated",
     "championId": "kayle",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4889,8 +4889,8 @@
   {
     "id": "kayle_wild_legends_generated",
     "championId": "kayle",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4927,8 +4927,8 @@
   {
     "id": "kennen_wildriftcore_generated",
     "championId": "kennen",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -4965,8 +4965,8 @@
   {
     "id": "kennen_wild_legends_generated",
     "championId": "kennen",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5010,8 +5010,8 @@
   {
     "id": "kha_zix_wildriftcore_generated",
     "championId": "kha_zix",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5048,8 +5048,8 @@
   {
     "id": "kha_zix_wild_legends_generated",
     "championId": "kha_zix",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5086,8 +5086,8 @@
   {
     "id": "kindred_wildriftcore_generated",
     "championId": "kindred",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5124,8 +5124,8 @@
   {
     "id": "kindred_wild_legends_generated",
     "championId": "kindred",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5162,8 +5162,8 @@
   {
     "id": "kogmaw_wildriftcore_generated",
     "championId": "kogmaw",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5200,8 +5200,8 @@
   {
     "id": "kogmaw_wild_legends_generated",
     "championId": "kogmaw",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5238,8 +5238,8 @@
   {
     "id": "lee_sin_wildriftcore_generated",
     "championId": "lee_sin",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5276,8 +5276,8 @@
   {
     "id": "lee_sin_wild_legends_generated",
     "championId": "lee_sin",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5314,8 +5314,8 @@
   {
     "id": "leona_wildriftcore_generated",
     "championId": "leona",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5352,8 +5352,8 @@
   {
     "id": "leona_wild_legends_generated",
     "championId": "leona",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5390,8 +5390,8 @@
   {
     "id": "lillia_wildriftcore_generated",
     "championId": "lillia",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5428,8 +5428,8 @@
   {
     "id": "lillia_wild_legends_generated",
     "championId": "lillia",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5466,8 +5466,8 @@
   {
     "id": "lissandra_wildriftcore_generated",
     "championId": "lissandra",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5504,8 +5504,8 @@
   {
     "id": "lissandra_wild_legends_generated",
     "championId": "lissandra",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5542,8 +5542,8 @@
   {
     "id": "lucian_wildriftcore_generated",
     "championId": "lucian",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5580,8 +5580,8 @@
   {
     "id": "lucian_wild_legends_generated",
     "championId": "lucian",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5618,8 +5618,8 @@
   {
     "id": "lulu_wildriftcore_generated",
     "championId": "lulu",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5656,8 +5656,8 @@
   {
     "id": "lulu_wild_legends_generated",
     "championId": "lulu",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5694,8 +5694,8 @@
   {
     "id": "lux_wildriftcore_generated",
     "championId": "lux",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5732,8 +5732,8 @@
   {
     "id": "lux_wild_legends_generated",
     "championId": "lux",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5770,8 +5770,8 @@
   {
     "id": "malphite_wildriftcore_generated",
     "championId": "malphite",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5808,8 +5808,8 @@
   {
     "id": "malphite_wild_legends_generated",
     "championId": "malphite",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5846,8 +5846,8 @@
   {
     "id": "maokai_wildriftcore_generated",
     "championId": "maokai",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5884,8 +5884,8 @@
   {
     "id": "maokai_wild_legends_generated",
     "championId": "maokai",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5922,8 +5922,8 @@
   {
     "id": "master_yi_wildriftcore_generated",
     "championId": "master_yi",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5960,8 +5960,8 @@
   {
     "id": "master_yi_wild_legends_generated",
     "championId": "master_yi",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -5998,8 +5998,8 @@
   {
     "id": "mel_wildriftcore_generated",
     "championId": "mel",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6036,8 +6036,8 @@
   {
     "id": "mel_wild_legends_generated",
     "championId": "mel",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6074,8 +6074,8 @@
   {
     "id": "milio_wildriftcore_generated",
     "championId": "milio",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6112,8 +6112,8 @@
   {
     "id": "milio_wild_legends_generated",
     "championId": "milio",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6150,8 +6150,8 @@
   {
     "id": "miss_fortune_wildriftcore_generated",
     "championId": "miss_fortune",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6188,8 +6188,8 @@
   {
     "id": "miss_fortune_wild_legends_generated",
     "championId": "miss_fortune",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6226,8 +6226,8 @@
   {
     "id": "morgana_wildriftcore_generated",
     "championId": "morgana",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6264,8 +6264,8 @@
   {
     "id": "morgana_wild_legends_generated",
     "championId": "morgana",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6302,8 +6302,8 @@
   {
     "id": "nami_wildriftcore_generated",
     "championId": "nami",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6340,8 +6340,8 @@
   {
     "id": "nami_wild_legends_generated",
     "championId": "nami",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6378,8 +6378,8 @@
   {
     "id": "nasus_wildriftcore_generated",
     "championId": "nasus",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6416,8 +6416,8 @@
   {
     "id": "nasus_wild_legends_generated",
     "championId": "nasus",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6454,8 +6454,8 @@
   {
     "id": "nautilus_wildriftcore_generated",
     "championId": "nautilus",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6492,8 +6492,8 @@
   {
     "id": "nautilus_wild_legends_generated",
     "championId": "nautilus",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6530,8 +6530,8 @@
   {
     "id": "nidalee_wildriftcore_generated",
     "championId": "nidalee",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6568,8 +6568,8 @@
   {
     "id": "nidalee_wild_legends_generated",
     "championId": "nidalee",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6606,8 +6606,8 @@
   {
     "id": "nilah_wildriftcore_generated",
     "championId": "nilah",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6644,8 +6644,8 @@
   {
     "id": "nilah_wild_legends_generated",
     "championId": "nilah",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6682,8 +6682,8 @@
   {
     "id": "nocturne_wildriftcore_generated",
     "championId": "nocturne",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6720,8 +6720,8 @@
   {
     "id": "nocturne_wild_legends_generated",
     "championId": "nocturne",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6758,8 +6758,8 @@
   {
     "id": "norra_wildriftcore_generated",
     "championId": "norra",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6796,8 +6796,8 @@
   {
     "id": "norra_wild_legends_generated",
     "championId": "norra",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6815,8 +6815,8 @@
   {
     "id": "nunu_willump_wildriftfire_generated",
     "championId": "nunu_willump",
-    "source": "WildRiftFire",
-    "label": "Fallback Baseline (WildRiftFire Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6834,8 +6834,8 @@
   {
     "id": "nunu_willump_wildriftcore_generated",
     "championId": "nunu_willump",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6853,8 +6853,8 @@
   {
     "id": "nunu_willump_wrmeta_generated",
     "championId": "nunu_willump",
-    "source": "WR-META",
-    "label": "Fallback Baseline (WR-META Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6872,8 +6872,8 @@
   {
     "id": "nunu_willump_wild_legends_generated",
     "championId": "nunu_willump",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6910,8 +6910,8 @@
   {
     "id": "olaf_wildriftcore_generated",
     "championId": "olaf",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6948,8 +6948,8 @@
   {
     "id": "olaf_wild_legends_generated",
     "championId": "olaf",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -6986,8 +6986,8 @@
   {
     "id": "orianna_wildriftcore_generated",
     "championId": "orianna",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7024,8 +7024,8 @@
   {
     "id": "orianna_wild_legends_generated",
     "championId": "orianna",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7062,8 +7062,8 @@
   {
     "id": "pantheon_wildriftcore_generated",
     "championId": "pantheon",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7100,8 +7100,8 @@
   {
     "id": "pantheon_wild_legends_generated",
     "championId": "pantheon",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7138,8 +7138,8 @@
   {
     "id": "poppy_wildriftcore_generated",
     "championId": "poppy",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7176,8 +7176,8 @@
   {
     "id": "poppy_wild_legends_generated",
     "championId": "poppy",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7214,8 +7214,8 @@
   {
     "id": "pyke_wildriftcore_generated",
     "championId": "pyke",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7252,8 +7252,8 @@
   {
     "id": "pyke_wild_legends_generated",
     "championId": "pyke",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7290,8 +7290,8 @@
   {
     "id": "rakan_wildriftcore_generated",
     "championId": "rakan",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7328,8 +7328,8 @@
   {
     "id": "rakan_wild_legends_generated",
     "championId": "rakan",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7366,8 +7366,8 @@
   {
     "id": "rammus_wildriftcore_generated",
     "championId": "rammus",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7404,8 +7404,8 @@
   {
     "id": "rammus_wild_legends_generated",
     "championId": "rammus",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7442,8 +7442,8 @@
   {
     "id": "rell_wildriftcore_generated",
     "championId": "rell",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7480,8 +7480,8 @@
   {
     "id": "rell_wild_legends_generated",
     "championId": "rell",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7518,8 +7518,8 @@
   {
     "id": "rengar_wildriftcore_generated",
     "championId": "rengar",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7556,8 +7556,8 @@
   {
     "id": "rengar_wild_legends_generated",
     "championId": "rengar",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7594,8 +7594,8 @@
   {
     "id": "riven_wildriftcore_generated",
     "championId": "riven",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7632,8 +7632,8 @@
   {
     "id": "riven_wild_legends_generated",
     "championId": "riven",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7670,8 +7670,8 @@
   {
     "id": "ryze_wildriftcore_generated",
     "championId": "ryze",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7708,8 +7708,8 @@
   {
     "id": "ryze_wild_legends_generated",
     "championId": "ryze",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7746,8 +7746,8 @@
   {
     "id": "samira_wildriftcore_generated",
     "championId": "samira",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7784,8 +7784,8 @@
   {
     "id": "samira_wild_legends_generated",
     "championId": "samira",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7822,8 +7822,8 @@
   {
     "id": "senna_wildriftcore_generated",
     "championId": "senna",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7860,8 +7860,8 @@
   {
     "id": "senna_wild_legends_generated",
     "championId": "senna",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7898,8 +7898,8 @@
   {
     "id": "seraphine_wildriftcore_generated",
     "championId": "seraphine",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7936,8 +7936,8 @@
   {
     "id": "seraphine_wild_legends_generated",
     "championId": "seraphine",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -7974,8 +7974,8 @@
   {
     "id": "shen_wildriftcore_generated",
     "championId": "shen",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8012,8 +8012,8 @@
   {
     "id": "shen_wild_legends_generated",
     "championId": "shen",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8050,8 +8050,8 @@
   {
     "id": "shyvana_wildriftcore_generated",
     "championId": "shyvana",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8088,8 +8088,8 @@
   {
     "id": "shyvana_wild_legends_generated",
     "championId": "shyvana",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8126,8 +8126,8 @@
   {
     "id": "singed_wildriftcore_generated",
     "championId": "singed",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8164,8 +8164,8 @@
   {
     "id": "singed_wild_legends_generated",
     "championId": "singed",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8202,8 +8202,8 @@
   {
     "id": "sivir_wildriftcore_generated",
     "championId": "sivir",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8240,8 +8240,8 @@
   {
     "id": "sivir_wild_legends_generated",
     "championId": "sivir",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8278,8 +8278,8 @@
   {
     "id": "skarner_wildriftcore_generated",
     "championId": "skarner",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8316,8 +8316,8 @@
   {
     "id": "skarner_wild_legends_generated",
     "championId": "skarner",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8354,8 +8354,8 @@
   {
     "id": "sona_wildriftcore_generated",
     "championId": "sona",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8392,8 +8392,8 @@
   {
     "id": "sona_wild_legends_generated",
     "championId": "sona",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8430,8 +8430,8 @@
   {
     "id": "soraka_wildriftcore_generated",
     "championId": "soraka",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8468,8 +8468,8 @@
   {
     "id": "soraka_wild_legends_generated",
     "championId": "soraka",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8506,8 +8506,8 @@
   {
     "id": "swain_wildriftcore_generated",
     "championId": "swain",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8544,8 +8544,8 @@
   {
     "id": "swain_wild_legends_generated",
     "championId": "swain",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8582,8 +8582,8 @@
   {
     "id": "syndra_wildriftcore_generated",
     "championId": "syndra",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8620,8 +8620,8 @@
   {
     "id": "syndra_wild_legends_generated",
     "championId": "syndra",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8658,8 +8658,8 @@
   {
     "id": "taliyah_wildriftcore_generated",
     "championId": "taliyah",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8696,8 +8696,8 @@
   {
     "id": "taliyah_wild_legends_generated",
     "championId": "taliyah",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8734,8 +8734,8 @@
   {
     "id": "talon_wildriftcore_generated",
     "championId": "talon",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8772,8 +8772,8 @@
   {
     "id": "talon_wild_legends_generated",
     "championId": "talon",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8810,8 +8810,8 @@
   {
     "id": "teemo_wildriftcore_generated",
     "championId": "teemo",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8848,8 +8848,8 @@
   {
     "id": "teemo_wild_legends_generated",
     "championId": "teemo",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8886,8 +8886,8 @@
   {
     "id": "thresh_wildriftcore_generated",
     "championId": "thresh",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8924,8 +8924,8 @@
   {
     "id": "thresh_wild_legends_generated",
     "championId": "thresh",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -8962,8 +8962,8 @@
   {
     "id": "tristana_wildriftcore_generated",
     "championId": "tristana",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9000,8 +9000,8 @@
   {
     "id": "tristana_wild_legends_generated",
     "championId": "tristana",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9038,8 +9038,8 @@
   {
     "id": "tryndamere_wildriftcore_generated",
     "championId": "tryndamere",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9076,8 +9076,8 @@
   {
     "id": "tryndamere_wild_legends_generated",
     "championId": "tryndamere",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9114,8 +9114,8 @@
   {
     "id": "twisted_fate_wildriftcore_generated",
     "championId": "twisted_fate",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9152,8 +9152,8 @@
   {
     "id": "twisted_fate_wild_legends_generated",
     "championId": "twisted_fate",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9190,8 +9190,8 @@
   {
     "id": "twitch_wildriftcore_generated",
     "championId": "twitch",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9228,8 +9228,8 @@
   {
     "id": "twitch_wild_legends_generated",
     "championId": "twitch",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9266,8 +9266,8 @@
   {
     "id": "urgot_wildriftcore_generated",
     "championId": "urgot",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9304,8 +9304,8 @@
   {
     "id": "urgot_wild_legends_generated",
     "championId": "urgot",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9342,8 +9342,8 @@
   {
     "id": "varus_wildriftcore_generated",
     "championId": "varus",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9380,8 +9380,8 @@
   {
     "id": "varus_wild_legends_generated",
     "championId": "varus",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9418,8 +9418,8 @@
   {
     "id": "vayne_wildriftcore_generated",
     "championId": "vayne",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9456,8 +9456,8 @@
   {
     "id": "vayne_wild_legends_generated",
     "championId": "vayne",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9494,8 +9494,8 @@
   {
     "id": "veigar_wildriftcore_generated",
     "championId": "veigar",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9513,8 +9513,8 @@
   {
     "id": "veigar_wrmeta_generated",
     "championId": "veigar",
-    "source": "WR-META",
-    "label": "Fallback Baseline (WR-META Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9532,8 +9532,8 @@
   {
     "id": "veigar_wild_legends_generated",
     "championId": "veigar",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9577,8 +9577,8 @@
   {
     "id": "vel_koz_wildriftcore_generated",
     "championId": "vel_koz",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9615,8 +9615,8 @@
   {
     "id": "vel_koz_wild_legends_generated",
     "championId": "vel_koz",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9653,8 +9653,8 @@
   {
     "id": "vex_wildriftcore_generated",
     "championId": "vex",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9691,8 +9691,8 @@
   {
     "id": "vex_wild_legends_generated",
     "championId": "vex",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9729,8 +9729,8 @@
   {
     "id": "vi_wildriftcore_generated",
     "championId": "vi",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9767,8 +9767,8 @@
   {
     "id": "vi_wild_legends_generated",
     "championId": "vi",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9805,8 +9805,8 @@
   {
     "id": "viego_wildriftcore_generated",
     "championId": "viego",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9843,8 +9843,8 @@
   {
     "id": "viego_wild_legends_generated",
     "championId": "viego",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9881,8 +9881,8 @@
   {
     "id": "viktor_wildriftcore_generated",
     "championId": "viktor",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9919,8 +9919,8 @@
   {
     "id": "viktor_wild_legends_generated",
     "championId": "viktor",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9957,8 +9957,8 @@
   {
     "id": "vladimir_wildriftcore_generated",
     "championId": "vladimir",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -9995,8 +9995,8 @@
   {
     "id": "vladimir_wild_legends_generated",
     "championId": "vladimir",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10033,8 +10033,8 @@
   {
     "id": "warwick_wildriftcore_generated",
     "championId": "warwick",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10071,8 +10071,8 @@
   {
     "id": "warwick_wild_legends_generated",
     "championId": "warwick",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10109,8 +10109,8 @@
   {
     "id": "wukong_wildriftcore_generated",
     "championId": "wukong",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10128,8 +10128,8 @@
   {
     "id": "wukong_wrmeta_generated",
     "championId": "wukong",
-    "source": "WR-META",
-    "label": "Fallback Baseline (WR-META Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10147,8 +10147,8 @@
   {
     "id": "wukong_wild_legends_generated",
     "championId": "wukong",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10185,8 +10185,8 @@
   {
     "id": "xayah_wildriftcore_generated",
     "championId": "xayah",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10223,8 +10223,8 @@
   {
     "id": "xayah_wild_legends_generated",
     "championId": "xayah",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10261,8 +10261,8 @@
   {
     "id": "xin_zhao_wildriftcore_generated",
     "championId": "xin_zhao",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10299,8 +10299,8 @@
   {
     "id": "xin_zhao_wild_legends_generated",
     "championId": "xin_zhao",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10337,8 +10337,8 @@
   {
     "id": "yasuo_wildriftcore_generated",
     "championId": "yasuo",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10375,8 +10375,8 @@
   {
     "id": "yasuo_wild_legends_generated",
     "championId": "yasuo",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10413,8 +10413,8 @@
   {
     "id": "yone_wildriftcore_generated",
     "championId": "yone",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10451,8 +10451,8 @@
   {
     "id": "yone_wild_legends_generated",
     "championId": "yone",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10489,8 +10489,8 @@
   {
     "id": "yunara_wildriftcore_generated",
     "championId": "yunara",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10527,8 +10527,8 @@
   {
     "id": "yunara_wild_legends_generated",
     "championId": "yunara",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10565,8 +10565,8 @@
   {
     "id": "yuumi_wildriftcore_generated",
     "championId": "yuumi",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10603,8 +10603,8 @@
   {
     "id": "yuumi_wild_legends_generated",
     "championId": "yuumi",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10641,8 +10641,8 @@
   {
     "id": "zed_wildriftcore_generated",
     "championId": "zed",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10679,8 +10679,8 @@
   {
     "id": "zed_wild_legends_generated",
     "championId": "zed",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10717,8 +10717,8 @@
   {
     "id": "zeri_wildriftcore_generated",
     "championId": "zeri",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10755,8 +10755,8 @@
   {
     "id": "zeri_wild_legends_generated",
     "championId": "zeri",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10793,8 +10793,8 @@
   {
     "id": "ziggs_wildriftcore_generated",
     "championId": "ziggs",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10831,8 +10831,8 @@
   {
     "id": "ziggs_wild_legends_generated",
     "championId": "ziggs",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10869,8 +10869,8 @@
   {
     "id": "zilean_wildriftcore_generated",
     "championId": "zilean",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10907,8 +10907,8 @@
   {
     "id": "zilean_wild_legends_generated",
     "championId": "zilean",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10945,8 +10945,8 @@
   {
     "id": "zoe_wildriftcore_generated",
     "championId": "zoe",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -10983,8 +10983,8 @@
   {
     "id": "zoe_wild_legends_generated",
     "championId": "zoe",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -11021,8 +11021,8 @@
   {
     "id": "zyra_wildriftcore_generated",
     "championId": "zyra",
-    "source": "WildRiftCore",
-    "label": "Fallback Baseline (WildRiftCore Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [
@@ -11059,8 +11059,8 @@
   {
     "id": "zyra_wild_legends_generated",
     "championId": "zyra",
-    "source": "Wild Legends",
-    "label": "Fallback Baseline (Wild Legends Offline)",
+    "source": "Engine baseline",
+    "label": "Engine baseline",
     "patch": "7.3g",
     "build": {
       "itemIds": [

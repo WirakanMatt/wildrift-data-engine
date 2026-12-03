@@ -8,6 +8,13 @@ from typing import Any
 import httpx
 
 from cn_utils import TENCENT_HEADERS, parse_tencent_js
+from build_matchups_json import main as build_matchups_main
+from build_presets import main as build_presets_main
+
+try:
+    from scrape_site_builds import main as scrape_site_builds
+except ImportError:
+    scrape_site_builds = None
 
 HERO_LIST_URL = (
     "https://game.gtimg.cn/images/lgamem/act/lrlib/js/heroList/hero_list.js"
@@ -307,22 +314,16 @@ def build_static_api() -> None:
     )
 
 
-if __name__ == "__main__":
-    _run_site_build_scraper()
-    build_static_api()
-from build_presets import main as build_presets_main
-import atexit
-from build_matchups_json import main as build_matchups_main
-
-atexit.register(build_presets_main)
-atexit.register(build_matchups_main)
-try:
-    from scrape_site_builds import main as scrape_site_builds
-except ImportError:
-    scrape_site_builds = None
 def _run_site_build_scraper() -> None:
     if scrape_site_builds is not None:
-        try:
-            scrape_site_builds(["--cache"])
-        except Exception as exc:
-            print(f"[WARN] Site build scraping skipped: {exc}")
+        scrape_site_builds(["--cache"])
+
+
+def main() -> None:
+    build_static_api()
+    build_presets_main()
+    build_matchups_main()
+
+
+if __name__ == "__main__":
+    main()

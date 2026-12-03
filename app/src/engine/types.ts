@@ -431,7 +431,7 @@ export interface BuildConfig {
   runePage?: RunePage;
 }
 
-export type BenchmarkSource = "Our App" | "WildRiftFire" | "WildRiftCore" | "WR-META" | "Wild Legends" | "Custom";
+export type BenchmarkSource = "Our App" | "Engine baseline" | "WildRiftFire" | "WildRiftCore" | "WR-META" | "Wild Legends" | "Custom";
 
 export interface BuildPreset {
   id: string;

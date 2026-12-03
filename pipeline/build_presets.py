@@ -12,14 +12,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 API = ROOT / "app" / "public" / "api" / "latest"
 OUTPUT = API / "presets.json"
-SOURCES = ("WildRiftFire", "WildRiftCore", "WR-META", "Wild Legends")
+SOURCES = ("Engine baseline",)
 MANALess = {"aatrox", "akali", "ambessa", "dr_mundo", "garen", "gnar", "katarina", "kennen", "lee_sin", "mordekaiser", "renekton", "rengar", "riven", "rumble", "sett", "shen", "shyvana", "tryndamere", "viego", "vladimir", "yasuo", "yone", "zed"}
 
 SITE_ROTATIONS = {
-    "WildRiftFire": ("trinity_force", "black_cleaver", "sundered_sky", "blade_of_the_ruined_king", "steraks_gage"),
-    "WildRiftCore": ("seryldas_grudge", "void_staff", "terminus", "liandrys_torment", "black_cleaver"),
-    "WR-META": ("eclipse", "dusk_and_dawn", "sundered_sky", "infinity_orb", "spear_of_shojin"),
-    "Wild Legends": ("blade_of_the_ruined_king", "bloodthirster", "riftmaker", "rod_of_ages", "heartsteel"),
+    "Engine baseline": ("trinity_force", "black_cleaver", "sundered_sky", "blade_of_the_ruined_king", "steraks_gage"),
 }
 BOOTS = ("armorcrusher_boots", "spellslingers_shoes", "immortal_treads", "gunmetal_greaves", "plated_steelcaps", "mercurys_treads", "boots_of_dynamism", "boots_of_mana", "berserker_greaves", "ionian_boots")
 SUPPORT_QUESTS = ("bulwark_of_the_mountain", "talisman_of_ascension", "black_mist_scythe")
@@ -70,28 +67,6 @@ def legal_build(champion: dict, source: str, index: int, items_by_id: dict, rune
         candidates = ["iceborn_gauntlet", "amaranths_twinguard", "steraks_gage", "randuins_omen", "force_of_nature", "unending_despair"]
     elif profile == "support":
         candidates = ["harmonic_echo", "staff_of_flowing_waters", "ardent_censer", "imperial_mandate", "crystalline_reflector", "redemption"]
-    if source == "WildRiftCore" and profile == "ad":
-        candidates = ["black_cleaver", "terminus", "seryldas_grudge", "blade_of_the_ruined_king", "deaths_dance", "steraks_gage"]
-    if source == "WR-META" and profile in {"ad", "hybrid"}:
-        candidates = ["eclipse", "trinity_force", "sundered_sky", "steraks_gage", "deaths_dance", "spear_of_shojin"]
-    if source == "Wild Legends" and profile == "tank":
-        candidates = ["heartsteel", "iceborn_gauntlet", "amaranths_twinguard", "warmogs_armor", "randuins_omen", "unending_despair"]
-    if profile == "tank" and source == "WildRiftCore":
-        candidates = ["iceborn_gauntlet", "amaranths_twinguard", "force_of_nature", "steraks_gage", "deaths_dance", "armored_advance"]
-    if profile == "tank" and source == "WR-META":
-        candidates = ["heartsteel", "amaranths_twinguard", "randuins_omen", "frozen_heart", "steraks_gage", "plated_steelcaps"]
-    if profile == "support" and source == "WildRiftCore":
-        candidates = ["staff_of_flowing_waters", "harmonic_echo", "redemption", "crystalline_reflector", "ardent_censer"]
-    if profile == "support" and source == "WR-META":
-        candidates = ["ardent_censer", "redemption", "harmonic_echo", "staff_of_flowing_waters", "imperial_mandate"]
-    if profile == "ap" and source == "WildRiftFire":
-        candidates = ["riftmaker", "liandrys_torment", "rabadons_deathcap", "infinity_orb", "morellonomicon", "spellslingers_shoes"]
-    if profile == "ap" and source == "WildRiftCore":
-        candidates = ["liandrys_torment", "void_staff", "riftmaker", "rabadons_deathcap", "crystalline_reflector", "spellslingers_shoes"]
-    if profile == "ap" and source == "WR-META":
-        candidates = ["ludens_echo", "infinity_orb", "rabadons_deathcap", "riftmaker", "morellonomicon", "boots_of_mana"]
-    if profile == "ap" and source == "Wild Legends":
-        candidates = ["rod_of_ages", "riftmaker", "liandrys_torment", "rabadons_deathcap", "crystalline_reflector", "boots_of_mana"]
     if role == "Support":
         quest = next((item_id for item_id in SUPPORT_QUESTS if item_id in items_by_id), None)
         candidates = ([quest] if quest else []) + candidates

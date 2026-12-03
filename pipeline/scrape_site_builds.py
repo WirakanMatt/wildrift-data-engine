@@ -151,9 +151,9 @@ def sanitize_items(names: Iterable[str], lookup: dict[str, dict[str, Any]], uniq
 
 
 def _preset_items(preset: dict[str, Any]) -> list[str]:
-    value = preset.get("items", preset.get("build", []))
+    value = preset.get("build", preset.get("items", []))
     if isinstance(value, dict):
-        value = value.get("core", value.get("final", []))
+        value = value.get("itemIds", value.get("core", value.get("final", [])))
     return list(value) if isinstance(value, list) else []
 
 
@@ -230,9 +230,18 @@ def main(argv: list[str] | None = None) -> None:
                     rune = resolve_name(parsed.get("keystone", ""), lookup) if parsed.get("keystone") else None
                     if len(valid_items) < 5:
                         continue
-                    record = {"id": f"{champ_id}_{source.lower().replace('-', '')}_live", "championId": champ_id, "source": source, "items": valid_items}
-                    if rune:
-                        record["keystone"] = rune
+                    record = {
+                        "id": f"{champ_id}_{source.lower().replace('-', '')}_live",
+                        "championId": champ_id,
+                        "source": source,
+                        "label": f"{source} live build",
+                        "patch": "7.3g",
+                        "build": {
+                            "itemIds": valid_items,
+                            "keystoneId": rune or "conqueror",
+                            "keystoneStacks": 6,
+                        },
+                    }
                     scraped.append(record)
                     counts[source] += 1
                 except Exception:

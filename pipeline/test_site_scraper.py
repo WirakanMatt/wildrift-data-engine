@@ -26,10 +26,11 @@ def test_unique_group_sanitization():
 
 def test_safe_merge_preserves_curated_and_replaces_generated():
     existing = [
-        {"id": "1_generated", "championId": 1, "source": "WildRiftFire", "items": ["old"]},
-        {"id": "manual", "championId": 1, "source": "manual", "items": ["custom"]},
+        {"id": "1_generated", "championId": 1, "source": "WildRiftFire", "build": {"itemIds": ["old"], "keystoneId": "conqueror", "keystoneStacks": 6}},
+        {"id": "manual", "championId": 1, "source": "manual", "build": {"itemIds": ["custom"], "keystoneId": "conqueror", "keystoneStacks": 6}},
     ]
-    live = [{"id": "1_wildriftfire_live", "championId": 1, "source": "WildRiftFire", "items": ["new"]}]
+    live = [{"id": "1_wildriftfire_live", "championId": 1, "source": "WildRiftFire", "label": "WildRiftFire live build", "patch": "7.3g", "build": {"itemIds": ["new"], "keystoneId": "conqueror", "keystoneStacks": 6}}]
     merged = merge_presets(existing, live, [])
     assert {p["id"] for p in merged} == {"1_wildriftfire_live", "manual"}
-    assert next(p for p in merged if p["id"] == "manual")["items"] == ["custom"]
+    assert next(p for p in merged if p["id"] == "1_wildriftfire_live")["build"]["keystoneStacks"] == 6
+    assert next(p for p in merged if p["id"] == "manual")["build"]["itemIds"] == ["custom"]

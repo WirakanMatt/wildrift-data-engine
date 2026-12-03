@@ -3,7 +3,7 @@ import type { LoggedMatch, MatchRole, PlayerMatchRow } from "./matchLog";
 const roles: MatchRole[] = ["Solo", "Jungle", "Mid", "Duo", "Support"];
 type Stat = [string, number, number, number, number, number, number, number];
 function makeMatch(id: string, queue: LoggedMatch["queue"], durationMinutes: number, result: LoggedMatch["result"], score: [number, number], blue: Stat[], red: Stat[]): LoggedMatch {
-  const make = (team: "blue" | "red", stats: Stat[]) => stats.map((s, i): PlayerMatchRow => ({ team, role: roles[i], summonerName: team === "blue" && i === 0 ? "WirakaN" : `${team}-${i + 1}`, championId: s[0], isMe: team === "blue" && i === 0, kills: s[1], deaths: s[2], assists: s[3], gold: s[4], damageDealt: s[5], damageTaken: s[6], healingAndShielding: s[7], itemIds: [] }));
+  const make = (team: "blue" | "red", stats: Stat[]) => stats.map((s, i): PlayerMatchRow => ({ team, role: roles[i], summonerName: team === "blue" && i === 0 ? "Player 1" : `${team} Player ${i + 1}`, championId: s[0], isMe: team === "blue" && i === 0, kills: s[1], deaths: s[2], assists: s[3], gold: s[4], damageDealt: s[5], damageTaken: s[6], healingAndShielding: s[7], itemIds: [] }));
   return { id, playedAt: "2026-12-02T00:00:00.000Z", patch: "7.3g", queue, durationMinutes, result, blueScore: score[0], redScore: score[1], myTeam: "blue", myRole: "Solo", myChampionId: blue[0][0], players: [...make("blue", blue), ...make("red", red)], source: "seed" };
 }
 export const SEED_MATCHES: LoggedMatch[] = [
