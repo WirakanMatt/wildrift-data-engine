@@ -8,3 +8,5 @@ pipeline/raw_cn_dump/
 # macOS & editor clutter
 .DS_Store
 *.log
+pipeline/match_screenshots/
+app/public/api/latest/match_log.json
