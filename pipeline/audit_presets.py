@@ -19,6 +19,22 @@ PURE_SUPPORTS = {
     "soraka", "thresh", "yuumi", "zilean",
 }
 
+T3_BOOTS = [
+    "armored_advance", "chainlaced_crushers", "crimson_lucidity",
+    "immortal_treads", "spellslingers_shoes", "gunmetal_greaves", "armorcrusher_boots",
+]
+T3_BOOT_SET = set(T3_BOOTS)
+
+T2_TO_T3_BOOT = {
+    "plated_steelcaps": "armored_advance",
+    "mercurys_treads": "chainlaced_crushers",
+    "ionian_boots_of_lucidity": "crimson_lucidity",
+    "gluttonous_greaves": "immortal_treads",
+    "boots_of_mana": "spellslingers_shoes",
+    "berserkers_greaves": "gunmetal_greaves",
+    "boots_of_dynamism": "armorcrusher_boots",
+}
+
 TANK_POOL = ["sunfire_aegis", "amaranths_twinguard", "heartsteel", "kaenic_rookern", "randuins_omen", "frozen_heart"]
 FIGHTER_POOL = ["black_cleaver", "deaths_dance", "steraks_gage", "sundered_sky", "spear_of_shojin", "guardian_angel"]
 AP_POOL = ["rabadons_deathcap", "infinity_orb", "liandrys_torment", "riftmaker", "crown_of_the_shattered_queen", "cosmic_drive"]
@@ -27,10 +43,6 @@ TANK_CHAMP_IDS = {
     "ornn", "shen", "sion", "malphite", "maokai", "nautilus",
     "cho_gath", "chogath", "zac", "amumu", "rammus", "mundo", "dr_mundo",
 }
-BOOT_FALLBACKS = [
-    "armored_advance", "chainlaced_crushers", "crimson_lucidity",
-    "immortal_treads", "spellslingers_shoes", "gunmetal_greaves", "armorcrusher_boots",
-]
 
 
 def _archetype_pool_and_boot(champ: dict[str, Any]) -> tuple[list[str], str]:
@@ -73,34 +85,37 @@ def audit_and_repair_presets(api_dir: Path = API_DIR) -> dict[str, int]:
         changed = False
 
         for iid in raw_ids:
-            if iid in SUPPORT_QUEST_IDS and cid not in PURE_SUPPORTS:
+            mapped = T2_TO_T3_BOOT.get(iid, iid)
+            if mapped != iid:
+                changed = True
+            if mapped in SUPPORT_QUEST_IDS and cid not in PURE_SUPPORTS:
                 changed = True
                 continue
-            it = items.get(iid)
+            it = items.get(mapped)
             if not it:
                 changed = True
                 continue
             groups = set(it.get("uniqueGroups", []))
-            if it.get("slotType") == "boot":
+            if mapped in T3_BOOT_SET or it.get("slotType") == "boot":
                 if not chosen_boot and not (groups & seen_groups):
-                    chosen_boot = iid
-                    seen_ids.add(iid)
+                    chosen_boot = mapped
+                    seen_ids.add(mapped)
                     seen_groups |= groups
                 else:
                     changed = True
                 continue
-            if iid in seen_ids or (groups & seen_groups):
+            if mapped in seen_ids or (groups & seen_groups):
                 changed = True
                 continue
-            non_boots.append(iid)
-            seen_ids.add(iid)
+            non_boots.append(mapped)
+            seen_ids.add(mapped)
             seen_groups |= groups
 
         for cand_id in pool + FIGHTER_POOL + AP_POOL:
             if len(non_boots) >= 5:
                 break
             cand = items.get(cand_id)
-            if not cand or cand_id in seen_ids or cand.get("slotType") == "boot":
+            if not cand or cand_id in seen_ids or cand_id in T3_BOOT_SET or cand.get("slotType") == "boot":
                 continue
             c_groups = set(cand.get("uniqueGroups", []))
             if not (c_groups & seen_groups):
@@ -110,9 +125,9 @@ def audit_and_repair_presets(api_dir: Path = API_DIR) -> dict[str, int]:
                 changed = True
 
         if not chosen_boot:
-            for b_cand in [default_boot, *BOOT_FALLBACKS]:
+            for b_cand in [default_boot, *T3_BOOTS]:
                 b_it = items.get(b_cand)
-                if b_it and not (set(b_it.get("uniqueGroups", [])) & seen_groups):
+                if b_it and b_cand not in seen_ids and not (set(b_it.get("uniqueGroups", [])) & seen_groups):
                     chosen_boot = b_cand
                     changed = True
                     break
