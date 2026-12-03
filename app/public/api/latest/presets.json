@@ -11,7 +11,8 @@
         "the_collector",
         "lord_dominiks_regards",
         "infinity_edge",
-        "bloodthirster"
+        "bloodthirster",
+        "armored_advance"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1,
@@ -35,7 +36,8 @@
         "youmuus_ghostblade",
         "seryldas_grudge",
         "sundered_sky",
-        "divine_sunderer"
+        "divine_sunderer",
+        "armored_advance"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1,
@@ -59,7 +61,8 @@
         "serpents_fang",
         "seryldas_grudge",
         "hullbreaker",
-        "guardian_angel"
+        "guardian_angel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6,
@@ -82,7 +85,8 @@
         "muramana",
         "seryldas_grudge",
         "duskblade_of_draktharr",
-        "serpents_fang"
+        "serpents_fang",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6,
@@ -105,7 +109,8 @@
         "muramana",
         "seryldas_grudge",
         "serpents_fang",
-        "edge_of_night"
+        "edge_of_night",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6,
@@ -128,7 +133,8 @@
         "riftmaker",
         "amaranths_twinguard",
         "rabadons_deathcap",
-        "infinity_orb"
+        "infinity_orb",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6,
@@ -150,7 +156,8 @@
         "riftmaker",
         "rabadons_deathcap",
         "infinity_orb",
-        "boots_of_mana"
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6,
@@ -172,7 +179,8 @@
         "muramana",
         "seryldas_grudge",
         "sundered_sky",
-        "guardian_angel"
+        "guardian_angel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -190,7 +198,8 @@
         "black_cleaver",
         "steraks_gage",
         "deaths_dance",
-        "amaranths_twinguard"
+        "amaranths_twinguard",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -208,7 +217,8 @@
         "trinity_force",
         "black_cleaver",
         "steraks_gage",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -226,7 +236,8 @@
         "black_cleaver",
         "steraks_gage",
         "amaranths_twinguard",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -244,7 +255,8 @@
         "black_cleaver",
         "steraks_gage",
         "deaths_dance",
-        "guardian_angel"
+        "guardian_angel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -262,7 +274,8 @@
         "nashors_tooth",
         "sundered_sky",
         "steraks_gage",
-        "amaranths_twinguard"
+        "amaranths_twinguard",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -280,7 +293,8 @@
         "nashors_tooth",
         "blade_of_the_ruined_king",
         "steraks_gage",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -298,7 +312,8 @@
         "sundered_sky",
         "steraks_gage",
         "amaranths_twinguard",
-        "force_of_nature"
+        "force_of_nature",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -316,7 +331,8 @@
         "riftmaker",
         "steraks_gage",
         "amaranths_twinguard",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -334,7 +350,8 @@
         "amaranths_twinguard",
         "steraks_gage",
         "frozen_heart",
-        "unending_despair"
+        "unending_despair",
+        "armored_advance"
       ],
       "keystoneId": "ice_overlord",
       "keystoneStacks": 1
@@ -352,7 +369,8 @@
         "amaranths_twinguard",
         "steraks_gage",
         "force_of_nature",
-        "gargoyle_stoneplate"
+        "gargoyle_stoneplate",
+        "armored_advance"
       ],
       "keystoneId": "ice_overlord",
       "keystoneStacks": 1
@@ -370,7 +388,8 @@
         "amaranths_twinguard",
         "steraks_gage",
         "randuins_omen",
-        "unending_despair"
+        "unending_despair",
+        "armored_advance"
       ],
       "keystoneId": "ice_overlord",
       "keystoneStacks": 1
@@ -388,7 +407,8 @@
         "amaranths_twinguard",
         "steraks_gage",
         "deaths_dance",
-        "gargoyle_stoneplate"
+        "gargoyle_stoneplate",
+        "armored_advance"
       ],
       "keystoneId": "ice_overlord",
       "keystoneStacks": 1
@@ -406,7 +426,8 @@
         "sundered_sky",
         "steraks_gage",
         "deaths_dance",
-        "amaranths_twinguard"
+        "amaranths_twinguard",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -424,7 +445,8 @@
         "black_cleaver",
         "steraks_gage",
         "deaths_dance",
-        "guardian_angel"
+        "guardian_angel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -442,7 +464,8 @@
         "black_cleaver",
         "steraks_gage",
         "amaranths_twinguard",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -460,7 +483,8 @@
         "black_cleaver",
         "steraks_gage",
         "deaths_dance",
-        "force_of_nature"
+        "force_of_nature",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -478,7 +502,8 @@
         "black_cleaver",
         "steraks_gage",
         "dead_mans_plate",
-        "amaranths_twinguard"
+        "amaranths_twinguard",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -496,7 +521,8 @@
         "black_cleaver",
         "steraks_gage",
         "randuins_omen",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -514,7 +540,8 @@
         "black_cleaver",
         "steraks_gage",
         "dead_mans_plate",
-        "guardian_angel"
+        "guardian_angel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -532,7 +559,8 @@
         "black_cleaver",
         "steraks_gage",
         "amaranths_twinguard",
-        "randuins_omen"
+        "randuins_omen",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -550,7 +578,8 @@
         "black_cleaver",
         "steraks_gage",
         "dead_mans_plate",
-        "amaranths_twinguard"
+        "amaranths_twinguard",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -568,7 +597,8 @@
         "sundered_sky",
         "steraks_gage",
         "deaths_dance",
-        "amaranths_twinguard"
+        "amaranths_twinguard",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -586,7 +616,8 @@
         "black_cleaver",
         "steraks_gage",
         "dead_mans_plate",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -604,7 +635,8 @@
         "black_cleaver",
         "steraks_gage",
         "amaranths_twinguard",
-        "guardian_angel"
+        "guardian_angel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -622,7 +654,8 @@
         "sundered_sky",
         "blade_of_the_ruined_king",
         "spear_of_shojin",
-        "steraks_gage"
+        "steraks_gage",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -640,7 +673,8 @@
         "blade_of_the_ruined_king",
         "sundered_sky",
         "deaths_dance",
-        "steraks_gage"
+        "steraks_gage",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -658,7 +692,8 @@
         "sundered_sky",
         "spear_of_shojin",
         "blade_of_the_ruined_king",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -676,7 +711,8 @@
         "sundered_sky",
         "blade_of_the_ruined_king",
         "steraks_gage",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -690,11 +726,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "armored_advance",
         "heartsteel",
         "unending_despair",
         "gargoyle_stoneplate",
-        "thornmail"
+        "thornmail",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "grasp_of_the_undying",
       "keystoneStacks": 6
@@ -711,8 +748,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -727,10 +765,11 @@
     "build": {
       "itemIds": [
         "heartsteel",
-        "chainlaced_crushers",
         "hollow_radiance",
         "thornmail",
-        "force_of_nature"
+        "force_of_nature",
+        "black_cleaver",
+        "chainlaced_crushers"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -748,7 +787,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -766,7 +806,8 @@
         "black_cleaver",
         "sundered_sky",
         "blade_of_the_ruined_king",
-        "steraks_gage"
+        "steraks_gage",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -784,6 +825,7 @@
         "blade_of_the_ruined_king",
         "deaths_dance",
         "steraks_gage",
+        "amaranths_twinguard",
         "armorcrusher_boots"
       ],
       "keystoneId": "lethal_tempo",
@@ -802,7 +844,8 @@
         "trinity_force",
         "sundered_sky",
         "steraks_gage",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -820,7 +863,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -838,7 +882,8 @@
         "black_cleaver",
         "sundered_sky",
         "blade_of_the_ruined_king",
-        "steraks_gage"
+        "steraks_gage",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -856,6 +901,7 @@
         "blade_of_the_ruined_king",
         "deaths_dance",
         "steraks_gage",
+        "amaranths_twinguard",
         "armorcrusher_boots"
       ],
       "keystoneId": "lethal_tempo",
@@ -874,7 +920,8 @@
         "trinity_force",
         "sundered_sky",
         "steraks_gage",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -892,7 +939,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -906,11 +954,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "liandrys_torment",
         "riftmaker",
         "hextech_rocketbelt",
-        "bloodletters_curse"
+        "bloodletters_curse",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -928,6 +977,7 @@
         "void_staff",
         "riftmaker",
         "rabadons_deathcap",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -943,10 +993,11 @@
     "build": {
       "itemIds": [
         "rylais_crystal_scepter",
-        "armored_advance",
         "riftmaker",
         "liandrys_torment",
-        "banshees_veil"
+        "banshees_veil",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -963,8 +1014,9 @@
         "riftmaker",
         "liandrys_torment",
         "rabadons_deathcap",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "black_cleaver",
+        "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -979,10 +1031,11 @@
     "build": {
       "itemIds": [
         "heartsteel",
-        "armored_advance",
         "sunfire_aegis",
         "thornmail",
-        "unending_despair"
+        "unending_despair",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1000,7 +1053,8 @@
         "amaranths_twinguard",
         "force_of_nature",
         "steraks_gage",
-        "sunfire_aegis"
+        "sunfire_aegis",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1015,10 +1069,11 @@
     "build": {
       "itemIds": [
         "heartsteel",
-        "armored_advance",
         "sunfire_aegis",
         "warmogs_armor",
-        "unending_despair"
+        "unending_despair",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1036,7 +1091,8 @@
         "iceborn_gauntlet",
         "amaranths_twinguard",
         "warmogs_armor",
-        "sunfire_aegis"
+        "sunfire_aegis",
+        "armored_advance"
       ],
       "keystoneId": "grasp_of_the_undying",
       "keystoneStacks": 1
@@ -1050,11 +1106,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "liandrys_torment",
         "hextech_rocketbelt",
         "bloodletters_curse",
-        "riftmaker"
+        "riftmaker",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1072,6 +1129,7 @@
         "void_staff",
         "riftmaker",
         "rabadons_deathcap",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -1087,10 +1145,11 @@
     "build": {
       "itemIds": [
         "liandrys_torment",
-        "spellslingers_shoes",
         "bloodletters_curse",
         "zhonyas_hourglass",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1107,8 +1166,9 @@
         "riftmaker",
         "liandrys_torment",
         "rabadons_deathcap",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "black_cleaver",
+        "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1123,10 +1183,11 @@
     "build": {
       "itemIds": [
         "heartsteel",
-        "armored_advance",
         "overlords_bloodmail",
         "stridebreaker",
-        "black_cleaver"
+        "black_cleaver",
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1144,6 +1205,7 @@
         "blade_of_the_ruined_king",
         "deaths_dance",
         "steraks_gage",
+        "amaranths_twinguard",
         "armorcrusher_boots"
       ],
       "keystoneId": "lethal_tempo",
@@ -1159,10 +1221,11 @@
     "build": {
       "itemIds": [
         "stridebreaker",
-        "armored_advance",
         "overlords_bloodmail",
         "black_cleaver",
-        "spear_of_shojin"
+        "spear_of_shojin",
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1180,6 +1243,7 @@
         "bloodthirster",
         "riftmaker",
         "heartsteel",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -1194,11 +1258,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "armored_advance",
         "sunfire_aegis",
         "thornmail",
         "unending_despair",
-        "mantle_of_the_twelfth_hour"
+        "mantle_of_the_twelfth_hour",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1216,7 +1281,8 @@
         "amaranths_twinguard",
         "force_of_nature",
         "steraks_gage",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1231,10 +1297,11 @@
     "build": {
       "itemIds": [
         "heartsteel",
-        "armored_advance",
         "sunfire_aegis",
         "thornmail",
-        "mantle_of_the_twelfth_hour"
+        "mantle_of_the_twelfth_hour",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1252,7 +1319,8 @@
         "iceborn_gauntlet",
         "amaranths_twinguard",
         "warmogs_armor",
-        "randuins_omen"
+        "randuins_omen",
+        "armored_advance"
       ],
       "keystoneId": "grasp_of_the_undying",
       "keystoneStacks": 1
@@ -1267,10 +1335,11 @@
     "build": {
       "itemIds": [
         "muramana",
-        "gluttonous_greaves",
         "trinity_force",
         "seryldas_grudge",
-        "spear_of_shojin"
+        "spear_of_shojin",
+        "deaths_dance",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1288,6 +1357,7 @@
         "blade_of_the_ruined_king",
         "deaths_dance",
         "steraks_gage",
+        "amaranths_twinguard",
         "armorcrusher_boots"
       ],
       "keystoneId": "lethal_tempo",
@@ -1303,10 +1373,11 @@
     "build": {
       "itemIds": [
         "essence_reaver",
-        "gluttonous_greaves",
         "black_cleaver",
         "spear_of_shojin",
-        "rapid_firecannon"
+        "rapid_firecannon",
+        "deaths_dance",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1324,7 +1395,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1338,11 +1410,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "lich_bane",
         "infinity_orb",
         "rabadons_deathcap",
-        "void_staff"
+        "void_staff",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1360,6 +1433,7 @@
         "void_staff",
         "riftmaker",
         "rabadons_deathcap",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -1375,10 +1449,11 @@
     "build": {
       "itemIds": [
         "stormsurge",
-        "spellslingers_shoes",
         "infinity_orb",
         "zhonyas_hourglass",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1396,6 +1471,7 @@
         "riftmaker",
         "liandrys_torment",
         "rabadons_deathcap",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -1410,11 +1486,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "armored_advance",
         "eclipse",
         "deaths_dance",
         "seryldas_grudge",
-        "spear_of_shojin"
+        "spear_of_shojin",
+        "steraks_gage",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1431,8 +1508,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -1447,10 +1525,11 @@
     "build": {
       "itemIds": [
         "eclipse",
-        "armored_advance",
         "sundered_sky",
         "steraks_gage",
-        "deaths_dance"
+        "deaths_dance",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1468,6 +1547,7 @@
         "bloodthirster",
         "riftmaker",
         "heartsteel",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -1482,11 +1562,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "ludens_echo",
         "lich_bane",
         "rabadons_deathcap",
-        "infinity_orb"
+        "infinity_orb",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1503,8 +1584,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -1519,10 +1601,11 @@
     "build": {
       "itemIds": [
         "blackfire_torch",
-        "spellslingers_shoes",
         "lich_bane",
         "rabadons_deathcap",
-        "zhonyas_hourglass"
+        "zhonyas_hourglass",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1540,7 +1623,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1554,11 +1638,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "stormsurge",
         "infinity_orb",
         "rabadons_deathcap",
-        "void_staff"
+        "void_staff",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1575,8 +1660,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -1591,10 +1677,11 @@
     "build": {
       "itemIds": [
         "lich_bane",
-        "spellslingers_shoes",
         "infinity_orb",
         "hextech_rocketbelt",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1612,6 +1699,7 @@
         "bloodthirster",
         "riftmaker",
         "heartsteel",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -1626,11 +1714,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "armorcrusher_boots",
         "the_collector",
         "stormrazor",
         "infinity_edge",
-        "lord_dominiks_regards"
+        "lord_dominiks_regards",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1647,8 +1736,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -1663,10 +1753,11 @@
     "build": {
       "itemIds": [
         "the_collector",
-        "gunmetal_greaves",
         "infinity_edge",
         "lord_dominiks_regards",
-        "rapid_firecannon"
+        "rapid_firecannon",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1684,7 +1775,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1699,10 +1791,11 @@
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "armored_advance",
         "zekes_convergence",
         "radiant_virtue",
-        "frozen_heart"
+        "frozen_heart",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1720,7 +1813,8 @@
         "iceborn_gauntlet",
         "amaranths_twinguard",
         "force_of_nature",
-        "steraks_gage"
+        "steraks_gage",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1735,10 +1829,11 @@
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "armored_advance",
         "yordle_trap",
         "radiant_virtue",
-        "gargoyle_stoneplate"
+        "gargoyle_stoneplate",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1756,7 +1851,8 @@
         "heartsteel",
         "iceborn_gauntlet",
         "amaranths_twinguard",
-        "warmogs_armor"
+        "warmogs_armor",
+        "armored_advance"
       ],
       "keystoneId": "grasp_of_the_undying",
       "keystoneStacks": 1
@@ -1771,10 +1867,11 @@
     "build": {
       "itemIds": [
         "hollow_radiance",
-        "armored_advance",
         "thornmail",
         "amaranths_twinguard",
-        "dawnshroud"
+        "dawnshroud",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1792,7 +1889,8 @@
         "amaranths_twinguard",
         "force_of_nature",
         "steraks_gage",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1807,10 +1905,11 @@
     "build": {
       "itemIds": [
         "sunfire_aegis",
-        "chainlaced_crushers",
         "liandrys_torment",
         "thornmail",
-        "amaranths_twinguard"
+        "amaranths_twinguard",
+        "black_cleaver",
+        "chainlaced_crushers"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1828,7 +1927,8 @@
         "iceborn_gauntlet",
         "amaranths_twinguard",
         "warmogs_armor",
-        "randuins_omen"
+        "randuins_omen",
+        "armored_advance"
       ],
       "keystoneId": "grasp_of_the_undying",
       "keystoneStacks": 1
@@ -1842,11 +1942,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "malignance",
         "hextech_rocketbelt",
         "rabadons_deathcap",
-        "void_staff"
+        "void_staff",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1863,8 +1964,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -1879,10 +1981,11 @@
     "build": {
       "itemIds": [
         "malignance",
-        "spellslingers_shoes",
         "infinity_orb",
         "hextech_rocketbelt",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1900,7 +2003,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1915,10 +2019,11 @@
     "build": {
       "itemIds": [
         "stormrazor",
-        "gunmetal_greaves",
         "yun_tal_wildarrows",
         "lord_dominiks_regards",
-        "infinity_edge"
+        "infinity_edge",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1935,8 +2040,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -1951,10 +2057,11 @@
     "build": {
       "itemIds": [
         "yun_tal_wildarrows",
-        "gunmetal_greaves",
         "runaans_hurricane",
         "infinity_edge",
-        "lord_dominiks_regards"
+        "lord_dominiks_regards",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1972,7 +2079,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -1986,11 +2094,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "rylais_crystal_scepter",
         "liandrys_torment",
         "rabadons_deathcap",
-        "cryptbloom"
+        "cryptbloom",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2007,8 +2116,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -2023,10 +2133,11 @@
     "build": {
       "itemIds": [
         "blackfire_torch",
-        "spellslingers_shoes",
         "rylais_crystal_scepter",
         "liandrys_torment",
-        "zhonyas_hourglass"
+        "zhonyas_hourglass",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2044,7 +2155,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2058,11 +2170,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "stormsurge",
         "infinity_orb",
         "rabadons_deathcap",
-        "void_staff"
+        "void_staff",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2079,8 +2192,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -2095,10 +2209,11 @@
     "build": {
       "itemIds": [
         "stormsurge",
-        "spellslingers_shoes",
         "infinity_orb",
         "rabadons_deathcap",
-        "zhonyas_hourglass"
+        "zhonyas_hourglass",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2116,7 +2231,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2131,10 +2247,11 @@
     "build": {
       "itemIds": [
         "black_mist_scythe",
-        "spellslingers_shoes",
         "lich_bane",
         "rabadons_deathcap",
-        "void_staff"
+        "void_staff",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2152,7 +2269,8 @@
         "staff_of_flowing_waters",
         "harmonic_echo",
         "redemption",
-        "ardent_censer"
+        "ardent_censer",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -2167,10 +2285,11 @@
     "build": {
       "itemIds": [
         "black_mist_scythe",
-        "spellslingers_shoes",
         "lich_bane",
         "oceanids_trident",
-        "banshees_veil"
+        "banshees_veil",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2188,7 +2307,8 @@
         "harmonic_echo",
         "staff_of_flowing_waters",
         "ardent_censer",
-        "imperial_mandate"
+        "imperial_mandate",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -2204,9 +2324,10 @@
       "itemIds": [
         "bulwark_of_the_mountain",
         "yordle_trap",
-        "armored_advance",
         "zekes_convergence",
-        "warmogs_armor"
+        "warmogs_armor",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2224,7 +2345,8 @@
         "staff_of_flowing_waters",
         "harmonic_echo",
         "redemption",
-        "ardent_censer"
+        "ardent_censer",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -2239,10 +2361,11 @@
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "armored_advance",
         "yordle_trap",
         "locket_of_the_iron_solari",
-        "zekes_convergence"
+        "zekes_convergence",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2260,7 +2383,8 @@
         "harmonic_echo",
         "staff_of_flowing_waters",
         "ardent_censer",
-        "imperial_mandate"
+        "imperial_mandate",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -2274,11 +2398,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "blackfire_torch",
         "liandrys_torment",
         "rabadons_deathcap",
-        "void_staff"
+        "void_staff",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2295,8 +2420,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -2311,10 +2437,11 @@
     "build": {
       "itemIds": [
         "blackfire_torch",
-        "spellslingers_shoes",
         "rylais_crystal_scepter",
         "liandrys_torment",
-        "zhonyas_hourglass"
+        "zhonyas_hourglass",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2332,7 +2459,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2347,10 +2475,11 @@
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "armored_advance",
         "knights_vow",
         "radiant_virtue",
-        "warmogs_armor"
+        "warmogs_armor",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2368,7 +2497,8 @@
         "iceborn_gauntlet",
         "amaranths_twinguard",
         "force_of_nature",
-        "steraks_gage"
+        "steraks_gage",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2383,10 +2513,11 @@
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "armored_advance",
         "locket_of_the_iron_solari",
         "radiant_virtue",
-        "amaranths_twinguard"
+        "amaranths_twinguard",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2404,7 +2535,8 @@
         "heartsteel",
         "iceborn_gauntlet",
         "amaranths_twinguard",
-        "warmogs_armor"
+        "warmogs_armor",
+        "armored_advance"
       ],
       "keystoneId": "grasp_of_the_undying",
       "keystoneStacks": 1
@@ -2419,10 +2551,11 @@
     "build": {
       "itemIds": [
         "the_collector",
-        "gunmetal_greaves",
         "hexoptics_c44",
         "lord_dominiks_regards",
-        "infinity_edge"
+        "infinity_edge",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2439,8 +2572,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -2455,10 +2589,11 @@
     "build": {
       "itemIds": [
         "the_collector",
-        "gunmetal_greaves",
         "infinity_edge",
         "lord_dominiks_regards",
-        "rapid_firecannon"
+        "rapid_firecannon",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2476,7 +2611,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2490,11 +2626,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "armored_advance",
         "trinity_force",
         "hullbreaker",
         "steraks_gage",
-        "deaths_dance"
+        "deaths_dance",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2511,8 +2648,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -2527,10 +2665,11 @@
     "build": {
       "itemIds": [
         "divine_sunderer",
-        "armored_advance",
         "hullbreaker",
         "deaths_dance",
-        "steraks_gage"
+        "steraks_gage",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2548,7 +2687,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2562,11 +2702,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "gluttonous_greaves",
         "essence_reaver",
         "stormrazor",
         "lord_dominiks_regards",
-        "infinity_edge"
+        "infinity_edge",
+        "deaths_dance",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2583,8 +2724,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -2599,10 +2741,11 @@
     "build": {
       "itemIds": [
         "essence_reaver",
-        "gluttonous_greaves",
         "the_collector",
         "infinity_edge",
-        "lord_dominiks_regards"
+        "lord_dominiks_regards",
+        "deaths_dance",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2620,7 +2763,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2634,11 +2778,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "lich_bane",
         "infinity_orb",
         "rabadons_deathcap",
-        "void_staff"
+        "void_staff",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2655,8 +2800,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -2671,10 +2817,11 @@
     "build": {
       "itemIds": [
         "dusk_and_dawn",
-        "spellslingers_shoes",
         "infinity_orb",
         "zhonyas_hourglass",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2692,7 +2839,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2710,7 +2858,8 @@
         "black_cleaver",
         "sundered_sky",
         "blade_of_the_ruined_king",
-        "steraks_gage"
+        "steraks_gage",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2727,8 +2876,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -2743,10 +2893,11 @@
     "build": {
       "itemIds": [
         "heartsteel",
-        "armored_advance",
         "sunfire_aegis",
         "titanic_hydra",
-        "gargoyle_stoneplate"
+        "gargoyle_stoneplate",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2764,6 +2915,7 @@
         "bloodthirster",
         "riftmaker",
         "heartsteel",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -2779,10 +2931,11 @@
     "build": {
       "itemIds": [
         "the_collector",
-        "gluttonous_greaves",
         "essence_reaver",
         "lord_dominiks_regards",
-        "infinity_edge"
+        "infinity_edge",
+        "deaths_dance",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2799,8 +2952,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -2815,10 +2969,11 @@
     "build": {
       "itemIds": [
         "bloodthirster",
-        "gunmetal_greaves",
         "the_collector",
         "infinity_edge",
-        "lord_dominiks_regards"
+        "lord_dominiks_regards",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2836,7 +2991,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2850,11 +3006,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "dusk_and_dawn",
         "nashors_tooth",
         "rabadons_deathcap",
-        "void_staff"
+        "void_staff",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2871,8 +3028,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -2887,10 +3045,11 @@
     "build": {
       "itemIds": [
         "dusk_and_dawn",
-        "spellslingers_shoes",
         "infinity_orb",
         "rabadons_deathcap",
-        "zhonyas_hourglass"
+        "zhonyas_hourglass",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2908,7 +3067,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2922,11 +3082,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "lich_bane",
         "stormsurge",
         "rabadons_deathcap",
-        "void_staff"
+        "void_staff",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2943,8 +3104,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -2959,10 +3121,11 @@
     "build": {
       "itemIds": [
         "lich_bane",
-        "spellslingers_shoes",
         "infinity_orb",
         "rabadons_deathcap",
-        "zhonyas_hourglass"
+        "zhonyas_hourglass",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2980,7 +3143,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -2995,10 +3159,11 @@
     "build": {
       "itemIds": [
         "muramana",
-        "gluttonous_greaves",
         "trinity_force",
         "seryldas_grudge",
-        "blade_of_the_ruined_king"
+        "blade_of_the_ruined_king",
+        "deaths_dance",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3015,8 +3180,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -3031,10 +3197,11 @@
     "build": {
       "itemIds": [
         "trinity_force",
-        "gluttonous_greaves",
         "muramana",
         "seryldas_grudge",
-        "riftmaker"
+        "riftmaker",
+        "deaths_dance",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3052,7 +3219,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3066,11 +3234,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "hextech_rocketbelt",
         "malignance",
         "liandrys_torment",
-        "bloodletters_curse"
+        "bloodletters_curse",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3087,8 +3256,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -3103,10 +3273,11 @@
     "build": {
       "itemIds": [
         "malignance",
-        "spellslingers_shoes",
         "liandrys_torment",
         "zhonyas_hourglass",
-        "infinity_orb"
+        "infinity_orb",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3124,7 +3295,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3138,11 +3310,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "armored_advance",
         "trinity_force",
         "eclipse",
         "hullbreaker",
-        "deaths_dance"
+        "deaths_dance",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3159,8 +3332,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -3175,10 +3349,11 @@
     "build": {
       "itemIds": [
         "trinity_force",
-        "armored_advance",
         "hullbreaker",
         "deaths_dance",
-        "steraks_gage"
+        "steraks_gage",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3196,7 +3371,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3210,11 +3386,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "lich_bane",
         "rabadons_deathcap",
         "infinity_orb",
-        "void_staff"
+        "void_staff",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3231,8 +3408,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -3247,10 +3425,11 @@
     "build": {
       "itemIds": [
         "lich_bane",
-        "spellslingers_shoes",
         "infinity_orb",
         "rabadons_deathcap",
-        "zhonyas_hourglass"
+        "zhonyas_hourglass",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3268,7 +3447,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3282,11 +3462,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "chainlaced_crushers",
         "hollow_radiance",
         "unending_despair",
         "riftmaker",
-        "thornmail"
+        "thornmail",
+        "black_cleaver",
+        "chainlaced_crushers"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3304,7 +3485,8 @@
         "amaranths_twinguard",
         "force_of_nature",
         "steraks_gage",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3319,10 +3501,11 @@
     "build": {
       "itemIds": [
         "rod_of_ages",
-        "spellslingers_shoes",
         "infinity_orb",
         "rabadons_deathcap",
-        "lich_bane"
+        "lich_bane",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3340,7 +3523,8 @@
         "iceborn_gauntlet",
         "amaranths_twinguard",
         "warmogs_armor",
-        "randuins_omen"
+        "randuins_omen",
+        "armored_advance"
       ],
       "keystoneId": "grasp_of_the_undying",
       "keystoneStacks": 1
@@ -3354,11 +3538,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "armored_advance",
         "black_cleaver",
         "hullbreaker",
         "dead_mans_plate",
-        "force_of_nature"
+        "force_of_nature",
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3375,8 +3560,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -3391,10 +3577,11 @@
     "build": {
       "itemIds": [
         "black_cleaver",
-        "armored_advance",
         "divine_sunderer",
         "stridebreaker",
-        "steraks_gage"
+        "steraks_gage",
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3412,6 +3599,7 @@
         "bloodthirster",
         "riftmaker",
         "heartsteel",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -3426,11 +3614,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "lich_bane",
         "infinity_orb",
         "rabadons_deathcap",
-        "void_staff"
+        "void_staff",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3448,7 +3637,8 @@
         "amaranths_twinguard",
         "force_of_nature",
         "steraks_gage",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3463,10 +3653,11 @@
     "build": {
       "itemIds": [
         "lich_bane",
-        "spellslingers_shoes",
         "infinity_orb",
         "rabadons_deathcap",
-        "zhonyas_hourglass"
+        "zhonyas_hourglass",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3484,7 +3675,8 @@
         "iceborn_gauntlet",
         "amaranths_twinguard",
         "warmogs_armor",
-        "randuins_omen"
+        "randuins_omen",
+        "armored_advance"
       ],
       "keystoneId": "grasp_of_the_undying",
       "keystoneStacks": 1
@@ -3498,11 +3690,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "gluttonous_greaves",
         "the_collector",
         "stormrazor",
         "lord_dominiks_regards",
-        "infinity_edge"
+        "infinity_edge",
+        "deaths_dance",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3519,8 +3712,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -3535,10 +3729,11 @@
     "build": {
       "itemIds": [
         "the_collector",
-        "armored_advance",
         "essence_reaver",
         "mortal_reminder",
-        "infinity_edge"
+        "infinity_edge",
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3556,7 +3751,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3570,11 +3766,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "armored_advance",
         "dusk_and_dawn",
         "nashors_tooth",
         "rabadons_deathcap",
-        "infinity_orb"
+        "infinity_orb",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3591,8 +3788,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -3607,10 +3805,11 @@
     "build": {
       "itemIds": [
         "dusk_and_dawn",
-        "spellslingers_shoes",
         "nashors_tooth",
         "riftmaker",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3628,7 +3827,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3643,10 +3843,11 @@
     "build": {
       "itemIds": [
         "muramana",
-        "crimson_lucidity",
         "black_cleaver",
         "deaths_dance",
-        "spear_of_shojin"
+        "spear_of_shojin",
+        "steraks_gage",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3663,8 +3864,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -3679,10 +3881,11 @@
     "build": {
       "itemIds": [
         "trinity_force",
-        "gluttonous_greaves",
         "muramana",
         "spear_of_shojin",
-        "seryldas_grudge"
+        "seryldas_grudge",
+        "deaths_dance",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3700,7 +3903,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3714,11 +3918,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "malignance",
         "stormsurge",
         "rabadons_deathcap",
-        "infinity_orb"
+        "infinity_orb",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3735,8 +3940,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -3751,10 +3957,11 @@
     "build": {
       "itemIds": [
         "blackfire_torch",
-        "spellslingers_shoes",
         "liandrys_torment",
         "zhonyas_hourglass",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3772,7 +3979,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3786,11 +3994,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "blackfire_torch",
         "infinity_orb",
         "liandrys_torment",
-        "cryptbloom"
+        "cryptbloom",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3807,8 +4016,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -3823,10 +4033,11 @@
     "build": {
       "itemIds": [
         "blackfire_torch",
-        "spellslingers_shoes",
         "infinity_orb",
         "rabadons_deathcap",
-        "zhonyas_hourglass"
+        "zhonyas_hourglass",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3844,7 +4055,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3859,10 +4071,11 @@
     "build": {
       "itemIds": [
         "blade_of_the_ruined_king",
-        "gluttonous_greaves",
         "hullbreaker",
         "trinity_force",
-        "deaths_dance"
+        "deaths_dance",
+        "black_cleaver",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3879,8 +4092,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -3895,10 +4109,11 @@
     "build": {
       "itemIds": [
         "blade_of_the_ruined_king",
-        "gluttonous_greaves",
         "hullbreaker",
         "wits_end",
-        "deaths_dance"
+        "deaths_dance",
+        "black_cleaver",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3916,7 +4131,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3932,9 +4148,10 @@
       "itemIds": [
         "black_mist_scythe",
         "diadem_of_songs",
-        "crimson_lucidity",
         "harmonic_echo",
-        "ardent_censer"
+        "ardent_censer",
+        "black_cleaver",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3952,7 +4169,8 @@
         "staff_of_flowing_waters",
         "harmonic_echo",
         "redemption",
-        "ardent_censer"
+        "ardent_censer",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -3967,10 +4185,11 @@
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "crimson_lucidity",
         "harmonic_echo",
         "redemption",
-        "ardent_censer"
+        "ardent_censer",
+        "black_cleaver",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -3988,7 +4207,8 @@
         "harmonic_echo",
         "staff_of_flowing_waters",
         "ardent_censer",
-        "imperial_mandate"
+        "imperial_mandate",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -4003,10 +4223,11 @@
     "build": {
       "itemIds": [
         "trinity_force",
-        "armored_advance",
         "radiant_virtue",
         "force_of_nature",
-        "frozen_heart"
+        "frozen_heart",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4023,8 +4244,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -4039,10 +4261,11 @@
     "build": {
       "itemIds": [
         "trinity_force",
-        "armored_advance",
         "black_cleaver",
         "steraks_gage",
-        "frozen_heart"
+        "frozen_heart",
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4060,7 +4283,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4075,10 +4299,11 @@
     "build": {
       "itemIds": [
         "the_collector",
-        "armorcrusher_boots",
         "stormrazor",
         "lord_dominiks_regards",
-        "infinity_edge"
+        "infinity_edge",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4095,8 +4320,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -4111,10 +4337,11 @@
     "build": {
       "itemIds": [
         "the_collector",
-        "gunmetal_greaves",
         "infinity_edge",
         "rapid_firecannon",
-        "lord_dominiks_regards"
+        "lord_dominiks_regards",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4132,7 +4359,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4147,10 +4375,11 @@
     "build": {
       "itemIds": [
         "stormrazor",
-        "gunmetal_greaves",
         "yun_tal_wildarrows",
         "lord_dominiks_regards",
-        "runaans_hurricane"
+        "runaans_hurricane",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4167,8 +4396,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -4183,10 +4413,11 @@
     "build": {
       "itemIds": [
         "hexoptics_c44",
-        "gunmetal_greaves",
         "runaans_hurricane",
         "infinity_edge",
-        "lord_dominiks_regards"
+        "lord_dominiks_regards",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4204,7 +4435,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4229,7 +4461,8 @@
         "infinity_edge",
         "bloodthirster",
         "mortal_reminder",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4246,8 +4479,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -4262,10 +4496,11 @@
     "build": {
       "itemIds": [
         "statikk_shiv",
-        "gunmetal_greaves",
         "guinsoos_rageblade",
         "nashors_tooth",
-        "zhonyas_hourglass"
+        "zhonyas_hourglass",
+        "black_cleaver",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4283,7 +4518,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4297,11 +4533,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "gunmetal_greaves",
         "blade_of_the_ruined_king",
         "guinsoos_rageblade",
         "runaans_hurricane",
-        "terminus"
+        "terminus",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4318,8 +4555,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -4334,10 +4572,11 @@
     "build": {
       "itemIds": [
         "statikk_shiv",
-        "gunmetal_greaves",
         "guinsoos_rageblade",
         "terminus",
-        "runaans_hurricane"
+        "runaans_hurricane",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4355,7 +4594,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4369,11 +4609,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "crimson_lucidity",
         "ardent_censer",
         "harmonic_echo",
         "echoes_of_helia",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "black_cleaver",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4390,8 +4631,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -4406,10 +4648,11 @@
     "build": {
       "itemIds": [
         "ludens_echo",
-        "spellslingers_shoes",
         "malignance",
         "infinity_orb",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4427,7 +4670,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4441,11 +4685,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "rod_of_ages",
         "seraphs_embrace",
         "rabadons_deathcap",
-        "malignance"
+        "malignance",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4462,8 +4707,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -4478,10 +4724,11 @@
     "build": {
       "itemIds": [
         "rod_of_ages",
-        "spellslingers_shoes",
         "seraphs_embrace",
         "rabadons_deathcap",
-        "malignance"
+        "malignance",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4499,7 +4746,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4513,11 +4761,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "infinity_orb",
         "stormsurge",
         "rabadons_deathcap",
-        "void_staff"
+        "void_staff",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4534,8 +4783,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -4550,10 +4800,11 @@
     "build": {
       "itemIds": [
         "lich_bane",
-        "spellslingers_shoes",
         "infinity_orb",
         "zhonyas_hourglass",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4571,6 +4822,7 @@
         "bloodthirster",
         "riftmaker",
         "heartsteel",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -4585,11 +4837,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "nashors_tooth",
         "dusk_and_dawn",
         "rabadons_deathcap",
-        "void_staff"
+        "void_staff",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4606,8 +4859,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -4622,10 +4876,11 @@
     "build": {
       "itemIds": [
         "nashors_tooth",
-        "spellslingers_shoes",
         "dusk_and_dawn",
         "rabadons_deathcap",
-        "infinity_orb"
+        "infinity_orb",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4643,7 +4898,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4657,11 +4913,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "stormsurge",
         "hextech_rocketbelt",
         "rabadons_deathcap",
-        "infinity_orb"
+        "infinity_orb",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4678,8 +4935,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -4694,10 +4952,11 @@
     "build": {
       "itemIds": [
         "stormsurge",
-        "spellslingers_shoes",
         "infinity_orb",
         "zhonyas_hourglass",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4715,6 +4974,7 @@
         "bloodthirster",
         "riftmaker",
         "heartsteel",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -4740,7 +5000,8 @@
         "infinity_edge",
         "bloodthirster",
         "mortal_reminder",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4757,8 +5018,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -4773,10 +5035,11 @@
     "build": {
       "itemIds": [
         "youmuus_ghostblade",
-        "gluttonous_greaves",
         "eclipse",
         "duskblade_of_draktharr",
-        "seryldas_grudge"
+        "seryldas_grudge",
+        "deaths_dance",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4794,7 +5057,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4808,11 +5072,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "gunmetal_greaves",
         "kraken_slayer",
         "the_collector",
         "lord_dominiks_regards",
-        "stormrazor"
+        "stormrazor",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4829,8 +5094,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -4845,10 +5111,11 @@
     "build": {
       "itemIds": [
         "kraken_slayer",
-        "gunmetal_greaves",
         "the_collector",
         "lord_dominiks_regards",
-        "infinity_edge"
+        "infinity_edge",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4866,7 +5133,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4880,11 +5148,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "gunmetal_greaves",
         "guinsoos_rageblade",
         "navori_quickblades",
         "runaans_hurricane",
-        "terminus"
+        "terminus",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4901,8 +5170,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -4917,10 +5187,11 @@
     "build": {
       "itemIds": [
         "blade_of_the_ruined_king",
-        "gunmetal_greaves",
         "guinsoos_rageblade",
         "phantom_dancer",
-        "terminus"
+        "terminus",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4938,7 +5209,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4952,11 +5224,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "gluttonous_greaves",
         "youmuus_ghostblade",
         "trinity_force",
         "seryldas_grudge",
-        "serpents_fang"
+        "serpents_fang",
+        "deaths_dance",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -4973,8 +5246,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -4989,10 +5263,11 @@
     "build": {
       "itemIds": [
         "youmuus_ghostblade",
-        "gluttonous_greaves",
         "trinity_force",
         "seryldas_grudge",
-        "deaths_dance"
+        "deaths_dance",
+        "steraks_gage",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5010,6 +5285,7 @@
         "bloodthirster",
         "riftmaker",
         "heartsteel",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -5025,10 +5301,11 @@
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "armored_advance",
         "warmogs_armor",
         "radiant_virtue",
-        "dawnshroud"
+        "dawnshroud",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5046,7 +5323,8 @@
         "iceborn_gauntlet",
         "amaranths_twinguard",
         "force_of_nature",
-        "steraks_gage"
+        "steraks_gage",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5061,10 +5339,11 @@
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "armored_advance",
         "locket_of_the_iron_solari",
         "dawnshroud",
-        "warmogs_armor"
+        "warmogs_armor",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5082,7 +5361,8 @@
         "heartsteel",
         "iceborn_gauntlet",
         "amaranths_twinguard",
-        "warmogs_armor"
+        "warmogs_armor",
+        "armored_advance"
       ],
       "keystoneId": "grasp_of_the_undying",
       "keystoneStacks": 1
@@ -5096,11 +5376,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "liandrys_torment",
         "riftmaker",
         "rabadons_deathcap",
-        "bloodletters_curse"
+        "bloodletters_curse",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5117,8 +5398,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -5133,10 +5415,11 @@
     "build": {
       "itemIds": [
         "liandrys_torment",
-        "spellslingers_shoes",
         "riftmaker",
         "zhonyas_hourglass",
-        "rylais_crystal_scepter"
+        "rylais_crystal_scepter",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5154,7 +5437,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5168,11 +5452,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "malignance",
         "cryptbloom",
         "rabadons_deathcap",
-        "infinity_orb"
+        "infinity_orb",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5189,8 +5474,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -5205,10 +5491,11 @@
     "build": {
       "itemIds": [
         "malignance",
-        "spellslingers_shoes",
         "infinity_orb",
         "zhonyas_hourglass",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5226,7 +5513,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5241,10 +5529,11 @@
     "build": {
       "itemIds": [
         "essence_reaver",
-        "gluttonous_greaves",
         "stormrazor",
         "lord_dominiks_regards",
-        "infinity_edge"
+        "infinity_edge",
+        "deaths_dance",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5261,8 +5550,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -5277,10 +5567,11 @@
     "build": {
       "itemIds": [
         "essence_reaver",
-        "gunmetal_greaves",
         "navori_quickblades",
         "infinity_edge",
-        "lord_dominiks_regards"
+        "lord_dominiks_regards",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5298,7 +5589,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5314,9 +5606,10 @@
       "itemIds": [
         "black_mist_scythe",
         "ardent_censer",
-        "crimson_lucidity",
         "harmonic_echo",
-        "redemption"
+        "redemption",
+        "black_cleaver",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5334,7 +5627,8 @@
         "staff_of_flowing_waters",
         "harmonic_echo",
         "redemption",
-        "ardent_censer"
+        "ardent_censer",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -5349,10 +5643,11 @@
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "crimson_lucidity",
         "ardent_censer",
         "redemption",
-        "harmonic_echo"
+        "harmonic_echo",
+        "black_cleaver",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5370,7 +5665,8 @@
         "harmonic_echo",
         "staff_of_flowing_waters",
         "ardent_censer",
-        "imperial_mandate"
+        "imperial_mandate",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -5384,11 +5680,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "ludens_echo",
         "infinity_orb",
         "void_staff",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5405,8 +5702,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -5420,11 +5718,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "ludens_echo",
         "infinity_orb",
         "rabadons_deathcap",
-        "liandrys_torment"
+        "liandrys_torment",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5442,7 +5741,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5456,11 +5756,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "armored_advance",
         "iceborn_gauntlet",
         "thornmail",
         "frozen_heart",
-        "force_of_nature"
+        "force_of_nature",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5478,7 +5779,8 @@
         "amaranths_twinguard",
         "force_of_nature",
         "steraks_gage",
-        "sunfire_aegis"
+        "sunfire_aegis",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5493,10 +5795,11 @@
     "build": {
       "itemIds": [
         "iceborn_gauntlet",
-        "armored_advance",
         "thornmail",
         "zekes_convergence",
-        "gargoyle_stoneplate"
+        "gargoyle_stoneplate",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5514,7 +5817,8 @@
         "iceborn_gauntlet",
         "amaranths_twinguard",
         "warmogs_armor",
-        "sunfire_aegis"
+        "sunfire_aegis",
+        "armored_advance"
       ],
       "keystoneId": "grasp_of_the_undying",
       "keystoneStacks": 1
@@ -5528,11 +5832,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "armored_advance",
         "radiant_virtue",
         "thornmail",
         "force_of_nature",
-        "sunfire_aegis"
+        "sunfire_aegis",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5550,7 +5855,8 @@
         "amaranths_twinguard",
         "force_of_nature",
         "steraks_gage",
-        "sunfire_aegis"
+        "sunfire_aegis",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5565,10 +5871,11 @@
     "build": {
       "itemIds": [
         "liandrys_torment",
-        "armored_advance",
         "bloodletters_curse",
         "imperial_mandate",
-        "unending_despair"
+        "unending_despair",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5586,7 +5893,8 @@
         "iceborn_gauntlet",
         "amaranths_twinguard",
         "warmogs_armor",
-        "sunfire_aegis"
+        "sunfire_aegis",
+        "armored_advance"
       ],
       "keystoneId": "grasp_of_the_undying",
       "keystoneStacks": 1
@@ -5601,10 +5909,11 @@
     "build": {
       "itemIds": [
         "kraken_slayer",
-        "gunmetal_greaves",
         "guinsoos_rageblade",
         "blade_of_the_ruined_king",
-        "terminus"
+        "terminus",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5621,8 +5930,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -5637,10 +5947,11 @@
     "build": {
       "itemIds": [
         "kraken_slayer",
-        "gluttonous_greaves",
         "the_collector",
         "lord_dominiks_regards",
-        "infinity_edge"
+        "infinity_edge",
+        "deaths_dance",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5658,7 +5969,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5672,11 +5984,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "ludens_echo",
         "infinity_orb",
         "rabadons_deathcap",
-        "cryptbloom"
+        "cryptbloom",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5693,8 +6006,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -5709,10 +6023,11 @@
     "build": {
       "itemIds": [
         "blackfire_torch",
-        "spellslingers_shoes",
         "infinity_orb",
         "zhonyas_hourglass",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5730,7 +6045,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5746,9 +6062,10 @@
       "itemIds": [
         "bulwark_of_the_mountain",
         "ardent_censer",
-        "crimson_lucidity",
         "harmonic_echo",
-        "redemption"
+        "redemption",
+        "black_cleaver",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5766,7 +6083,8 @@
         "staff_of_flowing_waters",
         "harmonic_echo",
         "redemption",
-        "ardent_censer"
+        "ardent_censer",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -5781,10 +6099,11 @@
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "spellslingers_shoes",
         "echoes_of_helia",
         "ardent_censer",
-        "redemption"
+        "redemption",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5802,7 +6121,8 @@
         "harmonic_echo",
         "staff_of_flowing_waters",
         "ardent_censer",
-        "imperial_mandate"
+        "imperial_mandate",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -5817,10 +6137,11 @@
     "build": {
       "itemIds": [
         "the_collector",
-        "armorcrusher_boots",
         "stormrazor",
         "lord_dominiks_regards",
-        "infinity_edge"
+        "infinity_edge",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5837,8 +6158,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -5853,10 +6175,11 @@
     "build": {
       "itemIds": [
         "the_collector",
-        "gunmetal_greaves",
         "bloodthirster",
         "infinity_edge",
-        "lord_dominiks_regards"
+        "lord_dominiks_regards",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5874,7 +6197,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5888,11 +6212,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "liandrys_torment",
         "rylais_crystal_scepter",
         "blackfire_torch",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5909,8 +6234,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -5924,11 +6250,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "blackfire_torch",
         "liandrys_torment",
         "zhonyas_hourglass",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5946,7 +6273,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5962,9 +6290,10 @@
       "itemIds": [
         "black_mist_scythe",
         "diadem_of_songs",
-        "crimson_lucidity",
         "echoes_of_helia",
-        "ardent_censer"
+        "ardent_censer",
+        "black_cleaver",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -5982,7 +6311,8 @@
         "staff_of_flowing_waters",
         "harmonic_echo",
         "redemption",
-        "ardent_censer"
+        "ardent_censer",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -5997,10 +6327,11 @@
     "build": {
       "itemIds": [
         "black_mist_scythe",
-        "crimson_lucidity",
         "echoes_of_helia",
         "ardent_censer",
-        "redemption"
+        "redemption",
+        "black_cleaver",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6018,7 +6349,8 @@
         "harmonic_echo",
         "staff_of_flowing_waters",
         "ardent_censer",
-        "imperial_mandate"
+        "imperial_mandate",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -6032,11 +6364,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "crimson_lucidity",
         "trinity_force",
         "sundered_sky",
         "seryldas_grudge",
-        "amaranths_twinguard"
+        "amaranths_twinguard",
+        "deaths_dance",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6053,8 +6386,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -6069,10 +6403,11 @@
     "build": {
       "itemIds": [
         "divine_sunderer",
-        "armored_advance",
         "sundered_sky",
         "frozen_heart",
-        "unending_despair"
+        "unending_despair",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6090,7 +6425,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6104,11 +6440,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "armored_advance",
         "warmogs_armor",
         "frozen_heart",
         "force_of_nature",
-        "sunfire_aegis"
+        "sunfire_aegis",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6126,7 +6463,8 @@
         "amaranths_twinguard",
         "force_of_nature",
         "steraks_gage",
-        "sunfire_aegis"
+        "sunfire_aegis",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6140,11 +6478,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "armored_advance",
         "locket_of_the_iron_solari",
         "warmogs_armor",
         "thornmail",
-        "sunfire_aegis"
+        "sunfire_aegis",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6162,7 +6501,8 @@
         "iceborn_gauntlet",
         "amaranths_twinguard",
         "warmogs_armor",
-        "sunfire_aegis"
+        "sunfire_aegis",
+        "armored_advance"
       ],
       "keystoneId": "grasp_of_the_undying",
       "keystoneStacks": 1
@@ -6176,11 +6516,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "lich_bane",
         "infinity_orb",
         "rabadons_deathcap",
-        "void_staff"
+        "void_staff",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6197,8 +6538,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -6213,10 +6555,11 @@
     "build": {
       "itemIds": [
         "lich_bane",
-        "spellslingers_shoes",
         "rabadons_deathcap",
         "infinity_orb",
-        "zhonyas_hourglass"
+        "zhonyas_hourglass",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6234,7 +6577,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6248,11 +6592,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "gluttonous_greaves",
         "essence_reaver",
         "the_collector",
         "infinity_edge",
-        "lord_dominiks_regards"
+        "lord_dominiks_regards",
+        "deaths_dance",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6269,8 +6614,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -6285,10 +6631,11 @@
     "build": {
       "itemIds": [
         "the_collector",
-        "gunmetal_greaves",
         "infinity_edge",
         "lord_dominiks_regards",
-        "immortal_shieldbow"
+        "immortal_shieldbow",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6306,7 +6653,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6320,11 +6668,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "armorcrusher_boots",
         "duskblade_of_draktharr",
         "serpents_fang",
         "seryldas_grudge",
-        "eclipse"
+        "eclipse",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6341,8 +6690,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -6357,10 +6707,11 @@
     "build": {
       "itemIds": [
         "duskblade_of_draktharr",
-        "armorcrusher_boots",
         "trinity_force",
         "seryldas_grudge",
-        "serpents_fang"
+        "serpents_fang",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6378,7 +6729,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6392,11 +6744,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "ludens_echo",
         "stormsurge",
         "rabadons_deathcap",
-        "cryptbloom"
+        "cryptbloom",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6413,8 +6766,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -6429,10 +6783,11 @@
     "build": {
       "itemIds": [
         "ludens_echo",
-        "spellslingers_shoes",
         "infinity_orb",
         "rabadons_deathcap",
-        "malignance"
+        "malignance",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6450,7 +6805,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6468,7 +6824,8 @@
         "amaranths_twinguard",
         "steraks_gage",
         "randuins_omen",
-        "force_of_nature"
+        "force_of_nature",
+        "armored_advance"
       ],
       "keystoneId": "grasp_of_the_undying",
       "keystoneStacks": 1
@@ -6486,7 +6843,8 @@
         "amaranths_twinguard",
         "force_of_nature",
         "steraks_gage",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6504,7 +6862,8 @@
         "amaranths_twinguard",
         "randuins_omen",
         "frozen_heart",
-        "steraks_gage"
+        "steraks_gage",
+        "armored_advance"
       ],
       "keystoneId": "ice_overlord",
       "keystoneStacks": 1
@@ -6522,7 +6881,8 @@
         "iceborn_gauntlet",
         "amaranths_twinguard",
         "warmogs_armor",
-        "randuins_omen"
+        "randuins_omen",
+        "armored_advance"
       ],
       "keystoneId": "grasp_of_the_undying",
       "keystoneStacks": 1
@@ -6537,10 +6897,11 @@
     "build": {
       "itemIds": [
         "trinity_force",
-        "armored_advance",
         "deaths_dance",
         "force_of_nature",
-        "steraks_gage"
+        "steraks_gage",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6557,8 +6918,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -6573,10 +6935,11 @@
     "build": {
       "itemIds": [
         "stridebreaker",
-        "chainlaced_crushers",
         "experimental_hexplate",
         "steraks_gage",
-        "deaths_dance"
+        "deaths_dance",
+        "black_cleaver",
+        "chainlaced_crushers"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6594,7 +6957,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6608,11 +6972,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "seraphs_embrace",
         "blackfire_torch",
         "rabadons_deathcap",
-        "void_staff"
+        "void_staff",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6629,8 +6994,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -6645,10 +7011,11 @@
     "build": {
       "itemIds": [
         "blackfire_torch",
-        "spellslingers_shoes",
         "infinity_orb",
         "zhonyas_hourglass",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6666,7 +7033,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6680,11 +7048,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "armorcrusher_boots",
         "youmuus_ghostblade",
         "blade_of_the_ruined_king",
         "seryldas_grudge",
-        "edge_of_night"
+        "edge_of_night",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6701,8 +7070,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -6717,10 +7087,11 @@
     "build": {
       "itemIds": [
         "duskblade_of_draktharr",
-        "armorcrusher_boots",
         "blade_of_the_ruined_king",
         "seryldas_grudge",
-        "the_collector"
+        "the_collector",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6738,7 +7109,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6753,10 +7125,11 @@
     "build": {
       "itemIds": [
         "heartsteel",
-        "armored_advance",
         "sunfire_aegis",
         "thornmail",
-        "force_of_nature"
+        "force_of_nature",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6774,7 +7147,8 @@
         "amaranths_twinguard",
         "force_of_nature",
         "steraks_gage",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6789,10 +7163,11 @@
     "build": {
       "itemIds": [
         "heartsteel",
-        "armored_advance",
         "sunfire_aegis",
         "thornmail",
-        "kaenic_rookern"
+        "kaenic_rookern",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6810,7 +7185,8 @@
         "iceborn_gauntlet",
         "amaranths_twinguard",
         "warmogs_armor",
-        "randuins_omen"
+        "randuins_omen",
+        "armored_advance"
       ],
       "keystoneId": "grasp_of_the_undying",
       "keystoneStacks": 1
@@ -6824,11 +7200,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "crimson_lucidity",
         "youmuus_ghostblade",
         "serpents_fang",
         "edge_of_night",
-        "black_cleaver"
+        "black_cleaver",
+        "deaths_dance",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6845,8 +7222,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "deaths_dance"
+        "deaths_dance",
+        "steraks_gage",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -6860,11 +7238,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "armorcrusher_boots",
         "youmuus_ghostblade",
         "duskblade_of_draktharr",
         "serpents_fang",
-        "black_cleaver"
+        "black_cleaver",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6882,7 +7261,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "black_cleaver"
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6897,10 +7277,11 @@
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "crimson_lucidity",
         "imperial_mandate",
         "zekes_convergence",
-        "warmogs_armor"
+        "warmogs_armor",
+        "black_cleaver",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6918,7 +7299,8 @@
         "staff_of_flowing_waters",
         "harmonic_echo",
         "redemption",
-        "ardent_censer"
+        "ardent_censer",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -6933,10 +7315,11 @@
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "crimson_lucidity",
         "zekes_convergence",
         "locket_of_the_iron_solari",
-        "imperial_mandate"
+        "imperial_mandate",
+        "black_cleaver",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6954,7 +7337,8 @@
         "harmonic_echo",
         "staff_of_flowing_waters",
         "ardent_censer",
-        "imperial_mandate"
+        "imperial_mandate",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -6969,10 +7353,11 @@
     "build": {
       "itemIds": [
         "thornmail",
-        "armored_advance",
         "iceborn_gauntlet",
         "amaranths_twinguard",
-        "dawnshroud"
+        "dawnshroud",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -6990,7 +7375,8 @@
         "amaranths_twinguard",
         "force_of_nature",
         "steraks_gage",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7005,10 +7391,11 @@
     "build": {
       "itemIds": [
         "sunfire_aegis",
-        "armored_advance",
         "thornmail",
         "iceborn_gauntlet",
-        "unending_despair"
+        "unending_despair",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7026,7 +7413,8 @@
         "iceborn_gauntlet",
         "amaranths_twinguard",
         "warmogs_armor",
-        "randuins_omen"
+        "randuins_omen",
+        "armored_advance"
       ],
       "keystoneId": "grasp_of_the_undying",
       "keystoneStacks": 1
@@ -7040,11 +7428,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "armored_advance",
         "warmogs_armor",
         "radiant_virtue",
         "thornmail",
-        "black_cleaver"
+        "black_cleaver",
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7062,7 +7451,8 @@
         "amaranths_twinguard",
         "force_of_nature",
         "steraks_gage",
-        "black_cleaver"
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7076,11 +7466,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "armored_advance",
         "zekes_convergence",
         "radiant_virtue",
         "knights_vow",
-        "black_cleaver"
+        "black_cleaver",
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7098,7 +7489,8 @@
         "iceborn_gauntlet",
         "amaranths_twinguard",
         "warmogs_armor",
-        "black_cleaver"
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "grasp_of_the_undying",
       "keystoneStacks": 1
@@ -7112,11 +7504,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "gluttonous_greaves",
         "essence_reaver",
         "the_collector",
         "infinity_edge",
-        "lord_dominiks_regards"
+        "lord_dominiks_regards",
+        "deaths_dance",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7133,8 +7526,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -7149,10 +7543,11 @@
     "build": {
       "itemIds": [
         "essence_reaver",
-        "armorcrusher_boots",
         "bloodthirster",
         "mortal_reminder",
-        "infinity_edge"
+        "infinity_edge",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7170,6 +7565,7 @@
         "bloodthirster",
         "riftmaker",
         "heartsteel",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -7184,11 +7580,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "armored_advance",
         "eclipse",
         "sundered_sky",
         "deaths_dance",
-        "seryldas_grudge"
+        "seryldas_grudge",
+        "steraks_gage",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7205,8 +7602,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -7221,10 +7619,11 @@
     "build": {
       "itemIds": [
         "eclipse",
-        "armored_advance",
         "sundered_sky",
         "goredrinker",
-        "seryldas_grudge"
+        "seryldas_grudge",
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7242,6 +7641,7 @@
         "bloodthirster",
         "riftmaker",
         "heartsteel",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -7256,11 +7656,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "seraphs_embrace",
         "rod_of_ages",
         "rabadons_deathcap",
-        "infinity_orb"
+        "infinity_orb",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7277,8 +7678,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -7293,10 +7695,11 @@
     "build": {
       "itemIds": [
         "rod_of_ages",
-        "spellslingers_shoes",
         "seraphs_embrace",
         "rabadons_deathcap",
-        "zhonyas_hourglass"
+        "zhonyas_hourglass",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7314,7 +7717,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7329,10 +7733,11 @@
     "build": {
       "itemIds": [
         "the_collector",
-        "gluttonous_greaves",
         "infinity_edge",
         "lord_dominiks_regards",
-        "bloodthirster"
+        "bloodthirster",
+        "deaths_dance",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7349,8 +7754,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -7365,10 +7771,11 @@
     "build": {
       "itemIds": [
         "the_collector",
-        "gunmetal_greaves",
         "infinity_edge",
         "lord_dominiks_regards",
-        "immortal_shieldbow"
+        "immortal_shieldbow",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7386,7 +7793,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7402,9 +7810,10 @@
       "itemIds": [
         "black_mist_scythe",
         "statikk_shiv",
-        "armorcrusher_boots",
         "hexoptics_c44",
-        "mortal_reminder"
+        "mortal_reminder",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7422,7 +7831,8 @@
         "staff_of_flowing_waters",
         "harmonic_echo",
         "redemption",
-        "ardent_censer"
+        "ardent_censer",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -7437,10 +7847,11 @@
     "build": {
       "itemIds": [
         "black_mist_scythe",
-        "armorcrusher_boots",
         "black_cleaver",
         "statikk_shiv",
-        "rapid_firecannon"
+        "rapid_firecannon",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7458,7 +7869,8 @@
         "harmonic_echo",
         "staff_of_flowing_waters",
         "ardent_censer",
-        "imperial_mandate"
+        "imperial_mandate",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -7473,10 +7885,11 @@
     "build": {
       "itemIds": [
         "black_mist_scythe",
-        "crimson_lucidity",
         "diadem_of_songs",
         "echoes_of_helia",
-        "harmonic_echo"
+        "harmonic_echo",
+        "black_cleaver",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7494,6 +7907,7 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
+        "deaths_dance",
         "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
@@ -7509,10 +7923,11 @@
     "build": {
       "itemIds": [
         "black_mist_scythe",
-        "crimson_lucidity",
         "echoes_of_helia",
         "ardent_censer",
-        "redemption"
+        "redemption",
+        "black_cleaver",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7530,7 +7945,8 @@
         "blade_of_the_ruined_king",
         "bloodthirster",
         "riftmaker",
-        "rod_of_ages"
+        "rod_of_ages",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7545,10 +7961,11 @@
     "build": {
       "itemIds": [
         "heartsteel",
-        "armored_advance",
         "sunfire_aegis",
         "thornmail",
-        "unending_despair"
+        "unending_despair",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7566,6 +7983,7 @@
         "force_of_nature",
         "steraks_gage",
         "deaths_dance",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -7581,10 +7999,11 @@
     "build": {
       "itemIds": [
         "heartsteel",
-        "armored_advance",
         "sunfire_aegis",
         "thornmail",
-        "force_of_nature"
+        "force_of_nature",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7602,7 +8021,8 @@
         "amaranths_twinguard",
         "warmogs_armor",
         "randuins_omen",
-        "unending_despair"
+        "unending_despair",
+        "armored_advance"
       ],
       "keystoneId": "grasp_of_the_undying",
       "keystoneStacks": 1
@@ -7616,11 +8036,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "gunmetal_greaves",
         "trinity_force",
         "blade_of_the_ruined_king",
         "deaths_dance",
-        "force_of_nature"
+        "force_of_nature",
+        "black_cleaver",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7637,8 +8058,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -7653,10 +8075,11 @@
     "build": {
       "itemIds": [
         "trinity_force",
-        "gluttonous_greaves",
         "blade_of_the_ruined_king",
         "wits_end",
-        "steraks_gage"
+        "steraks_gage",
+        "black_cleaver",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7674,6 +8097,7 @@
         "bloodthirster",
         "riftmaker",
         "heartsteel",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -7688,11 +8112,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "liandrys_torment",
         "dead_mans_plate",
         "rylais_crystal_scepter",
-        "bloodletters_curse"
+        "bloodletters_curse",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7709,8 +8134,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -7725,10 +8151,11 @@
     "build": {
       "itemIds": [
         "liandrys_torment",
-        "spellslingers_shoes",
         "rylais_crystal_scepter",
         "dead_mans_plate",
-        "zhonyas_hourglass"
+        "zhonyas_hourglass",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7746,7 +8173,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7761,10 +8189,11 @@
     "build": {
       "itemIds": [
         "yun_tal_wildarrows",
-        "gluttonous_greaves",
         "navori_quickblades",
         "lord_dominiks_regards",
-        "infinity_edge"
+        "infinity_edge",
+        "deaths_dance",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7781,8 +8210,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -7797,10 +8227,11 @@
     "build": {
       "itemIds": [
         "yun_tal_wildarrows",
-        "gunmetal_greaves",
         "navori_quickblades",
         "infinity_edge",
-        "lord_dominiks_regards"
+        "lord_dominiks_regards",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7818,7 +8249,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7833,10 +8265,11 @@
     "build": {
       "itemIds": [
         "unending_despair",
-        "armored_advance",
         "warmogs_armor",
         "amaranths_twinguard",
-        "thornmail"
+        "thornmail",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7853,8 +8286,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -7869,10 +8303,11 @@
     "build": {
       "itemIds": [
         "sunfire_aegis",
-        "armored_advance",
         "dead_mans_plate",
         "unending_despair",
-        "thornmail"
+        "thornmail",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7890,7 +8325,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7905,10 +8341,11 @@
     "build": {
       "itemIds": [
         "black_mist_scythe",
-        "crimson_lucidity",
         "diadem_of_songs",
         "echoes_of_helia",
-        "harmonic_echo"
+        "harmonic_echo",
+        "black_cleaver",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7926,7 +8363,8 @@
         "staff_of_flowing_waters",
         "harmonic_echo",
         "redemption",
-        "ardent_censer"
+        "ardent_censer",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -7941,10 +8379,11 @@
     "build": {
       "itemIds": [
         "black_mist_scythe",
-        "crimson_lucidity",
         "echoes_of_helia",
         "ardent_censer",
-        "redemption"
+        "redemption",
+        "black_cleaver",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7962,7 +8401,8 @@
         "harmonic_echo",
         "staff_of_flowing_waters",
         "ardent_censer",
-        "imperial_mandate"
+        "imperial_mandate",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -7977,10 +8417,11 @@
     "build": {
       "itemIds": [
         "black_mist_scythe",
-        "crimson_lucidity",
         "diadem_of_songs",
         "ardent_censer",
-        "harmonic_echo"
+        "harmonic_echo",
+        "black_cleaver",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -7998,7 +8439,8 @@
         "staff_of_flowing_waters",
         "harmonic_echo",
         "redemption",
-        "ardent_censer"
+        "ardent_censer",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -8013,10 +8455,11 @@
     "build": {
       "itemIds": [
         "black_mist_scythe",
-        "crimson_lucidity",
         "harmonic_echo",
         "ardent_censer",
-        "redemption"
+        "redemption",
+        "black_cleaver",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8034,7 +8477,8 @@
         "harmonic_echo",
         "staff_of_flowing_waters",
         "ardent_censer",
-        "imperial_mandate"
+        "imperial_mandate",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -8048,11 +8492,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "malignance",
         "rylais_crystal_scepter",
         "abyssal_mask",
-        "bloodletters_curse"
+        "bloodletters_curse",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8069,8 +8514,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -8085,10 +8531,11 @@
     "build": {
       "itemIds": [
         "blackfire_torch",
-        "spellslingers_shoes",
         "rylais_crystal_scepter",
         "zhonyas_hourglass",
-        "liandrys_torment"
+        "liandrys_torment",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8106,7 +8553,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8120,11 +8568,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "stormsurge",
         "infinity_orb",
         "rabadons_deathcap",
-        "cryptbloom"
+        "cryptbloom",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8141,8 +8590,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -8157,10 +8607,11 @@
     "build": {
       "itemIds": [
         "blackfire_torch",
-        "spellslingers_shoes",
         "infinity_orb",
         "rabadons_deathcap",
-        "zhonyas_hourglass"
+        "zhonyas_hourglass",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8178,7 +8629,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8192,11 +8644,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "ludens_echo",
         "infinity_orb",
         "rabadons_deathcap",
-        "void_staff"
+        "void_staff",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8213,8 +8666,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -8229,10 +8683,11 @@
     "build": {
       "itemIds": [
         "ludens_echo",
-        "spellslingers_shoes",
         "infinity_orb",
         "rabadons_deathcap",
-        "zhonyas_hourglass"
+        "zhonyas_hourglass",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8250,7 +8705,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8264,11 +8720,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "gluttonous_greaves",
         "youmuus_ghostblade",
         "serpents_fang",
         "seryldas_grudge",
-        "trinity_force"
+        "trinity_force",
+        "deaths_dance",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8285,8 +8742,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -8301,10 +8759,11 @@
     "build": {
       "itemIds": [
         "youmuus_ghostblade",
-        "armorcrusher_boots",
         "duskblade_of_draktharr",
         "seryldas_grudge",
-        "edge_of_night"
+        "edge_of_night",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8322,7 +8781,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8336,11 +8796,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "liandrys_torment",
         "nashors_tooth",
         "rabadons_deathcap",
-        "void_staff"
+        "void_staff",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8357,8 +8818,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -8373,10 +8835,11 @@
     "build": {
       "itemIds": [
         "nashors_tooth",
-        "spellslingers_shoes",
         "liandrys_torment",
         "malignance",
-        "infinity_orb"
+        "infinity_orb",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8394,7 +8857,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8409,10 +8873,11 @@
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "armored_advance",
         "warmogs_armor",
         "force_of_nature",
-        "thornmail"
+        "thornmail",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8430,7 +8895,8 @@
         "staff_of_flowing_waters",
         "harmonic_echo",
         "redemption",
-        "ardent_censer"
+        "ardent_censer",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -8445,10 +8911,11 @@
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "armored_advance",
         "locket_of_the_iron_solari",
         "warmogs_armor",
-        "frozen_heart"
+        "frozen_heart",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8466,7 +8933,8 @@
         "harmonic_echo",
         "staff_of_flowing_waters",
         "ardent_censer",
-        "imperial_mandate"
+        "imperial_mandate",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -8481,10 +8949,11 @@
     "build": {
       "itemIds": [
         "yun_tal_wildarrows",
-        "gunmetal_greaves",
         "infinity_edge",
         "lord_dominiks_regards",
-        "navori_quickblades"
+        "navori_quickblades",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8501,8 +8970,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -8517,10 +8987,11 @@
     "build": {
       "itemIds": [
         "yun_tal_wildarrows",
-        "gluttonous_greaves",
         "infinity_edge",
         "navori_quickblades",
-        "lord_dominiks_regards"
+        "lord_dominiks_regards",
+        "deaths_dance",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8538,7 +9009,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8552,11 +9024,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "gunmetal_greaves",
         "blade_of_the_ruined_king",
         "stormrazor",
         "infinity_edge",
-        "lord_dominiks_regards"
+        "lord_dominiks_regards",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8573,8 +9046,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -8589,10 +9063,11 @@
     "build": {
       "itemIds": [
         "yun_tal_wildarrows",
-        "gunmetal_greaves",
         "blade_of_the_ruined_king",
         "lord_dominiks_regards",
-        "infinity_edge"
+        "infinity_edge",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8610,6 +9085,7 @@
         "bloodthirster",
         "riftmaker",
         "heartsteel",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -8624,11 +9100,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "lich_bane",
         "nashors_tooth",
         "rabadons_deathcap",
-        "void_staff"
+        "void_staff",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8645,8 +9122,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -8661,10 +9139,11 @@
     "build": {
       "itemIds": [
         "rod_of_ages",
-        "spellslingers_shoes",
         "lich_bane",
         "zhonyas_hourglass",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8682,7 +9161,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8697,10 +9177,11 @@
     "build": {
       "itemIds": [
         "the_collector",
-        "gunmetal_greaves",
         "fiendhunter_bolts",
         "lord_dominiks_regards",
-        "infinity_edge"
+        "infinity_edge",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8717,8 +9198,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -8733,10 +9215,11 @@
     "build": {
       "itemIds": [
         "the_collector",
-        "gunmetal_greaves",
         "fiendhunter_bolts",
         "infinity_edge",
-        "lord_dominiks_regards"
+        "lord_dominiks_regards",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8754,7 +9237,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8768,11 +9252,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "armored_advance",
         "black_cleaver",
         "thornmail",
         "gargoyle_stoneplate",
-        "amaranths_twinguard"
+        "amaranths_twinguard",
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8789,8 +9274,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -8805,10 +9291,11 @@
     "build": {
       "itemIds": [
         "black_cleaver",
-        "armored_advance",
         "steraks_gage",
         "thornmail",
-        "overlords_bloodmail"
+        "overlords_bloodmail",
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8826,7 +9313,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8841,10 +9329,11 @@
     "build": {
       "itemIds": [
         "statikk_shiv",
-        "gunmetal_greaves",
         "guinsoos_rageblade",
         "terminus",
-        "runaans_hurricane"
+        "runaans_hurricane",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8861,8 +9350,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -8877,10 +9367,11 @@
     "build": {
       "itemIds": [
         "statikk_shiv",
-        "gunmetal_greaves",
         "guinsoos_rageblade",
         "terminus",
-        "zhonyas_hourglass"
+        "zhonyas_hourglass",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8898,7 +9389,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8913,10 +9405,11 @@
     "build": {
       "itemIds": [
         "kraken_slayer",
-        "gunmetal_greaves",
         "guinsoos_rageblade",
         "terminus",
-        "blade_of_the_ruined_king"
+        "blade_of_the_ruined_king",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8933,8 +9426,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -8949,10 +9443,11 @@
     "build": {
       "itemIds": [
         "kraken_slayer",
-        "gunmetal_greaves",
         "guinsoos_rageblade",
         "terminus",
-        "experimental_hexplate"
+        "experimental_hexplate",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8970,7 +9465,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -8984,11 +9480,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "stormsurge",
         "rabadons_deathcap",
         "horizon_focus",
-        "cryptbloom"
+        "cryptbloom",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9005,8 +9502,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -9024,7 +9522,8 @@
         "trinity_force",
         "sundered_sky",
         "steraks_gage",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "lethal_tempo",
       "keystoneStacks": 6
@@ -9042,7 +9541,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9067,7 +9567,8 @@
         "infinity_edge",
         "bloodthirster",
         "mortal_reminder",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9084,8 +9585,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -9100,10 +9602,11 @@
     "build": {
       "itemIds": [
         "blackfire_torch",
-        "spellslingers_shoes",
         "infinity_orb",
         "rabadons_deathcap",
-        "zhonyas_hourglass"
+        "zhonyas_hourglass",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9121,7 +9624,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9135,11 +9639,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "stormsurge",
         "infinity_orb",
         "rabadons_deathcap",
-        "void_staff"
+        "void_staff",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9156,8 +9661,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -9172,10 +9678,11 @@
     "build": {
       "itemIds": [
         "ludens_echo",
-        "spellslingers_shoes",
         "infinity_orb",
         "rabadons_deathcap",
-        "zhonyas_hourglass"
+        "zhonyas_hourglass",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9193,7 +9700,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9208,10 +9716,11 @@
     "build": {
       "itemIds": [
         "trinity_force",
-        "armored_advance",
         "sundered_sky",
         "deaths_dance",
-        "mortal_reminder"
+        "mortal_reminder",
+        "steraks_gage",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9228,8 +9737,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -9244,10 +9754,11 @@
     "build": {
       "itemIds": [
         "trinity_force",
-        "armored_advance",
         "sundered_sky",
         "steraks_gage",
-        "deaths_dance"
+        "deaths_dance",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9265,7 +9776,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9279,11 +9791,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "gunmetal_greaves",
         "the_collector",
         "infinity_edge",
         "lord_dominiks_regards",
-        "immortal_shieldbow"
+        "immortal_shieldbow",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9300,8 +9813,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -9316,10 +9830,11 @@
     "build": {
       "itemIds": [
         "kraken_slayer",
-        "gluttonous_greaves",
         "the_collector",
         "immortal_shieldbow",
-        "lord_dominiks_regards"
+        "lord_dominiks_regards",
+        "deaths_dance",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9337,6 +9852,7 @@
         "bloodthirster",
         "riftmaker",
         "heartsteel",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -9351,11 +9867,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "ludens_echo",
         "rabadons_deathcap",
         "infinity_orb",
-        "void_staff"
+        "void_staff",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9372,8 +9889,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -9388,10 +9906,11 @@
     "build": {
       "itemIds": [
         "blackfire_torch",
-        "spellslingers_shoes",
         "lich_bane",
         "rabadons_deathcap",
-        "zhonyas_hourglass"
+        "zhonyas_hourglass",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9409,7 +9928,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9423,11 +9943,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "stormsurge",
         "infinity_orb",
         "rabadons_deathcap",
-        "void_staff"
+        "void_staff",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9444,8 +9965,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -9460,10 +9982,11 @@
     "build": {
       "itemIds": [
         "stormsurge",
-        "spellslingers_shoes",
         "infinity_orb",
         "rabadons_deathcap",
-        "zhonyas_hourglass"
+        "zhonyas_hourglass",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9481,6 +10004,7 @@
         "bloodthirster",
         "riftmaker",
         "heartsteel",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -9495,11 +10019,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "gunmetal_greaves",
         "kraken_slayer",
         "blade_of_the_ruined_king",
         "dusk_and_dawn",
-        "terminus"
+        "terminus",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9516,8 +10041,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -9532,10 +10058,11 @@
     "build": {
       "itemIds": [
         "stridebreaker",
-        "gunmetal_greaves",
         "blade_of_the_ruined_king",
         "deaths_dance",
-        "maw_of_malmortius"
+        "maw_of_malmortius",
+        "black_cleaver",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9553,7 +10080,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9568,10 +10096,11 @@
     "build": {
       "itemIds": [
         "trinity_force",
-        "armored_advance",
         "sundered_sky",
         "black_cleaver",
-        "deaths_dance"
+        "deaths_dance",
+        "steraks_gage",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9588,8 +10117,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -9607,7 +10137,8 @@
         "trinity_force",
         "sundered_sky",
         "steraks_gage",
-        "deaths_dance"
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "lethal_tempo",
       "keystoneStacks": 6
@@ -9625,7 +10156,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9640,10 +10172,11 @@
     "build": {
       "itemIds": [
         "stormrazor",
-        "gunmetal_greaves",
         "yun_tal_wildarrows",
         "lord_dominiks_regards",
-        "infinity_edge"
+        "infinity_edge",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9660,8 +10193,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -9676,10 +10210,11 @@
     "build": {
       "itemIds": [
         "yun_tal_wildarrows",
-        "gunmetal_greaves",
         "navori_quickblades",
         "infinity_edge",
-        "lord_dominiks_regards"
+        "lord_dominiks_regards",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9697,7 +10232,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9712,10 +10248,11 @@
     "build": {
       "itemIds": [
         "trinity_force",
-        "gluttonous_greaves",
         "serpents_fang",
         "mortal_reminder",
-        "deaths_dance"
+        "deaths_dance",
+        "steraks_gage",
+        "immortal_treads"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9732,8 +10269,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -9748,10 +10286,11 @@
     "build": {
       "itemIds": [
         "trinity_force",
-        "armored_advance",
         "sundered_sky",
         "black_cleaver",
-        "steraks_gage"
+        "steraks_gage",
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9769,7 +10308,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9783,11 +10323,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "gunmetal_greaves",
         "blade_of_the_ruined_king",
         "immortal_shieldbow",
         "lord_dominiks_regards",
-        "infinity_edge"
+        "infinity_edge",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9804,8 +10345,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -9820,10 +10362,11 @@
     "build": {
       "itemIds": [
         "blade_of_the_ruined_king",
-        "gunmetal_greaves",
         "immortal_shieldbow",
         "lord_dominiks_regards",
-        "infinity_edge"
+        "infinity_edge",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9841,6 +10384,7 @@
         "bloodthirster",
         "riftmaker",
         "heartsteel",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -9855,11 +10399,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "gunmetal_greaves",
         "blade_of_the_ruined_king",
         "immortal_shieldbow",
         "lord_dominiks_regards",
-        "infinity_edge"
+        "infinity_edge",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9876,8 +10421,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -9892,10 +10438,11 @@
     "build": {
       "itemIds": [
         "blade_of_the_ruined_king",
-        "gunmetal_greaves",
         "immortal_shieldbow",
         "infinity_edge",
-        "lord_dominiks_regards"
+        "lord_dominiks_regards",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9913,6 +10460,7 @@
         "bloodthirster",
         "riftmaker",
         "heartsteel",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -9928,10 +10476,11 @@
     "build": {
       "itemIds": [
         "stormrazor",
-        "gunmetal_greaves",
         "yun_tal_wildarrows",
         "lord_dominiks_regards",
-        "infinity_edge"
+        "infinity_edge",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9948,8 +10497,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -9964,10 +10514,11 @@
     "build": {
       "itemIds": [
         "kraken_slayer",
-        "gunmetal_greaves",
         "phantom_dancer",
         "infinity_edge",
-        "lord_dominiks_regards"
+        "lord_dominiks_regards",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -9985,7 +10536,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10002,8 +10554,9 @@
         "black_mist_scythe",
         "ardent_censer",
         "harmonic_echo",
-        "crimson_lucidity",
-        "redemption"
+        "redemption",
+        "black_cleaver",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10021,7 +10574,8 @@
         "staff_of_flowing_waters",
         "harmonic_echo",
         "redemption",
-        "ardent_censer"
+        "ardent_censer",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -10036,10 +10590,11 @@
     "build": {
       "itemIds": [
         "black_mist_scythe",
-        "crimson_lucidity",
         "echoes_of_helia",
         "ardent_censer",
-        "redemption"
+        "redemption",
+        "black_cleaver",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10057,7 +10612,8 @@
         "harmonic_echo",
         "staff_of_flowing_waters",
         "ardent_censer",
-        "imperial_mandate"
+        "imperial_mandate",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -10072,10 +10628,11 @@
     "build": {
       "itemIds": [
         "eclipse",
-        "crimson_lucidity",
         "trinity_force",
         "seryldas_grudge",
-        "spear_of_shojin"
+        "spear_of_shojin",
+        "deaths_dance",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10092,8 +10649,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -10108,10 +10666,11 @@
     "build": {
       "itemIds": [
         "youmuus_ghostblade",
-        "crimson_lucidity",
         "eclipse",
         "seryldas_grudge",
-        "serpents_fang"
+        "serpents_fang",
+        "deaths_dance",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10129,6 +10688,7 @@
         "bloodthirster",
         "riftmaker",
         "heartsteel",
+        "black_cleaver",
         "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
@@ -10144,10 +10704,11 @@
     "build": {
       "itemIds": [
         "essence_reaver",
-        "gunmetal_greaves",
         "yun_tal_wildarrows",
         "lord_dominiks_regards",
-        "infinity_edge"
+        "infinity_edge",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10164,8 +10725,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -10180,10 +10742,11 @@
     "build": {
       "itemIds": [
         "yun_tal_wildarrows",
-        "gunmetal_greaves",
         "runaans_hurricane",
         "infinity_edge",
-        "lord_dominiks_regards"
+        "lord_dominiks_regards",
+        "deaths_dance",
+        "gunmetal_greaves"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10201,7 +10764,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10215,11 +10779,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "ludens_echo",
         "horizon_focus",
         "rabadons_deathcap",
-        "cryptbloom"
+        "cryptbloom",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10236,8 +10801,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -10252,10 +10818,11 @@
     "build": {
       "itemIds": [
         "ludens_echo",
-        "spellslingers_shoes",
         "infinity_orb",
         "rabadons_deathcap",
-        "zhonyas_hourglass"
+        "zhonyas_hourglass",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10273,7 +10840,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10288,10 +10856,11 @@
     "build": {
       "itemIds": [
         "black_mist_scythe",
-        "crimson_lucidity",
         "echoes_of_helia",
         "ardent_censer",
-        "harmonic_echo"
+        "harmonic_echo",
+        "black_cleaver",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10309,6 +10878,7 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
+        "deaths_dance",
         "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
@@ -10324,10 +10894,11 @@
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "crimson_lucidity",
         "harmonic_echo",
         "ardent_censer",
-        "redemption"
+        "redemption",
+        "black_cleaver",
+        "crimson_lucidity"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10345,7 +10916,8 @@
         "blade_of_the_ruined_king",
         "bloodthirster",
         "riftmaker",
-        "rod_of_ages"
+        "rod_of_ages",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10359,11 +10931,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "lich_bane",
         "rabadons_deathcap",
         "infinity_orb",
-        "cryptbloom"
+        "cryptbloom",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10380,8 +10953,9 @@
         "seryldas_grudge",
         "void_staff",
         "liandrys_torment",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "whispering_circlet",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "first_strike",
       "keystoneStacks": 1
@@ -10396,10 +10970,11 @@
     "build": {
       "itemIds": [
         "ludens_echo",
-        "spellslingers_shoes",
         "lich_bane",
         "rabadons_deathcap",
-        "infinity_orb"
+        "infinity_orb",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10417,7 +10992,8 @@
         "bloodthirster",
         "riftmaker",
         "rod_of_ages",
-        "heartsteel"
+        "heartsteel",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10431,11 +11007,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "liandrys_torment",
         "rylais_crystal_scepter",
         "cryptbloom",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10453,7 +11030,8 @@
         "harmonic_echo",
         "redemption",
         "ardent_censer",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -10467,11 +11045,12 @@
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "spellslingers_shoes",
         "blackfire_torch",
         "liandrys_torment",
         "rylais_crystal_scepter",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "black_cleaver",
+        "spellslingers_shoes"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10489,7 +11068,8 @@
         "staff_of_flowing_waters",
         "ardent_censer",
         "imperial_mandate",
-        "rabadons_deathcap"
+        "rabadons_deathcap",
+        "armored_advance"
       ],
       "keystoneId": "guardian",
       "keystoneStacks": 1
@@ -10504,10 +11084,11 @@
     "build": {
       "itemIds": [
         "eclipse",
-        "armored_advance",
         "black_cleaver",
         "steraks_gage",
-        "deaths_dance"
+        "deaths_dance",
+        "amaranths_twinguard",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10522,10 +11103,11 @@
     "build": {
       "itemIds": [
         "trinity_force",
-        "armored_advance",
         "black_cleaver",
         "steraks_gage",
-        "thornmail"
+        "thornmail",
+        "deaths_dance",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10540,10 +11122,11 @@
     "build": {
       "itemIds": [
         "trinity_force",
-        "armored_advance",
         "sundered_sky",
         "zhonyas_hourglass",
-        "deaths_dance"
+        "deaths_dance",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10558,10 +11141,11 @@
     "build": {
       "itemIds": [
         "youmuus_ghostblade",
-        "armorcrusher_boots",
         "muramana",
         "seryldas_grudge",
-        "serpents_fang"
+        "serpents_fang",
+        "deaths_dance",
+        "armorcrusher_boots"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10576,10 +11160,11 @@
     "build": {
       "itemIds": [
         "iceborn_gauntlet",
-        "armored_advance",
         "unending_despair",
         "amaranths_twinguard",
-        "thornmail"
+        "thornmail",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10594,10 +11179,11 @@
     "build": {
       "itemIds": [
         "blade_of_the_ruined_king",
-        "armored_advance",
         "trinity_force",
         "steraks_gage",
-        "hullbreaker"
+        "hullbreaker",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10612,10 +11198,11 @@
     "build": {
       "itemIds": [
         "dusk_and_dawn",
-        "armored_advance",
         "navori_quickblades",
         "unending_despair",
-        "thornmail"
+        "thornmail",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
@@ -10630,10 +11217,11 @@
     "build": {
       "itemIds": [
         "divine_sunderer",
-        "armored_advance",
         "spear_of_shojin",
         "steraks_gage",
-        "dead_mans_plate"
+        "dead_mans_plate",
+        "black_cleaver",
+        "armored_advance"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
