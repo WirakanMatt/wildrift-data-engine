@@ -35,29 +35,62 @@ T2_TO_T3_BOOT = {
     "boots_of_dynamism": "armorcrusher_boots",
 }
 
-TANK_POOL = ["sunfire_aegis", "amaranths_twinguard", "heartsteel", "kaenic_rookern", "randuins_omen", "frozen_heart"]
-FIGHTER_POOL = ["black_cleaver", "deaths_dance", "steraks_gage", "sundered_sky", "spear_of_shojin", "guardian_angel"]
-AP_POOL = ["rabadons_deathcap", "infinity_orb", "liandrys_torment", "riftmaker", "crown_of_the_shattered_queen", "cosmic_drive"]
-AD_CRIT_POOL = ["infinity_edge", "phantom_dancer", "bloodthirster", "mortal_reminder", "magnetic_blaster", "guardian_angel"]
+AP_CHAMP_IDS = {
+    "ahri", "akali", "annie", "aurelion_sol", "aurora", "azir", "brand",
+    "cassiopeia", "diana", "ekko", "elise", "evelynn", "fiddlesticks", "fizz",
+    "galio", "gragas", "gwen", "heimerdinger", "karma", "karthus", "kassadin",
+    "katarina", "kayle", "kennen", "leblanc", "lillia", "lissandra", "lux",
+    "malzahar", "mel", "mordekaiser", "morgana", "neeko", "nidalee", "orianna",
+    "rumble", "ryze", "seraphine", "shyvana", "singed", "swain", "sylas",
+    "syndra", "taliyah", "teemo", "twisted_fate", "veigar", "velkoz", "vex",
+    "viktor", "vladimir", "xerath", "ziggs", "zoe", "zyra",
+}
+
+MARKSMAN_CHAMP_IDS = {
+    "akshan", "ashe", "caitlyn", "corki", "draven", "ezreal", "graves",
+    "jhin", "jinx", "kaisa", "kalista", "kindred", "kogmaw", "lucian",
+    "miss_fortune", "nilah", "samira", "sivir", "smolder", "tristana",
+    "twitch", "varus", "vayne", "xayah", "zeri",
+}
+
 TANK_CHAMP_IDS = {
     "ornn", "shen", "sion", "malphite", "maokai", "nautilus",
     "cho_gath", "chogath", "zac", "amumu", "rammus", "mundo", "dr_mundo",
+    "volibear", "skarner", "sejuani", "poppy",
 }
 
+AD_ONLY_ITEMS = {
+    "black_cleaver", "deaths_dance", "steraks_gage", "sundered_sky",
+    "spear_of_shojin", "eclipse", "youmuus_ghostblade", "duskblade_of_draktharr",
+    "seryldas_grudge", "mortal_reminder", "lord_dominiks_regards",
+    "infinity_edge", "bloodthirster", "phantom_dancer", "the_collector",
+}
 
-def _archetype_pool_and_boot(champ: dict[str, Any]) -> tuple[list[str], str]:
+AP_ONLY_ITEMS = {
+    "rabadons_deathcap", "infinity_orb", "liandrys_torment", "riftmaker",
+    "cosmic_drive", "crown_of_the_shattered_queen", "ludens_echo",
+    "malignance", "horizon_focus", "awakened_soulstealer", "lich_bane",
+}
+
+TANK_POOL = ["sunfire_aegis", "amaranths_twinguard", "heartsteel", "kaenic_rookern", "randuins_omen", "frozen_heart"]
+FIGHTER_POOL = ["black_cleaver", "deaths_dance", "steraks_gage", "sundered_sky", "spear_of_shojin", "guardian_angel"]
+AP_POOL = ["infinity_orb", "rabadons_deathcap", "liandrys_torment", "riftmaker", "cosmic_drive", "crown_of_the_shattered_queen"]
+AD_CRIT_POOL = ["infinity_edge", "phantom_dancer", "bloodthirster", "mortal_reminder", "magnetic_blaster", "guardian_angel"]
+
+
+def _archetype_pool_and_boot(champ: dict[str, Any]) -> tuple[list[str], str, str]:
     cid = str(champ.get("id", ""))
     roles = set(champ.get("roles", []))
     tags = set(champ.get("tags", []))
     if cid in PURE_SUPPORTS:
-        return TANK_POOL + AP_POOL, "crimson_lucidity"
-    if "Tank" in roles or "坦克" in roles or cid in TANK_CHAMP_IDS:
-        return TANK_POOL + FIGHTER_POOL, "armored_advance"
-    if "Mage" in roles or "法师" in roles or "AP" in tags:
-        return AP_POOL, "spellslingers_shoes"
-    if "Marksman" in roles or "射手" in roles:
-        return AD_CRIT_POOL, "gunmetal_greaves"
-    return FIGHTER_POOL + TANK_POOL, "armored_advance"
+        return TANK_POOL + AP_POOL, "crimson_lucidity", "Support"
+    if cid in AP_CHAMP_IDS or "Mage" in roles or "法师" in roles or "AP" in tags:
+        return AP_POOL, "spellslingers_shoes", "AP"
+    if cid in TANK_CHAMP_IDS or "Tank" in roles or "坦克" in roles:
+        return TANK_POOL + FIGHTER_POOL, "armored_advance", "Tank"
+    if cid in MARKSMAN_CHAMP_IDS or "Marksman" in roles or "射手" in roles:
+        return AD_CRIT_POOL, "gunmetal_greaves", "Marksman"
+    return FIGHTER_POOL + TANK_POOL, "armored_advance", "Fighter"
 
 
 def audit_and_repair_presets(api_dir: Path = API_DIR) -> dict[str, int]:
@@ -76,7 +109,7 @@ def audit_and_repair_presets(api_dir: Path = API_DIR) -> dict[str, int]:
         cid = str(p.get("championId", ""))
         b = p.get("build", {})
         raw_ids = list(b.get("itemIds", []))
-        pool, default_boot = _archetype_pool_and_boot(champions.get(cid, {"id": cid}))
+        pool, default_boot, archetype = _archetype_pool_and_boot(champions.get(cid, {"id": cid}))
 
         seen_ids: set[str] = set()
         seen_groups: set[str] = set()
@@ -91,6 +124,14 @@ def audit_and_repair_presets(api_dir: Path = API_DIR) -> dict[str, int]:
             if mapped in SUPPORT_QUEST_IDS and cid not in PURE_SUPPORTS:
                 changed = True
                 continue
+            # Strip wrong-damage items injected by earlier generic padding
+            if archetype == "AP" and mapped in AD_ONLY_ITEMS:
+                changed = True
+                continue
+            if archetype in {"Fighter", "Marksman"} and mapped in AP_ONLY_ITEMS:
+                changed = True
+                continue
+
             it = items.get(mapped)
             if not it:
                 changed = True
@@ -111,7 +152,8 @@ def audit_and_repair_presets(api_dir: Path = API_DIR) -> dict[str, int]:
             seen_ids.add(mapped)
             seen_groups |= groups
 
-        for cand_id in pool + FIGHTER_POOL + AP_POOL:
+        # Pad strictly from the champion's own archetype pool first
+        for cand_id in pool + ["guardian_angel", "amaranths_twinguard"]:
             if len(non_boots) >= 5:
                 break
             cand = items.get(cand_id)
@@ -138,7 +180,7 @@ def audit_and_repair_presets(api_dir: Path = API_DIR) -> dict[str, int]:
         b["itemIds"] = final_ids
 
         if b.get("keystoneId") not in valid_keystones:
-            b["keystoneId"] = "grasp_of_the_undying" if cid in TANK_CHAMP_IDS else "conqueror"
+            b["keystoneId"] = "grasp_of_the_undying" if cid in TANK_CHAMP_IDS else ("arcane_comet" if archetype == "AP" else "conqueror")
             changed = True
 
         p["build"] = b
