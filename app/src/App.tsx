@@ -5,7 +5,6 @@ import { LanePurchasePlanPanel } from "./components/LanePurchasePlanPanel";
 import { BenchmarkArenaPanel } from "./components/BenchmarkArenaPanel";
 import { ChampionScalingPanel } from "./components/ChampionScalingPanel";
 import { CombatTriangle } from "./components/CombatTriangle";
-import { getChampionDraftVector } from "./engine/draftEvaluator";
 import { ComparisonTable } from "./components/ComparisonTable";
 import { DraftAdvisorPanel } from "./components/DraftAdvisorPanel";
 import { MatchLogPanel } from "./components/MatchLogPanel";
@@ -676,12 +675,16 @@ export default function App() {
           selectedChampionId={champId}
           onSyncToOptimizer={(nextChampId, derivedThreat, enemyLanerId) => {
             const enemyLaner = champions.find((candidate) => candidate.id === enemyLanerId);
+            const laneMagicShare = enemyLaner?.damageProfile?.magic ?? 0.5;
+            const blendedMagicShare = enemyLaner ? laneMagicShare * 0.7 + derivedThreat.magicShare * 0.3 : derivedThreat.magicShare;
             const nextThreat = {
               ...derivedThreat,
               enemyLanerId,
               enemyLaner: enemyLaner ? {
-                id: enemyLaner.id, subclass: enemyLaner.subclass, magicShare: getChampionDraftVector(enemyLaner).apShare,
+                id: enemyLaner.id, subclass: enemyLaner.subclass, magicShare: blendedMagicShare,
               } : undefined,
+              magicShare: blendedMagicShare,
+              physicalShare: 1 - blendedMagicShare,
             };
             setThreat(nextThreat);
             handleSelectChampion(nextChampId, nextThreat);
@@ -957,7 +960,10 @@ export default function App() {
           setThreat((current) => ({
             ...current,
             enemyLanerId,
+            matchupEdge: undefined,
             enemyLaner: enemyLaner ? { id: enemyLaner.id, subclass: enemyLaner.subclass, magicShare: enemyLaner.damageProfile?.magic ?? 0.5 } : undefined,
+            magicShare: enemyLaner?.damageProfile?.magic ?? current.magicShare,
+            physicalShare: enemyLaner?.damageProfile?.physical ?? (1 - current.magicShare),
           }));
         }}
       />

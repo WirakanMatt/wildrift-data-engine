@@ -7,6 +7,7 @@ import {
   inferChampionArchetype,
   isHybridChampion,
   getLaneScenarioCode,
+  selectLaneBootId,
   type CounterTriangleContext,
 } from "./calculator";
 import type {
@@ -3084,7 +3085,13 @@ function optimizeSingleBuild(
   const kitAnalysis = analyzeChampionKit(champion);
   const counterCtx = computeCounterTriangleContext(champion, evalTarget, evalThreat);
   const laneEdge: MatchupAdvantage = evalThreat.matchupEdge ?? (counterCtx.laneMatchupWeight > 0.08 ? "Advantaged" : counterCtx.laneMatchupWeight < -0.08 ? "Countered" : "Even");
-  const laneScenario = getLaneScenarioCode(laneEdge, evalThreat.liveGameState ?? "Even");
+  const laneScenario = getLaneScenarioCode(laneEdge, evalThreat.liveGameState ?? "EvenOrAhead");
+  const counteredArmorLane = Boolean(
+    evalThreat.enemyLaner &&
+      ["ambessa", "renekton", "jax", "riven", "camille", "irelia"].includes(champion.id.toLowerCase()) &&
+      ["garen", "darius", "sett", "mordekaiser"].includes(evalThreat.enemyLaner.id.toLowerCase()) &&
+      laneEdge === "Countered"
+  );
   const { keystoneId, keystoneStacks, runePage } =
     options.runeOverride ??
     defaultRuneTemplate(
@@ -3425,6 +3432,20 @@ function optimizeSingleBuild(
       }
     }
 
+    if (counteredArmorLane) {
+      const forcedId = slot === 0
+        ? "eclipse"
+        : slot === 1
+          ? (available.some((candidate) => candidate.id === "deaths_dance") ? "deaths_dance" : "seryldas_grudge")
+          : slot === 2
+            ? "steraks_gage"
+            : undefined;
+      if (forcedId) {
+        const forced = basePool.filter((candidate) => candidate.id === forcedId);
+        if (forced.length > 0) basePool = forced;
+      }
+    }
+
     const constrainedPool = options.slotConstraint
       ? basePool.filter((cand) =>
           options.slotConstraint!(cand, slot, chosenItems)
@@ -3549,6 +3570,21 @@ function optimizeSingleBuild(
 
   const bootThreatBonus = (boot: Item): number => {
     let bonus = isT3Boot(boot) ? 100 : 0;
+    const hasExplicitLaneContext = Boolean(
+      evalThreat.enemyLaner ||
+      evalThreat.matchupEdge ||
+      (evalThreat.liveGameState && evalThreat.liveGameState !== "EvenOrAhead")
+    );
+    if (hasExplicitLaneContext) {
+      const preferredBoot = selectLaneBootId(
+        champion,
+        null,
+        laneEdge,
+        evalThreat.liveGameState ?? "EvenOrAhead",
+        evalThreat
+      );
+      if (boot.id === preferredBoot) bonus += 100000;
+    }
     if (laneScenario === "ADVANTAGED_AHEAD" && ["armorcrusher_boots", "spellslingers_shoes", "immortal_treads", "gunmetal_greaves"].includes(boot.id)) bonus += 1800;
     if (["ADVANTAGED_BEHIND", "COUNTERED_BEHIND"].includes(laneScenario) && ["plated_steelcaps", "armored_advance", "mercurys_treads", "chainlaced_crushers"].includes(boot.id)) bonus += 2400;
     if (laneScenario === "COUNTERED_AHEAD" && ["deaths_dance", "steraks_gage", "kaenic_rookern", "unending_despair"].some((id) => chosenIds.includes(id))) bonus += 500;

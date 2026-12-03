@@ -154,6 +154,26 @@ describe("Unit Test 48 — Patch 7.3g item data and formatting", () => {
   });
 });
 
+describe("Unit Test 55 — automatic lane boot adaptation and duplicate-free plans", () => {
+  it("keeps Ambessa vs Garen duplicate-free and adapts boots to lane state and damage type", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const find = (id: string) => champions.find((champion) => champion.id === id)!;
+    const ambessa = find("ambessa");
+    const garen = find("garen");
+    const base: BuildConfig = { itemIds: ["eclipse", "black_cleaver", "deaths_dance", "steraks_gage", "black_cleaver"], keystoneId: "conqueror", keystoneStacks: 6 };
+    const countered = generateLanePurchasePlan(ambessa, garen, base, items, { magicShare: 0.3, incomingBurst: 3200, matchupEdge: "Countered", liveGameState: "EvenOrAhead" });
+    const stepIds = countered.steps.map((step) => step.itemId).filter((id): id is string => Boolean(id));
+    expect(new Set(stepIds).size).toBe(stepIds.length);
+    expect(stepIds).toContain("armored_advance");
+
+    const advantaged = generateLanePurchasePlan(ambessa, find("chogath"), base, items, { magicShare: 0.3, incomingBurst: 2600, matchupEdge: "Advantaged", liveGameState: "EvenOrAhead" });
+    expect(advantaged.steps.some((step) => step.itemId === "immortal_treads")).toBe(true);
+    const apBehind = generateLanePurchasePlan(ambessa, find("gwen"), base, items, { magicShare: 0.7, incomingBurst: 3200, matchupEdge: "Advantaged", liveGameState: "Behind" });
+    expect(apBehind.steps.some((step) => step.itemId === "chainlaced_crushers")).toBe(true);
+  });
+});
+
 describe("Unit Test 46 — locked core and flex pivots", () => {
   it("generates legal non-zero WPA pivots across diverse archetypes", () => {
     const champions = ["jax", "jinx", "ahri", "ksante", "k_sante", "lulu"]

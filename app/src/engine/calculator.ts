@@ -27,12 +27,58 @@ export type { ChampionArchetype };
 
 export type LaneScenarioCode = LanePurchasePlan["scenarioCode"];
 
+const COUNTERED_MELEE_IDS = new Set(["ambessa", "renekton", "jax", "riven", "camille", "irelia"]);
+const ARMOR_STACKING_JUGGERNAUT_IDS = new Set(["garen", "darius", "sett", "mordekaiser"]);
+const AD_ASSASSIN_BOOT_IDS = new Set(["jayce", "zed", "talon", "khazix", "kha_zix", "kayn_shadow"]);
+const AD_BRUISER_BOOT_IDS = new Set(["ambessa", "renekton", "riven", "aatrox", "lee_sin"]);
+const AUTO_ATTACK_BOOT_IDS = new Set(["jax", "fiora", "vayne", "jinx", "kaisa", "kai_sa", "yasuo", "yone"]);
+const AP_BOOT_IDS = new Set(["syndra", "ahri", "lux", "ekko", "diana", "gwen"]);
+
+export function predictLaneMatchup(champion: Champion, enemyLaner: Champion | null): { edge: MatchupAdvantage; reason: string } {
+  if (!enemyLaner) return { edge: "Even", reason: "No lane opponent selected; using the neutral curve." };
+  const weight = getSubclassMatchup(champion, enemyLaner).weight;
+  const edge = weight > 0.08 ? "Advantaged" : weight < -0.08 ? "Countered" : "Even";
+  const reason = edge === "Countered"
+    ? `${enemyLaner.name}'s ${enemyLaner.subclass ?? "lane profile"} punishes ${champion.name}'s trade pattern.`
+    : edge === "Advantaged"
+      ? `${champion.name}'s ${champion.subclass ?? "lane profile"} converts favorable trades into pressure.`
+      : "Both kits have comparable trade windows; execution and wave state decide the lane.";
+  return { edge, reason };
+}
+
+function normalizedLiveState(state?: LiveGameState): "EvenOrAhead" | "Behind" {
+  return state === "Behind" ? "Behind" : "EvenOrAhead";
+}
+
+export function selectLaneBootId(
+  champion: Champion,
+  enemyLaner: Champion | null,
+  matchupEdge: MatchupAdvantage,
+  liveGameState: LiveGameState = "EvenOrAhead",
+  threat?: ThreatProfile
+): string {
+  const cid = champion.id.toLowerCase();
+  const enemyMagicShare = enemyLaner?.damageProfile?.magic ?? threat?.enemyLaner?.magicShare ?? threat?.magicShare ?? 0.5;
+  const enemyPhysicalShare = enemyLaner?.damageProfile?.physical ?? (1 - enemyMagicShare);
+  const physical = enemyPhysicalShare >= 0.55 || enemyMagicShare < 0.42;
+  const magic = enemyMagicShare >= 0.55 || enemyMagicShare >= 0.58;
+  const heavyCc = (threat?.incomingBurst ?? 0) >= 3800 || threat?.enemyComposition === "DiveAssassin";
+  const defensive = physical ? "armored_advance" : magic ? "chainlaced_crushers" : heavyCc ? "chainlaced_crushers" : "armored_advance";
+  if (normalizedLiveState(liveGameState) === "Behind" || matchupEdge === "Countered") return defensive;
+  if (AD_ASSASSIN_BOOT_IDS.has(cid)) return "armorcrusher_boots";
+  if (AD_BRUISER_BOOT_IDS.has(cid)) return "immortal_treads";
+  if (AUTO_ATTACK_BOOT_IDS.has(cid)) return "gunmetal_greaves";
+  if (AP_BOOT_IDS.has(cid) || inferChampionArchetype(champion) === "APMage" || inferChampionArchetype(champion) === "APBruiser") return "spellslingers_shoes";
+  return defensive;
+}
+
 export function getLaneScenarioCode(
   matchupEdge: MatchupAdvantage,
-  liveGameState: LiveGameState = "Even"
+  liveGameState: LiveGameState = "EvenOrAhead"
 ): LaneScenarioCode {
-  if (matchupEdge === "Even" || liveGameState === "Even") return "EVEN_MATCHUP";
-  return `${matchupEdge.toUpperCase()}_${liveGameState.toUpperCase()}` as LaneScenarioCode;
+  const normalized = normalizedLiveState(liveGameState);
+  if (matchupEdge === "Even") return "EVEN_MATCHUP";
+  return `${matchupEdge.toUpperCase()}_${normalized === "Behind" ? "BEHIND" : "AHEAD"}` as LaneScenarioCode;
 }
 
 // Empirical calibration anchors are intentionally role-aware: frontline tanks
@@ -304,14 +350,10 @@ export function generateLanePurchasePlan(
   items: Item[],
   threat: ThreatProfile
 ): LanePurchasePlan {
-  const matchupEdge: MatchupAdvantage = threat.matchupEdge ?? (() => {
-    if (!enemyLaner) return "Even";
-    const weight = getSubclassMatchup(champion, enemyLaner).weight;
-    return weight > 0.08 ? "Advantaged" : weight < -0.08 ? "Countered" : "Even";
-  })();
-  const liveState: LiveGameState = threat.liveGameState ?? "Even";
+  const matchupEdge: MatchupAdvantage = threat.matchupEdge ?? predictLaneMatchup(champion, enemyLaner).edge;
+  const liveState: LiveGameState = threat.liveGameState ?? "EvenOrAhead";
   const scenarioCode = getLaneScenarioCode(matchupEdge, liveState);
-  const behind = liveState === "Behind";
+  const behind = normalizedLiveState(liveState) === "Behind";
   const enemyMagic = Boolean(enemyLaner?.championClass === "Mage" || (enemyLaner?.damageProfile?.magic ?? 0) > 0.55 || (threat.enemyLaner?.magicShare ?? 0) > 0.55);
   const archetype = inferChampionArchetype(champion);
   const levelFour = aggregateStats(champion, 4, [], undefined, 0);
@@ -336,16 +378,39 @@ export function generateLanePurchasePlan(
   const firstRecallComparison = { optionA, optionB, winner: defensiveWins ? defensiveName : offensiveName };
   const names = new Map(items.map((item) => [item.id, item.name]));
   const itemName = (id: string) => names.get(id) ?? id.replaceAll("_", " ").replace(/\b\w/g, (char) => char.toUpperCase());
-  const coreIds = build.itemIds.filter((id) => !["boots", "plated_steelcaps", "mercurys_treads", "armorcrusher_boots", "armored_advance", "chainlaced_crushers", "spellslingers_shoes", "immortal_treads", "gunmetal_greaves"].includes(id));
-  const defensiveBoot = enemyMagic ? "mercurys_treads" : "plated_steelcaps";
-  const offensiveBoot = champion.isRanged ? "armorcrusher_boots" : "armored_advance";
-  const bootUpgrade = behind ? defensiveBoot : offensiveBoot;
+  const bootUpgrade = selectLaneBootId(champion, enemyLaner, matchupEdge, liveState, threat);
+  const coreIds = Array.from(new Set(build.itemIds)).filter((id) => !["boots", "plated_steelcaps", "mercurys_treads", "armorcrusher_boots", "armored_advance", "chainlaced_crushers", "spellslingers_shoes", "immortal_treads", "gunmetal_greaves"].includes(id));
+  const specialCounteredBuild = Boolean(enemyLaner && COUNTERED_MELEE_IDS.has(champion.id.toLowerCase()) && ARMOR_STACKING_JUGGERNAUT_IDS.has(enemyLaner.id.toLowerCase()) && matchupEdge === "Countered");
+  const orderedCoreIds = specialCounteredBuild
+    ? ["eclipse", ["deaths_dance", "seryldas_grudge"].find((id) => coreIds.includes(id)), "steraks_gage", ...coreIds]
+      .filter((id): id is string => Boolean(id))
+      .filter((id, index, all) => all.indexOf(id) === index && !(id === "black_cleaver" && all.includes("seryldas_grudge")))
+    : coreIds;
+  const finalCoreIds = Array.from(new Set(orderedCoreIds));
   const phases: BuildPurchaseStep["phase"][] = ["Starter & First Recall (500g-1000g)", "Component Bridge (1100g-1300g)", "Boot Spike", "Core Item 1", "Core Item 2", "Boot Spike", "Core Item 3", "Situational Slot 4"];
-  const ids = [undefined, coreIds[0], "boots", coreIds[0], coreIds[1], bootUpgrade, coreIds[2], coreIds[3] ?? coreIds[2]];
+  const componentFor = (id?: string): { id?: string; name: string } => {
+    if (!id) return { name: "Save for Core Item 1" };
+    const componentMap: Record<string, Array<[string, string]>> = {
+      eclipse: [["serrated_dirk", "Serrated Dirk (1,000g)"]], youmuus_ghostblade: [["serrated_dirk", "Serrated Dirk (1,000g)"]],
+      trinity_force: [["sheen", "Sheen (900g)"]], dusk_and_dawn: [["sheen", "Sheen (900g)"]], iceborn_gauntlet: [["sheen", "Sheen (900g)"]],
+      black_cleaver: [["phage", "Phage (1,100g)"]], riftmaker: [["hextech_alternator", "Hextech Alternator (1,100g)"]], rabadons_deathcap: [["blasting_rod", "Blasting Rod (1,200g)"]],
+      void_staff: [["fiendish_codex", "Fiendish Codex (900g)"]], spellslingers_shoes: [["fiendish_codex", "Fiendish Codex (900g)"]],
+    };
+    const component = componentMap[id]?.[0];
+    return component ? { id: component[0], name: component[1] } : { name: `${itemName(id)} components` };
+  };
+  const bridge = componentFor(finalCoreIds[0]);
+  const rawIds = [undefined, bridge.id, "boots", finalCoreIds[0], finalCoreIds[1], bootUpgrade, finalCoreIds[2], finalCoreIds[3]];
+  const seenStepIds = new Set<string>();
+  const ids = rawIds.map((id) => {
+    if (!id || seenStepIds.has(id)) return undefined;
+    seenStepIds.add(id);
+    return id;
+  });
   const costs = [500, 1100, 500, 0, 0, 1000, 0, 0];
   const steps = phases.map((phase, index) => {
     const id = ids[index];
-    const name = index === 0 ? firstRecallComparison.winner : index === 1 ? (id ? `${itemName(id)} components` : "Save for Core Item 1") : id ? itemName(id) : "Save for next component";
+    const name = index === 0 ? firstRecallComparison.winner : index === 1 ? bridge.name : id ? itemName(id) : "Save for next component";
     const ehp = index === 0 && defensiveWins ? defensiveEhpGain : 0;
     const dmg = index === 0 && !defensiveWins ? offensiveDamageGain : 0;
     return { stepNumber: index + 1, phase, itemName: name, itemId: id, goldCost: costs[index], ehpGainPct: Number(ehp.toFixed(1)), damageGainPct: Number(dmg.toFixed(1)), reason: index === 0 ? `Level 4 math: ${name} adds ${ehp.toFixed(1)}% EHP versus ${dmg.toFixed(1)}% rotation damage, so it ${defensiveWins ? "survives the next trade" : "maximizes kill pressure"}.` : index === 2 ? `Boot timing reduces the dominant ${enemyMagic ? "magic" : "physical"} threat before the first completed core.` : `Step ${index + 1} preserves the ${behind ? "stabilization" : "power-curve"} path while spending gold toward ${name}.` };

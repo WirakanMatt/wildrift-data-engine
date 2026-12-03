@@ -372,7 +372,9 @@ export interface ThreatProfile {
 
 export type LaneMatchupState = "Advantaged" | "Even" | "Countered";
 export type MatchupAdvantage = "Advantaged" | "Even" | "Countered";
-export type LiveGameState = "Ahead" | "Even" | "Behind";
+// Ahead/Even remain accepted for saved builds and older callers; new UI writes
+// the single positive state as EvenOrAhead.
+export type LiveGameState = "EvenOrAhead" | "Behind" | "Ahead" | "Even";
 
 export type MatchupLane = "Solo" | "Jungle" | "Mid" | "Duo" | "Support";
 export interface MatchupEntry { championId: string; name: string; subclass: string; winRateDelta: number; reason: string; }
