@@ -16,10 +16,34 @@ import type {
   ThreatProfile,
   WPAVerdictTag,
 } from "./types";
+import { getCombatSubclass, getSubclassMatchup } from "./taxonomy";
+import type { CalibrationProfile } from "./matchLog";
 
 export type { ChampionArchetype };
 
-const BASE_CRIT_MULTIPLIER = 1.75;
+// Empirical calibration anchors are intentionally role-aware: frontline tanks
+// create damage through rotations and space, while enchanters create most of
+// their value through healing/shielding rather than raw damage.
+export const ENGINE_20M_DAMAGE_BASELINES = {
+  Marksman: 37000,
+  Mage: 33000,
+  Fighter: 30000,
+  Slayer: 32000,
+  Tank: 26000,
+  Enchanter: 9000,
+  Catcher: 16000,
+} as const;
+
+const BASE_CRIT_MULTIPLIER = 2.0;
+const CRIT_DAMAGE_MODIFIERS: Record<string, number> = { jhin: 0.8, senna: 0.9, yasuo: 0.9, yone: 0.9 };
+
+function stackTimeUptime(champion: Champion, attackSpeed: number): number {
+  const id = champion.id.toLowerCase();
+  if (["garen", "renekton", "jax", "volibear"].includes(id)) return 0.9;
+  const cadence = Math.min(1, Math.max(0, (attackSpeed - 0.55) / 1.35));
+  const base = champion.subclass === "Marksman" || champion.subclass === "Skirmisher" ? 0.58 : 0.45;
+  return Math.min(0.9, Math.max(0.45, base + cadence * 0.25));
+}
 
 const ENCHANTER_IDS = new Set([
   "yuumi",
@@ -185,6 +209,7 @@ export function isHybridChampion(champion: Champion): boolean {
 }
 
 export interface CounterTriangleContext {
+  laneMatchupWeight: number;
   enemyComposition: "Balanced" | "HeavyFrontline" | "DiveAssassin" | "PokeKite";
   ehpWeightMultiplier: number;
   tenacityWeightMultiplier: number;
@@ -211,7 +236,7 @@ export function computeCounterTriangleContext(
   threat?: ThreatProfile
 ): CounterTriangleContext {
   const comp = resolveEnemyComposition(threat);
-  const subclass = champion.subclass;
+  const subclass = getCombatSubclass(champion);
   const burst = threat?.incomingBurst ?? 0;
 
   let ehpWeightMultiplier = 1.0;
@@ -246,6 +271,7 @@ export function computeCounterTriangleContext(
   }
 
   return {
+    laneMatchupWeight: threat?.enemyLaner ? getSubclassMatchup(champion, threat.enemyLaner).weight : 0,
     enemyComposition: comp,
     ehpWeightMultiplier,
     tenacityWeightMultiplier,
@@ -1689,7 +1715,9 @@ export function aggregateStats(
     abilityHaste,
     cdrPct,
     critChance: clampedCrit,
-    critMultiplier: BASE_CRIT_MULTIPLIER + bonusCritMult,
+    critMultiplier:
+      (BASE_CRIT_MULTIPLIER + bonusCritMult) *
+      (CRIT_DAMAGE_MODIFIERS[champion.id.toLowerCase()] ?? champion.critDamageModifier ?? 1),
     flatArmorPen,
     percentArmorPen: 1 - armPenRemain,
     percentArmorReduction: 1 - armRedRemain,
@@ -1882,7 +1910,8 @@ export function evaluateBuild(
   allItems: Item[],
   allRunes: Rune[],
   target: TargetDummy,
-  threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 3000 }
+  threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 3000 },
+  calibration?: CalibrationProfile
 ): EvaluationResult {
   const itemMap = new Map(allItems.map((i) => [i.id, i]));
   const items = build.itemIds
@@ -2094,7 +2123,7 @@ export function evaluateBuild(
         const raw = target.maxHP * 0.65 * pct;
         onHitPerAuto += raw * physMult * damageAmp * firstStrikeMult;
       } else if (passive.type === "terminusStacks" && !blocked) {
-        onHitPerAuto += passive.onHitMagic * magicMult * damageAmp * firstStrikeMult;
+        onHitPerAuto += passive.onHitMagic * stackTimeUptime(champion, stats.attackSpeed) * magicMult * damageAmp * firstStrikeMult;
       }
     }
   }
@@ -2471,28 +2500,45 @@ export function evaluateBuild(
   // interrupted windows in which a champion is actually hitting enemy champions.
   // The range is deliberately role- and kit-weighted: carries get more windows,
   // while tanks/supports create value through utility rather than raw damage.
-  const kit = analyzeChampionKit(champion);
-  const activeCombatSeconds =
-    archetype === "VanguardTank"
-      ? 48
-      : archetype === "Enchanter"
-        ? 44
-        : champion.isRanged
-          ? 54 + kit.abilityCasterWeight * 5
-          : 58 + kit.autoAttackWeight * 7;
-  const combatRotationDps = Math.max(0, autoDps + dotDps + comboBurst / 8);
+  const fightWeights = champion.subclass === "Assassin"
+    ? [0.75, 0.2, 0.05]
+    : champion.subclass === "Diver"
+      ? [0.35, 0.45, 0.2]
+      : champion.subclass === "Juggernaut"
+        ? [0.15, 0.45, 0.4]
+        : archetype === "CritMarksman"
+          ? [0.1, 0.25, 0.65]
+          : [0.3, 0.4, 0.3];
+  const weightedFightSeconds = 2 * fightWeights[0] + 5 * fightWeights[1] + 10 * fightWeights[2];
+  const activeCombatSeconds = archetype === "VanguardTank" ? 50 : archetype === "Enchanter" ? 46 : champion.isRanged ? 58 : 62;
+  const combatRotationDps = Math.max(0, autoDps + dotDps + comboBurst / weightedFightSeconds);
   const roleCalibration =
     archetype === "VanguardTank"
-      ? 0.72
+      ? 0.66
       : archetype === "Enchanter"
         ? 0.62
         : champion.isRanged
-          ? 0.92
-          : 1;
-  const projected20MinDamage = Math.max(
+          ? 0.78
+          : 0.84;
+  const rawProjected20MinDamage = Math.max(
     0,
     combatRotationDps * activeCombatSeconds * roleCalibration
   );
+  const calibrationBucket = champion.subclass === "Enchanter"
+    ? "Enchanter"
+    : champion.subclass === "Catcher"
+      ? "Catcher"
+      : champion.championClass === "Tank" || champion.subclass === "Vanguard" || champion.subclass === "Warden"
+        ? "Tank"
+        : champion.championClass === "Marksman" || champion.subclass === "Marksman"
+          ? "Marksman"
+          : champion.championClass === "Mage" || ["Burst", "Battlemage", "Artillery"].includes(champion.subclass ?? "")
+            ? "Mage"
+            : champion.championClass === "Slayer" || ["Assassin", "Skirmisher"].includes(champion.subclass ?? "")
+              ? "Slayer"
+              : "Fighter";
+  const calibrationRow = calibration?.enabled ? calibration.byBucket[calibrationBucket as keyof typeof calibration.byBucket] : undefined;
+  const projected20MinDamage = rawProjected20MinDamage * (calibrationRow?.damageMultiplier ?? 1);
   const mitigationPct = Math.max(0, Math.min(100, (1 - blendedTakenRatio) * 100));
   const isSupportRole =
     archetype === "Enchanter" ||
@@ -2562,6 +2608,7 @@ export function evaluateBuild(
 
   return {
     ...partialResult,
+    calibrationApplied: calibrationRow ? { bucket: calibrationBucket, multiplier: calibrationRow.damageMultiplier, sampleSize: calibrationRow.sampleSize } : undefined,
     wpa: computeSimulatedWPA(champion, level, partialResult, threat),
   };
 }
@@ -2576,10 +2623,10 @@ const SLOT_STAGE_SPECS: ReadonlyArray<{
   burst: number;
 }> = [
   { level: 7, stageLabel: "Slot 1 (Lv 7)", hp: 0.52, bonusHp: 0.2, armor: 0.5, mr: 0.65, burst: 0.55 },
-  { level: 9, stageLabel: "Slot 2 (Lv 9)", hp: 0.65, bonusHp: 0.4, armor: 0.65, mr: 0.75, burst: 0.68 },
-  { level: 11, stageLabel: "Slot 3 (Lv 11)", hp: 0.78, bonusHp: 0.65, armor: 0.78, mr: 0.85, burst: 0.8 },
-  { level: 13, stageLabel: "Slot 4 (Lv 13)", hp: 0.88, bonusHp: 0.8, armor: 0.88, mr: 0.92, burst: 0.9 },
-  { level: 14, stageLabel: "Slot 5 (Lv 14)", hp: 0.94, bonusHp: 0.9, armor: 0.94, mr: 0.96, burst: 0.95 },
+  { level: 9, stageLabel: "Slot 2 (Lv 10)", hp: 0.75, bonusHp: 0.5, armor: 0.72, mr: 0.8, burst: 0.72 },
+  { level: 11, stageLabel: "Slot 3 (Lv 12)", hp: 0.86, bonusHp: 0.7, armor: 0.84, mr: 0.9, burst: 0.84 },
+  { level: 13, stageLabel: "Slot 4 (Lv 15)", hp: 1, bonusHp: 1, armor: 1, mr: 1, burst: 1 },
+  { level: 14, stageLabel: "Slot 5 (Lv 15)", hp: 1, bonusHp: 1, armor: 1, mr: 1, burst: 1 },
   { level: 15, stageLabel: "Slot 6 (Lv 15)", hp: 1.0, bonusHp: 1.0, armor: 1.0, mr: 1.0, burst: 1.0 },
 ];
 
@@ -2684,12 +2731,16 @@ export function computeSlotWPAAnalysis(
 ): SlotWPABreakdown {
   const clampedSlot = Math.max(0, Math.min(5, Math.floor(slotIndex)));
   const spec = SLOT_STAGE_SPECS[clampedSlot];
-  const slotDummy: TargetDummy = {
-    maxHP: Math.max(600, Math.round(dummy.maxHP * spec.hp)),
-    bonusHP: Math.max(0, Math.round(dummy.bonusHP * spec.bonusHp)),
-    armor: Math.max(20, Math.round(dummy.armor * spec.armor)),
-    mr: Math.max(20, Math.round(dummy.mr * spec.mr)),
-  };
+  const stageEvalLevel = clampedSlot === 0 ? 7 : clampedSlot === 1 ? 10 : clampedSlot === 2 ? 12 : 15;
+  const laneDummy = clampedSlot === 0
+    ? { maxHP: 1250, bonusHP: 0, armor: 55, mr: 40 }
+    : clampedSlot === 1
+      ? { maxHP: 1850, bonusHP: 0, armor: 80, mr: 55 }
+      : clampedSlot === 2
+        ? { maxHP: 2250, bonusHP: 0, armor: 100, mr: 65 }
+        : dummy;
+  const syncedLane = threat.enemyLanerId && threat.enemyLaner?.id === threat.enemyLanerId ? dummy : laneDummy;
+  const slotDummy: TargetDummy = clampedSlot < 3 ? syncedLane : dummy;
   const slotThreat: ThreatProfile = {
     ...threat,
     incomingBurst: Math.round((threat.incomingBurst ?? 3000) * spec.burst),
@@ -2705,7 +2756,7 @@ export function computeSlotWPAAnalysis(
 
   const baseEval = evaluateBuild(
     champion,
-    spec.level,
+    stageEvalLevel,
     { ...build, itemIds: prefixItemIds },
     items,
     runes,
@@ -2743,7 +2794,7 @@ export function computeSlotWPAAnalysis(
       build,
       prefixItemIds,
       cand,
-      spec.level,
+      stageEvalLevel,
       slotDummy,
       slotThreat,
       baseEval,
@@ -2786,7 +2837,7 @@ export function computeSlotWPAAnalysis(
           build,
           prefixItemIds,
           selectedItem,
-          spec.level,
+          stageEvalLevel,
           slotDummy,
           slotThreat,
           baseEval,

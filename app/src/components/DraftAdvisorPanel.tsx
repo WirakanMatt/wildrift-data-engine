@@ -20,7 +20,7 @@ interface DraftAdvisorPanelProps {
   onChangeAllyPicks: (next: (string | null)[]) => void;
   onChangeEnemyPicks: (next: (string | null)[]) => void;
   selectedChampionId: string;
-  onSyncToOptimizer: (championId: string, derivedThreat: ThreatProfile) => void;
+  onSyncToOptimizer: (championId: string, derivedThreat: ThreatProfile, enemyLanerId?: string) => void;
 }
 
 function loadComfortIds(): Set<string> {
@@ -62,12 +62,20 @@ export function DraftAdvisorPanel({
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
-    if (pickerSlot) {
-      setSearch("");
-      setHighlightIdx(0);
-      setTimeout(() => searchInputRef.current?.focus(), 0);
-    }
+    if (pickerSlot) setTimeout(() => searchInputRef.current?.focus(), 0);
   }, [pickerSlot]);
+
+  function openPicker(side: "ally" | "enemy", index: number) {
+    setSearch("");
+    setHighlightIdx(0);
+    setPickerSlot({ side, index });
+  }
+
+  useEffect(() => {
+    const refresh = () => setComfortIds(loadComfortIds());
+    window.addEventListener("wr:comfort-pool-updated", refresh);
+    return () => window.removeEventListener("wr:comfort-pool-updated", refresh);
+  }, []);
 
   const champMap = useMemo(() => new Map(champions.map((c) => [c.id, c])), [champions]);
   const metaRows = metaRanks?.rows;
@@ -168,6 +176,7 @@ export function DraftAdvisorPanel({
 
   const targetRoleIndex = ROLES.indexOf(targetRole);
   const optimizerChampId = allyPicks[targetRoleIndex] ?? selectedChampionId;
+  const enemyLanerId = enemyPicks[targetRoleIndex] ?? undefined;
 
   const triangleBadge =
     summary.triangleAdvantage === "Ally"
@@ -252,7 +261,7 @@ export function DraftAdvisorPanel({
           </button>
           <button
             type="button"
-            onClick={() => onSyncToOptimizer(optimizerChampId, summary.enemy.derivedThreatProfile)}
+            onClick={() => onSyncToOptimizer(optimizerChampId, summary.enemy.derivedThreatProfile, enemyLanerId)}
             style={{
               padding: "6px 14px",
               borderRadius: 8,
@@ -384,7 +393,7 @@ export function DraftAdvisorPanel({
                   return (
                     <div
                       key={role}
-                      onClick={() => setPickerSlot({ side, index: idx })}
+                      onClick={() => openPicker(side, idx)}
                       style={{
                         display: "flex",
                         alignItems: "center",
@@ -603,7 +612,7 @@ export function DraftAdvisorPanel({
             Top Recommended Picks for {targetRole}
           </h3>
           <span style={{ fontSize: 12, color: "#94a3b8" }}>
-            30% Gap Fill • 25% Synergy • 25% Counter • 20% CN Meta
+            35% Ally Fit · 30% Comp Counter · 25% Lane Counter · 10% Meta
           </span>
         </div>
 
@@ -667,10 +676,11 @@ export function DraftAdvisorPanel({
                 </div>
 
                 <div style={{ marginTop: 8, fontSize: 11, color: "#cbd5e1", display: "flex", gap: 6, flexWrap: "wrap" }}>
-                  <span>Gap {rec.gapFillScore}</span>
-                  <span>• Syn {rec.synergyScore}</span>
-                  <span>• Ctr {rec.counterScore}</span>
-                  <span>• Meta {rec.metaScore}</span>
+                  {(["allyFit", "compCounter", "laneCounter", "meta"] as const).map((factor) => (
+                    <span key={factor} style={{ border: "1px solid #475569", borderRadius: 999, padding: "2px 7px" }}>
+                      +{{ allyFit: "Ally Fit", compCounter: "Comp Counter", laneCounter: "Lane Counter", meta: "Meta" }[factor]} {rec.factors[factor].toFixed(1)}
+                    </span>
+                  ))}
                 </div>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 8 }}>
                   <span style={{ padding: "3px 7px", borderRadius: 999, color: rec.winProbDeltaPct >= 0 ? "#bbf7d0" : "#fecaca", background: rec.winProbDeltaPct >= 0 ? "#052e16" : "#450a0a", border: `1px solid ${rec.winProbDeltaPct >= 0 ? "#166534" : "#991b1b"}` }} title={rec.impactTags.join(" • ")}>
@@ -715,7 +725,7 @@ export function DraftAdvisorPanel({
                 <button
                   type="button"
                   onClick={() =>
-                    onSyncToOptimizer(rec.champion.id, summary.enemy.derivedThreatProfile)
+                    onSyncToOptimizer(rec.champion.id, summary.enemy.derivedThreatProfile, enemyLanerId)
                   }
                   style={{
                     flex: 1,
@@ -737,6 +747,27 @@ export function DraftAdvisorPanel({
       </section>
 
       {/* Structural Checklist & Power Curve Comparison */}
+      <section style={{ background: "#1e293b", borderRadius: 10, padding: 14 }}>
+        <h3 style={{ marginTop: 0 }}>Game-State Resilience</h3>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12 }}>
+          {([["Ally", summary.ally], ["Enemy", summary.enemy]] as const).map(([side, team]) => (
+            <div key={side}>
+              <strong>{side}</strong>
+              {([["Ahead", "closingAhead"], ["Stall", "stallingBehind"], ["Flip", "flippingBehind"]] as const).map(([label, key]) => (
+                <label key={key} style={{ display: "grid", gridTemplateColumns: "45px 1fr 28px", alignItems: "center", gap: 6 }}>
+                  {label}<meter min={0} max={100} value={team.resilience[key]} aria-label={`${side} ${label}`} />
+                  {team.resilience[key]}
+                </label>
+              ))}
+              {team.gapAlerts.includes("Low Waveclear — collapse risk if behind") && (
+                <span style={{ display: "inline-block", color: "#fcd34d", border: "1px solid #92400e", borderRadius: 999, padding: "2px 8px", fontSize: 12 }}>
+                  Low Waveclear — collapse risk if behind
+                </span>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
       <section
         style={{
           display: "grid",

@@ -104,6 +104,7 @@ export interface Champion {
   role?: string;
   championClass?: ChampionClass;
   subclass?: ChampionSubclass;
+  critDamageModifier?: number;
   upcoming?: boolean;
   archetype?: string;
   damageProfile?: { physical: number; magic: number; true: number };
@@ -359,6 +360,11 @@ export interface ThreatProfile {
   enemyMagicPenPct?: number;
   enemyComposition?: "Balanced" | "HeavyFrontline" | "DiveAssassin" | "PokeKite";
   hasHeavyHealing?: boolean;
+  hasHeavyShields?: boolean;
+  hasCritCarries?: boolean;
+  hasPercentHpShred?: boolean;
+  enemyLanerId?: string;
+  enemyLaner?: Pick<Champion, "id" | "subclass"> & { magicShare: number };
 }
 
 export interface BuildConfig {
@@ -466,6 +472,7 @@ export interface EvaluationResult {
   teamImpactScore: number;
   abilityBreakdown: Array<{ name: string; damage: number; cooldown: number }>;
   wpa?: SimulatedWPASummary;
+  calibrationApplied?: { bucket: string; multiplier: number; sampleSize: number };
 }
 
 export interface LevelStatRow {
@@ -578,6 +585,7 @@ export interface ChampionDraftVector {
 }
 
 export interface TeamDraftEvaluation {
+  resilience: { closingAhead: number; stallingBehind: number; flippingBehind: number };
   dominantArchetype: CompArchetype;
   secondaryArchetype: CompArchetype | null;
   earlyScore: number;
@@ -598,6 +606,7 @@ export interface TeamDraftEvaluation {
 }
 
 export interface DraftPickRecommendation {
+  factors: { allyFit: number; compCounter: number; laneCounter: number; meta: number };
   champion: Champion;
   totalScore: number;
   gapFillScore: number;

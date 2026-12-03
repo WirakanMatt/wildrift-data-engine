@@ -10,7 +10,14 @@ import type {
   ThreatProfile,
 } from "./types";
 
-const VALID_ROLES: DraftRole[] = ["Solo", "Jungle", "Mid", "Duo", "Support"];
+import { ANTI_DIVE_MELEE, COMP_ARCHETYPE_RULES, DRAFT_ROLES, PICK_WEIGHTS, getCombatSubclass, getCompMatchup, getSubclassMatchup } from "./taxonomy";
+
+const WOMBO_COMBO_IDS = new Set(["amumu", "malphite", "kennen", "galio", "orianna", "miss_fortune", "seraphine"]);
+const shielders = new Set(["lulu", "karma", "janna", "lux", "seraphine", "sona", "milio", "yuumi", "shen", "orianna"]);
+const healthShredders = new Set(["vayne", "gwen", "fiora", "kogmaw", "brand", "garen", "varus", "kalista"]);
+const physicalAssassins = new Set(["talon", "zed", "khazix", "rengar", "pyke", "kayn_shadow", "naafiri", "qiyana"]);
+
+const VALID_ROLES: readonly DraftRole[] = DRAFT_ROLES;
 
 const HEAVY_HEALING_IDS = new Set([
   "soraka",
@@ -347,7 +354,7 @@ function inferRoles(champion: Champion, metaRows?: CNMetaRankRow[]): DraftRole[]
 
   const roles = new Set<DraftRole>();
   const cls = champion.championClass;
-  const sub = champion.subclass;
+  const sub = getCombatSubclass(champion);
   const cnRoles = champion.roles ?? [];
 
   if (cls === "Marksman" || cnRoles.includes("射手")) {
@@ -391,7 +398,7 @@ function inferDamageShare(champion: Champion): { adShare: number; apShare: numbe
     }
   }
 
-  // Fallback from abilities if present
+  // Ability damage is more reliable than class labels for mixed damage kits.
   if (champion.abilities && champion.abilities.length > 0) {
     let physWeight = 0;
     let magWeight = 0;
@@ -408,8 +415,12 @@ function inferDamageShare(champion: Champion): { adShare: number; apShare: numbe
   }
 
   const cls = champion.championClass;
-  const sub = champion.subclass;
+  const sub = getCombatSubclass(champion);
   const cnRoles = champion.roles ?? [];
+
+  if (sub === "Marksman") return { adShare: .95, apShare: .05 };
+  if (sub === "Assassin") return physicalAssassins.has(champion.id)
+    ? { adShare: .98, apShare: .02 } : { adShare: .15, apShare: .85 };
 
   if (
     cls === "Mage" ||
@@ -427,7 +438,6 @@ function inferDamageShare(champion: Champion): { adShare: number; apShare: numbe
   if (
     cls === "Marksman" ||
     cls === "Fighter" ||
-    sub === "Marksman" ||
     sub === "Juggernaut" ||
     sub === "Skirmisher" ||
     sub === "Diver" ||
@@ -450,7 +460,7 @@ export function getChampionDraftVector(
 ): ChampionDraftVector {
   const id = champion.id;
   const cls = champion.championClass;
-  const sub = champion.subclass;
+  const sub = getCombatSubclass(champion);
   const cnRoles = champion.roles ?? [];
   const roles = inferRoles(champion, metaRows);
   const { adShare, apShare } = inferDamageShare(champion);
@@ -519,7 +529,7 @@ export function getChampionDraftVector(
     frontline = 2.9;
     waveclear = 1.3;
     mobility = 1.1;
-  } else if (sub === "Assassin" || cls === "Slayer" || cnRoles.includes("刺客")) {
+  } else if (sub === "Assassin" || (cls === "Slayer" && !sub) || cnRoles.includes("刺客")) {
     early = 2.2;
     mid = 2.6;
     late = 1.5;
@@ -598,6 +608,7 @@ export function evaluateTeamDraft(
   const picked = picks.filter((c): c is Champion => c !== null);
   if (picked.length === 0) {
     return {
+      resilience: { closingAhead: 0, stallingBehind: 0, flippingBehind: 0 },
       dominantArchetype: "Front-to-Back",
       secondaryArchetype: null,
       earlyScore: 50,
@@ -617,6 +628,9 @@ export function evaluateTeamDraft(
         enemyMagicPenPct: 0.1,
         enemyComposition: "Balanced",
         hasHeavyHealing: false,
+        hasHeavyShields: false,
+        hasCritCarries: false,
+        hasPercentHpShred: false,
       },
     };
   }
@@ -636,7 +650,10 @@ export function evaluateTeamDraft(
   const midScore = Math.round((vectors.reduce((s, v) => s + v.mid, 0) / (n * 3)) * 100);
   const lateScore = Math.round((vectors.reduce((s, v) => s + v.late, 0) / (n * 3)) * 100);
 
-  const avgAd = vectors.reduce((s, v) => s + v.adShare, 0) / n;
+  // Utility supports contribute less damage than the team's primary carries.
+  const damageWeights = picked.map((champion) => ["Enchanter", "Catcher"].includes(getCombatSubclass(champion) ?? "") ? .35 : 1);
+  const avgAd = vectors.reduce((sum, vector, index) => sum + vector.adShare * damageWeights[index], 0)
+    / damageWeights.reduce((sum, weight) => sum + weight, 0);
   const physicalPct = clamp(Math.round(avgAd * 100), 0, 100);
   const magicPct = 100 - physicalPct;
 
@@ -666,6 +683,16 @@ export function evaluateTeamDraft(
       ? sortedArch[1][0]
       : null;
 
+  const objectiveDamage = picked.filter((champion) => ["Marksman", "Skirmisher"].includes(getCombatSubclass(champion) ?? "")
+    || SPLIT_PUSH_IDS.has(champion.id)).length;
+  const womboCount = picked.filter((champion) => WOMBO_COMBO_IDS.has(champion.id)).length;
+  const rating = (value: number) => Math.round(clamp(value, 0, 100));
+  const resilience = {
+    closingAhead: rating(totals.engage * 5 + objectiveDamage * 14),
+    stallingBehind: rating(totals.waveclear * (5 + lateScore / 25)),
+    flippingBehind: rating(womboCount * 24 + totals.engage * 3),
+  };
+
   // Gap alerts
   const gapAlerts: string[] = [];
   if (n >= 2 && physicalPct >= 75) {
@@ -675,14 +702,12 @@ export function evaluateTeamDraft(
   }
 
   if (n >= 3) {
+    if (resilience.stallingBehind < 35) gapAlerts.push("Low Waveclear — collapse risk if behind");
     if (totals.engage <= 2.5) {
       gapAlerts.push("Low hard engage — struggles to force fights around Dragon/Baron");
     }
     if (totals.frontline <= 2.5) {
       gapAlerts.push("No true frontline — backline carries exposed to dive & flank");
-    }
-    if (totals.waveclear <= 3.0) {
-      gapAlerts.push("Low waveclear — vulnerable to siege & Baron-empowered pushes");
     }
     if (totals.peel <= 2.5) {
       gapAlerts.push("Low peel — carries lack protection against assassins/divers");
@@ -717,6 +742,7 @@ export function evaluateTeamDraft(
   const enemyMagicPenPct = magicPct >= 70 ? 0.25 : magicPct >= 45 ? 0.15 : 0.05;
 
   return {
+    resilience,
     dominantArchetype,
     secondaryArchetype,
     earlyScore,
@@ -736,26 +762,25 @@ export function evaluateTeamDraft(
       enemyMagicPenPct,
       enemyComposition,
       hasHeavyHealing,
+      hasHeavyShields: picked.some((c) => shielders.has(c.id)),
+      hasCritCarries: picked.some((c) => (getCombatSubclass(c) === "Marksman" && !["varus", "vayne", "kogmaw", "kalista", "ezreal", "zeri", "senna"].includes(c.id)) || ["yasuo", "yone", "tryndamere"].includes(c.id)),
+      hasPercentHpShred: picked.some((c) => healthShredders.has(c.id) || c.abilities.some((ability) => (ability.scaling.targetMaxHP ?? 0) > 0)),
     },
   };
 }
 
-const ARCHETYPE_BEATS: Record<CompArchetype, CompArchetype[]> = {
-  Dive: ["Poke / Siege", "Split-Push"],
-  "Front-to-Back": ["Dive", "Pick / Catch"],
-  "Poke / Siege": ["Front-to-Back"],
-  "Split-Push": ["Front-to-Back"],
-  "Pick / Catch": ["Poke / Siege", "Split-Push"],
-};
+export function getArchetypeEdge(ally: CompArchetype, enemy: CompArchetype): number {
+  // Average both perspectives so swapping sides always reverses the probability edge.
+  return (getCompMatchup(ally, enemy) - getCompMatchup(enemy, ally)) / 2;
+}
 
-function resolveTriangleAdvantage(
-  allyArch: CompArchetype,
-  enemyArch: CompArchetype
-): "Ally" | "Enemy" | "Even" {
-  if (allyArch === enemyArch) return "Even";
-  if (ARCHETYPE_BEATS[allyArch]?.includes(enemyArch)) return "Ally";
-  if (ARCHETYPE_BEATS[enemyArch]?.includes(allyArch)) return "Enemy";
-  return "Even";
+export function getAntiDiveBonus(ally: (Champion | null)[], enemy: (Champion | null)[]): number {
+  const wardens = ally.filter((c) => c && getCombatSubclass(c) === "Warden").length;
+  const peel = ally.some((c) => c && getCombatSubclass(c) !== "Warden" && getChampionDraftVector(c).peel >= 2.3);
+  const melee = enemy.filter((c) => c && !c.isRanged && (
+    ["Diver", "Juggernaut"].includes(getCombatSubclass(c) ?? "") || ANTI_DIVE_MELEE.has(c.id)
+  )).length;
+  return wardens && peel && melee >= 2 ? Math.min(2, wardens) * (1 + .5 * Math.min(3, melee)) : 0;
 }
 
 function buildPlans(
@@ -766,18 +791,7 @@ function buildPlans(
   const allyArch = ally.dominantArchetype;
   const enemyArch = enemy.dominantArchetype;
 
-  let gamePlan = `Play around ${allyArch} win conditions against enemy ${enemyArch}.`;
-  if (allyArch === "Dive") {
-    gamePlan = `Force 5v5 flanks and layered dive onto ${enemyArch} backline at 5:00 Dragon/Herald and 12:00 Baron.`;
-  } else if (allyArch === "Front-to-Back") {
-    gamePlan = `Group behind your frontline at Dragon/Baron pits, peel the initial engage, and melt front-to-back.`;
-  } else if (allyArch === "Poke / Siege") {
-    gamePlan = `Establish early river vision before objectives spawn, chip enemy health bars, and siege outer turrets before committing.`;
-  } else if (allyArch === "Pick / Catch") {
-    gamePlan = `Control jungle choke points with Sweeper lenses and force 4v5 numbers advantage before Dragon or Baron.`;
-  } else if (allyArch === "Split-Push") {
-    gamePlan = `Apply 1-3-1 or 1-4 side-lane pressure opposite Baron/Elder while teammates hold mid waveclear.`;
-  }
+  const gamePlan = COMP_ARCHETYPE_RULES[allyArch].plan;
 
   const aheadPlan =
     ally.earlyScore >= enemy.earlyScore
@@ -833,9 +847,12 @@ export function evaluateDraftMatchup(
   const enemy = evaluateTeamDraft(enemyPicks, metaRows);
 
   const hasEnemyPicks = enemyPicks.some((c) => c !== null);
-  const triangleAdvantage = hasEnemyPicks
-    ? resolveTriangleAdvantage(ally.dominantArchetype, enemy.dominantArchetype)
-    : "Even";
+  const edge = hasEnemyPicks && allyPicks.some(Boolean) ? getArchetypeEdge(ally.dominantArchetype, enemy.dominantArchetype) : 0;
+  const triangleAdvantage = edge > 0 ? "Ally" : edge < 0 ? "Enemy" : "Even";
+  if (getAntiDiveBonus(allyPicks, enemyPicks)) ally.strengths.push("Warden peel disrupts enemy melee dive");
+  if (getAntiDiveBonus(enemyPicks, allyPicks)) enemy.strengths.push("Warden peel disrupts enemy melee dive");
+  const enemyLaner = enemyPicks[DRAFT_ROLES.indexOf(targetRole)];
+  const latePick = targetRole === "Solo" || targetRole === "Support";
 
   const { gamePlan, aheadPlan, behindPlan } = buildPlans(ally, enemy, triangleAdvantage);
 
@@ -910,7 +927,7 @@ export function evaluateDraftMatchup(
     let counter = 45;
     if (hasEnemyPicks) {
       const beatsEnemy = vec.archetypes.some((a) =>
-        ARCHETYPE_BEATS[a]?.includes(enemy.dominantArchetype)
+        getCompMatchup(a, enemy.dominantArchetype) > 0
       );
       if (beatsEnemy) {
         counter += 30;
@@ -953,9 +970,18 @@ export function evaluateDraftMatchup(
       }
     }
 
-    const totalScore = Number(
-      (0.3 * gapFill + 0.25 * synergy + 0.25 * counter + 0.2 * metaScore).toFixed(1)
-    );
+    const laneMatchup = enemyLaner ? getSubclassMatchup(champ, enemyLaner) : null;
+    const blindStability = clamp((vec.early * .35 + vec.mid * .45 + Math.max(vec.mobility, vec.waveclear) * .20) / 3 * 100, 0, 100);
+    const directCounter = laneMatchup ? 50 + laneMatchup.weight * 25 : 50;
+    const allyFit = .45 * gapFill + .55 * synergy;
+    if (laneMatchup && latePick && laneMatchup.weight > 0) reasons.unshift(laneMatchup.explanation);
+    const factors = {
+      allyFit: PICK_WEIGHTS.allyFit * (latePick ? allyFit : .75 * allyFit + .25 * blindStability),
+      compCounter: PICK_WEIGHTS.compCounter * counter,
+      laneCounter: PICK_WEIGHTS.laneCounter * (latePick && laneMatchup ? directCounter : .35 * directCounter + .65 * blindStability),
+      meta: PICK_WEIGHTS.meta * (.8 * metaScore + .2 * vec.mid / 3 * 100),
+    };
+    const totalScore = Number(Object.values(factors).reduce((sum, points) => sum + points, 0).toFixed(1));
 
     if (reasons.length === 0) {
       reasons.push(`Solid ${targetRole} fit (${vec.archetypes[0]})`);
@@ -963,6 +989,7 @@ export function evaluateDraftMatchup(
 
     return {
       champion: champ,
+      factors,
       totalScore,
       gapFillScore: Math.round(gapFill),
       synergyScore: Math.round(synergy),

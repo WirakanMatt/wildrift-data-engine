@@ -31,6 +31,7 @@ import {
   getChampionDraftVector,
 } from "./draftEvaluator";
 import { evaluateDraft } from "./draft";
+import { getSecondaryCombatProfile, getSubclassMatchup } from "./taxonomy";
 import { getItemKitTooltip } from "./explanations";
 import { getRuneTooltip } from "./runes";
 import { formatItemStatsSummary } from "./format";
@@ -156,6 +157,56 @@ describe("Unit Test 45 — live draft balance meter", () => {
     expect(comfortPick!.totalScore).toBeGreaterThan(candidate.totalScore);
     expect(comfortPick!.allySynergyScore).toBeGreaterThanOrEqual(0);
     expect(comfortPick!.enemyCounterScore).toBeGreaterThanOrEqual(0);
+  });
+});
+
+describe("Unit Test 49 — shared taxonomy and draft resilience", () => {
+  const picks = (...ids: string[]) => ids.map((id) => {
+    const champion = PUBLISHED_CHAMPIONS.find((candidate) => candidate.id === id);
+    if (!champion) throw new Error(`Missing fixture champion ${id}`);
+    return champion;
+  });
+
+  it("resolves directional reversals and covers every published Specialist", () => {
+    expect(getSubclassMatchup("Battlemage", "Artillery").weight).toBe(2);
+    expect(getSubclassMatchup("Warden", "Diver").weight).toBe(2);
+    expect(getSubclassMatchup("Skirmisher", "Vanguard").weight).toBe(2);
+    expect(getSubclassMatchup("Catcher", "Enchanter").weight).toBe(2);
+    expect(getSubclassMatchup("Artillery", "Battlemage").weight).toBe(-2);
+    expect(getSecondaryCombatProfile({ id: "gnar" }).map((profile) => profile.corner)).toEqual(["RangedSustained", "Frontline"]);
+    expect(getSecondaryCombatProfile({ id: "kayle" })[0].corner).toBe("RangedSustained");
+    expect(getSecondaryCombatProfile({ id: "kennen" }).map((profile) => profile.subclass)).toEqual(["Diver", "Burst"]);
+    for (const specialist of PUBLISHED_CHAMPIONS.filter((c) => c.subclass === "Specialist")) {
+      expect(getSecondaryCombatProfile(specialist).length, specialist.id).toBeGreaterThan(0);
+    }
+  });
+
+  it("penalizes the full-AD draft and recognizes double-Warden peel", () => {
+    const blue = picks("gnar", "jax", "syndra", "ezreal", "sona");
+    const red = picks("garen", "talon", "miss_fortune", "lucian", "nami");
+    const match = evaluateDraft(blue, red, PUBLISHED_CHAMPIONS);
+    expect(match.enemy.physicalPct).toBeGreaterThanOrEqual(85);
+    expect(match.blueWinProbPct).toBeGreaterThanOrEqual(54);
+    const wardens = picks("ksante", "poppy", "ashe", "lulu");
+    const melee = picks("darius", "ambessa", "sylas");
+    const antiDive = evaluateDraft(wardens, melee, PUBLISHED_CHAMPIONS);
+    expect(antiDive.ally.strengths).toContain("Warden peel disrupts enemy melee dive");
+    expect(antiDive.blueWinProbPct).toBeGreaterThan(50);
+    expect(evaluateDraft(melee, wardens, PUBLISHED_CHAMPIONS).redWinProbPct).toBeCloseTo(antiDive.blueWinProbPct, 1);
+  });
+
+  it("bounds resilience and warns about a low-waveclear early draft", () => {
+    const low = evaluateTeamDraft(picks("lee_sin", "pyke", "blitzcrank"));
+    const stacked = evaluateTeamDraft(picks("amumu", "malphite", "kennen", "orianna", "seraphine"));
+    for (const team of [low, stacked, evaluateTeamDraft([])]) {
+      for (const value of Object.values(team.resilience)) {
+        expect(value).toBeGreaterThanOrEqual(0);
+        expect(value).toBeLessThanOrEqual(100);
+      }
+    }
+    expect(low.resilience.stallingBehind).toBeLessThan(35);
+    expect(low.gapAlerts).toContain("Low Waveclear — collapse risk if behind");
+    expect(stacked.resilience.flippingBehind).toBeGreaterThan(low.resilience.flippingBehind);
   });
 });
 
@@ -3892,9 +3943,6 @@ describe("Wild Rift Combat Math Engine", () => {
     );
 
     // 3. Recommendations for Mid exclude already-picked champions and respect targetRole
-    const pickedIds = new Set(
-      [...allyDive, ...enemyPokeWithHeal].filter((c): c is Champion => c !== null).map((c) => c.id)
-    );
     const openAllyMid = [
       champMap.get("ornn") ?? champMap.get("malphite") ?? null,
       champMap.get("vi") ?? null,
@@ -3902,6 +3950,9 @@ describe("Wild Rift Combat Math Engine", () => {
       champMap.get("jinx") ?? null,
       champMap.get("lulu") ?? null,
     ];
+    const pickedIds = new Set(
+      [...openAllyMid, ...enemyPokeWithHeal].filter((c): c is Champion => c !== null).map((c) => c.id)
+    );
     const recMatchup = evaluateDraftMatchup(openAllyMid, enemyPokeWithHeal, "Mid", champions);
     expect(recMatchup.recommendations.length).toBe(5);
     for (const rec of recMatchup.recommendations) {

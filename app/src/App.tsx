@@ -3,8 +3,10 @@ import "./App.css";
 import { BuildResultCard } from "./components/BuildResultCard";
 import { ChampionScalingPanel } from "./components/ChampionScalingPanel";
 import { CombatTriangle } from "./components/CombatTriangle";
+import { getChampionDraftVector } from "./engine/draftEvaluator";
 import { ComparisonTable } from "./components/ComparisonTable";
 import { DraftAdvisorPanel } from "./components/DraftAdvisorPanel";
+import { MatchLogPanel } from "./components/MatchLogPanel";
 import { GameIcon } from "./components/GameIcon";
 import { ItemPickerModal } from "./components/ItemPickerModal";
 import { MetaStatsPanel } from "./components/MetaStatsPanel";
@@ -33,7 +35,9 @@ import type {
   SlotWPABreakdown,
   TargetDummy,
   ThreatProfile,
+  DraftRole,
 } from "./engine/types";
+import { computeCalibrationProfile, loadMatchHistory, type CalibrationProfile } from "./engine/matchLog";
 
 interface ApiMeta {
   patch: string;
@@ -194,14 +198,21 @@ export default function App() {
   const [presets, setPresets] = useState<BuildPreset[]>([]);
   const [error, setError] = useState<string | null>(null);
 
-  const [mainView, setMainView] = useState<"optimizer" | "draft" | "meta">("optimizer");
+  const [mainView, setMainView] = useState<"optimizer" | "draft" | "meta" | "matchlog">("optimizer");
   const [allyPicks, setAllyPicks] = useState<(string | null)[]>([null, null, null, null, null]);
+  const [matchHistoryReady, setMatchHistoryReady] = useState(false);
   const [enemyPicks, setEnemyPicks] = useState<(string | null)[]>([null, null, null, null, null]);
   const [champSearch, setChampSearch] = useState<string>("");
   const [champId, setChampId] = useState<string>("jayce");
   const [level, setLevel] = useState<number>(13);
   const [dummy, setDummy] = useState<TargetDummy>(DUMMY_PRESETS.Bruiser);
   const [threat, setThreat] = useState<ThreatProfile>(STANDARD_THREAT_PRESETS[0].value);
+  const [role, setRole] = useState<DraftRole>("Mid");
+  const [calibration, setCalibration] = useState<CalibrationProfile>(() => {
+    let enabled = false;
+    try { enabled = window.localStorage.getItem("wr_calibration_enabled") === "true"; } catch { /* ignore */ }
+    return computeCalibrationProfile(loadMatchHistory(), [], enabled);
+  });
   const [cookedBuilds, setCookedBuilds] = useState<SavedCookedBuild[]>(() => loadCookedBuilds());
   const [triangleOpen, setTriangleOpen] = useState<boolean>(true);
   const [activeTab, setActiveTab] = useState<"stats" | "spikes" | "verify" | "scaling">("stats");
@@ -252,6 +263,17 @@ export default function App() {
         if (mrRes && mrRes.ok) {
           setMetaRanks(await mrRes.json());
         }
+        // Optional parser output is merged on startup; malformed files never
+        // prevent the normal champion/item/rune catalog from loading.
+        try {
+          const matchLogRes = await fetch("./api/latest/match_log.json");
+          if (matchLogRes.ok) {
+            const imported = await matchLogRes.json();
+            window.localStorage.setItem("wr_latest_match_log_import", JSON.stringify(imported));
+          }
+        } catch { /* optional endpoint */ }
+        setCalibration((current) => computeCalibrationProfile(loadMatchHistory(), c, current.enabled));
+        setMatchHistoryReady(true);
         if (c.length > 0) {
           const initialChamp =
             c.find((ch: Champion) => ch.id === "jayce") ?? c[0];
@@ -262,7 +284,9 @@ export default function App() {
               i,
               r,
               DUMMY_PRESETS.Bruiser,
-              STANDARD_THREAT_PRESETS[0].value
+              STANDARD_THREAT_PRESETS[0].value,
+              undefined,
+              "Mid"
             );
             const defaults = pickDefaultBuilds(initialChamp, initialStarters);
             if (defaults) {
@@ -273,6 +297,7 @@ export default function App() {
         }
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load static API.");
+        setMatchHistoryReady(true);
       }
     }
     loadApi();
@@ -299,14 +324,10 @@ export default function App() {
   const starterBuilds = useMemo(
     () =>
       champion && items.length > 0 && runes.length > 0
-        ? generateStarterBuilds(champion, items, runes, dummy, threat)
+        ? generateStarterBuilds(champion, items, runes, dummy, threat, calibration, role)
         : [],
-    [champion, items, runes, dummy, threat]
+    [champion, items, runes, dummy, threat, calibration, role]
   );
-
-  // Legacy comparison/analyzer panels are intentionally not mounted; hybrid
-  // candidates now flow through the four starter strategies above.
-  const hybridComparison: any = null;
 
   function handleSelectChampion(nextChampId: string, overrideThreat?: ThreatProfile) {
     setChampId(nextChampId);
@@ -317,7 +338,9 @@ export default function App() {
         items,
         runes,
         dummy,
-        overrideThreat ?? threat
+        overrideThreat ?? threat,
+        calibration,
+        role
       );
       const defaults = pickDefaultBuilds(nextChamp, nextStarters);
       if (defaults) {
@@ -328,13 +351,13 @@ export default function App() {
   }
 
   const evalA: EvaluationResult | null = useMemo(
-    () => (champion ? evaluateBuild(champion, level, buildA, items, runes, dummy, threat) : null),
-    [champion, level, buildA, items, runes, dummy, threat]
+    () => (champion ? evaluateBuild(champion, level, buildA, items, runes, dummy, threat, calibration) : null),
+    [champion, level, buildA, items, runes, dummy, threat, calibration]
   );
 
   const evalB: EvaluationResult | null = useMemo(
-    () => (champion ? evaluateBuild(champion, level, buildB, items, runes, dummy, threat) : null),
-    [champion, level, buildB, items, runes, dummy, threat]
+    () => (champion ? evaluateBuild(champion, level, buildB, items, runes, dummy, threat, calibration) : null),
+    [champion, level, buildB, items, runes, dummy, threat, calibration]
   );
 
   const slotWpaA: SlotWPABreakdown[] = useMemo(
@@ -613,9 +636,38 @@ export default function App() {
         >
           CN Meta Stats (Win / Pick / Ban Rates)
         </button>
+        <button
+          type="button"
+          onClick={() => setMainView("matchlog")}
+          style={{
+            padding: "8px 16px", cursor: "pointer", borderRadius: 8,
+            background: mainView === "matchlog" ? "#0284c7" : "#1e293b",
+            borderColor: mainView === "matchlog" ? "#38bdf8" : "#475569",
+            color: "#f8fafc", fontWeight: mainView === "matchlog" ? 700 : 500,
+          }}
+        >
+          Match Log & Calibration
+        </button>
       </nav>
 
-      {mainView === "draft" ? (
+      {mainView === "matchlog" ? (
+        matchHistoryReady ? <MatchLogPanel
+          champions={champions}
+          items={items}
+          calibration={calibration}
+          onCalibrationChange={setCalibration}
+          onLoadDraft={(ally, enemy) => {
+            setAllyPicks(ally);
+            setEnemyPicks(enemy);
+            setMainView("draft");
+          }}
+          onAuditBuild={(nextThreat, championId) => {
+            setThreat(nextThreat);
+            if (championId) handleSelectChampion(championId, nextThreat);
+            setMainView("optimizer");
+          }}
+        /> : <p>Loading match history…</p>
+      ) : mainView === "draft" ? (
         <DraftAdvisorPanel
           champions={champions}
           metaRanks={metaRanks}
@@ -624,9 +676,17 @@ export default function App() {
           onChangeAllyPicks={setAllyPicks}
           onChangeEnemyPicks={setEnemyPicks}
           selectedChampionId={champId}
-          onSyncToOptimizer={(nextChampId, derivedThreat) => {
-            setThreat(derivedThreat);
-            handleSelectChampion(nextChampId, derivedThreat);
+          onSyncToOptimizer={(nextChampId, derivedThreat, enemyLanerId) => {
+            const enemyLaner = champions.find((candidate) => candidate.id === enemyLanerId);
+            const nextThreat = {
+              ...derivedThreat,
+              enemyLanerId,
+              enemyLaner: enemyLaner ? {
+                id: enemyLaner.id, subclass: enemyLaner.subclass, magicShare: getChampionDraftVector(enemyLaner).apShare,
+              } : undefined,
+            };
+            setThreat(nextThreat);
+            handleSelectChampion(nextChampId, nextThreat);
             setMainView("optimizer");
           }}
         />
@@ -642,6 +702,19 @@ export default function App() {
         />
       ) : (
         <>
+      <section style={{ padding: 12, background: "#0f172a", border: "1px solid #334155", borderRadius: 8, marginBottom: 14 }}>
+        <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+          <strong>Build Optimizer</strong>
+          <select value={role} onChange={(e) => setRole(e.target.value as DraftRole)} aria-label="Optimizer role">
+            {(["Solo", "Jungle", "Mid", "Duo", "Support"] as DraftRole[]).map((r) => <option key={r}>{r}</option>)}
+          </select>
+          {threat.enemyLanerId && <span style={{ padding: "3px 8px", borderRadius: 999, border: "1px solid #38bdf8", color: "#7dd3fc", fontSize: 12 }}>vs. Lane Opponent: {threat.enemyLanerId}</span>}
+          {([[
+            "hasHeavyHealing", "Heavy Healing"], ["hasHeavyShields", "Heavy Shields"], ["hasCritCarries", "Crit Carries"], ["hasPercentHpShred", "% HP Shred"]] as const).map(([key, label]) => (
+            <button key={key} type="button" onClick={() => setThreat((prev) => ({ ...prev, [key]: !prev[key] }))} style={{ padding: "4px 9px", borderRadius: 999, cursor: "pointer", background: threat[key] ? "#7c2d12" : "#1e293b", borderColor: threat[key] ? "#fb923c" : "#475569", color: "#f8fafc", fontSize: 12 }}>{label}</button>
+          ))}
+        </div>
+      </section>
       <section
         style={{
           padding: 14,
@@ -1041,141 +1114,6 @@ export default function App() {
           ))}
         </div>
       </section>
-
-      {false && hybridComparison && (
-        <section
-          style={{
-            padding: 16,
-            background: "#1e293b",
-            border: "1px solid #334155",
-            borderRadius: 10,
-            marginBottom: 22,
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: 12,
-              flexWrap: "wrap",
-              marginBottom: 12,
-            }}
-          >
-            <div style={{ fontSize: 16, fontWeight: 700, color: "#f8fafc" }}>
-              Hybrid Strategy Lab ({champion.name}: Optimal AD vs. Optimal AP vs. Optimal Hybrid)
-            </div>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              <button
-                type="button"
-                onClick={() => {
-                  setBuildA(hybridComparison.adBuild.build);
-                  setBuildB(hybridComparison.apBuild.build);
-                }}
-                style={{ fontSize: 13, cursor: "pointer", background: "#0f172a", borderColor: "#38bdf8" }}
-              >
-                Compare AD (A) vs AP (B)
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setBuildA(hybridComparison.adBuild.build);
-                  setBuildB(hybridComparison.hybridBuild.build);
-                }}
-                style={{ fontSize: 13, cursor: "pointer", background: "#0f172a", borderColor: "#38bdf8" }}
-              >
-                Compare AD (A) vs Hybrid (B)
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setBuildA(hybridComparison.apBuild.build);
-                  setBuildB(hybridComparison.hybridBuild.build);
-                }}
-                style={{ fontSize: 13, cursor: "pointer", background: "#0f172a", borderColor: "#38bdf8" }}
-              >
-                Compare AP (A) vs Hybrid (B)
-              </button>
-            </div>
-          </div>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-              gap: 12,
-            }}
-          >
-            {[
-              hybridComparison.adBuild,
-              hybridComparison.apBuild,
-              hybridComparison.hybridBuild,
-            ].map((hb) => (
-              <div
-                key={hb.id}
-                style={{
-                  background: "#0f172a",
-                  border: "1px solid #334155",
-                  borderRadius: 8,
-                  padding: "12px 14px",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  gap: 10,
-                }}
-              >
-                <div>
-                  <div style={{ fontSize: 15, fontWeight: 700, color: "#38bdf8" }}>
-                    {hb.label}
-                  </div>
-                  <div style={{ fontSize: 12.5, color: "#94a3b8", marginBottom: 6 }}>
-                    {hb.description}
-                  </div>
-                  <div style={{ display: "flex", gap: 6, flexWrap: "wrap", margin: "6px 0 8px" }}>
-                    {hb.build.itemIds.map((id: string, idx: number) => {
-                      const item = itemMap.get(id);
-                      return (
-                        <GameIcon
-                          key={`${id}-${idx}`}
-                          src={item?.icon}
-                          alt={item?.name ?? id}
-                          size={28}
-                        />
-                      );
-                    })}
-                  </div>
-                  <div style={{ fontSize: 13, color: "#cbd5e1" }}>
-                    {hb.build.itemIds
-                      .map((id: string) => itemMap.get(id)?.name ?? id)
-                      .join(" → ")}
-                  </div>
-                </div>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                  <span style={{ fontSize: 12.5, color: "#cbd5e1" }}>
-                    Burst {hb.evaluation.comboBurst.toFixed(0)} • DPS {hb.evaluation.autoDps.toFixed(0)} • EHP {hb.evaluation.weightedEHP.toFixed(0)}
-                  </span>
-                  <div style={{ display: "flex", gap: 6 }}>
-                    <button
-                      type="button"
-                      onClick={() => setBuildA(hb.build)}
-                      style={{ padding: "4px 10px", fontSize: 12.5, minHeight: 32, cursor: "pointer" }}
-                    >
-                      Load → Build A
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setBuildB(hb.build)}
-                      style={{ padding: "4px 10px", fontSize: 12.5, minHeight: 32, cursor: "pointer" }}
-                    >
-                      Load → Build B
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
 
       <PresetBenchmarkBar
         championId={champion.id}

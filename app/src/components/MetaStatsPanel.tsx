@@ -84,6 +84,22 @@ function fallbackTier(winRate: number, pickRate: number, banRate: number): strin
   return "C";
 }
 
+function resolveMetaScopeRows(allRows: CNMetaRankRow[], rankTier: string, lane: string) {
+  const matchScope = (tier: string, targetLane: string) =>
+    allRows.filter((row) => row.rankTier === tier && (targetLane === "All" || row.lane === targetLane));
+  const direct = matchScope(rankTier, lane);
+  if (direct.length > 0) return { activeScopeRows: direct, effectiveRankTier: rankTier, effectiveLane: lane, fallbackReason: null as string | null };
+  for (const altTier of RANK_FALLBACK_ORDER[rankTier] ?? []) {
+    const altRows = matchScope(altTier, lane);
+    if (altRows.length > 0) return { activeScopeRows: altRows, effectiveRankTier: altTier, effectiveLane: lane, fallbackReason: `No ${RANK_TIER_LABELS[rankTier] ?? rankTier} data for ${lane} lane — showing ${RANK_TIER_LABELS[altTier] ?? altTier} (${lane}) instead.` };
+  }
+  if (lane !== "All") {
+    const tierAllRows = matchScope(rankTier, "All");
+    if (tierAllRows.length > 0) return { activeScopeRows: tierAllRows, effectiveRankTier: rankTier, effectiveLane: "All", fallbackReason: `No ${lane} lane rows found in ${RANK_TIER_LABELS[rankTier] ?? rankTier} — showing all lanes for ${RANK_TIER_LABELS[rankTier] ?? rankTier}.` };
+  }
+  return { activeScopeRows: [] as CNMetaRankRow[], effectiveRankTier: rankTier, effectiveLane: lane, fallbackReason: null as string | null };
+}
+
 export function MetaStatsPanel({
   metaRanks,
   champions,
@@ -137,53 +153,10 @@ export function MetaStatsPanel({
     return lanes;
   }, [allRows, rankTier]);
 
-  const { activeScopeRows, effectiveRankTier, effectiveLane, fallbackReason } = useMemo(() => {
-    const matchScope = (tier: string, targetLane: string) =>
-      allRows.filter(
-        (row) => row.rankTier === tier && (targetLane === "All" || row.lane === targetLane)
-      );
-
-    const direct = matchScope(rankTier, lane);
-    if (direct.length > 0) {
-      return {
-        activeScopeRows: direct,
-        effectiveRankTier: rankTier,
-        effectiveLane: lane,
-        fallbackReason: null as string | null,
-      };
-    }
-
-    for (const altTier of RANK_FALLBACK_ORDER[rankTier] ?? []) {
-      const altRows = matchScope(altTier, lane);
-      if (altRows.length > 0) {
-        return {
-          activeScopeRows: altRows,
-          effectiveRankTier: altTier,
-          effectiveLane: lane,
-          fallbackReason: `No ${RANK_TIER_LABELS[rankTier] ?? rankTier} data for ${lane} lane — showing ${RANK_TIER_LABELS[altTier] ?? altTier} (${lane}) instead.`,
-        };
-      }
-    }
-
-    if (lane !== "All") {
-      const tierAllRows = matchScope(rankTier, "All");
-      if (tierAllRows.length > 0) {
-        return {
-          activeScopeRows: tierAllRows,
-          effectiveRankTier: rankTier,
-          effectiveLane: "All",
-          fallbackReason: `No ${lane} lane rows found in ${RANK_TIER_LABELS[rankTier] ?? rankTier} — showing all lanes for ${RANK_TIER_LABELS[rankTier] ?? rankTier}.`,
-        };
-      }
-    }
-
-    return {
-      activeScopeRows: [] as CNMetaRankRow[],
-      effectiveRankTier: rankTier,
-      effectiveLane: lane,
-      fallbackReason: null as string | null,
-    };
-  }, [allRows, rankTier, lane]);
+  const { activeScopeRows, effectiveRankTier, effectiveLane, fallbackReason } = useMemo(
+    () => resolveMetaScopeRows(allRows, rankTier, lane),
+    [allRows, rankTier, lane]
+  );
 
   const filteredRows = useMemo(() => {
     const q = search.trim().toLowerCase();

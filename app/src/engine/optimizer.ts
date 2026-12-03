@@ -1,3 +1,4 @@
+import { getCombatSubclass } from "./taxonomy";
 import {
   analyzeChampionKit,
   computeCounterTriangleContext,
@@ -22,8 +23,10 @@ import type {
   SlotUpgradeSuggestion,
   TargetDummy,
   ThreatProfile,
+  DraftRole,
   UserBuildAnalysis,
 } from "./types";
+import type { CalibrationProfile } from "./matchLog";
 
 export type StrategyFocus = "Standard" | "Burst" | "SustainedDPS" | "Survivability";
 
@@ -96,9 +99,11 @@ function isSupportChampion(champion: Champion, archetype: ChampionArchetype): bo
 
 function supportQuestItemId(
   champion: Champion,
-  archetype: ChampionArchetype
+  archetype: ChampionArchetype,
+  role?: DraftRole
 ): string | null {
-  if (!isSupportChampion(champion, archetype)) return null;
+  if (role && role !== "Support") return null;
+  if (!isSupportChampion(champion, archetype) && role !== "Support") return null;
   const cid = champion.id.toLowerCase();
   if (BLACK_MIST_SUPPORT_IDS.has(cid)) return "black_mist_scythe";
   if (BULWARK_SUPPORT_IDS.has(cid) || champion.subclass === "Vanguard" || champion.subclass === "Warden") {
@@ -1084,7 +1089,7 @@ function isBruiserSkirmisherOrWarden(champion: Champion): boolean {
   if (CRIT_SKIRMISHER_IDS.has(cid) || isAdArtilleryCaster(champion)) return false;
   if (BRUISER_SKIRMISHER_WARDEN_IDS.has(cid)) return true;
   if (champion.isRanged) return false;
-  const sub = champion.subclass;
+  const sub = getCombatSubclass(champion);
   if (
     sub === "Juggernaut" ||
     sub === "Diver" ||
@@ -3042,6 +3047,7 @@ interface OptimizeCustomOptions {
   ) => boolean;
   bootFilterArchetype?: ChampionArchetype | "ALL";
   enforceBruiserFloors?: boolean;
+  role?: DraftRole;
 }
 
 function optimizeSingleBuild(
@@ -3055,7 +3061,8 @@ function optimizeSingleBuild(
   evalTarget: TargetDummy,
   evalThreat: ThreatProfile,
   isManaless: boolean,
-  options: OptimizeCustomOptions = {}
+  options: OptimizeCustomOptions = {},
+  calibration?: CalibrationProfile
 ): BuildConfig {
   const isMeleeHybrid = !champion.isRanged && isHybridChampion(champion);
   const kitAnalysis = analyzeChampionKit(champion);
@@ -3082,10 +3089,10 @@ function optimizeSingleBuild(
   const isAdComboDiver = isAdComboCasterDiver(champion, archetype, kitAnalysis);
   const isResistWarden = isResistScalingWarden(champion, kitAnalysis);
   const isHeavyTankTarget = evalTarget.armor >= 150 || evalTarget.mr >= 130;
-  const forcedSupportQuestId = supportQuestItemId(champion, archetype);
+  const forcedSupportQuestId = supportQuestItemId(champion, archetype, options.role);
 
   for (let slot = 0; slot < 5; slot++) {
-    const evalLevel = slot === 0 ? 7 : slot === 1 ? 10 : slot === 2 ? 13 : 15;
+    const evalLevel = slot === 0 ? 7 : slot === 1 ? 10 : slot === 2 ? 12 : 15;
     let bestItem: Item | null = null;
     let bestScore = -Infinity;
 
@@ -3399,7 +3406,8 @@ function optimizeSingleBuild(
       allItems,
       allRunes,
       evalTarget,
-      evalThreat
+      evalThreat,
+      calibration
     );
     const baseSlotWpa = baseSlotEval.wpa?.wpaPoints ?? 0;
 
@@ -3417,7 +3425,8 @@ function optimizeSingleBuild(
         allItems,
         allRunes,
         evalTarget,
-        evalThreat
+        evalThreat,
+        calibration
       );
       const slotMarginalWpa = (ev.wpa?.wpaPoints ?? 0) - baseSlotWpa;
       const score = options.customScorer
@@ -3435,8 +3444,26 @@ function optimizeSingleBuild(
             kitAnalysis,
             slotMarginalWpa
           );
-      if (score > bestScore) {
-        bestScore = score;
+      const earlyTempo = calibration?.enabled
+        ? calibration.earlyGameSlotBias * (slot <= 2 ? 260 : -45)
+        : 0;
+      const lane = evalThreat.enemyLaner;
+      const laneDefense = lane && slot < 2 && counterCtx.laneMatchupWeight < 0
+        ? -counterCtx.laneMatchupWeight * ((cand.stats.armor ?? 0) * (1 - lane.magicShare)
+          + (cand.stats.mr ?? 0) * lane.magicShare + (cand.stats.hp ?? 0) * .06)
+        : 0;
+      let teamCounter = 0;
+      if (slot >= 2) {
+        if (evalThreat.hasHeavyShields && cand.utilityTags?.includes("Anti-Shield")) teamCounter += 140;
+        if (evalThreat.hasCritCarries && cand.id === "randuins_omen") teamCounter += 160;
+        if (evalThreat.hasPercentHpShred) teamCounter += ((cand.stats.armor ?? 0) * (1 - evalThreat.magicShare)
+          + (cand.stats.mr ?? 0) * evalThreat.magicShare) * 1.5;
+      }
+      const costEfficiency = cand.cost > 0 ? slotMarginalWpa / (cand.cost / 1000) : 0;
+      const economyWeight = slot <= 2 || slot === 5 ? 18 : 4;
+      const adjustedScore = score + earlyTempo + laneDefense + teamCounter + costEfficiency * economyWeight;
+      if (adjustedScore > bestScore) {
+        bestScore = adjustedScore;
         bestItem = cand;
       }
     }
@@ -3764,7 +3791,9 @@ export function generateStarterBuilds(
   items: Item[],
   runes: Rune[],
   target: TargetDummy,
-  threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 2800 }
+  threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 2800 },
+  calibration?: CalibrationProfile,
+  role?: DraftRole
 ): GeneratedStarterBuild[] {
   const safeThreat = threat ?? { magicShare: 0.5, incomingBurst: 2800 };
   const archetype = inferChampionArchetype(champion);
@@ -3784,7 +3813,7 @@ export function generateStarterBuilds(
   });
 
   const bootPool = englishPool.filter(isBootItem);
-  const isSupport = isSupportChampion(champion, archetype);
+  const isSupport = role === "Support" || isSupportChampion(champion, archetype);
   const nonBootPool = englishPool.filter(
     (it) =>
       !isBootItem(it) &&
@@ -3822,7 +3851,9 @@ export function generateStarterBuilds(
       runes,
       spec.evalTarget,
       safeThreat,
-      isManaless
+      isManaless,
+      { role },
+      calibration
     );
 
     const evaluation = evaluateBuild(
@@ -3832,7 +3863,8 @@ export function generateStarterBuilds(
       items,
       runes,
       target,
-      safeThreat
+      safeThreat,
+      calibration
     );
 
     return {

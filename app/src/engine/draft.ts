@@ -5,7 +5,7 @@ import type {
   DraftMatchupSummary,
   DraftRole,
 } from "./types";
-import { evaluateDraftMatchup, getChampionDraftVector } from "./draftEvaluator";
+import { evaluateDraftMatchup, getAntiDiveBonus, getArchetypeEdge, getChampionDraftVector } from "./draftEvaluator";
 
 export interface DraftEvaluationOptions {
   targetRole?: DraftRole;
@@ -51,8 +51,7 @@ function baselineWinRate(picks: (Champion | null)[], metaRows?: CNMetaRankRow[])
 }
 
 function radarEdge(blue: DraftCompRadar, red: DraftCompRadar): number {
-  return (blue.physicalMagicBalance - red.physicalMagicBalance) * 0.035
-    + (blue.frontlineDurability - red.frontlineDurability) * 0.025
+  return (blue.frontlineDurability - red.frontlineDurability) * 0.025
     + (blue.hardCcAndEngage - red.hardCcAndEngage) * 0.02
     + (blue.sustainedDps - red.sustainedDps) * 0.015
     + (blue.scalingTempo - red.scalingTempo) * 0.01;
@@ -96,8 +95,16 @@ export function evaluateDraft(
   const blueCount = bluePicks.filter(Boolean).length;
   const redCount = redPicks.filter(Boolean).length;
   const metaEdge = (baselineWinRate(bluePicks, options.metaRows) - baselineWinRate(redPicks, options.metaRows)) * 0.7;
-  const triangleEdge = base.triangleAdvantage === "Ally" ? 3.2 : base.triangleAdvantage === "Enemy" ? -3.2 : 0;
-  const rawBlue = 50 + (blueCount - redCount) * 0.35 + metaEdge + radarEdge(blueRadar, redRadar) + triangleEdge;
+  const triangleEdge = base.triangleAdvantage === "Even" ? 0
+    : getArchetypeEdge(base.ally.dominantArchetype, base.enemy.dominantArchetype) * 1.6;
+  const skewPenalty = (physical: number, magic: number, count: number) => {
+    const skew = Math.max(physical, magic);
+    return count >= 3 && skew >= 80 ? clamp(4.5 + (skew - 80) * .25, 4.5, 7) : 0;
+  };
+  const damageEdge = skewPenalty(base.enemy.physicalPct, base.enemy.magicPct, redCount)
+    - skewPenalty(base.ally.physicalPct, base.ally.magicPct, blueCount);
+  const peelEdge = getAntiDiveBonus(bluePicks, redPicks) - getAntiDiveBonus(redPicks, bluePicks);
+  const rawBlue = 50 + (blueCount - redCount) * 0.35 + metaEdge + radarEdge(blueRadar, redRadar) + triangleEdge + damageEdge + peelEdge;
   const blueWinProbPct = Number(clamp(rawBlue, 32, 68).toFixed(1));
   return addRecommendationDeltas({
     ...base,
