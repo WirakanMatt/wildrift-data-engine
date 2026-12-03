@@ -1,14 +1,7 @@
-import type { BuildConfig, Item } from "../engine/types";
+import type { BuildConfig, BuildPreset, Item } from "../engine/types";
 import { GameIcon } from "./GameIcon";
 
-export interface BuildPreset {
-  id: string;
-  championId: string;
-  source: "WildRiftFire" | "WildRiftCore" | "WR-META" | "Custom";
-  label: string;
-  patch: string;
-  build: BuildConfig;
-}
+export type { BuildPreset } from "../engine/types";
 
 export interface SavedCookedBuild {
   id: string;

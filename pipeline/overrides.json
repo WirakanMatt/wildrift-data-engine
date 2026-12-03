@@ -2050,7 +2050,20 @@
           "canCrit": false
         }
       ]
+    },
+    {
+      "id": "darius",
+      "name": "Darius",
+      "englishVerified": true,
+      "abilities": [
+        { "id": "darius_q", "name": "Decimate", "damageType": "physical", "base": [40, 70, 100, 130], "scaling": { "totalAD": 1.0 }, "cooldown": [9, 8, 7, 6], "hits": 1, "canCrit": false },
+        { "id": "darius_w", "name": "Crippling Strike", "damageType": "physical", "base": [20, 35, 50, 65], "scaling": { "totalAD": 1.0 }, "cooldown": [5, 4.5, 4, 3.5], "hits": 1, "canCrit": false, "triggersOnHit": true },
+        { "id": "darius_e", "name": "Apprehend", "damageType": "physical", "base": [0, 0, 0, 0], "scaling": { "innateArmorPenPct": 0.15 }, "cooldown": [18, 16, 14, 12], "hits": 1, "canCrit": false },
+        { "id": "darius_r", "name": "Noxian Guillotine", "damageType": "true", "base": [125, 200, 275], "scaling": { "bonusAD": 0.75 }, "cooldown": [100, 80, 60], "hits": 1, "canCrit": false }
+      ]
     }
+  ],
+  "items": [
   ],
   "items": [
     {

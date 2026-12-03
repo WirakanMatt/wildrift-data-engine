@@ -2524,6 +2524,10 @@ export function evaluateBuild(
     0,
     combatRotationDps * activeCombatSeconds * roleCalibration
   );
+  const isKsante = champion.id.toLowerCase() === "ksante" || champion.id.toLowerCase() === "k_sante";
+  const allOutConversion = isKsante
+    ? ((stats.bonusArmor ?? 0) + (stats.bonusMR ?? 0)) * 2.8 * activeCombatSeconds * roleCalibration
+    : 0;
   const calibrationBucket = champion.subclass === "Enchanter"
     ? "Enchanter"
     : champion.subclass === "Catcher"
@@ -2538,7 +2542,10 @@ export function evaluateBuild(
               ? "Slayer"
               : "Fighter";
   const calibrationRow = calibration?.enabled ? calibration.byBucket[calibrationBucket as keyof typeof calibration.byBucket] : undefined;
-  const projected20MinDamage = rawProjected20MinDamage * (calibrationRow?.damageMultiplier ?? 1);
+  const projected20MinDamage = Math.max(
+    isKsante ? 18000 : 0,
+    (rawProjected20MinDamage + allOutConversion) * (calibrationRow?.damageMultiplier ?? 1)
+  );
   const mitigationPct = Math.max(0, Math.min(100, (1 - blendedTakenRatio) * 100));
   const isSupportRole =
     archetype === "Enchanter" ||

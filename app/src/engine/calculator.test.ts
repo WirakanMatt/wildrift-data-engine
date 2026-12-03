@@ -1,6 +1,7 @@
 import publishedChampionsRaw from "../../public/api/latest/champions.json";
 import publishedItemsRaw from "../../public/api/latest/items.json";
 import publishedRunesRaw from "../../public/api/latest/runes.json";
+import publishedPresetsRaw from "../../public/api/latest/presets.json";
 import { describe, expect, it } from "vitest";
 import {
   analyzeChampionKit,
@@ -35,7 +36,7 @@ import { getSecondaryCombatProfile, getSubclassMatchup } from "./taxonomy";
 import { getItemKitTooltip } from "./explanations";
 import { getRuneTooltip } from "./runes";
 import { formatItemStatsSummary } from "./format";
-import type { Champion, Item, Rune, TargetDummy, ThreatProfile } from "./types";
+import type { BuildConfig, Champion, Item, Rune, TargetDummy, ThreatProfile } from "./types";
 
 const MOCK_JAYCE: Champion = {
   id: "jayce",
@@ -71,6 +72,34 @@ describe("Unit Test 48 — Patch 7.3g item data and formatting", () => {
       expect(getItemKitTooltip(item).trim().length).toBeGreaterThan(0);
       expect(formatItemStatsSummary(item).split(" • ").some((label) => /\+0(?:%|\b)/.test(label))).toBe(false);
     }
+  });
+
+  it("Test 51: calibrates Darius, K'Sante, Jax, and multi-site presets", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const target: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 125, mr: 70 };
+    const threat: ThreatProfile = { magicShare: 0.45, incomingBurst: 3000 };
+    const darius = champions.find((champion) => champion.id === "darius")!;
+    const ksante = champions.find((champion) => champion.id === "ksante")!;
+    const jax = champions.find((champion) => champion.id === "jax")!;
+    const dariusStandard = generateStarterBuilds(darius, items, runes, target, threat)[0];
+    const jaxStandard = generateStarterBuilds(jax, items, runes, target, threat)[0];
+    expect(darius.englishVerified).toBe(true);
+    expect(darius.abilities.length).toBeGreaterThanOrEqual(4);
+    expect(dariusStandard.build.keystoneId).toBe("conqueror");
+    expect(["trinity_force", "black_cleaver"]).toContain(dariusStandard.build.itemIds[0]);
+    expect(dariusStandard.build.itemIds).not.toContain("iceborn_gauntlet");
+    expect(evaluateBuild(ksante, 15, generateStarterBuilds(ksante, items, runes, target, threat)[0].build, items, runes, target, threat).projected20MinDamage).toBeGreaterThanOrEqual(18000);
+    expect(jaxStandard.build.itemIds[0]).toBe("trinity_force");
+    expect(jaxStandard.build.itemIds[0]).not.toBe("iceborn_gauntlet");
+    expect(jaxStandard.build.itemIds[0]).not.toBe("riftmaker");
+    const itemIds = new Set(items.map((item) => item.id));
+    const sources = new Set(["WildRiftFire", "WildRiftCore", "WR-META", "Wild Legends"]);
+    for (const preset of publishedPresetsRaw as unknown as Array<{ source: string; build: BuildConfig }>) {
+      if (sources.has(preset.source)) expect(preset.build.itemIds.every((id: string) => itemIds.has(id))).toBe(true);
+    }
+    expect((publishedPresetsRaw as unknown as Array<{ source: string }>).some((preset) => sources.has(preset.source))).toBe(true);
   });
 });
 

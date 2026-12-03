@@ -375,6 +375,17 @@ export interface BuildConfig {
   runePage?: RunePage;
 }
 
+export type BenchmarkSource = "Our App" | "WildRiftFire" | "WildRiftCore" | "WR-META" | "Wild Legends" | "Custom";
+
+export interface BuildPreset {
+  id: string;
+  championId: string;
+  source: BenchmarkSource;
+  label: string;
+  patch: string;
+  build: BuildConfig;
+}
+
 export interface ComputedStats {
   totalGold: number;
   maxHP: number;

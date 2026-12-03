@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
 import { BuildResultCard } from "./components/BuildResultCard";
+import { BenchmarkArenaPanel } from "./components/BenchmarkArenaPanel";
 import { ChampionScalingPanel } from "./components/ChampionScalingPanel";
 import { CombatTriangle } from "./components/CombatTriangle";
 import { getChampionDraftVector } from "./engine/draftEvaluator";
@@ -13,7 +14,6 @@ import { MetaStatsPanel } from "./components/MetaStatsPanel";
 import { PowerSpikeTable } from "./components/PowerSpikeTable";
 import { PracticeToolVerifier } from "./components/PracticeToolVerifier";
 import {
-  PresetBenchmarkBar,
   type BuildPreset,
   type SavedCookedBuild,
 } from "./components/PresetBenchmarkBar";
@@ -437,16 +437,6 @@ export default function App() {
       },
     };
     const next = [entry, ...cookedBuilds];
-    setCookedBuilds(next);
-    try {
-      window.localStorage.setItem(COOKED_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }
-
-  function handleDeleteCooked(id: string) {
-    const next = cookedBuilds.filter((c) => c.id !== id);
     setCookedBuilds(next);
     try {
       window.localStorage.setItem(COOKED_STORAGE_KEY, JSON.stringify(next));
@@ -1115,14 +1105,18 @@ export default function App() {
         </div>
       </section>
 
-      <PresetBenchmarkBar
-        championId={champion.id}
-        cookedBuilds={cookedBuilds}
+      <BenchmarkArenaPanel
+        champion={champion}
+        starterBuilds={starterBuilds}
+        presets={presets}
+        level={level}
+        target={dummy}
+        threat={threat}
+        items={items}
+        runes={runes}
         itemMap={itemMap}
-        onDeleteCooked={handleDeleteCooked}
         onLoadA={setBuildA}
         onLoadB={setBuildB}
-        presets={presets}
       />
 
       <div className="build-editors-row">

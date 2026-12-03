@@ -1113,6 +1113,20 @@ function defaultRuneTemplate(
   const runeIds = new Set(allRunes.map((r) => r.id));
   const pick = (preferred: string, fallback: string) =>
     runeIds.has(preferred) ? preferred : fallback;
+  if (champion?.id.toLowerCase() === "darius" && runeIds.has("conqueror")) {
+    return {
+      keystoneId: "conqueror",
+      keystoneStacks: allRunes.find((rune) => rune.id === "conqueror")?.maxStacks ?? 0,
+      runePage: {
+        primaryTree: "Precision",
+        primaryRow1: pick("brutal", "battle_zeal"),
+        primaryRow2: pick("last_stand", "cut_down"),
+        primaryRow3: pick("legend_haste", "legend_alacrity"),
+        secondaryTree: "Resolve",
+        secondaryRune: pick("bone_plating", "overgrowth"),
+      },
+    };
+  }
   const resolvedKit =
     kitAnalysis ?? (champion ? analyzeChampionKit(champion) : undefined);
   const isArtilleryAd = Boolean(
@@ -3372,6 +3386,17 @@ function optimizeSingleBuild(
         }
       }
     }
+
+    // Ranked defaults for the two audited bruiser kits. Their AP/hybrid paths
+    // remain available through the explicit Burst and SustainedDPS variants.
+    if (focus === "Standard" && slot < 5 && (cid === "jax" || cid === "darius")) {
+      const rankedCore = cid === "jax"
+        ? ["trinity_force", "sundered_sky", "blade_of_the_ruined_king", "spear_of_shojin", "steraks_gage"][slot]
+        : ["trinity_force", "black_cleaver", "steraks_gage", "dead_mans_plate", "amaranths_twinguard"][slot];
+      const rankedPool = basePool.filter((candidate) => candidate.id === rankedCore);
+      if (rankedPool.length > 0) basePool = rankedPool;
+    }
+
     const isApDefensivePick = (it: Item) =>
       DEDICATED_DEFENSIVE_IDS.has(it.id) ||
       (archetype === "APBruiser" && AP_DEFENSIVE_RESISTS_IDS.has(it.id));
