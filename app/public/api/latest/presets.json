@@ -156,7 +156,8 @@
         "riftmaker",
         "rabadons_deathcap",
         "infinity_orb",
-        "boots_of_mana"
+        "boots_of_mana",
+        "phantom_dancer"
       ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6,
@@ -731,7 +732,14 @@
     ],
     "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -756,21 +764,21 @@
     }
   },
   {
-    "id": "chogath_wrmeta_generated",
+    "id": "chogath_wrmeta_live",
     "championId": "chogath",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "heartsteel",
+        "chainlaced_crushers",
+        "hollow_radiance",
+        "thornmail",
+        "force_of_nature",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -984,22 +992,22 @@
     }
   },
   {
-    "id": "mordekaiser_wrmeta_generated",
+    "id": "mordekaiser_wrmeta_live",
     "championId": "mordekaiser",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "infinity_orb",
-        "rabadons_deathcap",
+        "rylais_crystal_scepter",
+        "armored_advance",
         "riftmaker",
-        "morellonomicon",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "liandrys_torment",
+        "banshees_veil",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -1035,7 +1043,14 @@
     ],
     "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -1060,22 +1075,22 @@
     }
   },
   {
-    "id": "ornn_wrmeta_generated",
+    "id": "ornn_wrmeta_live",
     "championId": "ornn",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "bulwark_of_the_mountain",
         "heartsteel",
-        "amaranths_twinguard",
-        "randuins_omen",
-        "frozen_heart",
-        "armorcrusher_boots"
+        "armored_advance",
+        "sunfire_aegis",
+        "warmogs_armor",
+        "unending_despair",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "ice_overlord",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -1111,7 +1126,14 @@
     ],
     "keystone": "phase_rush",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -1136,22 +1158,22 @@
     }
   },
   {
-    "id": "rumble_wrmeta_generated",
+    "id": "rumble_wrmeta_live",
     "championId": "rumble",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "infinity_orb",
+        "liandrys_torment",
+        "spellslingers_shoes",
+        "bloodletters_curse",
+        "zhonyas_hourglass",
         "rabadons_deathcap",
-        "riftmaker",
-        "morellonomicon",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "riftmaker"
       ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -1188,7 +1210,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -1213,22 +1242,22 @@
     }
   },
   {
-    "id": "sett_wrmeta_generated",
+    "id": "sett_wrmeta_live",
     "championId": "sett",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "stridebreaker",
+        "armored_advance",
+        "overlords_bloodmail",
+        "black_cleaver",
+        "spear_of_shojin",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -1264,7 +1293,14 @@
     ],
     "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -1289,22 +1325,22 @@
     }
   },
   {
-    "id": "sion_wrmeta_generated",
+    "id": "sion_wrmeta_live",
     "championId": "sion",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
         "heartsteel",
-        "amaranths_twinguard",
-        "randuins_omen",
-        "frozen_heart",
-        "steraks_gage",
-        "armorcrusher_boots"
+        "armored_advance",
+        "sunfire_aegis",
+        "thornmail",
+        "mantle_of_the_twelfth_hour",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "ice_overlord",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -1340,7 +1376,14 @@
     ],
     "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -1365,22 +1408,22 @@
     }
   },
   {
-    "id": "smolder_wrmeta_generated",
+    "id": "smolder_wrmeta_live",
     "championId": "smolder",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "essence_reaver",
+        "gluttonous_greaves",
+        "black_cleaver",
+        "spear_of_shojin",
+        "rapid_firecannon",
+        "infinity_edge"
       ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -1416,7 +1459,14 @@
     ],
     "keystone": "electrocute",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -1441,22 +1491,22 @@
     }
   },
   {
-    "id": "sylas_wrmeta_generated",
+    "id": "sylas_wrmeta_live",
     "championId": "sylas",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "ludens_echo",
+        "stormsurge",
+        "spellslingers_shoes",
         "infinity_orb",
+        "zhonyas_hourglass",
         "rabadons_deathcap",
-        "riftmaker",
-        "morellonomicon",
-        "armorcrusher_boots"
+        "void_staff"
       ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -1493,7 +1543,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -1518,21 +1575,21 @@
     }
   },
   {
-    "id": "aatrox_wrmeta_generated",
+    "id": "aatrox_wrmeta_live",
     "championId": "aatrox",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
         "eclipse",
-        "trinity_force",
+        "armored_advance",
         "sundered_sky",
         "steraks_gage",
         "deaths_dance",
-        "armorcrusher_boots"
+        "amaranths_twinguard"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -1569,7 +1626,14 @@
     ],
     "keystone": "electrocute",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -1594,21 +1658,21 @@
     }
   },
   {
-    "id": "ahri_wrmeta_generated",
+    "id": "ahri_wrmeta_live",
     "championId": "ahri",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "blackfire_torch",
+        "spellslingers_shoes",
+        "lich_bane",
+        "rabadons_deathcap",
+        "zhonyas_hourglass",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -1645,7 +1709,14 @@
     ],
     "keystone": "electrocute",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -1670,21 +1741,21 @@
     }
   },
   {
-    "id": "akali_wrmeta_generated",
+    "id": "akali_wrmeta_live",
     "championId": "akali",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "lich_bane",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "hextech_rocketbelt",
+        "rabadons_deathcap",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -1722,7 +1793,14 @@
     ],
     "keystone": "empowerment",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -1747,21 +1825,21 @@
     }
   },
   {
-    "id": "akshan_wrmeta_generated",
+    "id": "akshan_wrmeta_live",
     "championId": "akshan",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "the_collector",
+        "gunmetal_greaves",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "rapid_firecannon",
+        "mercurial_scimitar"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -1798,7 +1876,14 @@
     ],
     "keystone": "ice_overlord",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -1823,22 +1908,22 @@
     }
   },
   {
-    "id": "alistar_wrmeta_generated",
+    "id": "alistar_wrmeta_live",
     "championId": "alistar",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "heartsteel",
-        "amaranths_twinguard",
-        "randuins_omen",
-        "frozen_heart",
-        "armorcrusher_boots"
+        "armored_advance",
+        "yordle_trap",
+        "radiant_virtue",
+        "gargoyle_stoneplate",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "ice_overlord",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -1874,7 +1959,14 @@
     ],
     "keystone": "ice_overlord",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -1899,22 +1991,22 @@
     }
   },
   {
-    "id": "amumu_wrmeta_generated",
+    "id": "amumu_wrmeta_live",
     "championId": "amumu",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "heartsteel",
+        "sunfire_aegis",
+        "chainlaced_crushers",
+        "liandrys_torment",
+        "thornmail",
         "amaranths_twinguard",
-        "randuins_omen",
-        "frozen_heart",
-        "steraks_gage",
-        "armorcrusher_boots"
+        "mantle_of_the_twelfth_hour"
       ],
-      "keystoneId": "ice_overlord",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -1950,7 +2042,14 @@
     ],
     "keystone": "electrocute",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -1975,21 +2074,21 @@
     }
   },
   {
-    "id": "annie_wrmeta_generated",
+    "id": "annie_wrmeta_live",
     "championId": "annie",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "malignance",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "hextech_rocketbelt",
+        "rabadons_deathcap",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -2027,7 +2126,14 @@
     ],
     "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2052,21 +2158,21 @@
     }
   },
   {
-    "id": "ashe_wrmeta_generated",
+    "id": "ashe_wrmeta_live",
     "championId": "ashe",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "yun_tal_wildarrows",
+        "gunmetal_greaves",
+        "runaans_hurricane",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "bloodthirster"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -2103,7 +2209,14 @@
     ],
     "keystone": "dark_harvest",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2128,21 +2241,21 @@
     }
   },
   {
-    "id": "aurelion_sol_wrmeta_generated",
+    "id": "aurelion_sol_wrmeta_live",
     "championId": "aurelion_sol",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "blackfire_torch",
+        "spellslingers_shoes",
+        "rylais_crystal_scepter",
+        "liandrys_torment",
+        "zhonyas_hourglass",
+        "rabadons_deathcap"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -2179,7 +2292,14 @@
     ],
     "keystone": "electrocute",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2204,21 +2324,21 @@
     }
   },
   {
-    "id": "aurora_wrmeta_generated",
+    "id": "aurora_wrmeta_live",
     "championId": "aurora",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "stormsurge",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "rabadons_deathcap",
+        "zhonyas_hourglass",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -2255,7 +2375,14 @@
     ],
     "keystone": "electrocute",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2280,22 +2407,22 @@
     }
   },
   {
-    "id": "bard_wrmeta_generated",
+    "id": "bard_wrmeta_live",
     "championId": "bard",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "bulwark_of_the_mountain",
-        "ardent_censer",
-        "redemption",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "armorcrusher_boots"
+        "black_mist_scythe",
+        "spellslingers_shoes",
+        "lich_bane",
+        "oceanids_trident",
+        "banshees_veil",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -2331,7 +2458,14 @@
     ],
     "keystone": "ice_overlord",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2356,22 +2490,22 @@
     }
   },
   {
-    "id": "blitzcrank_wrmeta_generated",
+    "id": "blitzcrank_wrmeta_live",
     "championId": "blitzcrank",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "ardent_censer",
-        "redemption",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "armorcrusher_boots"
+        "armored_advance",
+        "yordle_trap",
+        "locket_of_the_iron_solari",
+        "zekes_convergence",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -2407,7 +2541,14 @@
     ],
     "keystone": "electrocute",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2432,21 +2573,21 @@
     }
   },
   {
-    "id": "brand_wrmeta_generated",
+    "id": "brand_wrmeta_live",
     "championId": "brand",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "blackfire_torch",
+        "spellslingers_shoes",
+        "rylais_crystal_scepter",
+        "liandrys_torment",
+        "zhonyas_hourglass",
+        "cryptbloom"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -2483,7 +2624,14 @@
     ],
     "keystone": "guardian",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2508,22 +2656,22 @@
     }
   },
   {
-    "id": "braum_wrmeta_generated",
+    "id": "braum_wrmeta_live",
     "championId": "braum",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "heartsteel",
+        "armored_advance",
+        "locket_of_the_iron_solari",
+        "radiant_virtue",
         "amaranths_twinguard",
-        "randuins_omen",
-        "frozen_heart",
-        "armorcrusher_boots"
+        "kaenic_rookern"
       ],
-      "keystoneId": "ice_overlord",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -2560,7 +2708,14 @@
     ],
     "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2585,21 +2740,21 @@
     }
   },
   {
-    "id": "caitlyn_wrmeta_generated",
+    "id": "caitlyn_wrmeta_live",
     "championId": "caitlyn",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "the_collector",
+        "gunmetal_greaves",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "rapid_firecannon",
+        "bloodthirster"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -2637,7 +2792,14 @@
     ],
     "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2662,21 +2824,21 @@
     }
   },
   {
-    "id": "camille_wrmeta_generated",
+    "id": "camille_wrmeta_live",
     "championId": "camille",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
+        "divine_sunderer",
+        "armored_advance",
+        "hullbreaker",
         "deaths_dance",
-        "armorcrusher_boots"
+        "steraks_gage",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -2713,7 +2875,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2738,21 +2907,21 @@
     }
   },
   {
-    "id": "corki_wrmeta_generated",
+    "id": "corki_wrmeta_live",
     "championId": "corki",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "essence_reaver",
+        "gluttonous_greaves",
+        "the_collector",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "bloodthirster"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -2789,7 +2958,14 @@
     ],
     "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2814,21 +2990,21 @@
     }
   },
   {
-    "id": "diana_wrmeta_generated",
+    "id": "diana_wrmeta_live",
     "championId": "diana",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "dusk_and_dawn",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "zhonyas_hourglass",
+        "rabadons_deathcap",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -2890,21 +3066,21 @@
     }
   },
   {
-    "id": "dr_mundo_wrmeta_generated",
+    "id": "dr_mundo_wrmeta_live",
     "championId": "dr_mundo",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "heartsteel",
+        "armored_advance",
+        "sunfire_aegis",
+        "titanic_hydra",
+        "gargoyle_stoneplate",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -2941,7 +3117,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -2966,21 +3149,21 @@
     }
   },
   {
-    "id": "draven_wrmeta_generated",
+    "id": "draven_wrmeta_live",
     "championId": "draven",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "bloodthirster",
+        "gunmetal_greaves",
+        "the_collector",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "rapid_firecannon"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -3017,7 +3200,14 @@
     ],
     "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3042,21 +3232,21 @@
     }
   },
   {
-    "id": "ekko_wrmeta_generated",
+    "id": "ekko_wrmeta_live",
     "championId": "ekko",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "dusk_and_dawn",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "rabadons_deathcap",
+        "zhonyas_hourglass",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -3093,7 +3283,14 @@
     ],
     "keystone": "electrocute",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3118,21 +3315,21 @@
     }
   },
   {
-    "id": "evelynn_wrmeta_generated",
+    "id": "evelynn_wrmeta_live",
     "championId": "evelynn",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "lich_bane",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "rabadons_deathcap",
+        "zhonyas_hourglass",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -3169,7 +3366,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3194,21 +3398,21 @@
     }
   },
   {
-    "id": "ezreal_wrmeta_generated",
+    "id": "ezreal_wrmeta_live",
     "championId": "ezreal",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
         "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "gluttonous_greaves",
+        "muramana",
+        "seryldas_grudge",
+        "riftmaker",
+        "blade_of_the_ruined_king"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -3245,7 +3449,14 @@
     ],
     "keystone": "dark_harvest",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3270,21 +3481,21 @@
     }
   },
   {
-    "id": "fiddlesticks_wrmeta_generated",
+    "id": "fiddlesticks_wrmeta_live",
     "championId": "fiddlesticks",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "malignance",
+        "spellslingers_shoes",
+        "liandrys_torment",
+        "zhonyas_hourglass",
+        "infinity_orb",
+        "rabadons_deathcap"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -3322,7 +3533,14 @@
     ],
     "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3347,21 +3565,21 @@
     }
   },
   {
-    "id": "fiora_wrmeta_generated",
+    "id": "fiora_wrmeta_live",
     "championId": "fiora",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
         "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
+        "armored_advance",
+        "hullbreaker",
         "deaths_dance",
-        "armorcrusher_boots"
+        "steraks_gage",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -3398,7 +3616,14 @@
     ],
     "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3423,21 +3648,21 @@
     }
   },
   {
-    "id": "fizz_wrmeta_generated",
+    "id": "fizz_wrmeta_live",
     "championId": "fizz",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "lich_bane",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "rabadons_deathcap",
+        "zhonyas_hourglass",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -3474,7 +3699,14 @@
     ],
     "keystone": "ice_overlord",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3499,22 +3731,22 @@
     }
   },
   {
-    "id": "galio_wrmeta_generated",
+    "id": "galio_wrmeta_live",
     "championId": "galio",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "heartsteel",
-        "amaranths_twinguard",
-        "randuins_omen",
-        "frozen_heart",
-        "steraks_gage",
-        "armorcrusher_boots"
+        "rod_of_ages",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "rabadons_deathcap",
+        "lich_bane",
+        "banshees_veil"
       ],
-      "keystoneId": "ice_overlord",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -3550,7 +3782,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3575,21 +3814,21 @@
     }
   },
   {
-    "id": "garen_wrmeta_generated",
+    "id": "garen_wrmeta_live",
     "championId": "garen",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
+        "black_cleaver",
+        "armored_advance",
+        "divine_sunderer",
+        "stridebreaker",
         "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "amaranths_twinguard"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -3626,7 +3865,14 @@
     ],
     "keystone": "first_strike",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3651,22 +3897,22 @@
     }
   },
   {
-    "id": "gragas_wrmeta_generated",
+    "id": "gragas_wrmeta_live",
     "championId": "gragas",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "heartsteel",
-        "amaranths_twinguard",
-        "randuins_omen",
-        "frozen_heart",
-        "steraks_gage",
-        "armorcrusher_boots"
+        "lich_bane",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "rabadons_deathcap",
+        "zhonyas_hourglass",
+        "void_staff"
       ],
-      "keystoneId": "ice_overlord",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -3703,7 +3949,14 @@
     ],
     "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3728,21 +3981,21 @@
     }
   },
   {
-    "id": "graves_wrmeta_generated",
+    "id": "graves_wrmeta_live",
     "championId": "graves",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "the_collector",
+        "armored_advance",
+        "essence_reaver",
+        "mortal_reminder",
+        "infinity_edge",
+        "phantom_dancer"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -3779,7 +4032,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3804,21 +4064,21 @@
     }
   },
   {
-    "id": "gwen_wrmeta_generated",
+    "id": "gwen_wrmeta_live",
     "championId": "gwen",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "dusk_and_dawn",
+        "spellslingers_shoes",
+        "nashors_tooth",
+        "riftmaker",
+        "rabadons_deathcap",
+        "zhonyas_hourglass"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -3855,7 +4115,14 @@
     ],
     "keystone": "phase_rush",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3880,21 +4147,21 @@
     }
   },
   {
-    "id": "hecarim_wrmeta_generated",
+    "id": "hecarim_wrmeta_live",
     "championId": "hecarim",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
         "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "gluttonous_greaves",
+        "muramana",
+        "spear_of_shojin",
+        "seryldas_grudge",
+        "deaths_dance"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -3931,7 +4198,14 @@
     ],
     "keystone": "first_strike",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -3956,21 +4230,21 @@
     }
   },
   {
-    "id": "heimerdinger_wrmeta_generated",
+    "id": "heimerdinger_wrmeta_live",
     "championId": "heimerdinger",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "blackfire_torch",
+        "spellslingers_shoes",
+        "liandrys_torment",
+        "zhonyas_hourglass",
+        "rabadons_deathcap",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -4007,7 +4281,14 @@
     ],
     "keystone": "arcane_comet",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4032,21 +4313,21 @@
     }
   },
   {
-    "id": "hwei_wrmeta_generated",
+    "id": "hwei_wrmeta_live",
     "championId": "hwei",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "blackfire_torch",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "rabadons_deathcap",
+        "zhonyas_hourglass",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -4083,7 +4364,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4108,21 +4396,21 @@
     }
   },
   {
-    "id": "irelia_wrmeta_generated",
+    "id": "irelia_wrmeta_live",
     "championId": "irelia",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
+        "blade_of_the_ruined_king",
+        "gluttonous_greaves",
+        "hullbreaker",
+        "wits_end",
         "deaths_dance",
-        "armorcrusher_boots"
+        "guardian_angel"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -4160,7 +4448,14 @@
     ],
     "keystone": "aery",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4185,22 +4480,22 @@
     }
   },
   {
-    "id": "janna_wrmeta_generated",
+    "id": "janna_wrmeta_live",
     "championId": "janna",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "ardent_censer",
-        "redemption",
+        "crimson_lucidity",
         "harmonic_echo",
-        "staff_of_flowing_waters",
-        "armorcrusher_boots"
+        "redemption",
+        "ardent_censer",
+        "echoes_of_helia"
       ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -4237,7 +4532,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4262,21 +4564,21 @@
     }
   },
   {
-    "id": "jarvan_iv_wrmeta_generated",
+    "id": "jarvan_iv_wrmeta_live",
     "championId": "jarvan_iv",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
         "trinity_force",
-        "sundered_sky",
+        "armored_advance",
+        "black_cleaver",
         "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "frozen_heart",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -4314,7 +4616,14 @@
     ],
     "keystone": "dark_harvest",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4339,21 +4648,21 @@
     }
   },
   {
-    "id": "jhin_wrmeta_generated",
+    "id": "jhin_wrmeta_live",
     "championId": "jhin",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "the_collector",
+        "gunmetal_greaves",
+        "infinity_edge",
+        "rapid_firecannon",
+        "lord_dominiks_regards",
+        "galeforce"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -4391,7 +4700,14 @@
     ],
     "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4416,21 +4732,21 @@
     }
   },
   {
-    "id": "jinx_wrmeta_generated",
+    "id": "jinx_wrmeta_live",
     "championId": "jinx",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "hexoptics_c44",
+        "gunmetal_greaves",
+        "runaans_hurricane",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "galeforce"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -4467,7 +4783,14 @@
     ],
     "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4492,21 +4815,21 @@
     }
   },
   {
-    "id": "kai_sa_wrmeta_generated",
+    "id": "kai_sa_wrmeta_live",
     "championId": "kai_sa",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "statikk_shiv",
+        "gunmetal_greaves",
+        "guinsoos_rageblade",
+        "nashors_tooth",
+        "zhonyas_hourglass",
+        "rabadons_deathcap"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -4543,7 +4866,14 @@
     ],
     "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4568,21 +4898,21 @@
     }
   },
   {
-    "id": "kalista_wrmeta_generated",
+    "id": "kalista_wrmeta_live",
     "championId": "kalista",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "statikk_shiv",
+        "gunmetal_greaves",
+        "guinsoos_rageblade",
+        "terminus",
+        "runaans_hurricane",
+        "wits_end"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -4619,7 +4949,14 @@
     ],
     "keystone": "aery",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4644,21 +4981,21 @@
     }
   },
   {
-    "id": "karma_wrmeta_generated",
+    "id": "karma_wrmeta_live",
     "championId": "karma",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "bulwark_of_the_mountain",
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "armorcrusher_boots"
+        "ludens_echo",
+        "spellslingers_shoes",
+        "malignance",
+        "infinity_orb",
+        "rabadons_deathcap",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -4695,7 +5032,14 @@
     ],
     "keystone": "first_strike",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4720,21 +5064,21 @@
     }
   },
   {
-    "id": "kassadin_wrmeta_generated",
+    "id": "kassadin_wrmeta_live",
     "championId": "kassadin",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "rod_of_ages",
+        "spellslingers_shoes",
+        "seraphs_embrace",
+        "rabadons_deathcap",
+        "malignance",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -4771,7 +5115,14 @@
     ],
     "keystone": "first_strike",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4796,21 +5147,21 @@
     }
   },
   {
-    "id": "katarina_wrmeta_generated",
+    "id": "katarina_wrmeta_live",
     "championId": "katarina",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "lich_bane",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "zhonyas_hourglass",
+        "rabadons_deathcap",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -4847,7 +5198,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4872,21 +5230,21 @@
     }
   },
   {
-    "id": "kayle_wrmeta_generated",
+    "id": "kayle_wrmeta_live",
     "championId": "kayle",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "nashors_tooth",
+        "spellslingers_shoes",
+        "dusk_and_dawn",
+        "rabadons_deathcap",
+        "infinity_orb",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -4923,7 +5281,14 @@
     ],
     "keystone": "electrocute",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -4948,21 +5313,21 @@
     }
   },
   {
-    "id": "kennen_wrmeta_generated",
+    "id": "kennen_wrmeta_live",
     "championId": "kennen",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "stormsurge",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "zhonyas_hourglass",
+        "rabadons_deathcap",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -4999,7 +5364,14 @@
     ],
     "keystone": "dark_harvest",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5024,21 +5396,21 @@
     }
   },
   {
-    "id": "kha_zix_wrmeta_generated",
+    "id": "kha_zix_wrmeta_live",
     "championId": "kha_zix",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
+        "youmuus_ghostblade",
+        "gluttonous_greaves",
         "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "duskblade_of_draktharr",
+        "seryldas_grudge",
+        "edge_of_night"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -5075,7 +5447,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5100,21 +5479,21 @@
     }
   },
   {
-    "id": "kindred_wrmeta_generated",
+    "id": "kindred_wrmeta_live",
     "championId": "kindred",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "kraken_slayer",
+        "gunmetal_greaves",
+        "the_collector",
+        "lord_dominiks_regards",
+        "infinity_edge",
+        "guardian_angel"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -5151,7 +5530,14 @@
     ],
     "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5176,21 +5562,21 @@
     }
   },
   {
-    "id": "kogmaw_wrmeta_generated",
+    "id": "kogmaw_wrmeta_live",
     "championId": "kogmaw",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "blade_of_the_ruined_king",
+        "gunmetal_greaves",
+        "guinsoos_rageblade",
+        "phantom_dancer",
+        "terminus",
+        "wits_end"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -5227,7 +5613,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5252,21 +5645,21 @@
     }
   },
   {
-    "id": "lee_sin_wrmeta_generated",
+    "id": "lee_sin_wrmeta_live",
     "championId": "lee_sin",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
+        "youmuus_ghostblade",
+        "gluttonous_greaves",
         "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
+        "seryldas_grudge",
         "deaths_dance",
-        "armorcrusher_boots"
+        "guardian_angel"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -5303,7 +5696,14 @@
     ],
     "keystone": "ice_overlord",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5328,22 +5728,22 @@
     }
   },
   {
-    "id": "leona_wrmeta_generated",
+    "id": "leona_wrmeta_live",
     "championId": "leona",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "heartsteel",
-        "amaranths_twinguard",
-        "randuins_omen",
-        "frozen_heart",
-        "armorcrusher_boots"
+        "armored_advance",
+        "locket_of_the_iron_solari",
+        "dawnshroud",
+        "warmogs_armor",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "ice_overlord",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -5379,7 +5779,14 @@
     ],
     "keystone": "phase_rush",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5404,21 +5811,21 @@
     }
   },
   {
-    "id": "lillia_wrmeta_generated",
+    "id": "lillia_wrmeta_live",
     "championId": "lillia",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "liandrys_torment",
+        "spellslingers_shoes",
+        "riftmaker",
+        "zhonyas_hourglass",
+        "rylais_crystal_scepter",
+        "rabadons_deathcap"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -5455,7 +5862,14 @@
     ],
     "keystone": "electrocute",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5480,21 +5894,21 @@
     }
   },
   {
-    "id": "lissandra_wrmeta_generated",
+    "id": "lissandra_wrmeta_live",
     "championId": "lissandra",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "malignance",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "zhonyas_hourglass",
+        "rabadons_deathcap",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -5532,7 +5946,14 @@
     ],
     "keystone": "empowerment",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5557,21 +5978,21 @@
     }
   },
   {
-    "id": "lucian_wrmeta_generated",
+    "id": "lucian_wrmeta_live",
     "championId": "lucian",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "essence_reaver",
+        "gunmetal_greaves",
+        "navori_quickblades",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "bloodthirster"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -5608,7 +6029,14 @@
     ],
     "keystone": "aery",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5633,22 +6061,22 @@
     }
   },
   {
-    "id": "lulu_wrmeta_generated",
+    "id": "lulu_wrmeta_live",
     "championId": "lulu",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
+        "crimson_lucidity",
         "ardent_censer",
         "redemption",
         "harmonic_echo",
-        "staff_of_flowing_waters",
-        "armorcrusher_boots"
+        "staff_of_flowing_waters"
       ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -5684,7 +6112,14 @@
     ],
     "keystone": "arcane_comet",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5709,21 +6144,21 @@
     }
   },
   {
-    "id": "lux_wrmeta_generated",
+    "id": "lux_wrmeta_live",
     "championId": "lux",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "bulwark_of_the_mountain",
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "armorcrusher_boots"
+        "black_mist_scythe",
+        "spellslingers_shoes",
+        "ludens_echo",
+        "infinity_orb",
+        "rabadons_deathcap",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -5760,7 +6195,14 @@
     ],
     "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5785,22 +6227,22 @@
     }
   },
   {
-    "id": "malphite_wrmeta_generated",
+    "id": "malphite_wrmeta_live",
     "championId": "malphite",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "bulwark_of_the_mountain",
-        "heartsteel",
-        "amaranths_twinguard",
-        "randuins_omen",
-        "frozen_heart",
-        "armorcrusher_boots"
+        "iceborn_gauntlet",
+        "armored_advance",
+        "thornmail",
+        "zekes_convergence",
+        "gargoyle_stoneplate",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "ice_overlord",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -5836,7 +6278,14 @@
     ],
     "keystone": "ice_overlord",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5861,22 +6310,22 @@
     }
   },
   {
-    "id": "maokai_wrmeta_generated",
+    "id": "maokai_wrmeta_live",
     "championId": "maokai",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "bulwark_of_the_mountain",
-        "heartsteel",
-        "amaranths_twinguard",
-        "randuins_omen",
-        "frozen_heart",
-        "armorcrusher_boots"
+        "liandrys_torment",
+        "armored_advance",
+        "bloodletters_curse",
+        "imperial_mandate",
+        "unending_despair",
+        "zhonyas_hourglass"
       ],
-      "keystoneId": "ice_overlord",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -5912,7 +6361,14 @@
     ],
     "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -5937,21 +6393,21 @@
     }
   },
   {
-    "id": "master_yi_wrmeta_generated",
+    "id": "master_yi_wrmeta_live",
     "championId": "master_yi",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "kraken_slayer",
+        "gluttonous_greaves",
+        "the_collector",
+        "lord_dominiks_regards",
+        "infinity_edge",
+        "immortal_shieldbow"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -5988,7 +6444,14 @@
     ],
     "keystone": "arcane_comet",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -6013,21 +6476,21 @@
     }
   },
   {
-    "id": "mel_wrmeta_generated",
+    "id": "mel_wrmeta_live",
     "championId": "mel",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "blackfire_torch",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "zhonyas_hourglass",
+        "rabadons_deathcap",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -6064,7 +6527,14 @@
     ],
     "keystone": "aery",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -6089,22 +6559,22 @@
     }
   },
   {
-    "id": "milio_wrmeta_generated",
+    "id": "milio_wrmeta_live",
     "championId": "milio",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
+        "spellslingers_shoes",
+        "echoes_of_helia",
         "ardent_censer",
         "redemption",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "armorcrusher_boots"
+        "harmonic_echo"
       ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -6140,7 +6610,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -6165,21 +6642,21 @@
     }
   },
   {
-    "id": "miss_fortune_wrmeta_generated",
+    "id": "miss_fortune_wrmeta_live",
     "championId": "miss_fortune",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "the_collector",
+        "gunmetal_greaves",
+        "bloodthirster",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "rapid_firecannon"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -6216,7 +6693,14 @@
     ],
     "keystone": "arcane_comet",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -6241,21 +6725,21 @@
     }
   },
   {
-    "id": "morgana_wrmeta_generated",
+    "id": "morgana_wrmeta_live",
     "championId": "morgana",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "bulwark_of_the_mountain",
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "armorcrusher_boots"
+        "black_mist_scythe",
+        "spellslingers_shoes",
+        "blackfire_torch",
+        "liandrys_torment",
+        "zhonyas_hourglass",
+        "rylais_crystal_scepter"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -6293,7 +6777,14 @@
     ],
     "keystone": "aery",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -6318,22 +6809,22 @@
     }
   },
   {
-    "id": "nami_wrmeta_generated",
+    "id": "nami_wrmeta_live",
     "championId": "nami",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "bulwark_of_the_mountain",
+        "black_mist_scythe",
+        "crimson_lucidity",
+        "echoes_of_helia",
         "ardent_censer",
         "redemption",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "armorcrusher_boots"
+        "staff_of_flowing_waters"
       ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -6369,7 +6860,14 @@
     ],
     "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -6394,21 +6892,21 @@
     }
   },
   {
-    "id": "nasus_wrmeta_generated",
+    "id": "nasus_wrmeta_live",
     "championId": "nasus",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
+        "divine_sunderer",
+        "armored_advance",
         "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "frozen_heart",
+        "unending_despair",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -6445,7 +6943,14 @@
     ],
     "keystone": "ice_overlord",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -6470,22 +6975,22 @@
     }
   },
   {
-    "id": "nautilus_wrmeta_generated",
+    "id": "nautilus_wrmeta_live",
     "championId": "nautilus",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "heartsteel",
-        "amaranths_twinguard",
-        "randuins_omen",
-        "frozen_heart",
-        "armorcrusher_boots"
+        "armored_advance",
+        "locket_of_the_iron_solari",
+        "warmogs_armor",
+        "thornmail",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "ice_overlord",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -6521,7 +7026,14 @@
     ],
     "keystone": "dark_harvest",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -6546,21 +7058,21 @@
     }
   },
   {
-    "id": "nidalee_wrmeta_generated",
+    "id": "nidalee_wrmeta_live",
     "championId": "nidalee",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "lich_bane",
+        "spellslingers_shoes",
+        "rabadons_deathcap",
+        "infinity_orb",
+        "zhonyas_hourglass",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -6597,7 +7109,14 @@
     ],
     "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -6622,21 +7141,21 @@
     }
   },
   {
-    "id": "nilah_wrmeta_generated",
+    "id": "nilah_wrmeta_live",
     "championId": "nilah",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "the_collector",
+        "gunmetal_greaves",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "immortal_shieldbow",
+        "deaths_dance"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -6674,7 +7193,14 @@
     ],
     "keystone": "electrocute",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -6699,21 +7225,21 @@
     }
   },
   {
-    "id": "nocturne_wrmeta_generated",
+    "id": "nocturne_wrmeta_live",
     "championId": "nocturne",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
+        "duskblade_of_draktharr",
+        "armorcrusher_boots",
         "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "seryldas_grudge",
+        "serpents_fang",
+        "guardian_angel"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -6750,7 +7276,14 @@
     ],
     "keystone": "first_strike",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -6775,21 +7308,21 @@
     }
   },
   {
-    "id": "norra_wrmeta_generated",
+    "id": "norra_wrmeta_live",
     "championId": "norra",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "ludens_echo",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "rabadons_deathcap",
+        "malignance",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -6902,7 +7435,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -6927,21 +7467,21 @@
     }
   },
   {
-    "id": "olaf_wrmeta_generated",
+    "id": "olaf_wrmeta_live",
     "championId": "olaf",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
+        "stridebreaker",
+        "chainlaced_crushers",
+        "experimental_hexplate",
         "steraks_gage",
         "deaths_dance",
-        "armorcrusher_boots"
+        "amaranths_twinguard"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -6978,7 +7518,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -7003,21 +7550,21 @@
     }
   },
   {
-    "id": "orianna_wrmeta_generated",
+    "id": "orianna_wrmeta_live",
     "championId": "orianna",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "blackfire_torch",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "zhonyas_hourglass",
+        "rabadons_deathcap",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -7055,7 +7602,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -7080,21 +7634,21 @@
     }
   },
   {
-    "id": "pantheon_wrmeta_generated",
+    "id": "pantheon_wrmeta_live",
     "championId": "pantheon",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "duskblade_of_draktharr",
+        "armorcrusher_boots",
+        "blade_of_the_ruined_king",
+        "seryldas_grudge",
+        "the_collector",
+        "edge_of_night"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -7131,7 +7685,14 @@
     ],
     "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -7156,22 +7717,22 @@
     }
   },
   {
-    "id": "poppy_wrmeta_generated",
+    "id": "poppy_wrmeta_live",
     "championId": "poppy",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
         "heartsteel",
-        "amaranths_twinguard",
-        "randuins_omen",
-        "frozen_heart",
-        "steraks_gage",
-        "armorcrusher_boots"
+        "armored_advance",
+        "sunfire_aegis",
+        "thornmail",
+        "kaenic_rookern",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "ice_overlord",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -7207,7 +7768,14 @@
     ],
     "keystone": "ice_overlord",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -7232,21 +7800,21 @@
     }
   },
   {
-    "id": "pyke_wrmeta_generated",
+    "id": "pyke_wrmeta_live",
     "championId": "pyke",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "armorcrusher_boots"
+        "armorcrusher_boots",
+        "youmuus_ghostblade",
+        "duskblade_of_draktharr",
+        "serpents_fang",
+        "edge_of_night"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -7283,7 +7851,14 @@
     ],
     "keystone": "ice_overlord",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -7308,22 +7883,22 @@
     }
   },
   {
-    "id": "rakan_wrmeta_generated",
+    "id": "rakan_wrmeta_live",
     "championId": "rakan",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "ardent_censer",
-        "redemption",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "armorcrusher_boots"
+        "crimson_lucidity",
+        "zekes_convergence",
+        "locket_of_the_iron_solari",
+        "imperial_mandate",
+        "oceanids_trident"
       ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -7359,7 +7934,14 @@
     ],
     "keystone": "ice_overlord",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -7384,22 +7966,22 @@
     }
   },
   {
-    "id": "rammus_wrmeta_generated",
+    "id": "rammus_wrmeta_live",
     "championId": "rammus",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "heartsteel",
-        "amaranths_twinguard",
-        "randuins_omen",
-        "frozen_heart",
-        "steraks_gage",
-        "armorcrusher_boots"
+        "sunfire_aegis",
+        "armored_advance",
+        "thornmail",
+        "iceborn_gauntlet",
+        "unending_despair",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "ice_overlord",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -7435,7 +8017,14 @@
     ],
     "keystone": "ice_overlord",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -7460,22 +8049,22 @@
     }
   },
   {
-    "id": "rell_wrmeta_generated",
+    "id": "rell_wrmeta_live",
     "championId": "rell",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "heartsteel",
-        "amaranths_twinguard",
-        "randuins_omen",
-        "frozen_heart",
-        "armorcrusher_boots"
+        "armored_advance",
+        "zekes_convergence",
+        "radiant_virtue",
+        "knights_vow",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "ice_overlord",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -7511,7 +8100,14 @@
     ],
     "keystone": "first_strike",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -7536,21 +8132,21 @@
     }
   },
   {
-    "id": "rengar_wrmeta_generated",
+    "id": "rengar_wrmeta_live",
     "championId": "rengar",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "essence_reaver",
+        "armorcrusher_boots",
+        "bloodthirster",
+        "mortal_reminder",
+        "infinity_edge",
+        "guardian_angel"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -7588,7 +8184,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -7613,21 +8216,21 @@
     }
   },
   {
-    "id": "riven_wrmeta_generated",
+    "id": "riven_wrmeta_live",
     "championId": "riven",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
         "eclipse",
-        "trinity_force",
+        "armored_advance",
         "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "goredrinker",
+        "seryldas_grudge",
+        "guardian_angel"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -7664,7 +8267,14 @@
     ],
     "keystone": "phase_rush",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -7689,21 +8299,21 @@
     }
   },
   {
-    "id": "ryze_wrmeta_generated",
+    "id": "ryze_wrmeta_live",
     "championId": "ryze",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "rod_of_ages",
+        "spellslingers_shoes",
+        "seraphs_embrace",
+        "rabadons_deathcap",
+        "zhonyas_hourglass",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -7765,21 +8375,21 @@
     }
   },
   {
-    "id": "samira_wrmeta_generated",
+    "id": "samira_wrmeta_live",
     "championId": "samira",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "the_collector",
+        "gunmetal_greaves",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "immortal_shieldbow",
+        "bloodthirster"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -7817,7 +8427,14 @@
     ],
     "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -7842,22 +8459,22 @@
     }
   },
   {
-    "id": "senna_wrmeta_generated",
+    "id": "senna_wrmeta_live",
     "championId": "senna",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "bulwark_of_the_mountain",
-        "ardent_censer",
-        "redemption",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "armorcrusher_boots"
+        "black_mist_scythe",
+        "armorcrusher_boots",
+        "black_cleaver",
+        "statikk_shiv",
+        "rapid_firecannon",
+        "chempunk_chainsword"
       ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -7918,21 +8535,21 @@
     }
   },
   {
-    "id": "seraphine_wrmeta_generated",
+    "id": "seraphine_wrmeta_live",
     "championId": "seraphine",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "bulwark_of_the_mountain",
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "armorcrusher_boots"
+        "black_mist_scythe",
+        "crimson_lucidity",
+        "echoes_of_helia",
+        "ardent_censer",
+        "redemption",
+        "staff_of_flowing_waters"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -7969,7 +8586,14 @@
     ],
     "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -7994,22 +8618,22 @@
     }
   },
   {
-    "id": "shen_wrmeta_generated",
+    "id": "shen_wrmeta_live",
     "championId": "shen",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
         "heartsteel",
-        "amaranths_twinguard",
-        "randuins_omen",
-        "steraks_gage",
-        "armorcrusher_boots",
-        "whispering_circlet"
+        "armored_advance",
+        "sunfire_aegis",
+        "thornmail",
+        "force_of_nature",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "ice_overlord",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -8045,7 +8669,14 @@
     ],
     "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8070,21 +8701,21 @@
     }
   },
   {
-    "id": "shyvana_wrmeta_generated",
+    "id": "shyvana_wrmeta_live",
     "championId": "shyvana",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
         "trinity_force",
-        "sundered_sky",
+        "gluttonous_greaves",
+        "blade_of_the_ruined_king",
+        "wits_end",
         "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "amaranths_twinguard"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -8121,7 +8752,14 @@
     ],
     "keystone": "phase_rush",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8146,21 +8784,21 @@
     }
   },
   {
-    "id": "singed_wrmeta_generated",
+    "id": "singed_wrmeta_live",
     "championId": "singed",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "liandrys_torment",
+        "spellslingers_shoes",
+        "rylais_crystal_scepter",
+        "dead_mans_plate",
+        "zhonyas_hourglass",
+        "riftmaker"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -8197,7 +8835,14 @@
     ],
     "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8222,21 +8867,21 @@
     }
   },
   {
-    "id": "sivir_wrmeta_generated",
+    "id": "sivir_wrmeta_live",
     "championId": "sivir",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "yun_tal_wildarrows",
+        "gunmetal_greaves",
+        "navori_quickblades",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "bloodthirster"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -8273,7 +8918,14 @@
     ],
     "keystone": "ice_overlord",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8298,21 +8950,21 @@
     }
   },
   {
-    "id": "skarner_wrmeta_generated",
+    "id": "skarner_wrmeta_live",
     "championId": "skarner",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "sunfire_aegis",
+        "armored_advance",
+        "dead_mans_plate",
+        "unending_despair",
+        "thornmail",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -8350,7 +9002,14 @@
     ],
     "keystone": "aery",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8375,22 +9034,22 @@
     }
   },
   {
-    "id": "sona_wrmeta_generated",
+    "id": "sona_wrmeta_live",
     "championId": "sona",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "bulwark_of_the_mountain",
+        "black_mist_scythe",
+        "crimson_lucidity",
+        "echoes_of_helia",
         "ardent_censer",
         "redemption",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "armorcrusher_boots"
+        "harmonic_echo"
       ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -8427,7 +9086,14 @@
     ],
     "keystone": "aery",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8452,22 +9118,22 @@
     }
   },
   {
-    "id": "soraka_wrmeta_generated",
+    "id": "soraka_wrmeta_live",
     "championId": "soraka",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "bulwark_of_the_mountain",
+        "black_mist_scythe",
+        "crimson_lucidity",
+        "harmonic_echo",
         "ardent_censer",
         "redemption",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "armorcrusher_boots"
+        "staff_of_flowing_waters"
       ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -8503,7 +9169,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8528,21 +9201,21 @@
     }
   },
   {
-    "id": "swain_wrmeta_generated",
+    "id": "swain_wrmeta_live",
     "championId": "swain",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "bulwark_of_the_mountain",
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "armorcrusher_boots"
+        "blackfire_torch",
+        "spellslingers_shoes",
+        "rylais_crystal_scepter",
+        "zhonyas_hourglass",
+        "liandrys_torment",
+        "bloodletters_curse"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -8579,7 +9252,14 @@
     ],
     "keystone": "electrocute",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8604,21 +9284,21 @@
     }
   },
   {
-    "id": "syndra_wrmeta_generated",
+    "id": "syndra_wrmeta_live",
     "championId": "syndra",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "blackfire_torch",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "rabadons_deathcap",
+        "zhonyas_hourglass",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -8655,7 +9335,14 @@
     ],
     "keystone": "dark_harvest",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8680,21 +9367,21 @@
     }
   },
   {
-    "id": "taliyah_wrmeta_generated",
+    "id": "taliyah_wrmeta_live",
     "championId": "taliyah",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "ludens_echo",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "rabadons_deathcap",
+        "zhonyas_hourglass",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -8731,7 +9418,14 @@
     ],
     "keystone": "electrocute",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8756,21 +9450,21 @@
     }
   },
   {
-    "id": "talon_wrmeta_generated",
+    "id": "talon_wrmeta_live",
     "championId": "talon",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "youmuus_ghostblade",
+        "armorcrusher_boots",
+        "duskblade_of_draktharr",
+        "seryldas_grudge",
+        "edge_of_night",
+        "guardian_angel"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -8807,7 +9501,14 @@
     ],
     "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8832,21 +9533,21 @@
     }
   },
   {
-    "id": "teemo_wrmeta_generated",
+    "id": "teemo_wrmeta_live",
     "championId": "teemo",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "nashors_tooth",
+        "spellslingers_shoes",
+        "liandrys_torment",
+        "malignance",
+        "infinity_orb",
+        "rabadons_deathcap"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -8883,7 +9584,14 @@
     ],
     "keystone": "ice_overlord",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8908,22 +9616,22 @@
     }
   },
   {
-    "id": "thresh_wrmeta_generated",
+    "id": "thresh_wrmeta_live",
     "championId": "thresh",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "ardent_censer",
-        "redemption",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "armorcrusher_boots"
+        "armored_advance",
+        "locket_of_the_iron_solari",
+        "warmogs_armor",
+        "frozen_heart",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -8959,7 +9667,14 @@
     ],
     "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -8984,21 +9699,21 @@
     }
   },
   {
-    "id": "tristana_wrmeta_generated",
+    "id": "tristana_wrmeta_live",
     "championId": "tristana",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "yun_tal_wildarrows",
+        "gluttonous_greaves",
+        "infinity_edge",
+        "navori_quickblades",
+        "lord_dominiks_regards",
+        "bloodthirster"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -9035,7 +9750,14 @@
     ],
     "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9060,21 +9782,21 @@
     }
   },
   {
-    "id": "tryndamere_wrmeta_generated",
+    "id": "tryndamere_wrmeta_live",
     "championId": "tryndamere",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "yun_tal_wildarrows",
+        "gunmetal_greaves",
+        "blade_of_the_ruined_king",
+        "lord_dominiks_regards",
+        "infinity_edge",
+        "mercurial_scimitar"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -9111,7 +9833,14 @@
     ],
     "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9136,21 +9865,21 @@
     }
   },
   {
-    "id": "twisted_fate_wrmeta_generated",
+    "id": "twisted_fate_wrmeta_live",
     "championId": "twisted_fate",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "rod_of_ages",
+        "spellslingers_shoes",
+        "lich_bane",
+        "zhonyas_hourglass",
+        "rabadons_deathcap",
+        "phantom_dancer"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -9187,7 +9916,14 @@
     ],
     "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9212,21 +9948,21 @@
     }
   },
   {
-    "id": "twitch_wrmeta_generated",
+    "id": "twitch_wrmeta_live",
     "championId": "twitch",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "the_collector",
+        "gunmetal_greaves",
+        "fiendhunter_bolts",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "bloodthirster"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -9263,7 +9999,14 @@
     ],
     "keystone": "empowerment",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9288,21 +10031,21 @@
     }
   },
   {
-    "id": "urgot_wrmeta_generated",
+    "id": "urgot_wrmeta_live",
     "championId": "urgot",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
+        "black_cleaver",
+        "armored_advance",
         "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "thornmail",
+        "overlords_bloodmail",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -9340,7 +10083,14 @@
     ],
     "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9365,21 +10115,21 @@
     }
   },
   {
-    "id": "varus_wrmeta_generated",
+    "id": "varus_wrmeta_live",
     "championId": "varus",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "statikk_shiv",
+        "gunmetal_greaves",
+        "guinsoos_rageblade",
+        "terminus",
+        "zhonyas_hourglass",
+        "dusk_and_dawn"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -9416,7 +10166,14 @@
     ],
     "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9441,21 +10198,21 @@
     }
   },
   {
-    "id": "vayne_wrmeta_generated",
+    "id": "vayne_wrmeta_live",
     "championId": "vayne",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "kraken_slayer",
+        "gunmetal_greaves",
+        "guinsoos_rageblade",
+        "terminus",
+        "experimental_hexplate",
+        "blade_of_the_ruined_king"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -9492,7 +10249,14 @@
     ],
     "keystone": "electrocute",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9568,7 +10332,14 @@
     ],
     "keystone": "first_strike",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9593,21 +10364,21 @@
     }
   },
   {
-    "id": "vel_koz_wrmeta_generated",
+    "id": "vel_koz_wrmeta_live",
     "championId": "vel_koz",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "blackfire_torch",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "rabadons_deathcap",
+        "zhonyas_hourglass",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -9644,7 +10415,14 @@
     ],
     "keystone": "electrocute",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9669,21 +10447,21 @@
     }
   },
   {
-    "id": "vex_wrmeta_generated",
+    "id": "vex_wrmeta_live",
     "championId": "vex",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "ludens_echo",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "rabadons_deathcap",
+        "zhonyas_hourglass",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -9720,7 +10498,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9745,21 +10530,21 @@
     }
   },
   {
-    "id": "vi_wrmeta_generated",
+    "id": "vi_wrmeta_live",
     "championId": "vi",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
         "trinity_force",
+        "armored_advance",
         "sundered_sky",
         "steraks_gage",
         "deaths_dance",
-        "armorcrusher_boots"
+        "guardian_angel"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -9796,7 +10581,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9821,21 +10613,21 @@
     }
   },
   {
-    "id": "viego_wrmeta_generated",
+    "id": "viego_wrmeta_live",
     "championId": "viego",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "kraken_slayer",
+        "gluttonous_greaves",
+        "the_collector",
+        "immortal_shieldbow",
+        "lord_dominiks_regards",
+        "guardian_angel"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -9897,21 +10689,21 @@
     }
   },
   {
-    "id": "viktor_wrmeta_generated",
+    "id": "viktor_wrmeta_live",
     "championId": "viktor",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "blackfire_torch",
+        "spellslingers_shoes",
+        "lich_bane",
+        "rabadons_deathcap",
+        "zhonyas_hourglass",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -9948,7 +10740,14 @@
     ],
     "keystone": "phase_rush",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -9973,21 +10772,21 @@
     }
   },
   {
-    "id": "vladimir_wrmeta_generated",
+    "id": "vladimir_wrmeta_live",
     "championId": "vladimir",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "stormsurge",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "rabadons_deathcap",
+        "zhonyas_hourglass",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -10024,7 +10823,14 @@
     ],
     "keystone": "empowerment",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10049,21 +10855,21 @@
     }
   },
   {
-    "id": "warwick_wrmeta_generated",
+    "id": "warwick_wrmeta_live",
     "championId": "warwick",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
+        "stridebreaker",
+        "gunmetal_greaves",
+        "blade_of_the_ruined_king",
         "deaths_dance",
-        "armorcrusher_boots"
+        "maw_of_malmortius",
+        "amaranths_twinguard"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -10101,7 +10907,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10178,7 +10991,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10203,21 +11023,21 @@
     }
   },
   {
-    "id": "xayah_wrmeta_generated",
+    "id": "xayah_wrmeta_live",
     "championId": "xayah",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "yun_tal_wildarrows",
+        "gunmetal_greaves",
+        "navori_quickblades",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "guardian_angel"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -10255,7 +11075,14 @@
     ],
     "keystone": "phase_rush",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10280,21 +11107,21 @@
     }
   },
   {
-    "id": "xin_zhao_wrmeta_generated",
+    "id": "xin_zhao_wrmeta_live",
     "championId": "xin_zhao",
     "source": "WR-META",
-    "label": "Jungle WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
         "trinity_force",
+        "armored_advance",
         "sundered_sky",
+        "black_cleaver",
         "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "guardian_angel"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -10332,7 +11159,14 @@
     ],
     "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10357,21 +11191,21 @@
     }
   },
   {
-    "id": "yasuo_wrmeta_generated",
+    "id": "yasuo_wrmeta_live",
     "championId": "yasuo",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "blade_of_the_ruined_king",
+        "gunmetal_greaves",
+        "immortal_shieldbow",
+        "lord_dominiks_regards",
+        "infinity_edge",
+        "deaths_dance"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -10408,7 +11242,14 @@
     ],
     "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10433,21 +11274,21 @@
     }
   },
   {
-    "id": "yone_wrmeta_generated",
+    "id": "yone_wrmeta_live",
     "championId": "yone",
     "source": "WR-META",
-    "label": "Solo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "blade_of_the_ruined_king",
+        "gunmetal_greaves",
+        "immortal_shieldbow",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "guardian_angel"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -10484,7 +11325,14 @@
     ],
     "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10509,21 +11357,21 @@
     }
   },
   {
-    "id": "yunara_wrmeta_generated",
+    "id": "yunara_wrmeta_live",
     "championId": "yunara",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "kraken_slayer",
+        "gunmetal_greaves",
+        "phantom_dancer",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "immortal_shieldbow"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -10560,7 +11408,14 @@
     ],
     "keystone": "aery",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10585,22 +11440,22 @@
     }
   },
   {
-    "id": "yuumi_wrmeta_generated",
+    "id": "yuumi_wrmeta_live",
     "championId": "yuumi",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "bulwark_of_the_mountain",
+        "black_mist_scythe",
+        "crimson_lucidity",
+        "echoes_of_helia",
         "ardent_censer",
         "redemption",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "armorcrusher_boots"
+        "staff_of_flowing_waters"
       ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -10636,7 +11491,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10661,21 +11523,21 @@
     }
   },
   {
-    "id": "zed_wrmeta_generated",
+    "id": "zed_wrmeta_live",
     "championId": "zed",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
+        "youmuus_ghostblade",
+        "crimson_lucidity",
         "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "seryldas_grudge",
+        "serpents_fang",
+        "edge_of_night"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -10712,7 +11574,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10737,21 +11606,21 @@
     }
   },
   {
-    "id": "zeri_wrmeta_generated",
+    "id": "zeri_wrmeta_live",
     "championId": "zeri",
     "source": "WR-META",
-    "label": "Duo WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "yun_tal_wildarrows",
+        "gunmetal_greaves",
+        "runaans_hurricane",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "guardian_angel"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -10788,7 +11657,14 @@
     ],
     "keystone": "first_strike",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10813,21 +11689,21 @@
     }
   },
   {
-    "id": "ziggs_wrmeta_generated",
+    "id": "ziggs_wrmeta_live",
     "championId": "ziggs",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "ludens_echo",
+        "spellslingers_shoes",
+        "infinity_orb",
+        "rabadons_deathcap",
+        "zhonyas_hourglass",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -10864,7 +11740,14 @@
     ],
     "keystone": "aery",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10889,21 +11772,21 @@
     }
   },
   {
-    "id": "zilean_wrmeta_generated",
+    "id": "zilean_wrmeta_live",
     "championId": "zilean",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
         "bulwark_of_the_mountain",
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "armorcrusher_boots"
+        "crimson_lucidity",
+        "harmonic_echo",
+        "ardent_censer",
+        "redemption",
+        "oceanids_trident"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -10940,7 +11823,14 @@
     ],
     "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -10965,21 +11855,21 @@
     }
   },
   {
-    "id": "zoe_wrmeta_generated",
+    "id": "zoe_wrmeta_live",
     "championId": "zoe",
     "source": "WR-META",
-    "label": "Mid WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "eclipse",
-        "trinity_force",
-        "sundered_sky",
-        "steraks_gage",
-        "deaths_dance",
-        "armorcrusher_boots"
+        "ludens_echo",
+        "spellslingers_shoes",
+        "lich_bane",
+        "rabadons_deathcap",
+        "infinity_orb",
+        "void_staff"
       ],
-      "keystoneId": "lethal_tempo",
+      "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
   },
@@ -11016,7 +11906,14 @@
     ],
     "keystone": "aery",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -11041,22 +11938,22 @@
     }
   },
   {
-    "id": "zyra_wrmeta_generated",
+    "id": "zyra_wrmeta_live",
     "championId": "zyra",
     "source": "WR-META",
-    "label": "Support WR-META baseline",
+    "label": "WR-META Meta Build",
     "patch": "7.3g",
     "build": {
       "itemIds": [
-        "bulwark_of_the_mountain",
-        "ardent_censer",
-        "redemption",
-        "harmonic_echo",
-        "staff_of_flowing_waters",
-        "armorcrusher_boots"
+        "black_mist_scythe",
+        "spellslingers_shoes",
+        "blackfire_torch",
+        "liandrys_torment",
+        "rylais_crystal_scepter",
+        "rabadons_deathcap"
       ],
-      "keystoneId": "first_strike",
-      "keystoneStacks": 1
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
     }
   },
   {
@@ -11093,7 +11990,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -11112,7 +12016,14 @@
     ],
     "keystone": "fleet_footwork",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -11131,7 +12042,14 @@
     ],
     "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -11150,7 +12068,14 @@
     ],
     "keystone": "first_strike",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -11169,7 +12094,14 @@
     ],
     "keystone": "grasp_of_the_undying",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -11189,7 +12121,14 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -11208,7 +12147,14 @@
     ],
     "keystone": "lethal_tempo",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
@@ -11227,7 +12173,166 @@
     ],
     "keystone": "conqueror",
     "build": {
-      "itemIds": [],
+      "itemIds": [
+        "phantom_dancer",
+        "infinity_edge",
+        "bloodthirster",
+        "mortal_reminder",
+        "deaths_dance",
+        "steraks_gage"
+      ],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
+    }
+  },
+  {
+    "id": "ambessa_wrmeta_live",
+    "championId": "ambessa",
+    "source": "WR-META",
+    "label": "WR-META Meta Build",
+    "patch": "7.3g",
+    "build": {
+      "itemIds": [
+        "eclipse",
+        "armored_advance",
+        "black_cleaver",
+        "steraks_gage",
+        "deaths_dance",
+        "amaranths_twinguard"
+      ],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
+    }
+  },
+  {
+    "id": "gnar_wrmeta_live",
+    "championId": "gnar",
+    "source": "WR-META",
+    "label": "WR-META Meta Build",
+    "patch": "7.3g",
+    "build": {
+      "itemIds": [
+        "trinity_force",
+        "armored_advance",
+        "black_cleaver",
+        "steraks_gage",
+        "thornmail",
+        "amaranths_twinguard"
+      ],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
+    }
+  },
+  {
+    "id": "jax_wrmeta_live",
+    "championId": "jax",
+    "source": "WR-META",
+    "label": "WR-META Meta Build",
+    "patch": "7.3g",
+    "build": {
+      "itemIds": [
+        "trinity_force",
+        "armored_advance",
+        "sundered_sky",
+        "zhonyas_hourglass",
+        "deaths_dance",
+        "steraks_gage"
+      ],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
+    }
+  },
+  {
+    "id": "jayce_wrmeta_live",
+    "championId": "jayce",
+    "source": "WR-META",
+    "label": "WR-META Meta Build",
+    "patch": "7.3g",
+    "build": {
+      "itemIds": [
+        "youmuus_ghostblade",
+        "armorcrusher_boots",
+        "muramana",
+        "seryldas_grudge",
+        "serpents_fang",
+        "edge_of_night"
+      ],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
+    }
+  },
+  {
+    "id": "ksante_wrmeta_live",
+    "championId": "ksante",
+    "source": "WR-META",
+    "label": "WR-META Meta Build",
+    "patch": "7.3g",
+    "build": {
+      "itemIds": [
+        "iceborn_gauntlet",
+        "armored_advance",
+        "unending_despair",
+        "amaranths_twinguard",
+        "thornmail",
+        "kaenic_rookern"
+      ],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
+    }
+  },
+  {
+    "id": "renekton_wrmeta_live",
+    "championId": "renekton",
+    "source": "WR-META",
+    "label": "WR-META Meta Build",
+    "patch": "7.3g",
+    "build": {
+      "itemIds": [
+        "blade_of_the_ruined_king",
+        "armored_advance",
+        "trinity_force",
+        "steraks_gage",
+        "hullbreaker",
+        "amaranths_twinguard"
+      ],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
+    }
+  },
+  {
+    "id": "volibear_wrmeta_live",
+    "championId": "volibear",
+    "source": "WR-META",
+    "label": "WR-META Meta Build",
+    "patch": "7.3g",
+    "build": {
+      "itemIds": [
+        "dusk_and_dawn",
+        "armored_advance",
+        "navori_quickblades",
+        "unending_despair",
+        "thornmail",
+        "amaranths_twinguard"
+      ],
+      "keystoneId": "conqueror",
+      "keystoneStacks": 6
+    }
+  },
+  {
+    "id": "darius_wrmeta_live",
+    "championId": "darius",
+    "source": "WR-META",
+    "label": "WR-META Meta Build",
+    "patch": "7.3g",
+    "build": {
+      "itemIds": [
+        "divine_sunderer",
+        "armored_advance",
+        "spear_of_shojin",
+        "steraks_gage",
+        "dead_mans_plate",
+        "amaranths_twinguard"
+      ],
       "keystoneId": "conqueror",
       "keystoneStacks": 6
     }
