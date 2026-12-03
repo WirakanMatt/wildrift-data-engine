@@ -365,6 +365,49 @@ export interface ThreatProfile {
   hasPercentHpShred?: boolean;
   enemyLanerId?: string;
   enemyLaner?: Pick<Champion, "id" | "subclass"> & { magicShare: number };
+  laneState?: LaneMatchupState;
+  matchupEdge?: MatchupAdvantage;
+  liveGameState?: LiveGameState;
+}
+
+export type LaneMatchupState = "Advantaged" | "Even" | "Countered";
+export type MatchupAdvantage = "Advantaged" | "Even" | "Countered";
+export type LiveGameState = "Ahead" | "Even" | "Behind";
+
+export interface BuildPurchaseStep {
+  stepNumber: number;
+  phase:
+    | "Starter & First Recall (500g-1000g)"
+    | "Component Bridge (1100g-1300g)"
+    | "Boot Spike"
+    | "Core Item 1"
+    | "Core Item 2"
+    | "Core Item 3"
+    | "Situational Slot 4"
+    | "Capstone Slot 5";
+  itemName: string;
+  itemId?: string;
+  goldCost: number;
+  ehpGainPct: number;
+  damageGainPct: number;
+  reason: string;
+}
+
+export interface LanePurchasePlan {
+  scenarioCode:
+    | "ADVANTAGED_AHEAD"
+    | "ADVANTAGED_BEHIND"
+    | "COUNTERED_AHEAD"
+    | "COUNTERED_BEHIND"
+    | "EVEN_MATCHUP";
+  scenarioTitle: string;
+  scenarioSummary: string;
+  firstRecallComparison: {
+    optionA: { name: string; cost: number; ehpGainPct: number; dmgGainPct: number; verdict: string };
+    optionB: { name: string; cost: number; ehpGainPct: number; dmgGainPct: number; verdict: string };
+    winner: string;
+  };
+  steps: BuildPurchaseStep[];
 }
 
 export interface BuildConfig {

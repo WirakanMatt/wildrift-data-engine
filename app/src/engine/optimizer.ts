@@ -6,6 +6,7 @@ import {
   evaluateBuild,
   inferChampionArchetype,
   isHybridChampion,
+  getLaneScenarioCode,
   type CounterTriangleContext,
 } from "./calculator";
 import type {
@@ -24,6 +25,7 @@ import type {
   TargetDummy,
   ThreatProfile,
   DraftRole,
+  MatchupAdvantage,
   UserBuildAnalysis,
 } from "./types";
 import type { CalibrationProfile } from "./matchLog";
@@ -3081,6 +3083,8 @@ function optimizeSingleBuild(
   const isMeleeHybrid = !champion.isRanged && isHybridChampion(champion);
   const kitAnalysis = analyzeChampionKit(champion);
   const counterCtx = computeCounterTriangleContext(champion, evalTarget, evalThreat);
+  const laneEdge: MatchupAdvantage = evalThreat.matchupEdge ?? (counterCtx.laneMatchupWeight > 0.08 ? "Advantaged" : counterCtx.laneMatchupWeight < -0.08 ? "Countered" : "Even");
+  const laneScenario = getLaneScenarioCode(laneEdge, evalThreat.liveGameState ?? "Even");
   const { keystoneId, keystoneStacks, runePage } =
     options.runeOverride ??
     defaultRuneTemplate(
@@ -3124,7 +3128,7 @@ function optimizeSingleBuild(
           WAVE1_DRAIN_BRUISER_IDS.has(champion.id.toLowerCase()) &&
           evalThreat.magicShare < 0.22
         )
-    );
+    ).filter((cand) => !(laneScenario === "COUNTERED_BEHIND" && slot < 2 && ["black_cleaver", "spear_of_shojin", "warmogs_armor"].includes(cand.id)));
     const chosenCritChance = chosenItems.reduce(
       (sum, it) => sum + (it.stats.critChance ?? 0),
       0
@@ -3397,6 +3401,15 @@ function optimizeSingleBuild(
       if (rankedPool.length > 0) basePool = rankedPool;
     }
 
+    if (["ADVANTAGED_BEHIND", "COUNTERED_BEHIND"].includes(laneScenario) && slot < 2) {
+      const stabilizers = basePool.filter((candidate) => ["eclipse", "deaths_dance", "riftmaker", "steraks_gage", "frozen_heart", "randuins_omen", "kaenic_rookern", "force_of_nature"].includes(candidate.id));
+      if (stabilizers.length > 0) basePool = stabilizers;
+    }
+    if (laneScenario === "COUNTERED_AHEAD" && slot < 2) {
+      const protection = basePool.filter((candidate) => ["deaths_dance", "steraks_gage", "kaenic_rookern", "unending_despair"].includes(candidate.id));
+      if (protection.length > 0) basePool = protection;
+    }
+
     const isApDefensivePick = (it: Item) =>
       DEDICATED_DEFENSIVE_IDS.has(it.id) ||
       (archetype === "APBruiser" && AP_DEFENSIVE_RESISTS_IDS.has(it.id));
@@ -3536,6 +3549,9 @@ function optimizeSingleBuild(
 
   const bootThreatBonus = (boot: Item): number => {
     let bonus = isT3Boot(boot) ? 100 : 0;
+    if (laneScenario === "ADVANTAGED_AHEAD" && ["armorcrusher_boots", "spellslingers_shoes", "immortal_treads", "gunmetal_greaves"].includes(boot.id)) bonus += 1800;
+    if (["ADVANTAGED_BEHIND", "COUNTERED_BEHIND"].includes(laneScenario) && ["plated_steelcaps", "armored_advance", "mercurys_treads", "chainlaced_crushers"].includes(boot.id)) bonus += 2400;
+    if (laneScenario === "COUNTERED_AHEAD" && ["deaths_dance", "steraks_gage", "kaenic_rookern", "unending_despair"].some((id) => chosenIds.includes(id))) bonus += 500;
     const useDefBootTiebreak = !isSnowballBootMode(focus);
     if (useDefBootTiebreak && isMeleeBruiser) {
       const highApOrCc =

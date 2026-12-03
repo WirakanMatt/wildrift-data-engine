@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
 import { BuildResultCard } from "./components/BuildResultCard";
+import { LanePurchasePlanPanel } from "./components/LanePurchasePlanPanel";
 import { BenchmarkArenaPanel } from "./components/BenchmarkArenaPanel";
 import { ChampionScalingPanel } from "./components/ChampionScalingPanel";
 import { CombatTriangle } from "./components/CombatTriangle";
@@ -933,6 +934,24 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      <LanePurchasePlanPanel
+        champion={champion}
+        champions={champions}
+        enemyLaner={threat.enemyLanerId ? champions.find((candidate) => candidate.id === threat.enemyLanerId) ?? null : null}
+        build={buildA}
+        items={items}
+        threat={threat}
+        onThreatChange={setThreat}
+        onEnemyChange={(enemyLanerId) => {
+          const enemyLaner = enemyLanerId ? champions.find((candidate) => candidate.id === enemyLanerId) : undefined;
+          setThreat((current) => ({
+            ...current,
+            enemyLanerId,
+            enemyLaner: enemyLaner ? { id: enemyLaner.id, subclass: enemyLaner.subclass, magicShare: enemyLaner.damageProfile?.magic ?? 0.5 } : undefined,
+          }));
+        }}
+      />
 
       <section
         style={{

@@ -14,12 +14,26 @@ import type {
   SlotWPABreakdown,
   TargetDummy,
   ThreatProfile,
+  LanePurchasePlan,
+  BuildPurchaseStep,
+  MatchupAdvantage,
+  LiveGameState,
   WPAVerdictTag,
 } from "./types";
 import { getCombatSubclass, getSubclassMatchup } from "./taxonomy";
 import type { CalibrationProfile } from "./matchLog";
 
 export type { ChampionArchetype };
+
+export type LaneScenarioCode = LanePurchasePlan["scenarioCode"];
+
+export function getLaneScenarioCode(
+  matchupEdge: MatchupAdvantage,
+  liveGameState: LiveGameState = "Even"
+): LaneScenarioCode {
+  if (matchupEdge === "Even" || liveGameState === "Even") return "EVEN_MATCHUP";
+  return `${matchupEdge.toUpperCase()}_${liveGameState.toUpperCase()}` as LaneScenarioCode;
+}
 
 // Empirical calibration anchors are intentionally role-aware: frontline tanks
 // create damage through rotations and space, while enchanters create most of
@@ -281,6 +295,63 @@ export function computeCounterTriangleContext(
     peelWeightMultiplier,
     healShieldWeightMultiplier,
   };
+}
+
+export function generateLanePurchasePlan(
+  champion: Champion,
+  enemyLaner: Champion | null,
+  build: BuildConfig,
+  items: Item[],
+  threat: ThreatProfile
+): LanePurchasePlan {
+  const matchupEdge: MatchupAdvantage = threat.matchupEdge ?? (() => {
+    if (!enemyLaner) return "Even";
+    const weight = getSubclassMatchup(champion, enemyLaner).weight;
+    return weight > 0.08 ? "Advantaged" : weight < -0.08 ? "Countered" : "Even";
+  })();
+  const liveState: LiveGameState = threat.liveGameState ?? "Even";
+  const scenarioCode = getLaneScenarioCode(matchupEdge, liveState);
+  const behind = liveState === "Behind";
+  const enemyMagic = Boolean(enemyLaner?.championClass === "Mage" || (enemyLaner?.damageProfile?.magic ?? 0) > 0.55 || (threat.enemyLaner?.magicShare ?? 0) > 0.55);
+  const archetype = inferChampionArchetype(champion);
+  const levelFour = aggregateStats(champion, 4, [], undefined, 0);
+  const physicalWeight = enemyMagic ? 0.25 : 0.75;
+  const magicWeight = 1 - physicalWeight;
+  const baseEhp = levelFour.maxHP * (1 + (physicalWeight * levelFour.armor + magicWeight * levelFour.mr) / 100);
+  const resistEhp = levelFour.maxHP * (1 + (physicalWeight * levelFour.armor + magicWeight * (levelFour.mr + 20)) / 100);
+  const hpEhpGain = (150 * (1 + (physicalWeight * levelFour.armor + magicWeight * levelFour.mr) / 100) / Math.max(1, baseEhp)) * 100;
+  const mantleGain = (resistEhp / Math.max(1, baseEhp) - 1) * 100;
+  const offensiveBase = Math.max(220, levelFour.totalAD * 0.65 + (archetype === "APMage" ? 80 : 0));
+  const adDamageGain = 12 / offensiveBase * 100;
+  const apDamageGain = 25 / offensiveBase * 100;
+  const defensiveName = enemyMagic ? "Null-Magic Mantle" : "Health Crystal";
+  const defensiveEhpGain = enemyMagic ? mantleGain : hpEhpGain;
+  const defensiveDamageGain = enemyMagic ? 0 : hpEhpGain * 0.08;
+  const offensiveName = archetype === "APMage" ? "Amplifying Tome" : "Long Sword";
+  const offensiveDamageGain = archetype === "APMage" ? apDamageGain : adDamageGain;
+  const offensiveEhpGain = 0;
+  const defensiveWins = behind || scenarioCode === "COUNTERED_AHEAD";
+  const optionA = { name: defensiveName, cost: 500, ehpGainPct: Number(defensiveEhpGain.toFixed(1)), dmgGainPct: Number(defensiveDamageGain.toFixed(1)), verdict: defensiveWins ? "Buy now: crosses the next all-in survival threshold." : "Hold as the defensive pivot if the lane turns." };
+  const optionB = { name: offensiveName, cost: 500, ehpGainPct: offensiveEhpGain, dmgGainPct: Number(offensiveDamageGain.toFixed(1)), verdict: defensiveWins ? "Delay: damage does not prevent the next lethal window." : "Buy now: converts the matchup edge into pressure." };
+  const firstRecallComparison = { optionA, optionB, winner: defensiveWins ? defensiveName : offensiveName };
+  const names = new Map(items.map((item) => [item.id, item.name]));
+  const itemName = (id: string) => names.get(id) ?? id.replaceAll("_", " ").replace(/\b\w/g, (char) => char.toUpperCase());
+  const coreIds = build.itemIds.filter((id) => !["boots", "plated_steelcaps", "mercurys_treads", "armorcrusher_boots", "armored_advance", "chainlaced_crushers", "spellslingers_shoes", "immortal_treads", "gunmetal_greaves"].includes(id));
+  const defensiveBoot = enemyMagic ? "mercurys_treads" : "plated_steelcaps";
+  const offensiveBoot = champion.isRanged ? "armorcrusher_boots" : "armored_advance";
+  const bootUpgrade = behind ? defensiveBoot : offensiveBoot;
+  const phases: BuildPurchaseStep["phase"][] = ["Starter & First Recall (500g-1000g)", "Component Bridge (1100g-1300g)", "Boot Spike", "Core Item 1", "Core Item 2", "Boot Spike", "Core Item 3", "Situational Slot 4"];
+  const ids = [undefined, coreIds[0], "boots", coreIds[0], coreIds[1], bootUpgrade, coreIds[2], coreIds[3] ?? coreIds[2]];
+  const costs = [500, 1100, 500, 0, 0, 1000, 0, 0];
+  const steps = phases.map((phase, index) => {
+    const id = ids[index];
+    const name = index === 0 ? firstRecallComparison.winner : index === 1 ? (id ? `${itemName(id)} components` : "Save for Core Item 1") : id ? itemName(id) : "Save for next component";
+    const ehp = index === 0 && defensiveWins ? defensiveEhpGain : 0;
+    const dmg = index === 0 && !defensiveWins ? offensiveDamageGain : 0;
+    return { stepNumber: index + 1, phase, itemName: name, itemId: id, goldCost: costs[index], ehpGainPct: Number(ehp.toFixed(1)), damageGainPct: Number(dmg.toFixed(1)), reason: index === 0 ? `Level 4 math: ${name} adds ${ehp.toFixed(1)}% EHP versus ${dmg.toFixed(1)}% rotation damage, so it ${defensiveWins ? "survives the next trade" : "maximizes kill pressure"}.` : index === 2 ? `Boot timing reduces the dominant ${enemyMagic ? "magic" : "physical"} threat before the first completed core.` : `Step ${index + 1} preserves the ${behind ? "stabilization" : "power-curve"} path while spending gold toward ${name}.` };
+  });
+  const titles: Record<LaneScenarioCode, string> = { ADVANTAGED_AHEAD: "Advantaged Matchup · Playing Ahead", ADVANTAGED_BEHIND: "Advantaged Matchup · Behind Early — Stabilize Mode", COUNTERED_AHEAD: "Countered Matchup · Playing Ahead — Protect the Shutdown", COUNTERED_BEHIND: "Countered Matchup · Playing Behind", EVEN_MATCHUP: "Even Matchup · Build the Reliable Curve" };
+  return { scenarioCode, scenarioTitle: titles[scenarioCode], scenarioSummary: `${matchupEdge} theoretical edge combined with ${liveState.toLowerCase()} live gold state. First recall favors ${firstRecallComparison.winner} under the Level 4 EHP/damage model.`, firstRecallComparison, steps };
 }
 
 export function inferChampionArchetype(champion: Champion): ChampionArchetype {

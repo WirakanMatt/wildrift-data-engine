@@ -11,6 +11,7 @@ import {
   computeSlotWPAAnalysis,
   cumulativeGrowthMultiplier,
   evaluateBuild,
+  generateLanePurchasePlan,
   getChampionLevelTable,
   getItemRestrictionReason,
   inferChampionArchetype,
@@ -100,6 +101,28 @@ describe("Unit Test 48 — Patch 7.3g item data and formatting", () => {
       if (sources.has(preset.source)) expect(preset.build.itemIds.every((id: string) => itemIds.has(id))).toBe(true);
     }
     expect((publishedPresetsRaw as unknown as Array<{ source: string }>).some((preset) => sources.has(preset.source))).toBe(true);
+  });
+
+  it("Test 53: separates theoretical matchup edge from live game state in exact lane purchase plans", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const ambessa = champions.find((champion) => champion.id === "ambessa")!;
+    const garen = champions.find((champion) => champion.id === "garen")!;
+    const build: BuildConfig = { itemIds: ["eclipse", "deaths_dance", "steraks_gage", "armored_advance"], keystoneId: "conqueror", keystoneStacks: 6 };
+    const behind = generateLanePurchasePlan(ambessa, garen, build, items, { magicShare: 0.3, incomingBurst: 3200, matchupEdge: "Countered", liveGameState: "Behind" });
+    expect(behind.scenarioCode).toBe("COUNTERED_BEHIND");
+    expect(behind.firstRecallComparison.optionA.ehpGainPct).toBeGreaterThan(behind.firstRecallComparison.optionB.dmgGainPct);
+    expect(behind.steps).toHaveLength(8);
+    expect(behind.steps.map((step) => step.stepNumber)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    const syndra = champions.find((champion) => champion.id === "syndra")!;
+    const fizz = champions.find((champion) => champion.id === "fizz")!;
+    const ahead = generateLanePurchasePlan(syndra, fizz, build, items, { magicShare: 0.5, incomingBurst: 2800, matchupEdge: "Advantaged", liveGameState: "Ahead" });
+    const apBehind = generateLanePurchasePlan(syndra, fizz, build, items, { magicShare: 0.5, incomingBurst: 2800, matchupEdge: "Advantaged", liveGameState: "Behind" });
+    expect(ahead.firstRecallComparison.winner).toBe("Amplifying Tome");
+    expect(apBehind.firstRecallComparison.winner).toMatch(/Health Crystal|Null-Magic Mantle/);
+    const counteredAhead = generateLanePurchasePlan(ambessa, garen, build, items, { magicShare: 0.3, incomingBurst: 3200, matchupEdge: "Countered", liveGameState: "Ahead" });
+    expect(counteredAhead.scenarioCode).toBe("COUNTERED_AHEAD");
+    expect(counteredAhead.steps.some((step) => /deaths|steraks|kaenic|despair/i.test(`${step.itemId} ${step.itemName}`))).toBe(true);
   });
 });
 
