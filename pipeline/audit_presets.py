@@ -1,0 +1,144 @@
+"""Validate and repair external benchmark presets across all 144 champions."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+API_DIR = Path(__file__).resolve().parent.parent / "app" / "public" / "api" / "latest"
+
+SUPPORT_QUEST_IDS = {
+    "relic_shield", "bulwark_of_the_mountain",
+    "spectral_sickle", "black_mist_scythe",
+    "ancient_coin", "talisman_of_ascension",
+}
+
+PURE_SUPPORTS = {
+    "alistar", "bard", "blitzcrank", "braum", "janna", "leona", "lulu",
+    "milio", "nami", "rakan", "renata", "senna", "seraphine", "sona",
+    "soraka", "thresh", "yuumi", "zilean",
+}
+
+TANK_POOL = ["sunfire_aegis", "amaranths_twinguard", "heartsteel", "kaenic_rookern", "randuins_omen", "frozen_heart"]
+FIGHTER_POOL = ["black_cleaver", "deaths_dance", "steraks_gage", "sundered_sky", "spear_of_shojin", "guardian_angel"]
+AP_POOL = ["rabadons_deathcap", "infinity_orb", "liandrys_torment", "riftmaker", "crown_of_the_shattered_queen", "cosmic_drive"]
+AD_CRIT_POOL = ["infinity_edge", "phantom_dancer", "bloodthirster", "mortal_reminder", "magnetic_blaster", "guardian_angel"]
+TANK_CHAMP_IDS = {
+    "ornn", "shen", "sion", "malphite", "maokai", "nautilus",
+    "cho_gath", "chogath", "zac", "amumu", "rammus", "mundo", "dr_mundo",
+}
+BOOT_FALLBACKS = [
+    "armored_advance", "chainlaced_crushers", "crimson_lucidity",
+    "immortal_treads", "spellslingers_shoes", "gunmetal_greaves", "armorcrusher_boots",
+]
+
+
+def _archetype_pool_and_boot(champ: dict[str, Any]) -> tuple[list[str], str]:
+    cid = str(champ.get("id", ""))
+    roles = set(champ.get("roles", []))
+    tags = set(champ.get("tags", []))
+    if cid in PURE_SUPPORTS:
+        return TANK_POOL + AP_POOL, "crimson_lucidity"
+    if "Tank" in roles or "坦克" in roles or cid in TANK_CHAMP_IDS:
+        return TANK_POOL + FIGHTER_POOL, "armored_advance"
+    if "Mage" in roles or "法师" in roles or "AP" in tags:
+        return AP_POOL, "spellslingers_shoes"
+    if "Marksman" in roles or "射手" in roles:
+        return AD_CRIT_POOL, "gunmetal_greaves"
+    return FIGHTER_POOL + TANK_POOL, "armored_advance"
+
+
+def audit_and_repair_presets(api_dir: Path = API_DIR) -> dict[str, int]:
+    champions = {c["id"]: c for c in json.loads((api_dir / "champions.json").read_text(encoding="utf-8"))}
+    items = {i["id"]: i for i in json.loads((api_dir / "items.json").read_text(encoding="utf-8"))}
+    runes = json.loads((api_dir / "runes.json").read_text(encoding="utf-8"))
+    presets_path = api_dir / "presets.json"
+    presets = json.loads(presets_path.read_text(encoding="utf-8"))
+
+    valid_keystones = {
+        r["id"] for r in runes if r.get("slotType") == "keystone" or r.get("isKeystone") or r.get("tier") == 0
+    } or {r["id"] for r in runes}
+
+    repaired = 0
+    for p in presets:
+        cid = str(p.get("championId", ""))
+        b = p.get("build", {})
+        raw_ids = list(b.get("itemIds", []))
+        pool, default_boot = _archetype_pool_and_boot(champions.get(cid, {"id": cid}))
+
+        seen_ids: set[str] = set()
+        seen_groups: set[str] = set()
+        non_boots: list[str] = []
+        chosen_boot: str | None = None
+        changed = False
+
+        for iid in raw_ids:
+            if iid in SUPPORT_QUEST_IDS and cid not in PURE_SUPPORTS:
+                changed = True
+                continue
+            it = items.get(iid)
+            if not it:
+                changed = True
+                continue
+            groups = set(it.get("uniqueGroups", []))
+            if it.get("slotType") == "boot":
+                if not chosen_boot and not (groups & seen_groups):
+                    chosen_boot = iid
+                    seen_ids.add(iid)
+                    seen_groups |= groups
+                else:
+                    changed = True
+                continue
+            if iid in seen_ids or (groups & seen_groups):
+                changed = True
+                continue
+            non_boots.append(iid)
+            seen_ids.add(iid)
+            seen_groups |= groups
+
+        for cand_id in pool + FIGHTER_POOL + AP_POOL:
+            if len(non_boots) >= 5:
+                break
+            cand = items.get(cand_id)
+            if not cand or cand_id in seen_ids or cand.get("slotType") == "boot":
+                continue
+            c_groups = set(cand.get("uniqueGroups", []))
+            if not (c_groups & seen_groups):
+                non_boots.append(cand_id)
+                seen_ids.add(cand_id)
+                seen_groups |= c_groups
+                changed = True
+
+        if not chosen_boot:
+            for b_cand in [default_boot, *BOOT_FALLBACKS]:
+                b_it = items.get(b_cand)
+                if b_it and not (set(b_it.get("uniqueGroups", [])) & seen_groups):
+                    chosen_boot = b_cand
+                    changed = True
+                    break
+
+        final_ids = (non_boots[:5] + ([chosen_boot] if chosen_boot else []))[:6]
+        if final_ids != raw_ids:
+            changed = True
+        b["itemIds"] = final_ids
+
+        if b.get("keystoneId") not in valid_keystones:
+            b["keystoneId"] = "grasp_of_the_undying" if cid in TANK_CHAMP_IDS else "conqueror"
+            changed = True
+
+        p["build"] = b
+
+        if cid not in PURE_SUPPORTS and "Support" in str(p.get("label", "")):
+            p["label"] = str(p["label"]).replace("Support", "Solo")
+            changed = True
+
+        if changed:
+            repaired += 1
+
+    presets_path.write_text(json.dumps(presets, indent=2), encoding="utf-8")
+    return {"total": len(presets), "repaired": repaired}
+
+
+if __name__ == "__main__":
+    stats = audit_and_repair_presets()
+    print(f"[OK] Audited {stats['total']} presets (repaired={stats['repaired']})")
