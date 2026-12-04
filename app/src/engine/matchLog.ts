@@ -2,7 +2,6 @@ import type { Champion, ThreatProfile } from "./types";
 import { evaluateDraft } from "./draft";
 import { getChampionDraftVector } from "./draftEvaluator";
 import { ENGINE_20M_DAMAGE_BASELINES } from "./calculator";
-import { SEED_MATCHES } from "./seedMatches";
 
 export type MatchRole = "Solo" | "Jungle" | "Mid" | "Duo" | "Support";
 export type MatchQueue = "Ranked" | "Legendary Ranked" | "Normal";
@@ -70,12 +69,11 @@ function readStorage(key: string): unknown {
 
 function storedHistory() {
   const raw = readStorage(STORAGE_KEY);
-  const data = raw as { matches?: unknown; deleted?: string[]; hideSeeds?: boolean } | null;
+  const data = raw as { matches?: unknown; deleted?: string[] } | null;
   const values = Array.isArray(raw) ? raw : data?.matches;
   return {
     matches: Array.isArray(values) ? values.filter(isMatch) : [],
     deleted: new Set(Array.isArray(data?.deleted) ? data.deleted : []),
-    hideSeeds: data?.hideSeeds === true,
   };
 }
 
@@ -84,27 +82,23 @@ export function loadMatchHistory(): LoggedMatch[] {
   const raw = readStorage("wr_latest_match_log_import");
   const values = Array.isArray(raw) ? raw : (raw as { matches?: unknown } | null)?.matches ?? [raw];
   const imported = Array.isArray(values) ? values.filter(isMatch) : [];
-  const history = [...imported, ...stored.matches];
-  const hideSeeds = stored.hideSeeds || history.some((match) => !isSeed(match));
-  const visible = hideSeeds ? history.filter((match) => !isSeed(match)) : [...SEED_MATCHES, ...history];
+  const visible = [...imported, ...stored.matches].filter((match) => !isSeed(match));
   return deduplicateMatches(visible).filter((match) => !stored.deleted.has(matchSignature(match)));
 }
 
-export function saveMatchHistory(matches: LoggedMatch[], removed?: LoggedMatch, clearSeeds = false): void {
+export function saveMatchHistory(matches: LoggedMatch[], removed?: LoggedMatch): void {
   const stored = storedHistory();
-  const deduped = deduplicateMatches(matches);
+  const deduped = deduplicateMatches(matches.filter((match) => !isSeed(match)));
   for (const match of deduped) stored.deleted.delete(matchSignature(match));
   if (removed) stored.deleted.add(matchSignature(removed));
-  const hideSeeds = stored.hideSeeds || clearSeeds || deduped.some((match) => !isSeed(match))
-    || Boolean(removed && !isSeed(removed));
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ matches: deduped, deleted: [...stored.deleted], hideSeeds }));
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ matches: deduped, deleted: [...stored.deleted] }));
   } catch { /* browser storage unavailable */ }
 }
 
 export function clearDuplicateSeeds(matches: LoggedMatch[]): LoggedMatch[] {
   const next = deduplicateMatches(matches.filter((match) => !isSeed(match)));
-  saveMatchHistory(next, undefined, true);
+  saveMatchHistory(next);
   return next;
 }
 

@@ -966,7 +966,7 @@ export function evaluateDraftMatchup(
       else if (tier === "S") metaScore = clamp(metaScore + 10, 0, 100);
       else if (tier === "A") metaScore = clamp(metaScore + 5, 0, 100);
       if (tier === "S+" || tier === "S") {
-        reasons.push(`${tier} Tier (${winRate.toFixed(1)}% CN WR)`);
+        reasons.push(`CN Tier ${tier}`);
       }
     }
 

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { EvidenceBadge } from "./EvidenceBadge";
 import type {
   EvaluationResult,
   Item,
@@ -9,6 +10,7 @@ import type {
 interface ComparisonTableProps {
   evalA: EvaluationResult;
   evalB: EvaluationResult;
+  estimatedKit?: boolean;
   slotWpaA?: SlotWPABreakdown[];
   slotWpaB?: SlotWPABreakdown[];
   itemMap?: Map<string, Item>;
@@ -31,7 +33,7 @@ interface MetricRow {
 function formatWpaDisplay(wpa?: SimulatedWPASummary): string {
   if (!wpa) return "—";
   const sign = wpa.wpaPoints >= 0 ? "+" : "";
-  return `${sign}${wpa.wpaPoints.toFixed(1)} pp (${wpa.baselineWinProb.toFixed(1)}% → ${wpa.postBuildWinProb.toFixed(1)}%) · ${wpa.verdictTag}`;
+  return `${sign}${wpa.wpaPoints.toFixed(1)}`;
 }
 
 function pctDiff(base: number, target: number): number {
@@ -60,11 +62,13 @@ function BurstSurvivalBadge({ survives }: { survives: boolean }) {
 export function ComparisonTable({
   evalA,
   evalB,
+  estimatedKit = false,
   slotWpaA,
   slotWpaB,
   itemMap,
 }: ComparisonTableProps) {
   const [activeSlotBuild, setActiveSlotBuild] = useState<"A" | "B">("A");
+  const estimate = estimatedKit ? "~" : "";
   const winsA: string[] = [];
   const winsB: string[] = [];
 
@@ -98,9 +102,9 @@ export function ComparisonTable({
   if (evalA.wpa && evalB.wpa) {
     const wpaDiff = evalA.wpa.wpaPoints - evalB.wpa.wpaPoints;
     if (wpaDiff >= 0.5) {
-      winsA.push(`Simulated WPA (+${wpaDiff.toFixed(1)} pp)`);
+      winsA.push(`Build Score (+${wpaDiff.toFixed(1)})`);
     } else if (wpaDiff <= -0.5) {
-      winsB.push(`Simulated WPA (+${Math.abs(wpaDiff).toFixed(1)} pp)`);
+      winsB.push(`Build Score (+${Math.abs(wpaDiff).toFixed(1)})`);
     }
   }
 
@@ -121,14 +125,14 @@ export function ComparisonTable({
 
   const rows: MetricRow[] = [
     {
-      label: "Simulated WPA (Δ Win Prob)",
+      label: "Build Score",
       a: evalA.wpa?.wpaPoints ?? 0,
       b: evalB.wpa?.wpaPoints ?? 0,
       displayA: formatWpaDisplay(evalA.wpa),
       displayB: formatWpaDisplay(evalB.wpa),
       higherIsBetter: true,
       isSummaryKey: true,
-      summaryName: "Simulated WPA",
+      summaryName: "Build Score",
       decimals: 1,
     },
     {
@@ -194,6 +198,7 @@ export function ComparisonTable({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+      <div><EvidenceBadge label="Modeled" /></div>
       {/* Executive Build A Wins vs Build B Wins Tradeoff Cards */}
       <div
         style={{
@@ -323,11 +328,11 @@ export function ComparisonTable({
                   if (row.a > row.b) {
                     winner = "A";
                     badgeText = `Build A Wins`;
-                    detailText = `A ahead by +${absDiff.toFixed(dec)} pp`;
+                    detailText = `A ahead by +${absDiff.toFixed(dec)}`;
                   } else {
                     winner = "B";
                     badgeText = `Build B Wins`;
-                    detailText = `B ahead by +${absDiff.toFixed(dec)} pp`;
+                    detailText = `B ahead by +${absDiff.toFixed(dec)}`;
                   }
                 }
               } else {
@@ -348,12 +353,8 @@ export function ComparisonTable({
                 }
               }
 
-              const barA = row.isSummaryKey
-                ? evalA.wpa?.postBuildWinProb ?? Math.max(0, row.a)
-                : row.a;
-              const barB = row.isSummaryKey
-                ? evalB.wpa?.postBuildWinProb ?? Math.max(0, row.b)
-                : row.b;
+              const barA = row.a;
+              const barB = row.b;
               const barMax = Math.max(0.01, barA, barB);
               const pctBarA = barA > 0 ? Math.min(100, (barA / barMax) * 100) : 0;
               const pctBarB = barB > 0 ? Math.min(100, (barB / barMax) * 100) : 0;
@@ -384,7 +385,7 @@ export function ComparisonTable({
                       color: winner === "A" ? "#4ade80" : "#e2e8f0",
                     }}
                   >
-                    {row.displayA ?? row.a.toFixed(dec)}
+                    {!row.lowerIsBetter && estimate}{row.displayA ?? row.a.toFixed(dec)}
                     {row.isBurstRow && <BurstSurvivalBadge survives={evalA.survivesBurst} />}
                   </td>
                   <td
@@ -394,7 +395,7 @@ export function ComparisonTable({
                       color: winner === "B" ? "#38bdf8" : "#e2e8f0",
                     }}
                   >
-                    {row.displayB ?? row.b.toFixed(dec)}
+                    {!row.lowerIsBetter && estimate}{row.displayB ?? row.b.toFixed(dec)}
                     {row.isBurstRow && <BurstSurvivalBadge survives={evalB.survivesBurst} />}
                   </td>
                   <td style={{ padding: "12px 14px" }}>
@@ -458,7 +459,7 @@ export function ComparisonTable({
         </table>
       </div>
 
-      {/* Slot-by-Slot WPA Breakdown */}
+      {/* Slot Scores */}
       {(slotWpaA || slotWpaB) && (
         <section
           style={{
@@ -480,10 +481,10 @@ export function ComparisonTable({
           >
             <div>
               <div style={{ fontSize: 15, fontWeight: 700, color: "#f8fafc" }}>
-                Slot-by-Slot WPA Breakdown
+                Slot Scores
               </div>
               <div style={{ fontSize: 12.5, color: "#94a3b8" }}>
-                Stage-scaled marginal WPA, cumulative win probability added, and top legal slot alternatives.
+                Build score changes by purchase stage and top legal alternatives.
               </div>
             </div>
             <div style={{ display: "flex", gap: 6 }}>
@@ -519,7 +520,7 @@ export function ComparisonTable({
                     }}
                   >
                     Build {key}
-                    {wpa ? ` (${wpa.wpaPoints >= 0 ? "+" : ""}${wpa.wpaPoints.toFixed(1)} pp)` : ""}
+                    {wpa ? ` (${estimate}${wpa.wpaPoints >= 0 ? "+" : ""}${wpa.wpaPoints.toFixed(1)})` : ""}
                   </button>
                 );
               })}
@@ -591,7 +592,7 @@ export function ComparisonTable({
                         }}
                       >
                         {slot.selectedItemId
-                          ? `${slot.selectedMarginalWpa >= 0 ? "+" : ""}${slot.selectedMarginalWpa.toFixed(1)} pp`
+                          ? `${estimate}${slot.selectedMarginalWpa >= 0 ? "+" : ""}${slot.selectedMarginalWpa.toFixed(1)}`
                           : "—"}
                       </span>
                     </div>
@@ -608,8 +609,7 @@ export function ComparisonTable({
                         {equippedName}
                       </span>
                       <span style={{ fontSize: 12, color: "#94a3b8", flexShrink: 0 }}>
-                        Cum. {slot.cumulativeWpa >= 0 ? "+" : ""}
-                        {slot.cumulativeWpa.toFixed(1)} pp
+                        Cumulative {estimate}{slot.cumulativeWpa >= 0 ? "+" : ""}{slot.cumulativeWpa.toFixed(1)}
                       </span>
                     </div>
 
@@ -644,9 +644,9 @@ export function ComparisonTable({
                                 {cand.itemName}
                               </span>
                               <span style={{ flexShrink: 0, color: "#38bdf8" }}>
-                                {cand.slotWinProb.toFixed(1)}% ·{" "}
+                                {estimate}
                                 {cand.marginalWpa >= 0 ? "+" : ""}
-                                {cand.marginalWpa.toFixed(1)} pp
+                                {cand.marginalWpa.toFixed(1)}
                               </span>
                             </div>
                           );

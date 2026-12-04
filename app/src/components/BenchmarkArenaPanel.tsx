@@ -86,7 +86,7 @@ export function BenchmarkArenaPanel({ champion, starterBuilds, presets, level, t
     ...external,
     ...custom.filter((p) => p.championId === champion.id),
     ];
-  }, [starterBuilds, presets, custom, champion, items]);
+  }, [starterBuilds, presets, custom, champion]);
 
   const rows = useMemo(() => allPresets.filter((preset) => preset?.build?.itemIds).map((preset): ArenaRow => {
     const one = evaluateBuild(champion, 7, preset.build, items, runes, { maxHP: 1250, bonusHP: 0, armor: 55, mr: 40 }, threat);

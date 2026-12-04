@@ -107,7 +107,7 @@ KIT_OVERRIDES: dict[tuple[str, str], tuple[float, str]] = {
     ("poppy", "ambessa"): (2.6, "Steadfast Presence W grounds Ambessa's entire dash-passive chain"),
     ("poppy", "irelia"): (2.5, "W anti-dash blocks Bladesurge resets and shuts down all-in"),
     ("poppy", "yasuo"): (2.3, "W blocks Sweeping Blade mobility and E wall-stun wins short trades"),
-    ("poppy", "leesin"): (2.2, "W interrupts Resonating Strike & Safeguard engages in river"),
+    ("poppy", "lee_sin"): (2.2, "W interrupts Resonating Strike & Safeguard engages in river"),
     ("poppy", "renekton"): (2.0, "W stops Slice & Dice dash and W percentage-HP trades win melee"),
     ("vex", "yasuo"): (2.5, "Doom & Gloom passive punishes every dash reset with instant fear"),
     ("vex", "irelia"): (2.5, "Passive fear + W shield shut down Q reset chains in mid lane"),
@@ -118,16 +118,16 @@ KIT_OVERRIDES: dict[tuple[str, str], tuple[float, str]] = {
     ("malphite", "jax"): (2.3, "Ground Slam AS slow cripples Jax's passive/ult DPS; armor stacking walls AD"),
     ("malphite", "fiora"): (2.0, "AS slow + Comet poke disrupt vitals; armor spike blunts early trades"),
     ("malphite", "tryndamere"): (2.5, "Attack-speed slow + frozen armor stacking neutralize crit split-push"),
-    ("rammus", "masteryi"): (2.8, "Defensive Ball Curl + Taunt reflect Yi's rapid on-hit autos"),
+    ("rammus", "master_yi"): (2.8, "Defensive Ball Curl + Taunt reflect Yi's rapid on-hit autos"),
     ("rammus", "yasuo"): (2.4, "Taunt + Thornmail reflection punish crit melee DPS heavily"),
     ("rammus", "tryndamere"): (2.5, "Taunt + armor reflection hard-counter pure physical auto-attackers"),
     ("gwen", "ornn"): (2.5, "Thousand Cuts true/%HP damage shreds high-HP tank; W blocks ult"),
     ("gwen", "sion"): (2.5, "True damage %HP passive melts stacked Soul Furnace HP; E dodges Q"),
-    ("gwen", "drmundo"): (2.4, "Percent-HP true damage cuts straight through Mundo's massive HP pool"),
+    ("gwen", "dr_mundo"): (2.4, "Percent-HP true damage cuts straight through Mundo's massive HP pool"),
     ("fiora", "ornn"): (2.4, "Riposte parries brittle/ult knockup into stun; %HP true damage melts tank"),
     ("fiora", "sion"): (2.4, "Riposte turns telegraphed Decimating Smash into a free stun"),
     ("fiora", "mordekaiser"): (2.1, "Riposte blocks Death's Grasp/ult and mobile vitals out-duel passive"),
-    ("vayne", "drmundo"): (2.6, "Silver Bolts %max-HP true damage + Condemn kite demolish immobile HP tank"),
+    ("vayne", "dr_mundo"): (2.6, "Silver Bolts %max-HP true damage + Condemn kite demolish immobile HP tank"),
     ("vayne", "garen"): (2.4, "Tumble + Condemn prevent Garen from ever sticking in melee range"),
     ("mordekaiser", "shen"): (2.1, "Realm of Death cancels Stand United peel and wins sustained melee"),
     ("mordekaiser", "malphite"): (2.2, "Magic damage & passive shred bypass Malphite's armor stacking"),
@@ -215,6 +215,9 @@ def main() -> None:
 
     champ_by_id = {c["id"]: c for c in champs_raw}
 
+    missing_ids = {champion_id for pair in KIT_OVERRIDES for champion_id in pair} - champ_by_id.keys()
+    assert not missing_ids, f"Unknown champion IDs in KIT_OVERRIDES: {sorted(missing_ids)}"
+
     # Build lane pools + average CN winrate per champion-lane
     lane_wrs: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
     for r in rows:
@@ -247,7 +250,7 @@ def main() -> None:
                 if opp["id"] == user["id"]:
                     continue
                 raw_score, reason = score_matchup(user, opp, lane)
-                # Convert score (-3..+3) into realistic Wild Rift winrate delta (-6.5%..+6.5%)
+                # Scale the heuristic score for consumers of the legacy winRateDelta field.
                 wr_delta = round(max(-6.8, min(6.8, raw_score * 2.15)), 2)
                 scored.append((raw_score, wr_delta, opp, reason))
 

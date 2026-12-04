@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -11,10 +11,6 @@ from cn_utils import TENCENT_HEADERS, parse_tencent_js
 from build_matchups_json import main as build_matchups_main
 from build_presets import main as build_presets_main
 
-try:
-    from scrape_site_builds import main as scrape_site_builds
-except ImportError:
-    scrape_site_builds = None
 
 HERO_LIST_URL = (
     "https://game.gtimg.cn/images/lgamem/act/lrlib/js/heroList/hero_list.js"
@@ -163,42 +159,9 @@ def build_cn_meta_ranks(
                                     "statDate": stat_date,
                                 }
                             )
-    except Exception as exc:
+    except (httpx.HTTPError, ValueError, TypeError, AttributeError) as exc:
         print(f"[WARN] Could not fetch CN hero_rank_list_v2: {exc}")
-
-    # Offline fallback: derive Diamond+ / All rows from existing cnRankStats on champions
-    if not meta_rows:
-        for champ in champions_full:
-            stats = champ.get("cnRankStats")
-            if not isinstance(stats, dict):
-                continue
-            win_rate = float(stats.get("winRate", 0) or 0)
-            pick_rate = float(stats.get("pickRate", 0) or 0)
-            ban_rate = float(stats.get("banRate", 0) or 0)
-            hid = str(champ.get("cnHeroId", ""))
-            if hid and hid not in rank_map:
-                rank_map[hid] = stats
-            row_key = (str(champ["id"]), "All", "diamond_plus")
-            if row_key in seen_meta_rows:
-                continue
-            seen_meta_rows.add(row_key)
-            meta_rows.append(
-                {
-                    "championId": champ["id"],
-                    "cnHeroId": hid,
-                    "name": champ["name"],
-                    "avatar": champ.get("avatar", ""),
-                    "class": champ.get("championClass", ""),
-                    "subclass": champ.get("subclass", ""),
-                    "lane": "All",
-                    "rankTier": "diamond_plus",
-                    "winRate": round(win_rate, 2),
-                    "pickRate": round(pick_rate, 2),
-                    "banRate": round(ban_rate, 2),
-                    "tier": compute_meta_tier(win_rate, pick_rate, ban_rate),
-                    "statDate": str(stats.get("statDate", "") or ""),
-                }
-            )
+        return {}, []
 
     return rank_map, meta_rows
 
@@ -213,6 +176,16 @@ def load_generated_or_fallback(filename: str, fallback: list[Any]) -> list[Any]:
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
     return fallback
+
+
+def latest_cn_stat_date(rows: list[dict[str, Any]]) -> date | None:
+    dates = []
+    for row in rows:
+        try:
+            dates.append(date.fromisoformat(row.get("statDate") or ""))
+        except (TypeError, ValueError):
+            continue
+    return max(dates, default=None)
 
 
 def build_static_api() -> None:
@@ -237,7 +210,24 @@ def build_static_api() -> None:
         except Exception as exc:
             print(f"[WARN] Could not fetch hero_list.js count: {exc}")
 
-    # Attach live CN ranked stats to every champion
+    ranks_path = OUT_DIR / "meta_ranks.json"
+    cached_rows = []
+    if ranks_path.exists():
+        cached_rows = json.loads(ranks_path.read_text(encoding="utf-8")).get("rows", [])
+    fetched_date = latest_cn_stat_date(meta_rank_rows)
+    cached_date = latest_cn_stat_date(cached_rows)
+    cn_fetch_ok = fetched_date is not None and (cached_date is None or fetched_date >= cached_date)
+    if not cn_fetch_ok:
+        print("[WARN] CN ranked stats unavailable or older than the published snapshot")
+        meta_rank_rows = cached_rows
+        cn_ranks = {
+            str(row["cnHeroId"]): {key: row[key] for key in ("winRate", "pickRate", "banRate", "statDate")}
+            for row in cached_rows
+            if row["rankTier"] == "diamond_plus" and row["lane"] == "All"
+        }
+    cn_stat_date = latest_cn_stat_date(meta_rank_rows)
+
+    # Attach CN ranked stats to every champion
     for champ in champions_full:
         cid = str(champ.get("cnHeroId", ""))
         if cid in cn_ranks:
@@ -257,6 +247,8 @@ def build_static_api() -> None:
     meta = {
         "patch": overrides["patch"],
         "generatedAt": generated_at,
+        "cnFetchOk": cn_fetch_ok,
+        "cnStatDate": cn_stat_date.isoformat() if cn_stat_date else None,
         "rules": overrides["rules"],
         "endpoints": {
             "champions": "./api/latest/champions.json",
@@ -281,12 +273,12 @@ def build_static_api() -> None:
 
     meta_ranks_payload = {
         "patch": overrides["patch"],
-        "updatedAt": generated_at,
+        "updatedAt": cn_stat_date.isoformat() if cn_stat_date else "",
         "rows": meta_rank_rows,
     }
 
     (OUT_DIR / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    (OUT_DIR / "meta_ranks.json").write_text(
+    ranks_path.write_text(
         json.dumps(meta_ranks_payload, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     (OUT_DIR / "champions.json").write_text(
@@ -312,11 +304,6 @@ def build_static_api() -> None:
         f"(Patch {overrides['patch']} | {len(champions_full)} champs, "
         f"{len(ui_items)}/{len(items_full)} items, {len(ui_runes)}/{len(runes_full)} runes)"
     )
-
-
-def _run_site_build_scraper() -> None:
-    if scrape_site_builds is not None:
-        scrape_site_builds(["--cache"])
 
 
 def main() -> None:

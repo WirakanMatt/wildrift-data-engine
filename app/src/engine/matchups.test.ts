@@ -8,7 +8,7 @@ import type { Champion, WildRiftMatchupDatabase } from "./types";
 const db = rawMatchups as unknown as WildRiftMatchupDatabase;
 const champions = rawChampions as unknown as Champion[];
 
-describe("Wild Rift empirical matchup database", () => {
+describe("Wild Rift heuristic matchup database", () => {
   it("contains the complete calibrated roster and legal mutually exclusive buckets", () => {
     expect(db.totalRoleProfiles).toBe(193);
     expect(db.totalMatchupEntries).toBe(2895);
@@ -32,7 +32,7 @@ describe("Wild Rift empirical matchup database", () => {
     }
   });
 
-  it("returns empirical Poppy/Ambessa and Vex/Yasuo lane intel and boosts draft recommendations", () => {
+  it("returns heuristic Poppy/Ambessa and Vex/Yasuo lane intel and boosts draft recommendations", () => {
     const poppy = lookupRoleMatchup(db, "Solo", "poppy", "ambessa");
     const vex = lookupRoleMatchup(db, "Mid", "vex", "yasuo");
     expect(poppy?.bucket).toBe("advantageous");
@@ -47,5 +47,11 @@ describe("Wild Rift empirical matchup database", () => {
     const poppyWithout = without.recommendations.find((recommendation) => recommendation.champion.id === "poppy");
     const poppyWith = withIntel.recommendations.find((recommendation) => recommendation.champion.id === "poppy");
     if (poppyWithout && poppyWith) expect(poppyWith.totalScore).toBeGreaterThan(poppyWithout.totalScore);
+  });
+
+  it("applies the canonical Master Yi kit override in Jungle", () => {
+    const matchup = lookupRoleMatchup(db, "Jungle", "rammus", "master_yi");
+    expect(matchup?.bucket).toBe("advantageous");
+    expect(matchup?.reason).toContain("Defensive Ball Curl");
   });
 });

@@ -1209,7 +1209,7 @@ function defaultRuneTemplate(
         keystoneId,
         keystoneStacks: allRunes.find((r) => r.id === keystoneId)?.maxStacks ?? 0,
         runePage: {
-          primaryTree: keystoneId === "first_strike" ? "Sorcery" : "Domination",
+          primaryTree: "Domination",
           primaryRow1: pick("sudden_impact", "cheap_shot"),
           primaryRow2: pick("chain_assault", "tyrant"),
           primaryRow3: pick("eyeball_collector", "relentless_hunter"),
@@ -3092,7 +3092,7 @@ function optimizeSingleBuild(
       ["garen", "darius", "sett", "mordekaiser"].includes(evalThreat.enemyLaner.id.toLowerCase()) &&
       laneEdge === "Countered"
   );
-  const { keystoneId, keystoneStacks, runePage } =
+  const runeTemplate =
     options.runeOverride ??
     defaultRuneTemplate(
       archetype,
@@ -3103,6 +3103,40 @@ function optimizeSingleBuild(
       champion,
       kitAnalysis
     );
+  const keystone = allRunes.find((rune) => rune.slot === "keystone" && rune.id === runeTemplate.keystoneId && rune.id !== "none")
+    ?? allRunes.find((rune) => rune.slot === "keystone" && rune.id !== "none");
+  const keystoneId = keystone?.id ?? "none";
+  const keystoneStacks = keystone?.id === runeTemplate.keystoneId
+    ? runeTemplate.keystoneStacks
+    : keystone?.maxStacks ?? 0;
+  const page = runeTemplate.runePage;
+  const minors = allRunes.filter((rune) =>
+    rune.slot === "minor" && (rune.row === 1 || rune.row === 2 || rune.row === 3)
+  );
+  const trees = ["Domination", "Precision", "Resolve", "Sorcery"] as const;
+  const completeTrees = trees.filter((tree) =>
+    [1, 2, 3].every((row) => minors.some((rune) => rune.tree === tree && rune.row === row))
+  );
+  const primaryTree = completeTrees.includes(page.primaryTree) ? page.primaryTree : completeTrees[0] ?? page.primaryTree;
+  const pickMinor = (preferred: string, tree: RunePage["primaryTree"], row?: 1 | 2 | 3) => {
+    const candidates = minors.filter((rune) => rune.tree === tree && (row === undefined || rune.row === row));
+    // Partial catalogs used by combat callers may omit a whole rune row.
+    return candidates.find((rune) => rune.id === preferred)?.id ?? candidates[0]?.id ?? preferred;
+  };
+  const secondaryTrees = trees.filter((tree) => tree !== primaryTree && minors.some((rune) => rune.tree === tree));
+  const fallbackSecondaryTree = primaryTree === "Resolve" ? "Precision" : "Resolve";
+  const secondaryTree = secondaryTrees.includes(page.secondaryTree)
+    ? page.secondaryTree
+    : secondaryTrees.find((tree) => minors.some((rune) => rune.tree === tree && rune.id === page.secondaryRune))
+      ?? secondaryTrees[0] ?? fallbackSecondaryTree;
+  const runePage: RunePage = {
+    primaryTree,
+    primaryRow1: pickMinor(page.primaryRow1, primaryTree, 1),
+    primaryRow2: pickMinor(page.primaryRow2, primaryTree, 2),
+    primaryRow3: pickMinor(page.primaryRow3, primaryTree, 3),
+    secondaryTree,
+    secondaryRune: pickMinor(page.secondaryRune, secondaryTree),
+  };
 
   const chosenIds: string[] = [];
   const chosenItems: Item[] = [];
@@ -4678,10 +4712,11 @@ export function explainBuild(
   const bootId = itemIds[5];
   const bootName = bootId ? formatItemLabel(bootId, itemMap) : "No Slot 6 Boots";
   const keystoneName = formatRuneLabel(build.keystoneId || "conqueror", runes);
-  const wpaVal = evaluation.wpa?.wpaPoints ?? 0;
-  const wpaTag = `${wpaVal >= 0 ? "+" : ""}${wpaVal.toFixed(1)} pp WPA`;
+  const buildScore = evaluation.wpa?.wpaPoints ?? 0;
+  const estimate = champion.englishVerified === true ? "" : "~";
+  const scoreLabel = `Build Score ${estimate}${buildScore >= 0 ? "+" : ""}${buildScore.toFixed(1)}`;
 
-  const headline = `${label ? `${label} — ` : ""}${champion.name} (${kit.playstyleTag}, ${wpaTag})`;
+  const headline = `${label ? `${label} — ` : ""}${champion.name} (${kit.playstyleTag}, ${scoreLabel})`;
 
   // Core synergy (Slots 1-2 + kit)
   const hasSheen = itemIds.slice(0, 2).some((id) => SHEEN_CORE_IDS.has(id) || id === "lich_bane");

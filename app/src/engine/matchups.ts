@@ -1,5 +1,12 @@
 import type { ChampionRoleMatchups, MatchupLane, WildRiftMatchupDatabase } from "./types";
 
+export const matchupVerdicts = {
+  hardCounter: "Risky",
+  even: "Even",
+  advantageous: "Strong",
+  unlisted: "Even",
+} as const;
+
 export function getRoleMatchupProfile(db: WildRiftMatchupDatabase | null | undefined, lane: MatchupLane, championId: string): ChampionRoleMatchups | null {
   return db?.roles?.[lane]?.[championId] ?? null;
 }

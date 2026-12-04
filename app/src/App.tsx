@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
+import { EvidenceBadge } from "./components/EvidenceBadge";
 import { BuildResultCard } from "./components/BuildResultCard";
 import { LanePurchasePlanPanel } from "./components/LanePurchasePlanPanel";
 import { BenchmarkArenaPanel } from "./components/BenchmarkArenaPanel";
@@ -191,11 +192,13 @@ function pickDefaultBuilds(
 }
 
 export default function App() {
-  try {
-    window.localStorage.removeItem("wr_latest_match_log_import");
-  } catch {
-    // Browser storage may be unavailable.
-  }
+  useEffect(() => {
+    try {
+      window.localStorage.removeItem("wr_latest_match_log_import");
+    } catch {
+      // Browser storage may be unavailable.
+    }
+  }, []);
 
   const [meta, setMeta] = useState<ApiMeta | null>(null);
   const [metaRanks, setMetaRanks] = useState<CNMetaRanksPayload | null>(null);
@@ -383,11 +386,9 @@ export default function App() {
     [champion, buildB, items, runes, dummy, threat]
   );
 
+  const estimate = champion?.englishVerified === true ? "" : "~";
   const selectedCnMeta = useMemo(() => {
     if (!champion) return null;
-    if (champion.cnRankStats && champion.cnRankStats.winRate > 0) {
-      return champion.cnRankStats;
-    }
     const row = metaRanks?.rows.find(
       (r) => r.championId === champion.id && r.rankTier === "diamond_plus" && r.lane === "All"
     );
@@ -492,9 +493,9 @@ export default function App() {
                   : inferChampionArchetype(champion)}
                 {champion.upcoming ? " • Upcoming" : ""}
               </span>
+              <EvidenceBadge label={champion.englishVerified === true ? "Verified Kit" : "Estimated Kit"} />
               {selectedCnMeta && selectedCnMeta.winRate > 0 && (
                 <span
-                  title={`CN Ranked Stats (${selectedCnMeta.statDate || "Latest"})`}
                   style={{
                     fontSize: 12,
                     fontWeight: 600,
@@ -505,20 +506,14 @@ export default function App() {
                     color: "#86efac",
                   }}
                 >
-                  CN: {selectedCnMeta.winRate.toFixed(1)}% WR • {selectedCnMeta.pickRate.toFixed(1)}% PR •{" "}
+                  <EvidenceBadge label="Measured" date={selectedCnMeta.statDate} />{" "}
+                  CN Diamond+ {selectedCnMeta.winRate.toFixed(1)}% WR • {selectedCnMeta.pickRate.toFixed(1)}% PR •{" "}
                   {selectedCnMeta.banRate.toFixed(1)}% BR
                 </span>
               )}
             </div>
             <small style={{ color: "#94a3b8" }}>
-              Patch {meta?.patch} • {champions.length} Champions • {items.length} English Items •{" "}
-              {champion.abilities.length > 0
-                ? "Verified Ability Kit"
-                : `Archetype Rotation (${
-                    champion.championClass && champion.subclass
-                      ? `${champion.championClass} · ${champion.subclass}`
-                      : inferChampionArchetype(champion)
-                  })`}
+              Patch {meta?.patch} • {champions.length} Champions • {items.length} English Items
             </small>
           </div>
         </div>
@@ -548,15 +543,10 @@ export default function App() {
           <select value={champId} onChange={(e) => handleSelectChampion(e.target.value)}>
             {filteredChampions.map((c) => {
               const roleLabel = formatChampionRoles(c.roles);
-              const wr =
-                c.cnRankStats && c.cnRankStats.winRate > 0
-                  ? ` • ${c.cnRankStats.winRate.toFixed(1)}% WR`
-                  : "";
               return (
                 <option key={c.id} value={c.id}>
                   {c.name}
                   {roleLabel ? ` (${roleLabel})` : ""}
-                  {wr}
                 </option>
               );
             })}
@@ -1109,10 +1099,10 @@ export default function App() {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                 <span style={{ fontSize: 11, color: "#94a3b8" }}>
                   {sb.archetype === "Enchanter"
-                    ? `H&S/s ${sb.evaluation.healShieldPerSec.toFixed(0)} • Burst ${sb.evaluation.comboBurst.toFixed(0)} • EHP ${sb.evaluation.weightedEHP.toFixed(0)}`
+                    ? `H&S/s ${estimate}${sb.evaluation.healShieldPerSec.toFixed(0)} • Burst ${estimate}${sb.evaluation.comboBurst.toFixed(0)} • EHP ${estimate}${sb.evaluation.weightedEHP.toFixed(0)}`
                     : sb.archetype === "VanguardTank"
-                    ? `Burst ${sb.evaluation.comboBurst.toFixed(0)} • DPS ${sb.evaluation.autoDps.toFixed(0)} • EHP ${sb.evaluation.weightedEHP.toFixed(0)} • Peel ${sb.evaluation.peelScore.toFixed(0)}`
-                    : `Burst ${sb.evaluation.comboBurst.toFixed(0)} • DPS ${sb.evaluation.autoDps.toFixed(0)} • EHP ${sb.evaluation.weightedEHP.toFixed(0)}`}
+                    ? `Burst ${estimate}${sb.evaluation.comboBurst.toFixed(0)} • DPS ${estimate}${sb.evaluation.autoDps.toFixed(0)} • EHP ${estimate}${sb.evaluation.weightedEHP.toFixed(0)} • Peel ${estimate}${sb.evaluation.peelScore.toFixed(0)}`
+                    : `Burst ${estimate}${sb.evaluation.comboBurst.toFixed(0)} • DPS ${estimate}${sb.evaluation.autoDps.toFixed(0)} • EHP ${estimate}${sb.evaluation.weightedEHP.toFixed(0)}`}
                 </span>
                 <div style={{ display: "flex", gap: 6 }}>
                   <button
@@ -1153,6 +1143,7 @@ export default function App() {
       <div className="build-editors-row">
         <BuildEditor
           championName={champion.name}
+          estimatedKit={champion.englishVerified !== true}
           config={buildA}
           evalResult={evalA}
           itemMap={itemMap}
@@ -1215,6 +1206,7 @@ export default function App() {
         </div>
         <BuildEditor
           championName={champion.name}
+          estimatedKit={champion.englishVerified !== true}
           config={buildB}
           evalResult={evalB}
           itemMap={itemMap}
@@ -1264,6 +1256,7 @@ export default function App() {
           <ComparisonTable
             evalA={evalA}
             evalB={evalB}
+            estimatedKit={champion.englishVerified !== true}
             itemMap={itemMap}
             slotWpaA={slotWpaA}
             slotWpaB={slotWpaB}
@@ -1369,6 +1362,7 @@ function BuildEditor({
   title,
   saveButtonLabel,
   championName,
+  estimatedKit,
   level,
   evalResult,
   config,
@@ -1383,6 +1377,7 @@ function BuildEditor({
   title: string;
   saveButtonLabel: string;
   championName: string;
+  estimatedKit: boolean;
   level: number;
   evalResult: EvaluationResult;
   config: BuildConfig;
@@ -1394,6 +1389,7 @@ function BuildEditor({
   slotWpa?: SlotWPABreakdown[];
   warnings: string[];
 }) {
+  const estimate = estimatedKit ? "~" : "";
   const [cookName, setCookName] = useState("");
   const [copied, setCopied] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
@@ -1440,7 +1436,7 @@ function BuildEditor({
       `${championName} (Lv ${level}) — ${title}`,
       `Keystone: ${runeName(config.keystoneId)} | Minor Runes: ${minorNames}`,
       `Items: ${itemsLine}`,
-      `Combo Burst: ${evalResult.comboBurst.toFixed(0)} | Sustained DPS: ${evalResult.autoDps.toFixed(0)} | Weighted EHP: ${evalResult.weightedEHP.toFixed(0)}`,
+      `Combo Burst: ${estimate}${evalResult.comboBurst.toFixed(0)} | Sustained DPS: ${estimate}${evalResult.autoDps.toFixed(0)} | Weighted EHP: ${estimate}${evalResult.weightedEHP.toFixed(0)}`,
     ].join("\n");
 
     try {
@@ -1463,9 +1459,10 @@ function BuildEditor({
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 12 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
           <h3 style={{ margin: 0 }}>{title}</h3>
+          <EvidenceBadge label="Modeled" />
           {evalResult.wpa && (
             <span
-              title="Simulated Win Probability Added (Baseline -> Post-Build Win Prob)"
+              title="Modeled build impact relative to the baseline"
               style={{
                 fontSize: 12,
                 fontWeight: 700,
@@ -1492,10 +1489,7 @@ function BuildEditor({
                     : "#cbd5e1",
               }}
             >
-              WPA {evalResult.wpa.wpaPoints >= 0 ? "+" : ""}
-              {evalResult.wpa.wpaPoints.toFixed(1)} pp (
-              {evalResult.wpa.baselineWinProb.toFixed(1)}% →{" "}
-              {evalResult.wpa.postBuildWinProb.toFixed(1)}%)
+              Build Score {estimate}{evalResult.wpa.wpaPoints.toFixed(1)}
             </span>
           )}
           <button
@@ -1557,10 +1551,7 @@ function BuildEditor({
           const itemId = config.itemIds[slot];
           const item = itemId ? itemMap.get(itemId) : undefined;
           const slotBreakdown = slotWpa?.[slot];
-          const selectedCandidate =
-            item && slotBreakdown
-              ? slotBreakdown.candidates.find((c) => c.itemId === item.id)
-              : undefined;
+
           return (
             <div
               key={slot}
@@ -1619,11 +1610,7 @@ function BuildEditor({
                         border: "1px solid #334155",
                       }}
                     >
-                      {slotBreakdown.selectedMarginalWpa >= 0 ? "+" : ""}
-                      {slotBreakdown.selectedMarginalWpa.toFixed(1)} pp
-                      {selectedCandidate
-                        ? ` · ${selectedCandidate.slotWinProb.toFixed(1)}%`
-                        : ""}
+                      Slot Score {estimate}{slotBreakdown.selectedMarginalWpa.toFixed(1)}
                     </span>
                   )}
                 </div>

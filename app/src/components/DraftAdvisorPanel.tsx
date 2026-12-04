@@ -8,7 +8,8 @@ import type {
   ThreatProfile,
   WildRiftMatchupDatabase,
 } from "../engine/types";
-import { getRoleMatchupProfile } from "../engine/matchups";
+import { getRoleMatchupProfile, matchupVerdicts } from "../engine/matchups";
+import { EvidenceBadge } from "./EvidenceBadge";
 import { GameIcon } from "./GameIcon";
 
 const ROLES: DraftRole[] = ["Solo", "Jungle", "Mid", "Duo", "Support"];
@@ -24,6 +25,12 @@ interface DraftAdvisorPanelProps {
   selectedChampionId: string;
   matchupDb?: WildRiftMatchupDatabase | null;
   onSyncToOptimizer: (championId: string, derivedThreat: ThreatProfile, enemyLanerId?: string) => void;
+}
+
+function draftEdge(score: number, favored: string): string {
+  const magnitude = Math.abs(score);
+  if (magnitude < 2) return "Even";
+  return `${magnitude >= 6 ? "Clear" : "Slight"} edge for ${favored}`;
 }
 
 function loadComfortIds(): Set<string> {
@@ -196,10 +203,10 @@ export function DraftAdvisorPanel({
       {/* Top Controls */}
       {laneIntelProfile && (
         <section style={{ padding: 12, background: "#0f172a", border: "1px solid #38bdf8", borderRadius: 8 }}>
-          <strong style={{ color: "#bae6fd" }}>Lane Matchup Intel · {laneIntelProfile.name} ({targetRole})</strong>
+          <strong style={{ color: "#bae6fd" }}>Lane Matchup Intel · {laneIntelProfile.name} ({targetRole})</strong> <EvidenceBadge label="Heuristic" />
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8, marginTop: 8 }}>
-            {([["Hard Counters", laneIntelProfile.hardCounters, "#fca5a5"], ["Even Matchups", laneIntelProfile.evenMatchups, "#fde68a"], ["Advantageous Matchups", laneIntelProfile.advantageousMatchups, "#86efac"]] as const).map(([label, entries, color]) => (
-              <div key={label}><div style={{ color, fontWeight: 700, fontSize: 12 }}>{label}</div><div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginTop: 4 }}>{entries.map((entry) => <button key={entry.championId} type="button" title={`${entry.winRateDelta > 0 ? "+" : ""}${entry.winRateDelta.toFixed(1)}% · ${entry.reason}`} onClick={() => assignSlot("ally", targetRoleIndex, entry.championId)} style={{ padding: "3px 6px", fontSize: 11, cursor: "pointer" }}>{entry.name}</button>)}</div></div>
+            {([["Risky", laneIntelProfile.hardCounters, "#fca5a5"], ["Even", laneIntelProfile.evenMatchups, "#fde68a"], ["Strong", laneIntelProfile.advantageousMatchups, "#86efac"]] as const).map(([label, entries, color]) => (
+              <div key={label}><div style={{ color, fontWeight: 700, fontSize: 12 }}>{label}</div><div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginTop: 4 }}>{entries.map((entry) => <button key={entry.championId} type="button" title={entry.reason} onClick={() => assignSlot("ally", targetRoleIndex, entry.championId)} style={{ padding: "3px 6px", fontSize: 11, cursor: "pointer" }}>{entry.name}</button>)}</div></div>
             ))}
           </div>
         </section>
@@ -333,17 +340,10 @@ export function DraftAdvisorPanel({
         <>
           <section style={{ padding: 14, background: "#1e293b", border: "1px solid #334155", borderRadius: 10 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-              <strong style={{ color: "#f8fafc" }}>Live Draft Win Probability</strong>
-              <span style={{ color: "#94a3b8", fontSize: 12 }}>CN Diamond+ baseline + comp shape</span>
+              <strong style={{ color: "#f8fafc" }}>Draft Edge</strong>
+              <EvidenceBadge label="Heuristic" />
             </div>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, fontWeight: 800, marginBottom: 5 }}>
-              <span style={{ color: "#38bdf8" }}>Blue {summary.blueWinProbPct.toFixed(1)}%</span>
-              <span style={{ color: "#fb7185" }}>Red {summary.redWinProbPct.toFixed(1)}%</span>
-            </div>
-            <div style={{ height: 14, display: "flex", overflow: "hidden", borderRadius: 999, background: "#4c0519" }}>
-              <div className="telemetry-bar" style={{ width: `${summary.blueWinProbPct}%`, height: "100%", margin: 0, background: "linear-gradient(90deg, #0284c7, #38bdf8)" }} />
-              <div style={{ flex: 1, background: "linear-gradient(90deg, #fb7185, #be123c)" }} />
-            </div>
+            <strong>{draftEdge(summary.blueWinProbPct - 50, summary.blueWinProbPct >= 50 ? "Blue" : "Red")}</strong>
           </section>
           <section style={{ padding: 14, background: "#1e293b", border: "1px solid #334155", borderRadius: 10 }}>
             <strong style={{ color: "#f8fafc", fontSize: 14 }}>5-Axis Comp Balance</strong>
@@ -640,7 +640,10 @@ export function DraftAdvisorPanel({
             gap: 12,
           }}
         >
-          {summary.recommendations.map((rec, idx) => (
+          {summary.recommendations.map((rec, idx) => {
+            const measured = metaRows?.find((row) => row.championId === rec.champion.id && row.rankTier === "diamond_plus" && row.lane === targetRole)
+              ?? metaRows?.find((row) => row.championId === rec.champion.id && row.rankTier === "diamond_plus" && row.lane === "All");
+            return (
             <div
               key={rec.champion.id}
               style={{
@@ -670,8 +673,11 @@ export function DraftAdvisorPanel({
                       </div>
                       <div style={{ fontSize: 11, color: "#94a3b8" }}>
                         Score: <strong style={{ color: "#38bdf8" }}>{rec.totalScore}</strong>
-                        {rec.cnWinRate ? ` • ${rec.cnWinRate.toFixed(1)}% WR` : ""}
-                        {rec.cnTier ? ` (${rec.cnTier})` : ""}
+                         <EvidenceBadge label="Heuristic" />
+                        {measured && measured.winRate > 0 && <div>
+                          CN Diamond+ {measured.winRate.toFixed(1)}% WR{" "}
+                          <EvidenceBadge label="Measured" date={measured.statDate} />
+                        </div>}
                       </div>
                     </div>
                   </div>
@@ -701,9 +707,9 @@ export function DraftAdvisorPanel({
                 </div>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 8 }}>
                   <span style={{ padding: "3px 7px", borderRadius: 999, color: rec.winProbDeltaPct >= 0 ? "#bbf7d0" : "#fecaca", background: rec.winProbDeltaPct >= 0 ? "#052e16" : "#450a0a", border: `1px solid ${rec.winProbDeltaPct >= 0 ? "#166534" : "#991b1b"}` }} title={rec.impactTags.join(" • ")}>
-                    {rec.winProbDeltaPct >= 0 ? "+" : ""}{rec.winProbDeltaPct.toFixed(1)}% Draft Delta
+                    {draftEdge(rec.winProbDeltaPct, rec.winProbDeltaPct >= 0 ? "allies" : "enemies")}
                   </span>
-                  {rec.laneMatchup && <span style={{ padding: "3px 7px", borderRadius: 999, color: rec.laneMatchup.winRateDelta >= 0 ? "#bbf7d0" : "#fecaca", background: "#082f49", border: "1px solid #0369a1" }} title={rec.laneMatchup.reason}>{rec.laneMatchup.winRateDelta >= 0 ? "+" : ""}{rec.laneMatchup.winRateDelta.toFixed(1)}% Lane Counter</span>}
+                  {rec.laneMatchup && rec.laneMatchup.bucket !== "unlisted" && <span style={{ padding: "3px 7px", borderRadius: 999, color: rec.laneMatchup.winRateDelta >= 0 ? "#bbf7d0" : "#fecaca", background: "#082f49", border: "1px solid #0369a1" }} title={rec.laneMatchup.reason}>Lane · {matchupVerdicts[rec.laneMatchup.bucket]}</span>}
                   <span style={{ padding: "3px 7px", borderRadius: 999, color: "#bae6fd", background: "#082f49", border: "1px solid #0369a1" }} title={rec.allyReasons.join(" • ")}>
                     Ally Synergy {rec.allySynergyScore}
                   </span>
@@ -760,7 +766,8 @@ export function DraftAdvisorPanel({
                 </button>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 

@@ -49,11 +49,11 @@ class ImporterTests(unittest.TestCase):
         self.assertEqual(extract_duration([box("Wild Rift·16:22", .04, .05, .16)]), 16.37)
 
     def test_summoner_is_not_split_into_champion_name(self):
-        rows = parse_scoreboard_rows([box("WirakaN", .18, .20), box("8/2/7", .30, .20), box("12,345", .38, .20)])
-        self.assertEqual(rows[0]["summonerName"], "WirakaN")
+        rows = parse_scoreboard_rows([box("TestPlayer", .18, .20), box("8/2/7", .30, .20), box("12,345", .38, .20)])
+        self.assertEqual(rows[0]["summonerName"], "TestPlayer")
 
     def test_general_columns_split_merged_percent_tokens(self):
-        boxes = [box("WirakaN", .18, .20), box("40,319 39%", .17, .26, .05), box("12,000", .24, .26), box("0 0%", .31, .26), box("42%", .38, .26), box("18,500 20%", .45, .26)]
+        boxes = [box("TestPlayer", .18, .20), box("40,319 39%", .17, .26, .05), box("12,000", .24, .26), box("0 0%", .31, .26), box("42%", .38, .26), box("18,500 20%", .45, .26)]
         row = parse_general_row(boxes, "blue", 0)
         self.assertEqual((row["damageDealt"], row["damageTaken"], row["healingAndShielding"], row["killParticipationPct"], row["gold"]), (40319, 12000, 0, 42.0, 18500))
 

@@ -1,7 +1,7 @@
-"""Build a legal, four-source benchmark baseline for the complete WR roster.
+"""Build a legal engine benchmark baseline for the complete WR roster.
 
-Hand-curated rows already present in presets.json are never replaced. Missing
-champion/source pairs are generated from the current catalog and meta snapshot.
+Hand-curated engine baselines in presets.json are preserved. Missing
+champion baselines are generated from the current catalog and meta snapshot.
 """
 from __future__ import annotations
 
@@ -109,7 +109,7 @@ def main() -> None:
     meta_rows = load("meta_ranks.json") if (API / "meta_ranks.json").exists() else []
     existing_rows = load("presets.json") if OUTPUT.exists() else []
     # Generated rows are disposable; only hand-curated rows are preserved.
-    existing = [row for row in existing_rows if not str(row.get("id", "")).endswith("_generated")]
+    existing = [row for row in existing_rows if row.get("source") in SOURCES and not str(row.get("id", "")).endswith("_generated")]
     items_by_id = {item["id"]: item for item in items}
     runes_by_id = {rune["id"]: rune for rune in runes}
     covered = {(preset.get("championId"), preset.get("source")) for preset in existing}

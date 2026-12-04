@@ -1,6 +1,8 @@
 {
   "patch": "7.3g",
   "generatedAt": "2026-12-01T20:08:01.460072+00:00",
+  "cnFetchOk": true,
+  "cnStatDate": "2026-11-30",
   "rules": {
     "maxLevel": 15,
     "baseCritMultiplier": 1.75,

@@ -56,6 +56,40 @@ const MOCK_JAYCE: Champion = {
 
 const PUBLISHED_CHAMPIONS = publishedChampionsRaw as unknown as Champion[];
 
+it("generates legal full rune pages across the published roster and all four strategies", () => {
+  const items = publishedItemsRaw as unknown as Item[];
+  const runes = publishedRunesRaw as unknown as Rune[];
+  const catalog = new Map(runes.map((rune) => [rune.id, rune]));
+  const trees = new Set(["Domination", "Precision", "Resolve", "Sorcery"]);
+  const target: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 130, mr: 85 };
+  const threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 3000 };
+  const illegal: string[] = [];
+
+  expect(PUBLISHED_CHAMPIONS.length).toBeGreaterThanOrEqual(144);
+  expect(PUBLISHED_CHAMPIONS.some((champion) => champion.id === "kayn_shadow")).toBe(true);
+  for (const champion of PUBLISHED_CHAMPIONS) {
+    const builds = generateStarterBuilds(champion, items, runes, target, threat);
+    expect(builds.map(({ focus }) => focus)).toEqual(["Standard", "Burst", "SustainedDPS", "Survivability"]);
+    for (const { id, build } of builds) {
+      const page = build.runePage;
+      if (!page || build.keystoneId === "none" || catalog.get(build.keystoneId)?.slot !== "keystone") {
+        illegal.push(id);
+        continue;
+      }
+      const primary = [page.primaryRow1, page.primaryRow2, page.primaryRow3].map((runeId) => catalog.get(runeId));
+      const secondary = catalog.get(page.secondaryRune);
+      if (
+        !trees.has(page.primaryTree) || !trees.has(page.secondaryTree) ||
+        page.primaryTree === page.secondaryTree ||
+        !primary.every((rune, index) => rune?.slot === "minor" && rune.tree === page.primaryTree && rune.row === index + 1) ||
+        secondary?.slot !== "minor" || secondary.tree !== page.secondaryTree ||
+        (secondary.row !== 1 && secondary.row !== 2 && secondary.row !== 3)
+      ) illegal.push(id);
+    }
+  }
+  expect(illegal).toEqual([]);
+}, 180_000);
+
 describe("Unit Test 54 — complete benchmark roster", () => {
   it("covers benchmark builds with legal items, runes, and finite evaluation metrics", () => {
     const champions = publishedChampionsRaw as unknown as Champion[];
@@ -63,10 +97,10 @@ describe("Unit Test 54 — complete benchmark roster", () => {
     const runes = publishedRunesRaw as unknown as Rune[];
     const itemIds = new Set(items.map((item) => item.id));
     const runeIds = new Set(runes.map((rune) => rune.id));
-    const validSources = new Set(["Engine baseline", "WildRiftFire", "WildRiftCore", "WR-META", "Wild Legends"]);
     const rows = publishedPresetsRaw as unknown as Array<{ championId: string; source: string; build: BuildConfig }>;
+    expect([...new Set(rows.map((row) => row.source))]).toEqual(["Engine baseline"]);
     for (const champion of champions) {
-      const benchmarkRows = rows.filter((row) => row.championId === champion.id && validSources.has(row.source));
+      const benchmarkRows = rows.filter((row) => row.championId === champion.id);
       expect(benchmarkRows.length, `${champion.id} benchmark rows`).toBeGreaterThan(0);
       for (const row of benchmarkRows) {
         expect(row.build.itemIds.every((id: string) => itemIds.has(id)), `${champion.id} item IDs`).toBe(true);
@@ -124,11 +158,10 @@ describe("Unit Test 48 — Patch 7.3g item data and formatting", () => {
     expect(jaxStandard.build.itemIds[0]).not.toBe("iceborn_gauntlet");
     expect(jaxStandard.build.itemIds[0]).not.toBe("riftmaker");
     const itemIds = new Set(items.map((item) => item.id));
-    const validSources = new Set(["Engine baseline", "WildRiftFire", "WildRiftCore", "WR-META", "Wild Legends"]);
     for (const preset of publishedPresetsRaw as unknown as Array<{ source: string; build: BuildConfig }>) {
-      if (validSources.has(preset.source)) expect(preset.build.itemIds.every((id: string) => itemIds.has(id))).toBe(true);
+      expect(preset.source).toBe("Engine baseline");
+      expect(preset.build.itemIds.every((id: string) => itemIds.has(id))).toBe(true);
     }
-    expect((publishedPresetsRaw as unknown as Array<{ source: string }>).some((preset) => validSources.has(preset.source))).toBe(true);
   });
 
   it("Test 53: separates theoretical matchup edge from live game state in exact lane purchase plans", () => {

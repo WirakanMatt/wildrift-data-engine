@@ -68,17 +68,17 @@ function addRecommendationDeltas(summary: DraftMatchupSummary, comfortIds: Set<s
     let delta = 0;
     const impactTags: string[] = [];
     if (ally.physicalPct >= 75 && vector.apShare >= 0.6) { delta += 3.4; impactTags.push("Fixes Full-AD Comp"); }
-    if (enemy.dominantArchetype === "Dive" && vector.peel >= 2) { delta += 2.4; impactTags.push("+2.4% vs Enemy Dive"); }
+    if (enemy.dominantArchetype === "Dive" && vector.peel >= 2) { delta += 2.4; impactTags.push("Peels Enemy Dive"); }
     if (enemy.dominantArchetype === "Poke / Siege" && vector.engage >= 2) { delta += 2.2; impactTags.push("Closes Poke Range"); }
     if (ally.totals.engage >= 3 && vector.peel >= 2) { delta += 1.5; impactTags.push("Chains CC with Ally"); }
     if (ally.totals.frontline <= 3 && vector.frontline >= 2) { delta += 2.2; impactTags.push("Adds Frontline"); }
     if (comfortIds.has(recommendation.champion.id)) { delta += 1.8; impactTags.push("Comfort Pick"); }
     const laneMatchup = matchupDb && lane && enemyLanerId ? lookupRoleMatchup(matchupDb, lane, recommendation.champion.id, enemyLanerId) : null;
-    const empiricalDelta = laneMatchup ? laneMatchup.winRateDelta * 0.25 : 0;
-    const factors = laneMatchup ? { ...recommendation.factors, laneCounter: Number((recommendation.factors.laneCounter + empiricalDelta).toFixed(1)) } : recommendation.factors;
+    const laneScore = laneMatchup ? laneMatchup.winRateDelta * 0.25 : 0;
+    const factors = laneMatchup ? { ...recommendation.factors, laneCounter: Number((recommendation.factors.laneCounter + laneScore).toFixed(1)) } : recommendation.factors;
     const totalScore = laneMatchup ? Number(Object.values(factors).reduce((sum, points) => sum + points, 0).toFixed(1)) : recommendation.totalScore;
-    if (laneMatchup && laneMatchup.bucket === "advantageous") impactTags.push(`+${laneMatchup.winRateDelta.toFixed(1)}% Lane Counter`);
-    return { ...recommendation, factors, totalScore, laneMatchup: laneMatchup ?? undefined, winProbDeltaPct: Number((delta + empiricalDelta).toFixed(1)), impactTags: impactTags.slice(0, 3) };
+    if (laneMatchup?.bucket === "advantageous") impactTags.push("Strong Lane Matchup");
+    return { ...recommendation, factors, totalScore, laneMatchup: laneMatchup ?? undefined, winProbDeltaPct: Number((delta + laneScore).toFixed(1)), impactTags: impactTags.slice(0, 3) };
   });
   return { ...summary, recommendations: recommendations.sort((a, b) => b.totalScore - a.totalScore) };
 }
