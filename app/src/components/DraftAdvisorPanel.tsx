@@ -24,7 +24,9 @@ interface DraftAdvisorPanelProps {
   onChangeEnemyPicks: (next: (string | null)[]) => void;
   selectedChampionId: string;
   matchupDb?: WildRiftMatchupDatabase | null;
-  onSyncToOptimizer: (championId: string, derivedThreat: ThreatProfile, enemyLanerId?: string) => void;
+  targetRole: DraftRole;
+  onChangeTargetRole: (role: DraftRole) => void;
+  onSyncToOptimizer: (championId: string, derivedThreat: ThreatProfile, role: DraftRole, enemyLanerId?: string) => void;
 }
 
 function draftEdge(score: number, favored: string): string {
@@ -60,9 +62,10 @@ export function DraftAdvisorPanel({
   onChangeEnemyPicks,
   selectedChampionId,
   matchupDb,
+  targetRole,
+  onChangeTargetRole: setTargetRole,
   onSyncToOptimizer,
 }: DraftAdvisorPanelProps) {
-  const [targetRole, setTargetRole] = useState<DraftRole>("Mid");
   const [comfortIds, setComfortIds] = useState<Set<string>>(() => loadComfortIds());
   const [comfortEnabled, setComfortEnabled] = useState(true);
   const [pickerSlot, setPickerSlot] = useState<{ side: "ally" | "enemy"; index: number } | null>(
@@ -285,7 +288,7 @@ export function DraftAdvisorPanel({
           </button>
           <button
             type="button"
-            onClick={() => onSyncToOptimizer(optimizerChampId, summary.enemy.derivedThreatProfile, enemyLanerId)}
+            onClick={() => onSyncToOptimizer(optimizerChampId, summary.enemy.derivedThreatProfile, targetRole, enemyLanerId)}
             style={{
               padding: "6px 14px",
               borderRadius: 8,
@@ -749,7 +752,7 @@ export function DraftAdvisorPanel({
                 <button
                   type="button"
                   onClick={() =>
-                    onSyncToOptimizer(rec.champion.id, summary.enemy.derivedThreatProfile, enemyLanerId)
+                    onSyncToOptimizer(rec.champion.id, summary.enemy.derivedThreatProfile, targetRole, enemyLanerId)
                   }
                   style={{
                     flex: 1,

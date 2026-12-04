@@ -1,17 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
 import { EvidenceBadge } from "./components/EvidenceBadge";
 import { BuildResultCard } from "./components/BuildResultCard";
 import { LanePurchasePlanPanel } from "./components/LanePurchasePlanPanel";
-import { BenchmarkArenaPanel } from "./components/BenchmarkArenaPanel";
-import { ChampionScalingPanel } from "./components/ChampionScalingPanel";
-import { CombatTriangle } from "./components/CombatTriangle";
 import { ComparisonTable } from "./components/ComparisonTable";
-import { DraftAdvisorPanel } from "./components/DraftAdvisorPanel";
-import { MatchLogPanel } from "./components/MatchLogPanel";
 import { GameIcon } from "./components/GameIcon";
 import { ItemPickerModal } from "./components/ItemPickerModal";
-import { MetaStatsPanel } from "./components/MetaStatsPanel";
+import { QuickPick } from "./components/QuickPick";
 import { PowerSpikeTable } from "./components/PowerSpikeTable";
 import { PracticeToolVerifier } from "./components/PracticeToolVerifier";
 import {
@@ -40,6 +35,21 @@ import type {
   WildRiftMatchupDatabase,
 } from "./engine/types";
 import { computeCalibrationProfile, loadMatchHistory, type CalibrationProfile } from "./engine/matchLog";
+
+const BenchmarkArenaPanel = lazy(() => import("./components/BenchmarkArenaPanel").then((m) => ({ default: m.BenchmarkArenaPanel })));
+const ChampionScalingPanel = lazy(() => import("./components/ChampionScalingPanel").then((m) => ({ default: m.ChampionScalingPanel })));
+const CombatTriangle = lazy(() => import("./components/CombatTriangle").then((m) => ({ default: m.CombatTriangle })));
+const DraftAdvisorPanel = lazy(() => import("./components/DraftAdvisorPanel").then((m) => ({ default: m.DraftAdvisorPanel })));
+const MatchLogPanel = lazy(() => import("./components/MatchLogPanel").then((m) => ({ default: m.MatchLogPanel })));
+const MetaStatsPanel = lazy(() => import("./components/MetaStatsPanel").then((m) => ({ default: m.MetaStatsPanel })));
+
+const LAB_VIEWS = [
+  ["optimizer", "Build Optimizer"],
+  ["draft", "Draft Advisor"],
+  ["meta", "CN Meta Stats"],
+  ["matchlog", "Match Log"],
+] as const;
+type LabView = (typeof LAB_VIEWS)[number][0];
 
 interface ApiMeta {
   patch: string;
@@ -209,7 +219,9 @@ export default function App() {
   const [presets, setPresets] = useState<BuildPreset[]>([]);
   const [error, setError] = useState<string | null>(null);
 
-  const [mainView, setMainView] = useState<"optimizer" | "draft" | "meta" | "matchlog">("optimizer");
+  const [mainView, setMainView] = useState<"quickpick" | LabView>("quickpick");
+  const [labView, setLabView] = useState<LabView>("optimizer");
+  const [optimizerInitialized, setOptimizerInitialized] = useState(false);
   const [allyPicks, setAllyPicks] = useState<(string | null)[]>([null, null, null, null, null]);
   const [matchHistoryReady, setMatchHistoryReady] = useState(false);
   const [enemyPicks, setEnemyPicks] = useState<(string | null)[]>([null, null, null, null, null]);
@@ -219,6 +231,7 @@ export default function App() {
   const [dummy, setDummy] = useState<TargetDummy>(DUMMY_PRESETS.Bruiser);
   const [threat, setThreat] = useState<ThreatProfile>(STANDARD_THREAT_PRESETS[0].value);
   const [role, setRole] = useState<DraftRole>("Mid");
+  const [draftRole, setDraftRole] = useState<DraftRole>("Mid");
   const [calibration, setCalibration] = useState<CalibrationProfile>(() => {
     let enabled = false;
     try { enabled = window.localStorage.getItem("wr_calibration_enabled") === "true"; } catch { /* ignore */ }
@@ -252,7 +265,7 @@ export default function App() {
           fetch("./api/latest/champions.json"),
           fetch("./api/latest/items.json"),
           fetch("./api/latest/runes.json"),
-          fetch("./api/latest/presets.json"),
+          fetch("./api/latest/presets.json").catch(() => null),
           fetch("./api/latest/meta_ranks.json").catch(() => null),
           fetch("./api/latest/matchups_wr.json").catch(() => null),
         ]);
@@ -269,7 +282,7 @@ export default function App() {
         setChampions(c);
         setItems(i);
         setRunes(r);
-        if (pRes.ok) {
+        if (pRes?.ok) {
           setPresets(await pRes.json());
         }
         if (mrRes && mrRes.ok) {
@@ -284,22 +297,6 @@ export default function App() {
           const initialChamp =
             c.find((ch: Champion) => ch.id === "jayce") ?? c[0];
           setChampId(initialChamp.id);
-          if (i.length > 0 && r.length > 0) {
-            const initialStarters = generateStarterBuilds(
-              initialChamp,
-              i,
-              r,
-              DUMMY_PRESETS.Bruiser,
-              STANDARD_THREAT_PRESETS[0].value,
-              undefined,
-              "Mid"
-            );
-            const defaults = pickDefaultBuilds(initialChamp, initialStarters);
-            if (defaults) {
-              setBuildA(defaults.a);
-              setBuildB(defaults.b);
-            }
-          }
         }
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load static API.");
@@ -327,16 +324,18 @@ export default function App() {
 
   const itemMap = useMemo(() => new Map(items.map((i) => [i.id, i])), [items]);
 
+  const optimizerActive = mainView === "optimizer";
   const starterBuilds = useMemo(
     () =>
-      champion && items.length > 0 && runes.length > 0
+      optimizerActive && champion && items.length > 0 && runes.length > 0
         ? generateStarterBuilds(champion, items, runes, dummy, threat, calibration, role)
         : [],
-    [champion, items, runes, dummy, threat, calibration, role]
+    [optimizerActive, champion, items, runes, dummy, threat, calibration, role]
   );
 
-  function handleSelectChampion(nextChampId: string, overrideThreat?: ThreatProfile) {
+  function handleSelectChampion(nextChampId: string, overrideThreat?: ThreatProfile, nextRole = role) {
     setChampId(nextChampId);
+    setChampSearch("");
     const nextChamp = champions.find((c) => c.id === nextChampId);
     if (nextChamp && items.length > 0 && runes.length > 0) {
       const nextStarters = generateStarterBuilds(
@@ -346,44 +345,45 @@ export default function App() {
         dummy,
         overrideThreat ?? threat,
         calibration,
-        role
+        nextRole
       );
       const defaults = pickDefaultBuilds(nextChamp, nextStarters);
       if (defaults) {
         setBuildA(defaults.a);
         setBuildB(defaults.b);
+        setOptimizerInitialized(true);
       }
     }
   }
 
   const evalA: EvaluationResult | null = useMemo(
-    () => (champion ? evaluateBuild(champion, level, buildA, items, runes, dummy, threat, calibration) : null),
-    [champion, level, buildA, items, runes, dummy, threat, calibration]
+    () => (optimizerActive && champion ? evaluateBuild(champion, level, buildA, items, runes, dummy, threat, calibration) : null),
+    [optimizerActive, champion, level, buildA, items, runes, dummy, threat, calibration]
   );
 
   const evalB: EvaluationResult | null = useMemo(
-    () => (champion ? evaluateBuild(champion, level, buildB, items, runes, dummy, threat, calibration) : null),
-    [champion, level, buildB, items, runes, dummy, threat, calibration]
+    () => (optimizerActive && champion ? evaluateBuild(champion, level, buildB, items, runes, dummy, threat, calibration) : null),
+    [optimizerActive, champion, level, buildB, items, runes, dummy, threat, calibration]
   );
 
   const slotWpaA: SlotWPABreakdown[] = useMemo(
     () =>
-      champion && items.length > 0
+      optimizerActive && champion && items.length > 0
         ? [0, 1, 2, 3, 4, 5].map((slot) =>
             computeSlotWPAAnalysis(champion, buildA, slot, items, runes, dummy, threat)
           )
         : [],
-    [champion, buildA, items, runes, dummy, threat]
+    [optimizerActive, champion, buildA, items, runes, dummy, threat]
   );
 
   const slotWpaB: SlotWPABreakdown[] = useMemo(
     () =>
-      champion && items.length > 0
+      optimizerActive && champion && items.length > 0
         ? [0, 1, 2, 3, 4, 5].map((slot) =>
             computeSlotWPAAnalysis(champion, buildB, slot, items, runes, dummy, threat)
           )
         : [],
-    [champion, buildB, items, runes, dummy, threat]
+    [optimizerActive, champion, buildB, items, runes, dummy, threat]
   );
 
   const estimate = champion?.englishVerified === true ? "" : "~";
@@ -406,8 +406,14 @@ export default function App() {
     );
   }
 
-  if (!champion || !evalA || !evalB) {
+  if (!champion) {
     return <div style={{ padding: 24, fontFamily: "system-ui" }}>Loading Wild Rift API...</div>;
+  }
+
+  function openLab(view: LabView) {
+    if (view === "optimizer" && !optimizerInitialized) handleSelectChampion(champId);
+    setLabView(view);
+    setMainView(view);
   }
 
   function handleSlotSelect(itemId: string) {
@@ -454,8 +460,25 @@ export default function App() {
     : [];
 
   return (
-    <div style={{ maxWidth: 1360, margin: "0 auto", padding: "28px 32px", fontFamily: "system-ui, sans-serif" }}>
-      <header
+    <div className="app-shell">
+      <nav className="app-view-nav" aria-label="Main view">
+        <button type="button" aria-pressed={mainView === "quickpick"} onClick={() => setMainView("quickpick")}>
+          Quick Pick
+        </button>
+        <button type="button" aria-pressed={mainView !== "quickpick"} onClick={() => openLab(labView)}>
+          Advanced Lab
+        </button>
+      </nav>
+      {mainView === "quickpick" ? (
+        <QuickPick champions={champions} items={items} runes={runes} metaRanks={metaRanks} matchupDb={matchupDb} patch={meta?.patch} />
+      ) : (
+        <>
+      <nav className="app-view-nav" aria-label="Advanced Lab views">
+        {LAB_VIEWS.map(([view, label]) => (
+          <button type="button" key={view} aria-pressed={mainView === view} onClick={() => openLab(view)}>{label}</button>
+        ))}
+      </nav>
+      {optimizerActive && <header
         style={{
           display: "flex",
           justifyContent: "space-between",
@@ -521,26 +544,18 @@ export default function App() {
         <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
           <input
             type="text"
+            aria-label="Search champion options"
             placeholder="Search champion..."
             value={champSearch}
-            onChange={(e) => {
-              const val = e.target.value;
-              setChampSearch(val);
-              const q = val.trim().toLowerCase();
-              if (q) {
-                const match = champions.find(
-                  (c) =>
-                    c.name.toLowerCase().includes(q) ||
-                    c.id.toLowerCase().includes(q)
-                );
-                if (match && match.id !== champId) {
-                  handleSelectChampion(match.id);
-                }
-              }
-            }}
+            onChange={(e) => setChampSearch(e.target.value)}
             style={{ width: 160 }}
           />
-          <select value={champId} onChange={(e) => handleSelectChampion(e.target.value)}>
+          <select
+            aria-label="Optimizer champion"
+            value={filteredChampions.some((c) => c.id === champId) ? champId : ""}
+            onChange={(e) => handleSelectChampion(e.target.value)}
+          >
+            <option value="" disabled>{filteredChampions.length ? "Choose a champion" : "No matches"}</option>
             {filteredChampions.map((c) => {
               const roleLabel = formatChampionRoles(c.roles);
               return (
@@ -562,77 +577,9 @@ export default function App() {
             />
           </label>
         </div>
-      </header>
+      </header>}
 
-      <nav
-        style={{
-          display: "flex",
-          gap: 10,
-          flexWrap: "wrap",
-          marginBottom: 18,
-          borderBottom: "1px solid #334155",
-          paddingBottom: 12,
-        }}
-      >
-        <button
-          type="button"
-          onClick={() => setMainView("optimizer")}
-          style={{
-            padding: "8px 16px",
-            cursor: "pointer",
-            borderRadius: 8,
-            background: mainView === "optimizer" ? "#0284c7" : "#1e293b",
-            borderColor: mainView === "optimizer" ? "#38bdf8" : "#475569",
-            color: "#f8fafc",
-            fontWeight: mainView === "optimizer" ? 700 : 500,
-          }}
-        >
-          Build Optimizer
-        </button>
-        <button
-          type="button"
-          onClick={() => setMainView("draft")}
-          style={{
-            padding: "8px 16px",
-            cursor: "pointer",
-            borderRadius: 8,
-            background: mainView === "draft" ? "#0284c7" : "#1e293b",
-            borderColor: mainView === "draft" ? "#38bdf8" : "#475569",
-            color: "#f8fafc",
-            fontWeight: mainView === "draft" ? 700 : 500,
-          }}
-        >
-          Draft Advisor (5v5)
-        </button>
-        <button
-          type="button"
-          onClick={() => setMainView("meta")}
-          style={{
-            padding: "8px 16px",
-            cursor: "pointer",
-            borderRadius: 8,
-            background: mainView === "meta" ? "#0284c7" : "#1e293b",
-            borderColor: mainView === "meta" ? "#38bdf8" : "#475569",
-            color: "#f8fafc",
-            fontWeight: mainView === "meta" ? 700 : 500,
-          }}
-        >
-          CN Meta Stats (Win / Pick / Ban Rates)
-        </button>
-        <button
-          type="button"
-          onClick={() => setMainView("matchlog")}
-          style={{
-            padding: "8px 16px", cursor: "pointer", borderRadius: 8,
-            background: mainView === "matchlog" ? "#0284c7" : "#1e293b",
-            borderColor: mainView === "matchlog" ? "#38bdf8" : "#475569",
-            color: "#f8fafc", fontWeight: mainView === "matchlog" ? 700 : 500,
-          }}
-        >
-          Match Log & Calibration
-        </button>
-      </nav>
-
+      <Suspense fallback={<p role="status">Loading Advanced Lab…</p>}>
       {mainView === "matchlog" ? (
         matchHistoryReady ? <MatchLogPanel
           champions={champions}
@@ -642,11 +589,12 @@ export default function App() {
           onLoadDraft={(ally, enemy) => {
             setAllyPicks(ally);
             setEnemyPicks(enemy);
-            setMainView("draft");
+            openLab("draft");
           }}
           onAuditBuild={(nextThreat, championId) => {
             setThreat(nextThreat);
-            if (championId) handleSelectChampion(championId, nextThreat);
+            if (championId || !optimizerInitialized) handleSelectChampion(championId ?? champId, nextThreat);
+            setLabView("optimizer");
             setMainView("optimizer");
           }}
         /> : <p>Loading match history…</p>
@@ -660,7 +608,9 @@ export default function App() {
           onChangeAllyPicks={setAllyPicks}
           onChangeEnemyPicks={setEnemyPicks}
           selectedChampionId={champId}
-          onSyncToOptimizer={(nextChampId, derivedThreat, enemyLanerId) => {
+          targetRole={draftRole}
+          onChangeTargetRole={setDraftRole}
+          onSyncToOptimizer={(nextChampId, derivedThreat, nextRole, enemyLanerId) => {
             const enemyLaner = champions.find((candidate) => candidate.id === enemyLanerId);
             const laneMagicShare = enemyLaner?.damageProfile?.magic ?? 0.5;
             const blendedMagicShare = enemyLaner ? laneMagicShare * 0.7 + derivedThreat.magicShare * 0.3 : derivedThreat.magicShare;
@@ -674,7 +624,9 @@ export default function App() {
               physicalShare: 1 - blendedMagicShare,
             };
             setThreat(nextThreat);
-            handleSelectChampion(nextChampId, nextThreat);
+            setRole(nextRole);
+            handleSelectChampion(nextChampId, nextThreat, nextRole);
+            setLabView("optimizer");
             setMainView("optimizer");
           }}
         />
@@ -685,10 +637,11 @@ export default function App() {
           selectedChampionId={champId}
           onSelectChampion={(id) => {
             handleSelectChampion(id);
+            setLabView("optimizer");
             setMainView("optimizer");
           }}
         />
-      ) : (
+      ) : evalA && evalB ? (
         <>
       <section style={{ padding: 12, background: "#0f172a", border: "1px solid #334155", borderRadius: 8, marginBottom: 14 }}>
         <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
@@ -1324,8 +1277,9 @@ export default function App() {
         />
       )}
         </>
-      )}
-
+      ) : null}
+      </Suspense>
+      {optimizerActive && (
       <ItemPickerModal
         isOpen={pickerTarget !== null}
         slotIndex={pickerTarget?.slot ?? 0}
@@ -1342,6 +1296,9 @@ export default function App() {
         onClear={handleSlotSelect.bind(null, "")}
         onClose={() => setPickerTarget(null)}
       />
+      )}
+        </>
+      )}
       <footer
         style={{
           marginTop: 24,

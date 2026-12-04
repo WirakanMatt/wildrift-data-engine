@@ -1,3 +1,23 @@
+.app-shell {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(10px, 3vw, 28px) clamp(10px, 3vw, 32px);
+}
+
+.app-view-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.app-view-nav button {
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+}
+
 .counter {
   font-size: 16px;
   padding: 5px 10px;
