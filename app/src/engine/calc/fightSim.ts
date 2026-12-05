@@ -55,6 +55,8 @@ export interface SimActor {
   shieldSeconds?: number;
   /** Omnivamp as a fraction of damage dealt (0.1 = 10%). */
   vamp: number;
+  /** Extra vamp that only heals from ability damage (Rhaast). */
+  abilityVamp?: number;
   attackSpeed: number;
   /** Average mitigated damage per auto attack (crit, on-hit and runes already averaged in). */
   autoDamage: number;
@@ -226,7 +228,8 @@ export function runFight(a: SimActor, b: SimActor, horizon = DEFAULT_HORIZON_SEC
       const hpLoss = Math.min(target.hp, afterShield);
       target.hp -= hpLoss;
       const overkill = afterShield - hpLoss;
-      const vamp = Math.max(0, finite(state[p.source].actor.vamp));
+      const src = state[p.source].actor;
+      const vamp = Math.max(0, finite(src.vamp)) + (p.kind === "ability" ? Math.max(0, finite(src.abilityVamp ?? 0)) : 0);
       const heal = vamp * (dmg - overkill);
       ledger.push({ t, source: p.source, kind: p.kind, ref: p.ref, damage: dmg, absorbedByShield: absorbed, hpLoss, overkill, healed: 0 });
       if (heal > 0) pendingHeals.push({ index: ledger.length - 1, source: p.source, amount: heal });
@@ -327,7 +330,8 @@ function actorFrom(label: string, off: ReturnType<typeof evaluateBuild>, self: R
     label,
     maxHP: self.stats.maxHP,
     shield: self.selfShield,
-    vamp: self.stats.vamp,
+    vamp: Math.max(0, self.stats.vamp - self.stats.abilityVamp),
+    abilityVamp: self.stats.abilityVamp,
     attackSpeed: off.stats.attackSpeed,
     autoDamage: off.avgAutoDamage,
     procBurst,

@@ -493,6 +493,8 @@ export interface ComputedStats {
   flatMagicReduction?: number;
   tenacity: number;
   vamp: number;
+  /** Part of `vamp` that only applies to physical ability damage (e.g. Rhaast). Included in `vamp` for the legacy window math. */
+  abilityVamp: number;
   healShieldPower: number;
   utilityTags: string[];
   warnings: string[];

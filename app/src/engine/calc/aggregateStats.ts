@@ -69,6 +69,7 @@ export function aggregateStats(
   let mrPenRemain = 1;
   let tenacityRemain = 1;
   let vamp = 0;
+  let abilityVamp = 0;
   let healShieldPower = 0;
   const utilitySet = new Set<string>();
   const unblockedItems: Item[] = [];
@@ -353,6 +354,7 @@ export function aggregateStats(
     }
     if (champion.passive.physicalAbilityVamp) {
       vamp += champion.passive.physicalAbilityVamp;
+      abilityVamp += champion.passive.physicalAbilityVamp;
     }
   }
 
@@ -406,6 +408,7 @@ export function aggregateStats(
     flatMagicReduction,
     tenacity: 1 - tenacityRemain,
     vamp,
+    abilityVamp,
     healShieldPower,
     utilityTags: Array.from(utilitySet).sort(),
     warnings,
