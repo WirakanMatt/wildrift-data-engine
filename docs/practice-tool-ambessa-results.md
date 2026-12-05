@@ -27,3 +27,15 @@ Measured by the owner, Global 7.3, level 9, no items, ranks Q3 W3 E1 R2, dummy 1
 - For E: the tooltip numbers at rank 1.
 - For R: whether the dummy was at full HP exactly and the tooltip text for missing HP.
 - If the Practice Tool lets you change the dummy's armor, repeat the auto and W at 0 armor: the ratio shows the penetration directly without any guessing.
+
+## Update: mapping confirmed by the owner
+Q1 = 432 and Q1+Q2 = 453 (so the slam adds only 21); W unenhanced = 69 and enhanced = 84; E1 = 23 and E1+E2 = 45 (so the recast is 22); R = 183; the practice dummy cannot change armor or HP (100 armor halves physical damage, as modeled).
+
+What the confirmed numbers say (all vs the 100-armor dummy):
+- **Penetration is consistent on two independent readings:** auto 48 from raw 90 and unenhanced W 69 from raw 130 both imply the dummy's armor acts like about 88, i.e. about 12% penetration. That is not the 20% the kit note would give for ultimate rank 2.
+- **Q total is below the engine**: 453 measured vs 615 predicted (-26%), the opposite direction to my first reading (which wrongly assumed 432 and 453 added up to 885). Q1 alone (432) is roughly a 7% max-HP sweep plus its base; the slam adds only 21, so either the slam's percent max HP does not apply to this target or the second hit did not land fully.
+- **E total (45)** is 5% above 12%-penetration (42.7): small, possibly rounding or an extra bonus-AD term.
+- **R (183)** is about 14% above what 12% penetration gives for 300 raw (160): an extra term of about 40 raw, roughly half of Ambessa's AD, is unexplained.
+- **Enhanced W (84)** is below the engine's 97.5 or 102 (with penetration): the stored enhanced base values may be for a different rank or condition.
+
+Tests: each of these is encoded as an expected-fail fixture in `calculator.test.ts` ("Practice Tool fixture: Ambessa ..."), so they flip when the data is fixed. No kit data was changed: the tooltip numbers are still needed to fix Q, E, R and W without fitting.
