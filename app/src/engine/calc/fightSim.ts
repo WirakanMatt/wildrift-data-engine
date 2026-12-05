@@ -1,0 +1,303 @@
+import type { BuildConfig, Champion, ChampionArchetype, Item, Rune, TargetDummy } from "../types";
+import { evaluateBuild } from "./evaluateBuild";
+
+/**
+ * Event-driven 1v1 fight simulator (docs/reevaluation-2026-12-05.md, layer 3).
+ *
+ * Every number it returns is a sum over `ledger`, the list of timestamped events. Unlike the
+ * window math in keystoneWindows.ts / duel.ts, it knows WHO DIES FIRST: a dead actor's future
+ * attacks are cancelled, shields absorb before HP, and healing only happens while alive.
+ *
+ * Evidence: Modeled. Damage per hit comes from evaluateBuild (already mitigated by the opponent's
+ * real armor / MR). The timing constants below are Estimated, not measured; the first Practice
+ * Tool recordings should replace them (see docs/owner-failing-cases.md, phase E).
+ *
+ * NOT modeled (reported in `unsupported`, never silently ignored): crowd control, range / kiting,
+ * mobility, ally peel, passives that are not in the ability list, wave state.
+ */
+
+/** Estimated: first ability lands 0.15s in; further abilities follow every 0.3s (the 1.5s opener). */
+export const FIRST_CAST_SECONDS = 0.15;
+export const OPENER_CAST_SPACING = 0.3;
+/** Estimated: how long a self-shield absorbs once the opener starts. */
+export const SHIELD_SECONDS = 3;
+/** DoT damage is applied in half-second ticks. */
+export const DOT_TICK_SECONDS = 0.5;
+export const DEFAULT_HORIZON_SECONDS = 10;
+
+export const UNSUPPORTED_MECHANICS = [
+  "crowd control",
+  "range and kiting",
+  "mobility",
+  "ally peel and shields",
+  "passives outside the ability list",
+  "wave state",
+] as const;
+
+export interface SimAbility {
+  id: string;
+  /** Damage after the opponent's mitigation, one cast. */
+  damage: number;
+  /** Seconds between casts (already includes ability haste). */
+  cooldown: number;
+}
+
+export interface SimActor {
+  label: string;
+  maxHP: number;
+  /** Absorbs damage before HP for `shieldSeconds` after the opener starts. */
+  shield: number;
+  shieldSeconds?: number;
+  /** Omnivamp as a fraction of damage dealt (0.1 = 10%). */
+  vamp: number;
+  attackSpeed: number;
+  /** Average mitigated damage per auto attack (crit, on-hit and runes already averaged in). */
+  autoDamage: number;
+  /** One-off bonus (spellblade, keystone burst) delivered with the first auto after the first cast. */
+  procBurst: number;
+  /** Sustained damage-over-time per second, ticking from the first cast. */
+  dotDps: number;
+  abilities: SimAbility[];
+  /** Override for tests and recordings. Default FIRST_CAST_SECONDS. */
+  firstCastAt?: number;
+  /** Override for tests and recordings. Default 0.5 / attackSpeed. */
+  firstAutoAt?: number;
+}
+
+export type LedgerKind = "ability" | "auto" | "proc" | "dot";
+
+export interface LedgerEvent {
+  t: number;
+  source: "A" | "B";
+  kind: LedgerKind;
+  /** Ability id for casts. */
+  ref?: string;
+  /** Damage after mitigation (what the target was about to take). */
+  damage: number;
+  absorbedByShield: number;
+  hpLoss: number;
+  /** Damage beyond the target's remaining HP. */
+  overkill: number;
+  /** Healing the source received from this hit (0 if the source was dead). */
+  healed: number;
+}
+
+export interface FightResult {
+  /** "none" means nobody died inside the horizon; "draw" means both died at the same instant. */
+  winner: "A" | "B" | "draw" | "none";
+  /** Death times; absent when that actor survived. */
+  deathTime: { A?: number; B?: number };
+  finalHP: { A: number; B: number };
+  maxHP: { A: number; B: number };
+  ledger: LedgerEvent[];
+  /** Positive favors A, anti-symmetric: fight(a, b) = -fight(b, a). Winner by kill scores 1 to 2, else HP lost difference. */
+  advantage: number;
+  horizon: number;
+  unsupported: readonly string[];
+  evidence: "Modeled";
+}
+
+interface ActorState {
+  actor: SimActor;
+  hp: number;
+  shield: number;
+  shieldUntil: number;
+  alive: boolean;
+  nextAuto: number;
+  nextTick: number;
+  nextCast: number[];
+  procPending: boolean;
+  firstCastAt: number;
+}
+
+const EPS = 1e-9;
+
+function finite(n: number, fallback = 0): number {
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function start(actor: SimActor): ActorState {
+  const firstCastAt = actor.firstCastAt ?? FIRST_CAST_SECONDS;
+  const as = finite(actor.attackSpeed);
+  const usable = actor.abilities.filter((a) => a.damage > 0 && a.cooldown > 0);
+  return {
+    actor,
+    hp: Math.max(0, finite(actor.maxHP)),
+    shield: Math.max(0, finite(actor.shield)),
+    shieldUntil: firstCastAt + (actor.shieldSeconds ?? SHIELD_SECONDS),
+    alive: actor.maxHP > 0,
+    nextAuto: as > 0 ? actor.firstAutoAt ?? 0.5 / as : Infinity,
+    nextTick: actor.dotDps > 0 ? firstCastAt + DOT_TICK_SECONDS : Infinity,
+    nextCast: usable.map((_, i) => firstCastAt + i * OPENER_CAST_SPACING),
+    procPending: actor.procBurst > 0,
+    firstCastAt,
+  };
+}
+
+interface Packet {
+  source: "A" | "B";
+  kind: LedgerKind;
+  ref?: string;
+  damage: number;
+}
+
+/** Pure fight on plain numbers. Deterministic: same actors in, same ledger out. */
+export function runFight(a: SimActor, b: SimActor, horizon = DEFAULT_HORIZON_SECONDS): FightResult {
+  const state = { A: start(a), B: start(b) };
+  const usable = {
+    A: a.abilities.filter((x) => x.damage > 0 && x.cooldown > 0),
+    B: b.abilities.filter((x) => x.damage > 0 && x.cooldown > 0),
+  };
+  const ledger: LedgerEvent[] = [];
+  const deathTime: { A?: number; B?: number } = {};
+
+  const nextTime = (): number => {
+    let t = Infinity;
+    for (const side of ["A", "B"] as const) {
+      const s = state[side];
+      if (!s.alive) continue;
+      t = Math.min(t, s.nextAuto, s.nextTick, ...s.nextCast);
+    }
+    return t;
+  };
+
+  for (let guard = 0; guard < 5000; guard++) {
+    const t = nextTime();
+    if (!Number.isFinite(t) || t > horizon + EPS) break;
+
+    // 1. Collect every action that happens at this instant (both sides, alive at its start).
+    const packets: Packet[] = [];
+    for (const side of ["A", "B"] as const) {
+      const s = state[side];
+      if (!s.alive) continue;
+      const as = finite(s.actor.attackSpeed);
+      s.nextCast.forEach((when, i) => {
+        if (Math.abs(when - t) <= EPS) {
+          packets.push({ source: side, kind: "ability", ref: usable[side][i].id, damage: usable[side][i].damage });
+          s.nextCast[i] = when + usable[side][i].cooldown;
+        }
+      });
+      if (Math.abs(s.nextAuto - t) <= EPS) {
+        packets.push({ source: side, kind: "auto", damage: Math.max(0, finite(s.actor.autoDamage)) });
+        if (s.procPending && t >= s.firstCastAt - EPS) {
+          packets.push({ source: side, kind: "proc", damage: s.actor.procBurst });
+          s.procPending = false;
+        }
+        s.nextAuto = as > 0 ? t + 1 / as : Infinity;
+      }
+      if (Math.abs(s.nextTick - t) <= EPS) {
+        packets.push({ source: side, kind: "dot", damage: Math.max(0, finite(s.actor.dotDps)) * DOT_TICK_SECONDS });
+        s.nextTick = t + DOT_TICK_SECONDS;
+      }
+    }
+
+    // 2. Apply them. Shield first, then HP. Healing waits until all damage at this instant is in.
+    const pendingHeals: Array<{ index: number; source: "A" | "B"; amount: number }> = [];
+    for (const p of packets) {
+      const target = state[p.source === "A" ? "B" : "A"];
+      const dmg = Math.max(0, p.damage);
+      const shieldActive = target.shield > 0 && t >= target.firstCastAt - EPS ? t <= target.shieldUntil + EPS : false;
+      const absorbed = shieldActive ? Math.min(target.shield, dmg) : 0;
+      target.shield -= absorbed;
+      const afterShield = dmg - absorbed;
+      const hpLoss = Math.min(target.hp, afterShield);
+      target.hp -= hpLoss;
+      const overkill = afterShield - hpLoss;
+      const vamp = Math.max(0, finite(state[p.source].actor.vamp));
+      const heal = vamp * (dmg - overkill);
+      ledger.push({ t, source: p.source, kind: p.kind, ref: p.ref, damage: dmg, absorbedByShield: absorbed, hpLoss, overkill, healed: 0 });
+      if (heal > 0) pendingHeals.push({ index: ledger.length - 1, source: p.source, amount: heal });
+    }
+
+    // 3. Deaths at this instant.
+    for (const side of ["A", "B"] as const) {
+      const s = state[side];
+      if (s.alive && s.hp <= EPS) {
+        s.alive = false;
+        s.hp = 0;
+        deathTime[side] = t;
+      }
+    }
+
+    // 4. Healing only for sources that are still alive (no healing from beyond the grave).
+    for (const h of pendingHeals) {
+      const s = state[h.source];
+      if (!s.alive) continue;
+      const room = Math.max(0, s.actor.maxHP - s.hp);
+      const healed = Math.min(room, h.amount);
+      s.hp += healed;
+      ledger[h.index].healed = healed;
+    }
+
+    if (!state.A.alive || !state.B.alive) break;
+  }
+
+  const deadA = deathTime.A !== undefined;
+  const deadB = deathTime.B !== undefined;
+  const winner: FightResult["winner"] =
+    deadA && deadB ? (deathTime.A! < deathTime.B! - EPS ? "B" : deathTime.B! < deathTime.A! - EPS ? "A" : "draw") : deadB ? "A" : deadA ? "B" : "none";
+
+  const lostFrac = (side: "A" | "B") => (state[side].actor.maxHP > 0 ? 1 - state[side].hp / state[side].actor.maxHP : 1);
+  let advantage: number;
+  if (winner === "A") advantage = 1 + state.A.hp / Math.max(1, a.maxHP);
+  else if (winner === "B") advantage = -(1 + state.B.hp / Math.max(1, b.maxHP));
+  else if (winner === "draw") advantage = 0;
+  else advantage = lostFrac("B") - lostFrac("A");
+
+  return {
+    winner,
+    deathTime,
+    finalHP: { A: state.A.hp, B: state.B.hp },
+    maxHP: { A: a.maxHP, B: b.maxHP },
+    ledger,
+    advantage,
+    horizon,
+    unsupported: UNSUPPORTED_MECHANICS,
+    evidence: "Modeled",
+  };
+}
+
+export interface SimSide {
+  champion: Champion;
+  level: number;
+  build: BuildConfig;
+  archetype: ChampionArchetype;
+}
+
+const NEUTRAL_TARGET: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 130, mr: 85 };
+
+/**
+ * Builds the two actors from evaluateBuild against each other's REAL defenses (no dummy),
+ * then runs the fight. `procBurst` is the part of comboBurst that is not an ability cast or DoT.
+ */
+export function simulateDuel(a: SimSide, b: SimSide, items: Item[], runes: Rune[], horizon = DEFAULT_HORIZON_SECONDS): FightResult {
+  const selfA = evaluateBuild(a.champion, a.level, { ...a.build, keystoneStacks: 0 }, items, runes, NEUTRAL_TARGET);
+  const selfB = evaluateBuild(b.champion, b.level, { ...b.build, keystoneStacks: 0 }, items, runes, NEUTRAL_TARGET);
+  const asTarget = (ev: typeof selfA): TargetDummy => ({
+    maxHP: ev.stats.maxHP,
+    bonusHP: ev.stats.bonusHP,
+    armor: ev.stats.armor,
+    mr: ev.stats.mr,
+  });
+  const offA = evaluateBuild(a.champion, a.level, a.build, items, runes, asTarget(selfB));
+  const offB = evaluateBuild(b.champion, b.level, b.build, items, runes, asTarget(selfA));
+  return runFight(actorFrom("A", offA, selfA), actorFrom("B", offB, selfB), horizon);
+}
+
+function actorFrom(label: string, off: ReturnType<typeof evaluateBuild>, self: ReturnType<typeof evaluateBuild>): SimActor {
+  const abilityTotal = off.abilityBreakdown.reduce((s, x) => s + x.damage, 0);
+  const procBurst = Math.max(0, off.comboBurst - abilityTotal - off.dotBurstContribution);
+  return {
+    label,
+    maxHP: self.stats.maxHP,
+    shield: self.selfShield,
+    vamp: self.stats.vamp,
+    attackSpeed: off.stats.attackSpeed,
+    autoDamage: off.avgAutoDamage,
+    procBurst,
+    dotDps: off.dotDps,
+    abilities: off.abilityBreakdown
+      .filter((x) => !x.id?.endsWith("_passive"))
+      .map((x) => ({ id: x.id ?? x.name, damage: x.damage, cooldown: x.cooldown })),
+  };
+}

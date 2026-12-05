@@ -45,6 +45,7 @@ import { getRuneTooltip } from "./runes";
 import { formatItemStatsSummary } from "./format";
 import type { BuildConfig, Champion, ChampionArchetype, Item, Rune, TargetDummy, ThreatProfile } from "./types";
 import observedBuilds from "./data/observed_builds_global73.json";
+import { runFight, simulateDuel, type SimActor } from "./calc/fightSim";
 import { ICE_LATE_CC_MIN_WINDOW, iceTriggers } from "./calc/keystoneWindows";
 import { abilityRawDamage } from "./calc/evaluateBuild";
 import { optimizeBuildMath } from "./optimize/mathBuild";
@@ -4743,6 +4744,121 @@ describe("Owner-reported failing cases (docs/owner-failing-cases.md; Heuristic, 
   // with Garen passed as lane opponent the engine gives a different build, so a lane-specific case is still to capture.
   it.fails("Ambessa's first three items are not Black Cleaver + Spear of Shojin + Sundered Sky", () => {
     expect(standard("ambessa").itemIds.slice(0, 3).sort()).not.toEqual(["black_cleaver", "spear_of_shojin", "sundered_sky"]);
+  });
+});
+
+describe("Fight simulator: kill order, shields, healing, cooldowns (Modeled)", () => {
+  const actor = (o: Partial<SimActor> = {}): SimActor => ({
+    label: "x", maxHP: 100, shield: 0, vamp: 0, attackSpeed: 0, autoDamage: 0, procBurst: 0, dotDps: 0, abilities: [], ...o,
+  });
+  const spell = (damage: number, cooldown = 10, id = "q") => ({ id, damage, cooldown });
+
+  it("A kills at 1.0s, so B's lethal hit at 1.5s never happens (the old window duel tied these)", () => {
+    const r = runFight(actor({ abilities: [spell(100)], firstCastAt: 1.0 }), actor({ abilities: [spell(100)], firstCastAt: 1.5 }));
+    expect(r.winner).toBe("A");
+    expect(r.deathTime).toEqual({ B: 1.0 });
+    expect(r.ledger.filter((e) => e.source === "B")).toHaveLength(0);
+    expect(r.finalHP.A).toBe(100);
+  });
+
+  it("swapping the times swaps the winner and the advantage sign (symmetry)", () => {
+    const fast = actor({ abilities: [spell(100)], firstCastAt: 1.0 });
+    const slow = actor({ abilities: [spell(100)], firstCastAt: 1.5 });
+    const ab = runFight(fast, slow);
+    const ba = runFight(slow, fast);
+    expect(ba.winner).toBe("B");
+    expect(ab.advantage).toBeGreaterThan(0);
+    expect(ba.advantage).toBeCloseTo(-ab.advantage, 9);
+  });
+
+  it("nobody hitting gives winner none, empty ledger and advantage 0", () => {
+    const r = runFight(actor(), actor());
+    expect(r.winner).toBe("none");
+    expect(r.ledger).toHaveLength(0);
+    expect(r.advantage).toBe(0);
+  });
+
+  it("same-instant lethal hits are a draw and nobody heals", () => {
+    const r = runFight(actor({ vamp: 1, abilities: [spell(100)] }), actor({ vamp: 1, abilities: [spell(100)] }));
+    expect(r.winner).toBe("draw");
+    expect(r.ledger.every((e) => e.healed === 0)).toBe(true);
+    expect(r.advantage).toBe(0);
+  });
+
+  it("shield absorbs first, then HP, then overkill is recorded", () => {
+    const r = runFight(
+      actor({ maxHP: 1000, shield: 100 }),
+      actor({ abilities: [spell(150, 10, "a"), spell(1000, 10, "b")] })
+    );
+    const [first, second] = r.ledger;
+    expect(first).toMatchObject({ damage: 150, absorbedByShield: 100, hpLoss: 50, overkill: 0 });
+    expect(second).toMatchObject({ damage: 1000, absorbedByShield: 0, hpLoss: 950, overkill: 50 });
+    expect(r.winner).toBe("B");
+  });
+
+  it("a dead actor's scheduled heal is zero and its later attacks are cancelled", () => {
+    const r = runFight(
+      actor({ maxHP: 100, vamp: 1, abilities: [spell(50)], firstCastAt: 2.0 }),
+      actor({ maxHP: 1000, abilities: [spell(100)], firstCastAt: 0.15 })
+    );
+    expect(r.winner).toBe("B");
+    expect(r.ledger.filter((e) => e.source === "A")).toHaveLength(0);
+  });
+
+  it("omnivamp heals only for damage actually dealt, capped at max HP", () => {
+    const r = runFight(
+      actor({ maxHP: 100, vamp: 0.5, abilities: [spell(40, 10, "a")] }),
+      actor({ maxHP: 1000, abilities: [spell(30, 10, "b")], firstCastAt: 0.15 })
+    );
+    const aHit = r.ledger.find((e) => e.source === "A")!;
+    expect(aHit.healed).toBe(20); // 0.5 * 40
+    expect(r.finalHP.A).toBe(90); // 100 - 30 taken + 20 healed
+  });
+
+  it("a 10s-cooldown spell is cast once inside a 10s fight", () => {
+    const r = runFight(actor({ maxHP: 100000, abilities: [spell(100)] }), actor({ maxHP: 100000 }), 10);
+    expect(r.ledger.filter((e) => e.kind === "ability")).toHaveLength(1);
+  });
+
+  it("a 4s-cooldown spell casts at 0.15, 4.15 and 8.15 in a 10s fight", () => {
+    const r = runFight(actor({ maxHP: 100000, abilities: [spell(100, 4)] }), actor({ maxHP: 100000 }), 10);
+    expect(r.ledger.filter((e) => e.kind === "ability").map((e) => e.t)).toEqual([0.15, 4.15, 8.15]);
+  });
+
+  it("zero attack speed, zero HP and NaN inputs never produce NaN", () => {
+    const r = runFight(actor({ attackSpeed: 0, autoDamage: NaN, maxHP: 0 }), actor({ attackSpeed: NaN, autoDamage: 50 }));
+    expect(Number.isNaN(r.advantage)).toBe(false);
+    expect(r.ledger.every((e) => Number.isFinite(e.damage))).toBe(true);
+  });
+
+  it("every ledger event sums to the reported HP change", () => {
+    const r = runFight(
+      actor({ maxHP: 500, attackSpeed: 1, autoDamage: 40, abilities: [spell(60, 6)] }),
+      actor({ maxHP: 500, attackSpeed: 1.2, autoDamage: 35, abilities: [spell(80, 8)] })
+    );
+    const lostByB = r.ledger.filter((e) => e.source === "A").reduce((s, e) => s + e.hpLoss, 0);
+    const healedB = r.ledger.filter((e) => e.source === "B").reduce((s, e) => s + e.healed, 0);
+    expect(r.finalHP.B).toBeCloseTo(500 - lostByB + healedB, 6);
+  });
+
+  it("real champions: simulateDuel is deterministic and anti-symmetric, and lists unsupported mechanics", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const target: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 130, mr: 85 };
+    const threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 3000, enemyComposition: "Balanced" };
+    const side = (id: string, archetype: ChampionArchetype) => {
+      const champion = champions.find((c) => c.id === id)!;
+      return { champion, level: 11, build: generateStarterBuilds(champion, items, runes, target, threat)[0].build, archetype };
+    };
+    const jax = side("jax", "ADFighter");
+    const garen = side("garen", "ADFighter");
+    const ab = simulateDuel(jax, garen, items, runes);
+    const ba = simulateDuel(garen, jax, items, runes);
+    expect(simulateDuel(jax, garen, items, runes).advantage).toBe(ab.advantage);
+    expect(ab.advantage).toBeCloseTo(-ba.advantage, 6);
+    expect(ab.unsupported).toContain("crowd control");
+    expect(ab.ledger.length).toBeGreaterThan(0);
   });
 });
 
