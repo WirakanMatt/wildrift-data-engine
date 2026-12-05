@@ -15,10 +15,10 @@ Living status file. Update at the end of every slice.
 
 **Flaw 3: Ability kits and Patch 7.3 rules drift.**
 - 126 of 144 champions have empty ability arrays and use `synthesizeArchetypeAbilities()`.
-- Attack speed cap is `2.5` (`calculator.ts` ~L1830, ~L3022); Patch 7.3 is `3.0`.
+- Attack speed cap is `2.5` (`calc/aggregateStats.ts:371`, `calc/levelTable.ts:19`); Patch 7.3 is `3.0`.
 - Benchmark Arena "1-Item" / "2-Item Burst" columns pass the **whole** `preset.build` (`BenchmarkArenaPanel.tsx` ~L92–93) instead of slicing the inventory.
 - Spells all fire at Level 1 and cap at rank index 3 for the 18 verified kits.
-- **Base crit (corrected):** the engine already uses `BASE_CRIT_MULTIPLIER = 2.0` (`calculator.ts:97`). The `1.75` in `pipeline/overrides.json:5` is copied into `meta.json` by `fetch_cn.py` but nothing reads it, so it is a stale label, not a math bug. Update it to `2.0` for consistency.
+- **Base crit (corrected):** the engine already uses `BASE_CRIT_MULTIPLIER = 2.0` (`calc/combatConstants.ts:3`). The `1.75` in `pipeline/overrides.json:5` is copied into `meta.json` by `fetch_cn.py` but nothing reads it, so it is a stale label, not a math bug. Update it to `2.0` for consistency.
 
 **Flaw 4: Legal/policy guardrail (standing rule).** Never decompile, extract, or import Wild Rift client code, APK, or memory.
 
