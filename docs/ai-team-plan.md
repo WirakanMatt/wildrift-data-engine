@@ -32,3 +32,12 @@ Screenshots, player names or ids, `.env`, credentials, `match_log.json`, anythin
 1. FreeBuffs: paste the contents of `docs/ai-review-brief.md` (or attach the file) and, if it has no repo access, also attach `app/src/engine/calc/duel.ts`, `calc/keystoneWindows.ts`, `optimize/scoring.ts` and `pipeline/parse_cn_abilities.py`.
 2. Anti-Gravity: clone the repo into a separate folder, open it, and give Gemini the same brief with "report only, make no edits".
 3. Send me the findings tables; I verify each against the code before changing anything.
+
+## 6. Orchestration hooks (automated)
+Claude is the orchestrator and single writer. It calls other AIs as read-only advisors:
+- `scripts/ai/ask-codex.sh review [base-ref]` runs Codex (GPT) as Proofreader on `git diff <base-ref>`.
+- `scripts/ai/ask-codex.sh brains "<question>"` asks Codex for a spec (formula, source, evidence label, Vitest cases).
+- Both run `codex exec --sandbox read-only` on a `git archive` snapshot of tracked files only, so ignored private files (`pipeline/match_screenshots/`, `match_log.json`) are never visible. Reports land in `docs/ai-reports/`.
+- Freebuff has no headless mode (interactive only), so it stays manual: paste `docs/ai-review-brief.md` and treat its input as public.
+- Gemini/Anti-Gravity: no CLI is installed here. Add a sibling script when one is.
+Loop per slice: `brains` -> Claude implements and runs gates -> `review` -> Claude verifies each finding against the code, fixes confirmed ones, and records the result in HANDOFF.md.

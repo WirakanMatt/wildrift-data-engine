@@ -30,3 +30,4 @@ Roles: **Brains** (specs/formulas), **Coder** (implements), **Proofreader** (ind
 5. **Different model reviews than wrote.** The proofreader must not be the model that wrote the diff.
 6. **Update `HANDOFF.md`** at the end of every slice (what changed, what's next, any new flaws).
 7. **Never commit private data:** personal match logs, screenshots, `.env`, credentials. `pipeline/match_screenshots/` and `match_log.json` stay git-ignored.
+8. **Orchestration:** Claude calls other AIs only through `scripts/ai/` (read-only, tracked-file snapshot). Verify every finding against the code before acting; see `docs/ai-team-plan.md` section 6.
