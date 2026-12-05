@@ -56,3 +56,12 @@ Owner confirmed: Q1 (432) is the sweep at the EDGE, Q2 (453) is the slam alone; 
 - Armor math (100 armor dummy): pen 10% -> takes 52.6% -> R 157.9; pen 20% -> 55.6% -> 166.7; pen 30% -> 58.8% -> 176.5. Owner's R of 183 means the dummy took 61% (effective armor 64, about 36% penetration). 210 would need effective armor 43.
 - W at rank 2 is 100 raw (unenhanced) and 150 (enhanced) per the kit: that predicts 53 and 79 with 10% pen, but the owner read 69 and 84. The earlier "W rank 3 = 69" match was a coincidence of the wrong rank. Test changed to an expected-fail.
 - So two abilities (R and W) take MORE than the auto and Q explain. Open hypotheses (none verified): the stored W/R base values are wrong; R and W have extra penetration or true damage; the game applies another bonus after a cast (the passive's Feint/empowered attack, 50% faster attacks, etc.).
+
+## Round 3 readings (owner, ranks Q4 W2 E1 R2, same dummy)
+R1 = 111, R2 = 183 (stable), W (unenhanced, rank 2) = 56, basic attack standing still = 50, basic attack after Feint (moving) = 64.
+- With 20% effective penetration (dummy armor 80, takes 55.6%): auto 50 (49.8), W2 56 (55.6), R1 111 (111.1) all match. So today's readings say 20%, not 10%.
+- Q (432/453) and the first-session auto 48 / W 69 fit 10-12%. The state differed between sessions. Hypothesis (unverified): passive penetration scales with the ultimate rank (10/20/30%, as the old kit note said) and R was at a different rank earlier.
+- R2 = 183 is 1.65x R1 (tooltip says 1.5x): 183 / 0.5556 = 329 raw, about 10% above the tooltip's 300.
+- Empowered auto = 64: 14 above a normal auto = about 25 raw extra damage (tooltip: 5 + 25% bonus AD + a "2.5%" term; bonus AD is 0 here). Unmodeled.
+- The "round up" rule does not hold for R (111.1 -> 111, 183.3 -> 183), so rounding is not settled either.
+No data changed.
