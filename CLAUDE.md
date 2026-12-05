@@ -15,7 +15,12 @@ This file mirrors `AGENTS.md` / `GEMINI.md` (same repo guardrails) and adds the 
 - Never overwrite hand-calibrated abilities or `kitPassive` in `pipeline/overrides.json`.
 - Keep pure combat math strictly inside `app/src/engine/` (no React imports).
 - Every math or shop-rule change must add a Vitest test in `app/src/engine/calculator.test.ts`.
-- Do not start `npm run dev` unless explicitly asked.
+
+## Working autonomy (owner decision, 2026-12-05)
+- The AI may read any file and run any terminal command it judges useful (tests, builds, `npm run dev`, pipeline scripts, git, calling other AIs via `scripts/ai/`), without asking first.
+- Every change, command with side effects, and optimization must be explained to the owner in plain English as it happens.
+- **End-of-work summary (required):** finish every task with a short, simple summary: what changed, why, what was verified, and what is left. No jargon where plain words work.
+- Still requires the owner's explicit word (these are hard to undo or affect other people): `git push`, rewriting git history, deleting data that is not regenerable, and sending private data anywhere (rules 4 and 7 below stay absolute).
 
 ## Multi-AI handoff rules
 Roles: **Brains** (specs/formulas), **Coder** (implements), **Proofreader** (independent review). Roles may be filled by different AIs; the rules below apply to all of them.
@@ -30,4 +35,4 @@ Roles: **Brains** (specs/formulas), **Coder** (implements), **Proofreader** (ind
 5. **Different model reviews than wrote.** The proofreader must not be the model that wrote the diff.
 6. **Update `HANDOFF.md`** at the end of every slice (what changed, what's next, any new flaws).
 7. **Never commit private data:** personal match logs, screenshots, `.env`, credentials. `pipeline/match_screenshots/` and `match_log.json` stay git-ignored.
-8. **Orchestration:** Claude calls other AIs only through `scripts/ai/` (read-only, tracked-file snapshot). Verify every finding against the code before acting; see `docs/ai-team-plan.md` section 6.
+8. **Orchestration:** Claude calls other AIs only through `scripts/ai/` (`ask-codex.sh`, `ask-agy.sh`) (read-only, tracked-file snapshot). Verify every finding against the code before acting; see `docs/ai-team-plan.md` section 6.

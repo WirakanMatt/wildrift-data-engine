@@ -11,4 +11,8 @@
 - Never overwrite hand-calibrated abilities or `kitPassive` in `pipeline/overrides.json`.
 - Keep pure combat math strictly inside `app/src/engine/` (no React imports).
 - Every math or shop-rule change must add a Vitest test in `app/src/engine/calculator.test.ts`.
-- Do not start `npm run dev` unless explicitly asked.
+
+## Working autonomy (owner decision, 2026-12-05)
+- Any AI may read files and run terminal commands it judges useful (including `npm run dev`), as long as it explains each change to the owner in plain English.
+- End every task with a short, simple summary: what changed, why, what was verified, what is left.
+- Still needs the owner's explicit word: `git push`, rewriting git history, deleting non-regenerable data, and sending private data anywhere.

@@ -34,10 +34,34 @@ Screenshots, player names or ids, `.env`, credentials, `match_log.json`, anythin
 3. Send me the findings tables; I verify each against the code before changing anything.
 
 ## 6. Orchestration hooks (automated)
-Claude is the orchestrator and single writer. It calls other AIs as read-only advisors:
-- `scripts/ai/ask-codex.sh review [base-ref]` runs Codex (GPT) as Proofreader on `git diff <base-ref>`.
-- `scripts/ai/ask-codex.sh brains "<question>"` asks Codex for a spec (formula, source, evidence label, Vitest cases).
-- Both run `codex exec --sandbox read-only` on a `git archive` snapshot of tracked files only, so ignored private files (`pipeline/match_screenshots/`, `match_log.json`) are never visible. Reports land in `docs/ai-reports/`.
-- Freebuff has no headless mode (interactive only), so it stays manual: paste `docs/ai-review-brief.md` and treat its input as public.
-- Gemini/Anti-Gravity: no CLI is installed here. Add a sibling script when one is.
-Loop per slice: `brains` -> Claude implements and runs gates -> `review` -> Claude verifies each finding against the code, fixes confirmed ones, and records the result in HANDOFF.md.
+Claude is the orchestrator and the only writer. Codex is read-only (Brains and Proofreader). Freebuff is a manual reviewer and Antigravity can also be used by hand: they get only `docs/ai-review-brief.md` and tracked files.
+
+| Role | Who | How it runs | Writes? |
+|---|---|---|---|
+| Orchestrator, Coder | Claude (this session) | Implements, runs gates, verifies findings, updates `HANDOFF.md` | Yes (only writer) |
+| Brains | Subagent `brains` (`.claude/agents/brains.md`) -> Codex | `scripts/ai/ask-codex.sh brains "<question>"`, returns the spec from the report file | No (tools: Bash, Read) |
+| Proofreader | Subagent `proofreader` (`.claude/agents/proofreader.md`) -> Codex | `scripts/ai/ask-codex.sh review [base-ref]`, returns the findings table | No (tools: Bash, Read) |
+| Manual reviewer | Freebuff (no headless mode) | Owner pastes `docs/ai-review-brief.md`; treat its input as public | No |
+| Second opinion, Proofreader #2 | Subagent `gemini-reviewer` (`.claude/agents/gemini-reviewer.md`) -> Antigravity `agy` | `scripts/ai/ask-agy.sh review [base-ref]` or `ask "<question>"`; runs in a sandbox on a throwaway copy of tracked files | No (tools: Bash, Read) |
+| Manual reviewer | Antigravity desktop app (optional, UI and screenshots of the running app only) | Owner runs it on a separate read-only clone | No |
+
+Script details:
+- Both modes run `codex exec --sandbox read-only` on a `git archive` snapshot of tracked files only, so ignored private files are never visible. Reports land in `docs/ai-reports/`.
+- Never send screenshots, player names, `.env`, `match_log.json` or anything in `pipeline/match_screenshots/` to any outside tool.
+
+Loop per slice: **Brains -> Claude implements and runs gates (`cd app && npm test && npm run lint && npm run build`) -> Proofreader -> Claude verifies each finding against the code (tests decide disputes), fixes confirmed ones -> HANDOFF.md.**
+
+### Who does what (use each AI where it is strongest)
+- **Codex (ChatGPT):** Brains for formulas and specs; Proofreader #1 on every diff.
+- **Antigravity (Gemini):** Proofreader #2 on risky diffs (math, parser, scoring); second opinion on UI wording and Evidence Ladder labels; checks that docs match code.
+- **Freebuff:** manual third opinion, run from the brief. Treat everything sent to it as public.
+- **Claude:** only writer. Different model reviews than wrote (rule 5): the diff author is Claude, so reviewers are always Codex or Antigravity.
+- Run both reviewers on slices that change math or the parser. One reviewer is enough for docs and UI text.
+
+Notes on `agy`: headless mode cannot prompt for permissions, so the script gives it none. It can read the snapshot, and any edit it tries only touches the throwaway copy. Plan mode is not used (it writes a plan file and waits for approval instead of answering).
+
+## 7. Reviewer scorecard (fill in after each review; keep a role only at precision >= 4 of 5)
+| Date | Slice | Reviewer | Findings | Verified true | False | Precision | Notes |
+|---|---|---|---|---|---|---|---|
+| 2026-12-05 | setup | Codex brains | 1 | 1 (duel has no kill ordering; checked in `duel.ts`) | 0 | 1/1 | |
+| 2026-12-05 | setup | agy ask | 1 | 1 (Evidence Ladder summary matches CLAUDE.md) | 0 | 1/1 | smoke test only |
