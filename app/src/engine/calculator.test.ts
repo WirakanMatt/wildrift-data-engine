@@ -5118,7 +5118,8 @@ describe("Practice Tool fixture: Ambessa level 9 vs 10k HP / 100 armor / 100 MR 
   });
   it("the passive gives 10% armor penetration", () => expect(ev.stats.percentArmorPen).toBeCloseTo(0.1, 5));
   it("basic attack = 48 (47.4 rounded up, as the game shows)", () => expect(Math.ceil(ev.stats.totalAD * mult)).toBe(48));
-  it("W unenhanced rank 3 = 69 (68.4 rounded up)", () => expect(Math.ceil(130 * mult)).toBe(69));
+  // Owner corrected the ranks to Q4 W2 E1 R2: W rank 2 is 100 raw (53 after 10% pen), not the 69 measured. Rank 3 (130) fit by coincidence.
+  it.fails("W unenhanced rank 2 = 69 (kit says 100 raw -> 53)", () => expect(Math.ceil(100 * mult)).toBe(69));
   it("Q rank 4 edge sweep + slam = 432 + 453 (kit sums both parts)", () => {
     expect(Math.ceil(raw("ambessa_q", 4) * mult)).toBe(885);
   });

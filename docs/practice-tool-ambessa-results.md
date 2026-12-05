@@ -51,3 +51,8 @@ Owner confirmed: Q1 (432) is the sweep at the EDGE, Q2 (453) is the slam alone; 
 ## Owner facts added later the same day
 - Skill ranks used were Q4 W3 E1 R2; the dummy was at exactly 10,000 HP for R (so R's missing-HP term is 0 and the 183 is still 25 above the engine's 158: unexplained).
 - **The game rounds every damage number up** (47.4 -> 48, 431.6 -> 432, 452.6 -> 453). The fixture tests and the Practice Tool verifier now compare against the rounded-up prediction. E1 (21.05 -> 22, owner 23), E1+E2 (42.1 -> 43, owner 45) and armor/MR are still off after rounding.
+
+## Owner correction: ranks were Q4 W2 E1 R2; R tooltip is exactly 300
+- Armor math (100 armor dummy): pen 10% -> takes 52.6% -> R 157.9; pen 20% -> 55.6% -> 166.7; pen 30% -> 58.8% -> 176.5. Owner's R of 183 means the dummy took 61% (effective armor 64, about 36% penetration). 210 would need effective armor 43.
+- W at rank 2 is 100 raw (unenhanced) and 150 (enhanced) per the kit: that predicts 53 and 79 with 10% pen, but the owner read 69 and 84. The earlier "W rank 3 = 69" match was a coincidence of the wrong rank. Test changed to an expected-fail.
+- So two abilities (R and W) take MORE than the auto and Q explain. Open hypotheses (none verified): the stored W/R base values are wrong; R and W have extra penetration or true damage; the game applies another bonus after a cast (the passive's Feint/empowered attack, 50% faster attacks, etc.).
