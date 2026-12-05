@@ -24,6 +24,11 @@ export const SHIELD_SECONDS = 3;
 /** DoT damage is applied in half-second ticks. */
 export const DOT_TICK_SECONDS = 0.5;
 export const DEFAULT_HORIZON_SECONDS = 10;
+const MAX_EVENT_GROUPS = 5000;
+/** Estimated: abilities with a shorter parsed cooldown cast once (they are charge or resource gated). */
+export const MIN_REPEAT_COOLDOWN = 2;
+/** Estimated: Spellblade-style procs need a cast first and then have this internal cooldown. */
+export const PROC_COOLDOWN_SECONDS = 1.5;
 
 export const UNSUPPORTED_MECHANICS = [
   "crowd control",
@@ -93,6 +98,8 @@ export interface FightResult {
   /** Positive favors A, anti-symmetric: fight(a, b) = -fight(b, a). Winner by kill scores 1 to 2, else HP lost difference. */
   advantage: number;
   horizon: number;
+  /** True when the event limit stopped the fight before the horizon; the result is partial. */
+  truncated: boolean;
   unsupported: readonly string[];
   evidence: "Modeled";
 }
@@ -106,7 +113,8 @@ interface ActorState {
   nextAuto: number;
   nextTick: number;
   nextCast: number[];
-  procPending: boolean;
+  procArmed: boolean;
+  procReadyAt: number;
   firstCastAt: number;
 }
 
@@ -129,7 +137,8 @@ function start(actor: SimActor): ActorState {
     nextAuto: as > 0 ? actor.firstAutoAt ?? 0.5 / as : Infinity,
     nextTick: actor.dotDps > 0 ? firstCastAt + DOT_TICK_SECONDS : Infinity,
     nextCast: usable.map((_, i) => firstCastAt + i * OPENER_CAST_SPACING),
-    procPending: actor.procBurst > 0,
+    procArmed: false,
+    procReadyAt: 0,
     firstCastAt,
   };
 }
@@ -150,6 +159,8 @@ export function runFight(a: SimActor, b: SimActor, horizon = DEFAULT_HORIZON_SEC
   };
   const ledger: LedgerEvent[] = [];
   const deathTime: { A?: number; B?: number } = {};
+  for (const side of ["A", "B"] as const) if (!state[side].alive) deathTime[side] = 0;
+  let truncated = false;
 
   const nextTime = (): number => {
     let t = Infinity;
@@ -161,7 +172,12 @@ export function runFight(a: SimActor, b: SimActor, horizon = DEFAULT_HORIZON_SEC
     return t;
   };
 
-  for (let guard = 0; guard < 5000; guard++) {
+  for (let guard = 0; ; guard++) {
+    if (guard >= MAX_EVENT_GROUPS) {
+      truncated = true;
+      break;
+    }
+    if (!state.A.alive || !state.B.alive) break;
     const t = nextTime();
     if (!Number.isFinite(t) || t > horizon + EPS) break;
 
@@ -174,14 +190,16 @@ export function runFight(a: SimActor, b: SimActor, horizon = DEFAULT_HORIZON_SEC
       s.nextCast.forEach((when, i) => {
         if (Math.abs(when - t) <= EPS) {
           packets.push({ source: side, kind: "ability", ref: usable[side][i].id, damage: usable[side][i].damage });
+          if (s.actor.procBurst > 0) s.procArmed = true;
           s.nextCast[i] = when + usable[side][i].cooldown;
         }
       });
       if (Math.abs(s.nextAuto - t) <= EPS) {
         packets.push({ source: side, kind: "auto", damage: Math.max(0, finite(s.actor.autoDamage)) });
-        if (s.procPending && t >= s.firstCastAt - EPS) {
+        if (s.procArmed && t >= s.procReadyAt - EPS) {
           packets.push({ source: side, kind: "proc", damage: s.actor.procBurst });
-          s.procPending = false;
+          s.procArmed = false;
+          s.procReadyAt = t + PROC_COOLDOWN_SECONDS;
         }
         s.nextAuto = as > 0 ? t + 1 / as : Infinity;
       }
@@ -252,6 +270,7 @@ export function runFight(a: SimActor, b: SimActor, horizon = DEFAULT_HORIZON_SEC
     ledger,
     advantage,
     horizon,
+    truncated,
     unsupported: UNSUPPORTED_MECHANICS,
     evidence: "Modeled",
   };
@@ -271,8 +290,8 @@ const NEUTRAL_TARGET: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 130, mr:
  * then runs the fight. `procBurst` is the part of comboBurst that is not an ability cast or DoT.
  */
 export function simulateDuel(a: SimSide, b: SimSide, items: Item[], runes: Rune[], horizon = DEFAULT_HORIZON_SECONDS): FightResult {
-  const selfA = evaluateBuild(a.champion, a.level, { ...a.build, keystoneStacks: 0 }, items, runes, NEUTRAL_TARGET);
-  const selfB = evaluateBuild(b.champion, b.level, { ...b.build, keystoneStacks: 0 }, items, runes, NEUTRAL_TARGET);
+  const selfA = evaluateBuild(a.champion, a.level, a.build, items, runes, NEUTRAL_TARGET);
+  const selfB = evaluateBuild(b.champion, b.level, b.build, items, runes, NEUTRAL_TARGET);
   const asTarget = (ev: typeof selfA): TargetDummy => ({
     maxHP: ev.stats.maxHP,
     bonusHP: ev.stats.bonusHP,
@@ -298,6 +317,7 @@ function actorFrom(label: string, off: ReturnType<typeof evaluateBuild>, self: R
     dotDps: off.dotDps,
     abilities: off.abilityBreakdown
       .filter((x) => !x.id?.endsWith("_passive"))
-      .map((x) => ({ id: x.id ?? x.name, damage: x.damage, cooldown: x.cooldown })),
+      // Estimated: cooldowns under 2s in the parsed data are charge / resource gated (Shyvana R, Teemo R), not spammable.
+      .map((x) => ({ id: x.id ?? x.name, damage: x.damage, cooldown: (x.baseCooldown ?? x.cooldown) < MIN_REPEAT_COOLDOWN ? Infinity : x.cooldown })),
   };
 }

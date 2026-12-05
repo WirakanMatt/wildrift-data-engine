@@ -852,7 +852,7 @@
       "spellblade"
     ],
     "stats": {
-      "ad": 30,
+      "ad": 36,
       "hp": 250,
       "attackSpeedPct": 30,
       "abilityHaste": 25
@@ -2879,7 +2879,8 @@
     "stats": {
       "ad": 40.0,
       "ap": 40.0,
-      "attackSpeedPct": 30.0
+      "attackSpeedPct": 30.0,
+      "moveSpeedPct": 4.0
     },
     "utilityTags": [],
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_sttkdr_new.png",

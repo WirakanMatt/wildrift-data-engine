@@ -559,7 +559,7 @@ export interface EvaluationResult {
   roleBenchmarkSummary: string;
   peelScore: number;
   teamImpactScore: number;
-  abilityBreakdown: Array<{ id?: string; name: string; damage: number; cooldown: number }>;
+  abilityBreakdown: Array<{ id?: string; name: string; damage: number; cooldown: number; /** Cooldown before ability haste. */ baseCooldown?: number }>;
   wpa?: SimulatedWPASummary;
   calibrationApplied?: { bucket: string; multiplier: number; sampleSize: number };
 }

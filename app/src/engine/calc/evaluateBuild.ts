@@ -409,6 +409,7 @@ export function evaluateBuild(
       name: ab.name,
       damage: totalDamage,
       cooldown: effectiveCd,
+      baseCooldown: baseCd,
     };
   });
 

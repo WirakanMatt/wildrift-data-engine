@@ -4841,6 +4841,44 @@ describe("Fight simulator: kill order, shields, healing, cooldowns (Modeled)", (
     expect(r.finalHP.B).toBeCloseTo(500 - lostByB + healedB, 6);
   });
 
+
+  it("a spellblade-style proc needs a cast first, then re-arms after the next cast and its 1.5s cooldown", () => {
+    const noCast = runFight(actor({ maxHP: 100000, attackSpeed: 1, autoDamage: 1, procBurst: 500 }), actor({ maxHP: 100000 }), 6);
+    expect(noCast.ledger.filter((e) => e.kind === "proc")).toHaveLength(0);
+    const withCasts = runFight(
+      actor({ maxHP: 100000, attackSpeed: 1, autoDamage: 1, procBurst: 500, abilities: [spell(10, 3)], firstCastAt: 0.15 }),
+      actor({ maxHP: 100000 }),
+      8
+    );
+    // casts at 0.15, 3.15, 6.15; autos at 0.5, 1.5, 2.5, ...: procs on the first auto after each cast (0.5, 3.5, 6.5)
+    expect(withCasts.ledger.filter((e) => e.kind === "proc").map((e) => e.t)).toEqual([0.5, 3.5, 6.5]);
+  });
+
+  it("zero starting HP is a death at time 0 and the other side wins", () => {
+    const r = runFight(actor({ maxHP: 0 }), actor({ maxHP: 100 }));
+    expect(r.winner).toBe("B");
+    expect(r.deathTime.A).toBe(0);
+    expect(r.ledger).toHaveLength(0);
+  });
+
+  it("a runaway fight reports truncation instead of looking complete", () => {
+    const r = runFight(actor({ maxHP: 1e12, attackSpeed: 3, autoDamage: 1 }), actor({ maxHP: 1e12 }), 100000);
+    expect(r.truncated).toBe(true);
+    const normal = runFight(actor({ maxHP: 100000 }), actor({ maxHP: 100000 }));
+    expect(normal.truncated).toBe(false);
+  });
+
+  it("the same keystone stacks are used for a fighter's damage and its healing (no stacked-offense, unstacked-defense mix)", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const garen = champions.find((c) => c.id === "garen")!;
+    const build: BuildConfig = { itemIds: [], keystoneId: "conqueror", keystoneStacks: 12 };
+    const side = { champion: garen, level: 11, build, archetype: "ADFighter" as ChampionArchetype };
+    const r = simulateDuel(side, side, items, runes);
+    expect(r.ledger.some((e) => e.healed > 0)).toBe(true);
+  });
+
   it("real champions: simulateDuel is deterministic and anti-symmetric, and lists unsupported mechanics", () => {
     const champions = publishedChampionsRaw as unknown as Champion[];
     const items = publishedItemsRaw as unknown as Item[];
@@ -4892,6 +4930,13 @@ describe("Phase 0 correctness fixes (docs/reevaluation-2026-12-05.md)", () => {
   it("Trinity Force gives 36 AD (Measured, owner in-game check, Global 7.3, 2026-12-05)", () => {
     const trinity = items.find((i) => i.id === "trinity_force")!;
     expect(trinity.stats.ad).toBe(36);
+  });
+
+  it("items.json stats match items_full.json (CI rebuilds items.json from the generated full file)", async () => {
+    const full = (await import("../../public/api/latest/items_full.json")).default as unknown as Item[];
+    const byId = new Map(full.map((i) => [i.id, i]));
+    const drift = items.filter((i) => byId.has(i.id) && JSON.stringify(byId.get(i.id)!.stats) !== JSON.stringify(i.stats)).map((i) => i.id);
+    expect(drift).toEqual([]);
   });
 
   it("Lich Bane's spellblade stays magic damage", () => {

@@ -7575,7 +7575,7 @@
       "force_of_nature",
       "armored_advance"
      ],
-     "keystoneId": "conqueror",
+     "keystoneId": "lethal_tempo",
      "keystoneStacks": 6,
      "runePage": {
       "primaryTree": "Domination",
@@ -7590,16 +7590,16 @@
      "3:morellonomicon:0.4",
      "3:void_staff:0.1",
      "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.3",
-     "5:chainlaced_crushers:0.3",
+     "4:randuins_omen:0.2",
+     "5:chainlaced_crushers:0.2",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 477.16,
-     "autoDps": 89.33,
+     "comboBurst": 454.46,
+     "autoDps": 118.14,
      "weightedEHP": 35952.36,
-     "proj20": 12935.82,
-     "wpa": 8.5
+     "proj20": 14041.95,
+     "wpa": 8.3
     }
    }
   ],
@@ -7761,7 +7761,7 @@
       "randuins_omen",
       "armored_advance"
      ],
-     "keystoneId": "conqueror",
+     "keystoneId": "lethal_tempo",
      "keystoneStacks": 6,
      "runePage": {
       "primaryTree": "Domination",
@@ -7773,19 +7773,19 @@
      }
     },
     "flex": [
-     "3:morellonomicon:0.3",
+     "3:morellonomicon:0.5",
      "3:void_staff:0.1",
      "4:force_of_nature:0.1",
      "4:force_of_nature:0.1",
-     "5:chainlaced_crushers:0.4",
+     "5:chainlaced_crushers:0.3",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 477.16,
-     "autoDps": 89.33,
+     "comboBurst": 454.46,
+     "autoDps": 118.14,
      "weightedEHP": 34035.99,
-     "proj20": 12935.82,
-     "wpa": 11.7
+     "proj20": 14041.95,
+     "wpa": 11.4
     }
    }
   ],
@@ -40409,7 +40409,7 @@
       "zhonyas_hourglass",
       "spellslingers_shoes"
      ],
-     "keystoneId": "conqueror",
+     "keystoneId": "lethal_tempo",
      "keystoneStacks": 6,
      "runePage": {
       "primaryTree": "Precision",
@@ -40421,19 +40421,19 @@
      }
     },
     "flex": [
-     "3:morellonomicon:0.7",
+     "3:morellonomicon:0.6",
      "3:cryptbloom:0.7",
      "4:force_of_nature:2.6",
      "4:randuins_omen:1",
      "5:chainlaced_crushers:1.2",
-     "5:crimson_lucidity:0.9"
+     "5:crimson_lucidity:0.8"
     ],
     "eval": {
-     "comboBurst": 1499.79,
-     "autoDps": 267.23,
+     "comboBurst": 1431.75,
+     "autoDps": 388.04,
      "weightedEHP": 6658.98,
-     "proj20": 27247.02,
-     "wpa": 2.5
+     "proj20": 32997.86,
+     "wpa": 3
     }
    },
    {
@@ -40448,7 +40448,7 @@
       "warmogs_armor",
       "immortal_treads"
      ],
-     "keystoneId": "conqueror",
+     "keystoneId": "lethal_tempo",
      "keystoneStacks": 6,
      "runePage": {
       "primaryTree": "Precision",
@@ -40468,11 +40468,11 @@
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 1126.61,
-     "autoDps": 484.43,
+     "comboBurst": 1110.62,
+     "autoDps": 586.67,
      "weightedEHP": 8650.85,
-     "proj20": 34186.83,
-     "wpa": 7.6
+     "proj20": 39384.39,
+     "wpa": 8
     }
    },
    {
@@ -40595,7 +40595,7 @@
       "zhonyas_hourglass",
       "spellslingers_shoes"
      ],
-     "keystoneId": "conqueror",
+     "keystoneId": "lethal_tempo",
      "keystoneStacks": 6,
      "runePage": {
       "primaryTree": "Precision",
@@ -40607,19 +40607,19 @@
      }
     },
     "flex": [
-     "3:morellonomicon:0.8",
-     "3:cryptbloom:0.8",
+     "3:morellonomicon:0.7",
+     "3:cryptbloom:0.7",
      "4:force_of_nature:3",
      "4:randuins_omen:1.2",
-     "5:chainlaced_crushers:1.4",
-     "5:crimson_lucidity:0.9"
+     "5:chainlaced_crushers:1.3",
+     "5:crimson_lucidity:0.8"
     ],
     "eval": {
-     "comboBurst": 1499.79,
-     "autoDps": 267.23,
+     "comboBurst": 1431.75,
+     "autoDps": 388.04,
      "weightedEHP": 7280.03,
-     "proj20": 27247.02,
-     "wpa": 4.7
+     "proj20": 32997.86,
+     "wpa": 5.1
     }
    },
    {
@@ -40634,7 +40634,7 @@
       "warmogs_armor",
       "immortal_treads"
      ],
-     "keystoneId": "conqueror",
+     "keystoneId": "lethal_tempo",
      "keystoneStacks": 6,
      "runePage": {
       "primaryTree": "Precision",
@@ -40648,17 +40648,17 @@
     "flex": [
      "3:morellonomicon:0.1",
      "3:void_staff:0.1",
-     "4:force_of_nature:1",
+     "4:force_of_nature:1.1",
      "4:randuins_omen:0.1",
      "5:chainlaced_crushers:1.3",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 1126.61,
-     "autoDps": 484.43,
+     "comboBurst": 1110.62,
+     "autoDps": 586.67,
      "weightedEHP": 9072.84,
-     "proj20": 34186.83,
-     "wpa": 9.7
+     "proj20": 39384.39,
+     "wpa": 10.1
     }
    },
    {
@@ -40889,7 +40889,7 @@
       "banshees_veil",
       "spellslingers_shoes"
      ],
-     "keystoneId": "conqueror",
+     "keystoneId": "lethal_tempo",
      "keystoneStacks": 6,
      "runePage": {
       "primaryTree": "Precision",
@@ -40904,16 +40904,16 @@
      "3:morellonomicon:0.1",
      "3:void_staff:0.1",
      "4:force_of_nature:1.8",
-     "4:randuins_omen:0.9",
-     "5:chainlaced_crushers:1.2",
+     "4:randuins_omen:0.8",
+     "5:chainlaced_crushers:1.1",
      "5:armorcrusher_boots:0.1"
     ],
     "eval": {
-     "comboBurst": 818.26,
-     "autoDps": 234.31,
+     "comboBurst": 771.34,
+     "autoDps": 322.36,
      "weightedEHP": 6479.99,
-     "proj20": 22631.36,
-     "wpa": 1.1
+     "proj20": 26740.71,
+     "wpa": 1.3
     }
    },
    {
@@ -41075,7 +41075,7 @@
       "zhonyas_hourglass",
       "spellslingers_shoes"
      ],
-     "keystoneId": "conqueror",
+     "keystoneId": "lethal_tempo",
      "keystoneStacks": 6,
      "runePage": {
       "primaryTree": "Precision",
@@ -41089,17 +41089,17 @@
     "flex": [
      "3:morellonomicon:0.1",
      "3:void_staff:0.1",
-     "4:force_of_nature:3",
-     "4:randuins_omen:1.4",
-     "5:chainlaced_crushers:1.4",
+     "4:force_of_nature:2.9",
+     "4:randuins_omen:1.3",
+     "5:chainlaced_crushers:1.3",
      "5:armorcrusher_boots:0.1"
     ],
     "eval": {
-     "comboBurst": 823.15,
-     "autoDps": 235.71,
+     "comboBurst": 776.23,
+     "autoDps": 324.02,
      "weightedEHP": 6766.38,
-     "proj20": 22754.06,
-     "wpa": 2.9
+     "proj20": 26876.53,
+     "wpa": 3.1
     }
    },
    {
@@ -44210,8 +44210,8 @@
       "unending_despair",
       "spellslingers_shoes"
      ],
-     "keystoneId": "conqueror",
-     "keystoneStacks": 6,
+     "keystoneId": "electrocute",
+     "keystoneStacks": 1,
      "runePage": {
       "primaryTree": "Precision",
       "primaryRow1": "battle_zeal",
@@ -44224,17 +44224,17 @@
     "flex": [
      "3:morellonomicon:0.1",
      "3:void_staff:0.1",
-     "4:force_of_nature:0.6",
+     "4:force_of_nature:0.5",
      "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:1.1",
-     "5:crimson_lucidity:0.3"
+     "5:chainlaced_crushers:0.9",
+     "5:crimson_lucidity:0.2"
     ],
     "eval": {
-     "comboBurst": 1336.31,
+     "comboBurst": 1456.36,
      "autoDps": 49.23,
      "weightedEHP": 8601.56,
-     "proj20": 19413.42,
-     "wpa": 5.1
+     "proj20": 20265.14,
+     "wpa": 5.3
     }
    },
    {
@@ -44249,8 +44249,8 @@
       "zhonyas_hourglass",
       "spellslingers_shoes"
      ],
-     "keystoneId": "conqueror",
-     "keystoneStacks": 6,
+     "keystoneId": "electrocute",
+     "keystoneStacks": 1,
      "runePage": {
       "primaryTree": "Precision",
       "primaryRow1": "battle_zeal",
@@ -44265,15 +44265,15 @@
      "3:infinity_orb:0.1",
      "4:force_of_nature:2.7",
      "4:randuins_omen:1.4",
-     "5:chainlaced_crushers:0.9",
+     "5:chainlaced_crushers:0.8",
      "5:crimson_lucidity:0.4"
     ],
     "eval": {
-     "comboBurst": 1584.18,
+     "comboBurst": 1730.73,
      "autoDps": 49.23,
      "weightedEHP": 6009.34,
-     "proj20": 20982.28,
-     "wpa": 2.6
+     "proj20": 22030.14,
+     "wpa": 2.9
     }
    },
    {
@@ -44288,7 +44288,7 @@
       "banshees_veil",
       "spellslingers_shoes"
      ],
-     "keystoneId": "conqueror",
+     "keystoneId": "lethal_tempo",
      "keystoneStacks": 6,
      "runePage": {
       "primaryTree": "Precision",
@@ -44302,16 +44302,16 @@
     "flex": [
      "3:morellonomicon:0.1",
      "3:infinity_orb:0.1",
-     "4:force_of_nature:1.5",
+     "4:force_of_nature:1.4",
      "4:randuins_omen:0.6",
      "5:chainlaced_crushers:0.6",
      "5:crimson_lucidity:0.3"
     ],
     "eval": {
-     "comboBurst": 1484.5,
-     "autoDps": 226.79,
+     "comboBurst": 1414.2,
+     "autoDps": 279.33,
      "weightedEHP": 6302.72,
-     "proj20": 24875.03,
+     "proj20": 26646.35,
      "wpa": 3.3
     }
    },
@@ -44327,8 +44327,8 @@
       "force_of_nature",
       "armored_advance"
      ],
-     "keystoneId": "conqueror",
-     "keystoneStacks": 6,
+     "keystoneId": "electrocute",
+     "keystoneStacks": 1,
      "runePage": {
       "primaryTree": "Precision",
       "primaryRow1": "battle_zeal",
@@ -44343,46 +44343,46 @@
      "3:void_staff:0.1",
      "4:kaenic_rookern:0.1",
      "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:0.4",
+     "5:chainlaced_crushers:0.3",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 476.36,
+     "comboBurst": 571.14,
      "autoDps": 46.45,
      "weightedEHP": 30589.47,
-     "proj20": 5949.59,
-     "wpa": 7.8
+     "proj20": 6715.27,
+     "wpa": 7.9
     }
    }
   ],
   "reeval": {
-   "comboBurst": 1336.31,
+   "comboBurst": 1456.36,
    "weightedEHP": 8601.56,
    "roleImpactGrade": "B",
    "peelScore": 59.14,
-   "teamImpactScore": 106.68
+   "teamImpactScore": 107.68
   },
   "slot2": [
-   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.3,\"slotWinProb\":4.3,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1424.2,\"verdictTag\":\"Co",
-   "{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.1,\"slotWinProb\":3.9,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":2003.8,\"verdictTag\":",
-   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":3.9,\"slotWinProb\":3.5,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1113.5,\"",
-   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.6,\"slotWinProb\":3,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1147.6,\"verdictTag\":\"Balanced\"}",
-   "{\"itemId\":\"iceborn_gauntlet\",\"itemName\":\"Iceborn Gauntlet\",\"marginalWpa\":3.4,\"slotWinProb\":2.7,\"burstDelta\":47.3,\"dpsDelta\":0,\"ehpDelta\":777.1,\"verdictTag\":\"Bal"
+   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.2,\"slotWinProb\":4.3,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1424.2,\"verdictTag\":\"Co",
+   "{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4,\"slotWinProb\":3.9,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":2003.8,\"verdictTag\":\"C",
+   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":3.8,\"slotWinProb\":3.5,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1113.5,\"",
+   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.5,\"slotWinProb\":3,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1147.6,\"verdictTag\":\"Balanced\"}",
+   "{\"itemId\":\"iceborn_gauntlet\",\"itemName\":\"Iceborn Gauntlet\",\"marginalWpa\":3.3,\"slotWinProb\":2.8,\"burstDelta\":47.3,\"dpsDelta\":0,\"ehpDelta\":777.1,\"verdictTag\":\"Bal"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"hollow_radiance\",\"selectedMarginalWpa\":2.9,\"cumulativeWpa\":2.2,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.5,\"slotWinProb\":5.6,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":2925.1,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\"",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"hollow_radiance\",\"selectedMarginalWpa\":2.8,\"cumulativeWpa\":2.5,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.4,\"slotWinProb\":5.6,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":2925.1,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\"",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Teemo (AP Drain / Skirmish Bruiser, Build Score ~+5.1)",
-   "coreSynergy": "Blackfire Torch + Liandrys Torment establish Teemo's core stat profile (1336 combo burst, 49 auto DPS) aligned with Spellblade Weaving.",
+   "headline": "Standard Ranked (Spike & Scale) — Teemo (AP Drain / Skirmish Bruiser, Build Score ~+5.3)",
+   "coreSynergy": "Blackfire Torch + Liandrys Torment establish Teemo's core stat profile (1456 combo burst, 49 auto DPS) aligned with Spellblade Weaving.",
    "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Spellslingers Shoes in Slot 6 plus 8602 weighted EHP survives 3000 incoming burst with 2385 HP left.",
    "powerCurveNote": "Spikes early on Blackfire Torch → Liandrys Torment, then scales into Hollow Radiance, Malignance, Unending Despair before completing Spellslingers Shoes. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
-   "runeSynergy": "Conqueror reinforces Teemo's ap drain / skirmish bruiser pattern.",
+   "runeSynergy": "Electrocute reinforces Teemo's ap drain / skirmish bruiser pattern.",
    "keyTakeaways": [
     "Core Spike: Blackfire Torch + Liandrys Torment unlock ap drain / skirmish bruiser tempo and 75 ability haste.",
-    "Kit Edge: Conqueror amplifies Spellblade Weaving through this item profile.",
+    "Kit Edge: Electrocute amplifies Spellblade Weaving through this item profile.",
     "Matchup / Boot Call: Spellslingers Shoes and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":5.1,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Spellslinger's Shoes (T3)).\",\"Survives 3000 incoming burst with 2385 HP remaining.\",\"Near-optimal WPA (+5.1 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":4,\"currentItemId\":\"unending_despair\",\"currentItemName\":\"Unending Despair\",\"recommendedItemId\":\"gargoyle_stoneplate\",\"recommendedItemName\":\"Gargoyle Stoneplate\",\"wpaGain\":3.4,\"slotWinProb\":7.2,\"reason\":\"+3.4 pp WPA (+4544 EHP)\"},{\"slotIndex\":0,\"currentItemId\":\"blackfir",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":5.3,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Spellslinger's Shoes (T3)).\",\"Survives 3000 incoming burst with 2385 HP remaining.\",\"Near-optimal WPA (+5.3 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":4,\"currentItemId\":\"unending_despair\",\"currentItemName\":\"Unending Despair\",\"recommendedItemId\":\"gargoyle_stoneplate\",\"recommendedItemName\":\"Gargoyle Stoneplate\",\"wpaGain\":3.4,\"slotWinProb\":7.2,\"reason\":\"+3.4 pp WPA (+4544 EHP)\"},{\"slotIndex\":0,\"currentItemId\":\"blackfir",
   "dive": [
    {
     "id": "teemo_starter_standard",
@@ -44396,8 +44396,8 @@
       "unending_despair",
       "spellslingers_shoes"
      ],
-     "keystoneId": "conqueror",
-     "keystoneStacks": 6,
+     "keystoneId": "electrocute",
+     "keystoneStacks": 1,
      "runePage": {
       "primaryTree": "Precision",
       "primaryRow1": "battle_zeal",
@@ -44412,15 +44412,15 @@
      "3:void_staff:0.1",
      "4:force_of_nature:1",
      "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:1.3",
+     "5:chainlaced_crushers:1.2",
      "5:crimson_lucidity:0.1"
     ],
     "eval": {
-     "comboBurst": 1222.47,
+     "comboBurst": 1342.53,
      "autoDps": 49.23,
      "weightedEHP": 8843.84,
-     "proj20": 17206.32,
-     "wpa": 6.4
+     "proj20": 18058.04,
+     "wpa": 6.6
     }
    },
    {
@@ -44435,8 +44435,8 @@
       "zhonyas_hourglass",
       "spellslingers_shoes"
      ],
-     "keystoneId": "conqueror",
-     "keystoneStacks": 6,
+     "keystoneId": "electrocute",
+     "keystoneStacks": 1,
      "runePage": {
       "primaryTree": "Precision",
       "primaryRow1": "battle_zeal",
@@ -44449,17 +44449,17 @@
     "flex": [
      "3:morellonomicon:0.1",
      "3:infinity_orb:0.1",
-     "4:force_of_nature:3.2",
-     "4:randuins_omen:1.6",
-     "5:chainlaced_crushers:1.1",
-     "5:crimson_lucidity:0.4"
+     "4:force_of_nature:3.1",
+     "4:randuins_omen:1.5",
+     "5:chainlaced_crushers:0.9",
+     "5:crimson_lucidity:0.3"
     ],
     "eval": {
-     "comboBurst": 1584.18,
+     "comboBurst": 1730.73,
      "autoDps": 49.23,
      "weightedEHP": 6577.67,
-     "proj20": 20982.28,
-     "wpa": 4.6
+     "proj20": 22030.14,
+     "wpa": 4.9
     }
    },
    {
@@ -44474,7 +44474,7 @@
       "zhonyas_hourglass",
       "spellslingers_shoes"
      ],
-     "keystoneId": "conqueror",
+     "keystoneId": "lethal_tempo",
      "keystoneStacks": 6,
      "runePage": {
       "primaryTree": "Precision",
@@ -44489,16 +44489,16 @@
      "3:morellonomicon:0.1",
      "3:infinity_orb:0.1",
      "4:force_of_nature:2.8",
-     "4:randuins_omen:1.2",
+     "4:randuins_omen:1.1",
      "5:chainlaced_crushers:0.9",
-     "5:crimson_lucidity:0.3"
+     "5:crimson_lucidity:0.2"
     ],
     "eval": {
-     "comboBurst": 1491.82,
-     "autoDps": 228.31,
+     "comboBurst": 1421.52,
+     "autoDps": 281.06,
      "weightedEHP": 6577.67,
-     "proj20": 25006.72,
-     "wpa": 5
+     "proj20": 26787.87,
+     "wpa": 4.9
     }
    },
    {
@@ -44513,8 +44513,8 @@
       "randuins_omen",
       "armored_advance"
      ],
-     "keystoneId": "conqueror",
-     "keystoneStacks": 6,
+     "keystoneId": "electrocute",
+     "keystoneStacks": 1,
      "runePage": {
       "primaryTree": "Precision",
       "primaryRow1": "battle_zeal",
@@ -44533,11 +44533,11 @@
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 509.46,
+     "comboBurst": 611.58,
      "autoDps": 50.16,
      "weightedEHP": 28041.55,
-     "proj20": 6385.11,
-     "wpa": 11.9
+     "proj20": 7210.06,
+     "wpa": 12.1
     }
    }
   ],
@@ -48205,8 +48205,8 @@
       "infinity_orb",
       "spellslingers_shoes"
      ],
-     "keystoneId": "conqueror",
-     "keystoneStacks": 6,
+     "keystoneId": "arcane_comet",
+     "keystoneStacks": 10,
      "runePage": {
       "primaryTree": "Sorcery",
       "primaryRow1": "manaflow_band",
@@ -48217,19 +48217,19 @@
      }
     },
     "flex": [
-     "3:morellonomicon:9.4",
-     "3:liandrys_torment:0.2",
+     "3:morellonomicon:0.1",
+     "3:liandrys_torment:0.3",
      "4:banshees_veil:0.1",
      "4:rod_of_ages:0.1",
      "5:chainlaced_crushers:1.1",
      "5:crimson_lucidity:0.1"
     ],
     "eval": {
-     "comboBurst": 3959.56,
+     "comboBurst": 3938.34,
      "autoDps": 42.64,
      "weightedEHP": 4608.25,
-     "proj20": 42435.96,
-     "wpa": 7.8
+     "proj20": 42131.72,
+     "wpa": 7.3
     }
    },
    {
@@ -48351,33 +48351,33 @@
    }
   ],
   "reeval": {
-   "comboBurst": 3959.56,
+   "comboBurst": 3938.34,
    "weightedEHP": 4608.25,
    "roleImpactGrade": "A",
    "peelScore": 44.54,
-   "teamImpactScore": 82.89
+   "teamImpactScore": 82.71
   },
   "slot2": [
-   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.3,\"slotWinProb\":5.3,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1339.8,\"verdictTag\":\"Co",
-   "{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":3.7,\"slotWinProb\":3.9,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1702.6,\"verdictTag\":",
-   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":3.7,\"slotWinProb\":3.9,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1049.4,\"",
-   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.6,\"slotWinProb\":3.7,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1095.2,\"verdictTag\":\"Core Spike\"}",
-   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.5,\"slotWinProb\":3.6,\"burstDelta\":68.3,\"dpsDelta\":0,\"ehpDelta\":316.8,\"verdic"
+   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.4,\"slotWinProb\":5.4,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1339.8,\"verdictTag\":\"Co",
+   "{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":3.8,\"slotWinProb\":4,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1702.6,\"verdictTag\":\"C",
+   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":3.8,\"slotWinProb\":4,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1049.4,\"ve",
+   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.7,\"slotWinProb\":3.8,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1095.2,\"verdictTag\":\"Core Spike\"}",
+   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.6,\"slotWinProb\":3.6,\"burstDelta\":69.5,\"dpsDelta\":0,\"ehpDelta\":316.8,\"verdic"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"void_staff\",\"selectedMarginalWpa\":-0.6,\"cumulativeWpa\":6.8,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.1,\"slotWinProb\":6.3,\"burstDelta\":7.9,\"dpsDelta\":0,\"ehpDelta\":2673.7,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"void_staff\",\"selectedMarginalWpa\":-0.5,\"cumulativeWpa\":6.4,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.1,\"slotWinProb\":6.2,\"burstDelta\":8,\"dpsDelta\":0,\"ehpDelta\":2673.7,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.4",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Vel'Koz (Long-Range Artillery Mage, Build Score ~+7.8)",
-   "coreSynergy": "Malignance + Riftmaker establish Vel'Koz's core stat profile (3960 combo burst, 43 auto DPS) aligned with Ability Rotation & Haste.",
+   "headline": "Standard Ranked (Spike & Scale) — Vel'Koz (Long-Range Artillery Mage, Build Score ~+7.3)",
+   "coreSynergy": "Malignance + Riftmaker establish Vel'Koz's core stat profile (3938 combo burst, 43 auto DPS) aligned with Ability Rotation & Haste.",
    "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Spellslingers Shoes in Slot 6 plus 4608 weighted EHP survives 3000 incoming burst with 928 HP left.",
    "powerCurveNote": "Spikes early on Malignance → Riftmaker, then scales into Void Staff, Rabadons Deathcap, Infinity Orb before completing Spellslingers Shoes. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
-   "runeSynergy": "Conqueror reinforces Vel'Koz's long-range artillery mage pattern.",
+   "runeSynergy": "Arcane Comet reinforces Vel'Koz's long-range artillery mage pattern.",
    "keyTakeaways": [
     "Core Spike: Malignance + Riftmaker unlock long-range artillery mage tempo and 42 ability haste.",
-    "Kit Edge: Conqueror amplifies Ability Rotation & Haste through this item profile.",
+    "Kit Edge: Arcane Comet amplifies Ability Rotation & Haste through this item profile.",
     "Matchup / Boot Call: Spellslingers Shoes and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":7.8,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Spellslinger's Shoes (T3)).\",\"Survives 3000 incoming burst with 928 HP remaining.\",\"Near-optimal WPA (+7.8 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":2,\"currentItemId\":\"void_staff\",\"currentItemName\":\"Void Staff\",\"recommendedItemId\":\"gargoyle_stoneplate\",\"recommendedItemName\":\"Gargoyle Stoneplate\",\"wpaGain\":4.7,\"slotWinProb\":6.3,\"reason\":\"+4.7 pp WPA (+2674 EHP)\"},{\"slotIndex\":3,\"currentItemId\":\"rabadons_deathcap\",\"c",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":7.3,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Spellslinger's Shoes (T3)).\",\"Survives 3000 incoming burst with 928 HP remaining.\",\"Near-optimal WPA (+7.3 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":2,\"currentItemId\":\"void_staff\",\"currentItemName\":\"Void Staff\",\"recommendedItemId\":\"gargoyle_stoneplate\",\"recommendedItemName\":\"Gargoyle Stoneplate\",\"wpaGain\":4.6,\"slotWinProb\":6.2,\"reason\":\"+4.6 pp WPA (+2674 EHP)\"},{\"slotIndex\":3,\"currentItemId\":\"rabadons_deathcap\",\"c",
   "dive": [
    {
     "id": "vel_koz_starter_standard",
@@ -48391,8 +48391,8 @@
       "rabadons_deathcap",
       "spellslingers_shoes"
      ],
-     "keystoneId": "conqueror",
-     "keystoneStacks": 6,
+     "keystoneId": "arcane_comet",
+     "keystoneStacks": 10,
      "runePage": {
       "primaryTree": "Sorcery",
       "primaryRow1": "manaflow_band",
@@ -48405,17 +48405,17 @@
     "flex": [
      "3:morellonomicon:0.1",
      "3:infinity_orb:0.1",
-     "4:banshees_veil:11.5",
-     "4:rod_of_ages:0.2",
+     "4:banshees_veil:11.6",
+     "4:rod_of_ages:0.3",
      "5:chainlaced_crushers:12.5",
      "5:crimson_lucidity:0.1"
     ],
     "eval": {
-     "comboBurst": 3375.69,
+     "comboBurst": 3357.26,
      "autoDps": 42.64,
      "weightedEHP": 4868.81,
-     "proj20": 36504.59,
-     "wpa": 8.8
+     "proj20": 36241.84,
+     "wpa": 8.3
     }
    },
    {
@@ -49001,7 +49001,7 @@
       "maw_of_malmortius",
       "armorcrusher_boots"
      ],
-     "keystoneId": "conqueror",
+     "keystoneId": "lethal_tempo",
      "keystoneStacks": 6,
      "runePage": {
       "primaryTree": "Precision",
@@ -49015,17 +49015,17 @@
     "flex": [
      "3:chempunk_chainsword:0.1",
      "3:guinsoos_rageblade:0.1",
-     "4:wits_end:0.1",
+     "4:wits_end:0.2",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:0.9",
+     "5:chainlaced_crushers:0.8",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 1516.91,
-     "autoDps": 361.38,
+     "comboBurst": 1437.73,
+     "autoDps": 449.29,
      "weightedEHP": 8381.74,
-     "proj20": 34780.32,
-     "wpa": 7.6
+     "proj20": 38525.58,
+     "wpa": 7.7
     }
    },
    {
@@ -49040,7 +49040,7 @@
       "deaths_dance",
       "armorcrusher_boots"
      ],
-     "keystoneId": "conqueror",
+     "keystoneId": "lethal_tempo",
      "keystoneStacks": 6,
      "runePage": {
       "primaryTree": "Precision",
@@ -49056,15 +49056,15 @@
      "3:guinsoos_rageblade:0.1",
      "4:maw_of_malmortius:0.8",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:0.9",
+     "5:chainlaced_crushers:0.8",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 1430.19,
-     "autoDps": 531.91,
+     "comboBurst": 1361.9,
+     "autoDps": 643.45,
      "weightedEHP": 7828.53,
-     "proj20": 42749.04,
-     "wpa": 7.8
+     "proj20": 47839.63,
+     "wpa": 8.2
     }
    },
    {
@@ -49187,7 +49187,7 @@
       "maw_of_malmortius",
       "armorcrusher_boots"
      ],
-     "keystoneId": "conqueror",
+     "keystoneId": "lethal_tempo",
      "keystoneStacks": 6,
      "runePage": {
       "primaryTree": "Precision",
@@ -49203,15 +49203,15 @@
      "3:guinsoos_rageblade:0.1",
      "4:wits_end:0.2",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:1.1",
+     "5:chainlaced_crushers:1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 1516.91,
-     "autoDps": 361.38,
+     "comboBurst": 1437.73,
+     "autoDps": 449.29,
      "weightedEHP": 8400.74,
-     "proj20": 34780.32,
-     "wpa": 9.3
+     "proj20": 38525.58,
+     "wpa": 9.4
     }
    },
    {
@@ -49226,7 +49226,7 @@
       "deaths_dance",
       "armorcrusher_boots"
      ],
-     "keystoneId": "conqueror",
+     "keystoneId": "lethal_tempo",
      "keystoneStacks": 6,
      "runePage": {
       "primaryTree": "Precision",
@@ -49240,17 +49240,17 @@
     "flex": [
      "3:chempunk_chainsword:0.1",
      "3:guinsoos_rageblade:0.1",
-     "4:maw_of_malmortius:1",
+     "4:maw_of_malmortius:0.9",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:1.1",
+     "5:chainlaced_crushers:0.9",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 1430.19,
-     "autoDps": 531.91,
+     "comboBurst": 1361.9,
+     "autoDps": 643.45,
      "weightedEHP": 8575.34,
-     "proj20": 42749.04,
-     "wpa": 10.2
+     "proj20": 47839.63,
+     "wpa": 10.5
     }
    },
    {

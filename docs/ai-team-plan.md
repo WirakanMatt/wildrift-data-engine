@@ -33,7 +33,8 @@ Screenshots, player names or ids, `.env`, credentials, `match_log.json`, anythin
 2. Anti-Gravity: clone the repo into a separate folder, open it, and give Gemini the same brief with "report only, make no edits".
 3. Send me the findings tables; I verify each against the code before changing anything.
 
-## 6. Orchestration hooks (automated)
+## 6. Orchestration (MANUAL since 2026-12-05: the owner relays prompts and reports; Claude never calls the other AIs)
+The table below still lists which AI fills which role. Where it says a script or subagent runs it, read that as: the owner pastes the matching prompt from `docs/ai-prompts.md`. The scripts and subagents remain in the repo only for optional use when the owner asks.
 Claude is the orchestrator and the only writer. Codex is read-only (Brains and Proofreader). Freebuff is a manual reviewer and Antigravity can also be used by hand: they get only `docs/ai-review-brief.md` and tracked files.
 
 | Role | Who | How it runs | Writes? |

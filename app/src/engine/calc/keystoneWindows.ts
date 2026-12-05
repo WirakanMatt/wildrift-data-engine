@@ -16,6 +16,8 @@ export const FIGHT_WINDOWS: readonly FightWindow[] = [2, 5, 10];
 
 /** Seconds for the opening ability combo to land (Heuristic). */
 const COMBO_SECONDS = 1.5;
+/** Estimated: parsed base cooldowns under 2s are charge or resource gated (Shyvana R, Teemo R): no repeat casts. */
+const MIN_REPEAT_COOLDOWN = 2;
 /**
  * When the wearer's first immobilize lands (Heuristic): tanks and enchanters
  * open with CC; other champions usually land it inside their combo.
@@ -115,9 +117,10 @@ function snapshotDamage(ev: EvaluationResult, w: number): number {
   // The opening combo already contains one cast of each ability. A repeat cast only lands once the
   // cooldown has fully elapsed after that first cast, which happens somewhere in the 1.5s opener:
   // average whole repeats over those start times (no fractional casts, no cliff at exact boundaries).
+  // Base cooldowns (before haste) under 2s in the parsed data are charge / resource gated (Shyvana R, Teemo R), so they do not repeat (Estimated).
   // Triggered passives (ids ending "_passive", e.g. Sylas) are charge-gated, not cooldown spells, so they do not repeat.
   const repeatCasts = ev.abilityBreakdown.reduce(
-    (sum, a) => (a.cooldown > 0 && a.cooldown < 60 && !a.id?.endsWith("_passive") ? sum + a.damage * expectedRepeats(w, a.cooldown) : sum),
+    (sum, a) => (a.cooldown > 0 && a.cooldown < 60 && (a.baseCooldown ?? a.cooldown) >= MIN_REPEAT_COOLDOWN && !a.id?.endsWith("_passive") ? sum + a.damage * expectedRepeats(w, a.cooldown) : sum),
     0
   );
   return ev.comboBurst + (ev.autoDps + ev.dotDps) * w + repeatCasts;

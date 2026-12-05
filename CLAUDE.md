@@ -35,4 +35,4 @@ Roles: **Brains** (specs/formulas), **Coder** (implements), **Proofreader** (ind
 5. **Different model reviews than wrote.** The proofreader must not be the model that wrote the diff.
 6. **Update `HANDOFF.md`** at the end of every slice (what changed, what's next, any new flaws).
 7. **Never commit private data:** personal match logs, screenshots, `.env`, credentials. `pipeline/match_screenshots/` and `match_log.json` stay git-ignored.
-8. **Orchestration:** Claude calls other AIs only through `scripts/ai/` (`ask-codex.sh`, `ask-agy.sh`) (read-only, tracked-file snapshot). Verify every finding against the code before acting; see `docs/ai-team-plan.md` section 6.
+8. **Orchestration (manual since 2026-12-05):** Claude does NOT call other AIs. The owner pastes prompts from `docs/ai-prompts.md` into Codex, Antigravity and FreeBuff and returns their reports. Claude writes the prompt, verifies every finding against the code before acting, and records scores in `docs/ai-team-plan.md`. `scripts/ai/` stays in the repo for optional use only if the owner asks.
