@@ -104,11 +104,20 @@ function activeStacks(rune: Rune): number {
   return Math.max(1, rune.maxStacks);
 }
 
+const OPENER_START_SAMPLES = [0.15, 0.45, 0.75, 1.05, 1.35];
+function expectedRepeats(w: number, cooldown: number): number {
+  let total = 0;
+  for (const s of OPENER_START_SAMPLES) total += Math.max(0, Math.floor((w - s) / cooldown));
+  return total / OPENER_START_SAMPLES.length;
+}
+
 function snapshotDamage(ev: EvaluationResult, w: number): number {
   // The opening combo already contains one cast of each ability. A repeat cast only lands once the
-  // cooldown has fully elapsed inside the window (whole casts, never fractions).
+  // cooldown has fully elapsed after that first cast, which happens somewhere in the 1.5s opener:
+  // average whole repeats over those start times (no fractional casts, no cliff at exact boundaries).
+  // Triggered passives (ids ending "_passive", e.g. Sylas) are charge-gated, not cooldown spells, so they do not repeat.
   const repeatCasts = ev.abilityBreakdown.reduce(
-    (sum, a) => sum + (a.cooldown > 0 && a.cooldown < 60 ? a.damage * Math.floor(w / a.cooldown) : 0),
+    (sum, a) => (a.cooldown > 0 && a.cooldown < 60 && !a.id?.endsWith("_passive") ? sum + a.damage * expectedRepeats(w, a.cooldown) : sum),
     0
   );
   return ev.comboBurst + (ev.autoDps + ev.dotDps) * w + repeatCasts;

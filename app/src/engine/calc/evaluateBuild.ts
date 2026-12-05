@@ -370,7 +370,7 @@ export function evaluateBuild(
     const rankIdx = abilityRankIndex(ab, level);
     if (rankIdx < 0) {
       // Not unlocked yet at this level (e.g. the ultimate before level 5).
-      return { name: ab.name, damage: 0, cooldown: ab.cooldown[0] ?? 1 };
+      return { id: ab.id, name: ab.name, damage: 0, cooldown: ab.cooldown[0] ?? 1 };
     }
     const base = ab.base[rankIdx] ?? 0;
     const rawPerHit = abilityRawDamage(ab, rankIdx, stats, bonusArmor, bonusMR, target) + base;
@@ -405,6 +405,7 @@ export function evaluateBuild(
     const effectiveCd = baseCd / (1 + stats.abilityHaste / 100);
 
     return {
+      id: ab.id,
       name: ab.name,
       damage: totalDamage,
       cooldown: effectiveCd,

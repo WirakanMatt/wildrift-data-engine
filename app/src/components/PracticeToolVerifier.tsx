@@ -39,7 +39,8 @@ export function PracticeToolVerifier({
       : delta === 0
         ? 0
         : Infinity;
-  const isPass = hasObservation && (Math.abs(delta) <= 2 || pctError <= 1.5);
+  // With a predicted 0 the absolute slack must not excuse a miss: only an exact 0 passes.
+  const isPass = hasObservation && (chosen.predicted > 0 ? Math.abs(delta) <= 2 || pctError <= 1.5 : delta === 0);
 
   function diagnoseMismatch(): string {
     if (!hasObservation || isPass) return "";

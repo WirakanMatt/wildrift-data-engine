@@ -4736,9 +4736,11 @@ describe("Owner-reported failing cases (docs/owner-failing-cases.md; Heuristic, 
   const standard = (id: string) => generateStarterBuilds(champions.find((c) => c.id === id)!, items, runes, target, threat)[0].build;
 
   // Remove `.fails` when the rebuilt recommender passes.
-  it.fails("Jayce does not rush Eclipse; owner prefers Manamune first", () => {
-    expect(standard("jayce").itemIds[0]).not.toBe("eclipse");
+  it.fails("Jayce starts with Manamune (owner build: Manamune -> Youmuu's -> Serylda's / Lord Dominik's)", () => {
+    expect(standard("jayce").itemIds[0]).toBe("manamune");
   });
+  // Note: the owner's reported game was against Garen. The generic target here reproduces Cleaver/Shojin/Sundered;
+  // with Garen passed as lane opponent the engine gives a different build, so a lane-specific case is still to capture.
   it.fails("Ambessa's first three items are not Black Cleaver + Spear of Shojin + Sundered Sky", () => {
     expect(standard("ambessa").itemIds.slice(0, 3).sort()).not.toEqual(["black_cleaver", "spear_of_shojin", "sundered_sky"]);
   });
@@ -4784,14 +4786,14 @@ describe("Phase 0 correctness fixes (docs/reevaluation-2026-12-05.md)", () => {
     expect(burst(100, 0) / burst(0, 100)).toBeGreaterThan(1.5);
   });
 
-  it("a spell on a 10s cooldown is credited once inside a 5s window, never fractionally", () => {
+  it("a spell on a 10s cooldown gets no repeat cast inside 10s (it opens at 0.15-1.35s)", () => {
     const spell: Ability = { id: "t_q", name: "Test Q", damageType: "true", base: [100, 100, 100, 100], scaling: {}, cooldown: [10, 10, 10, 10], hits: 1, canCrit: false };
     const dummy: Champion = { ...jax, abilities: [spell], kitPassive: undefined };
     const t: TargetDummy = { maxHP: 100000, bonusHP: 0, armor: 0, mr: 0 };
     const r = evaluateKeystoneWindows(dummy, 9, base, [], runes, t, undefined, "ADFighter");
     // Between 2s and 5s only auto attacks add damage (no repeat cast before 10s), so growth is linear in time.
     const perSecond25 = (r.windows[5].damage - r.windows[2].damage) / 3;
-    const perSecond510 = (r.windows[10].damage - r.windows[5].damage - 100) / 5; // the 10s window gains exactly one repeat cast
+    const perSecond510 = (r.windows[10].damage - r.windows[5].damage) / 5; // the first repeat lands after 10s (cast at 0.15-1.35s + 10s cooldown)
     expect(perSecond510).toBeCloseTo(perSecond25, 3);
   });
 

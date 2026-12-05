@@ -67,3 +67,5 @@ Notes on `agy`: headless mode cannot prompt for permissions, so the script gives
 | 2026-12-05 | setup | agy ask | 1 | 1 (Evidence Ladder summary matches CLAUDE.md) | 0 | 1/1 | smoke test only |
 | 2026-12-05 | re-evaluation | Codex brains (astra, high) | 5 headline | 5 (Trinity channel, shield double count, fractional recasts, 0.658 AS in 141/144, 32 item stat conflicts) | 0 | 5/5 | rest of report unverified |
 | 2026-12-05 | re-evaluation | agy ask (hydrogen xhigh) | 4 headline | 4 (same data and code checks) | 0 | 4/4 | 68 items without passives and other counts not yet checked |
+| 2026-12-05 | Phase 0 diff | Codex review | 10 | 8 true (item-list claim, Sylas/charge recasts, opener timing, DoT, heal double count, verifier, Garen, Jayce test), 2 partial (Iceborn/Reaver scaling known; rune tree note) | 0 | 4.5/5 | |
+| 2026-12-05 | Phase 0 diff | agy review | 5+ | confirmed: Phase Rush flips (36), item-list count, Iceborn/Reaver, heal double count, DoT | 0 | high | Phase Rush finding was the most valuable |
