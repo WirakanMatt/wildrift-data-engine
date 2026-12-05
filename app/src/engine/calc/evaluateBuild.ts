@@ -2,7 +2,7 @@ import type { CalibrationProfile } from "../matchLog";
 import type { Ability, AbilityScaling, BuildConfig, Champion, EvaluationResult, Item, Rune, TargetDummy, ThreatProfile } from "../types";
 import { aggregateStats } from "./aggregateStats";
 import { inferChampionArchetype } from "./archetype";
-import { abilityRankIndex } from "./abilityRanks";
+import { abilityRankIndex, ultimateRank } from "./abilityRanks";
 import { stackTimeUptime } from "./combatConstants";
 import { isHybridChampion } from "./hybrid";
 import { computeBurnAffinity } from "./kitAnalysis";
@@ -242,10 +242,14 @@ export function evaluateBuild(
       champion.passive.onHitMagicApRatio !== undefined)
   ) {
     const p = champion.passive;
-    const perHitRaw =
-      (p.onHitMagicBase ?? 0) +
-      (p.onHitMagicPerLevel ?? 0) * (level - 1) +
-      (p.onHitMagicApRatio ?? 0) * stats.ap;
+    const ultRank = ultimateRank(level);
+    const flatPart = p.onHitMagicByUltRank
+      ? ultRank > 0
+        ? p.onHitMagicByUltRank[Math.min(ultRank, p.onHitMagicByUltRank.length) - 1] ?? 0
+        : 0
+      : (p.onHitMagicBase ?? 0) + (p.onHitMagicPerLevel ?? 0) * (level - 1);
+    // A passive tied to the ultimate does nothing before the ultimate is learned.
+    const perHitRaw = p.onHitMagicByUltRank && ultRank <= 0 ? 0 : flatPart + (p.onHitMagicApRatio ?? 0) * stats.ap;
     const freq = p.onHitEveryN && p.onHitEveryN > 1 ? 1 / p.onHitEveryN : 1;
     onHitPerAuto += perHitRaw * freq * magicMult * damageAmp * firstStrikeMult;
   }

@@ -825,13 +825,14 @@
       "id": "jax_passive",
       "name": "Relentless Assault",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10400001_r_Jax_Passive.png",
-      "description": "Basic attacks grant stacking Attack Speed up to +30% (and Grandmaster-at-Arms triggers bonus 75 + 7.8/lvl + 70% AP magic on-hit every 2nd/3rd strike).",
-      "scalingSummary": "+30% stacked Attack Speed; 75 + 7.8/lvl (+70% AP) magic on-hit every 2nd strike during R",
+      "description": "Basic attacks grant stacking Attack Speed up to +30% (and Grandmaster-at-Arms passive: bonus 75/130/185 + 70% AP magic on every 3rd strike).",
+      "scalingSummary": "+30% stacked Attack Speed; 75/130/185 (+70% AP) magic on-hit every 3rd strike, by ultimate rank (Measured 2026-12-05)",
       "bonusAttackSpeed": 0.3,
       "onHitMagicBase": 75,
       "onHitMagicPerLevel": 7.8,
       "onHitMagicApRatio": 0.7,
-      "onHitEveryN": 2
+      "onHitEveryN": 3,
+        "onHitMagicByUltRank": [75, 130, 185]
     },
     "abilities": [
       {
@@ -871,7 +872,8 @@
           190
         ],
         "scaling": {
-          "ap": 0.6
+          "ap": 0.6,
+          "totalAD": 1.0
         },
         "cooldown": [
           6,

@@ -60,6 +60,8 @@ export interface ChampionPassive {
   onHitMagicPerLevel?: number;
   onHitMagicApRatio?: number;
   onHitEveryN?: number;
+  /** On-hit magic base by ultimate rank (index 0 = rank 1); 0 until the ultimate is learned. Overrides onHitMagicBase / PerLevel. */
+  onHitMagicByUltRank?: number[];
   bonusPctMagicPen?: number;
   physicalAbilityVamp?: number;
 }

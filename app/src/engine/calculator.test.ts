@@ -5026,6 +5026,59 @@ describe("Item search by fight simulation (duelItemSearch, Modeled, experimental
   });
 });
 
+describe("Practice Tool fixture: Jax level 9 vs 10k HP / 100 armor / 100 MR dummy (Measured, owner, 2026-12-05)", () => {
+  // Owner setup: no keystone, ranks Q1 W4 E2 R2, no ability haste. Readings are the damage shown on the dummy.
+  const champions = publishedChampionsRaw as unknown as Champion[];
+  const items = publishedItemsRaw as unknown as Item[];
+  const runes = publishedRunesRaw as unknown as Rune[];
+  const jax = champions.find((c) => c.id === "jax")!;
+  const dummy: TargetDummy = { maxHP: 10000, bonusHP: 0, armor: 100, mr: 100 };
+  const none: BuildConfig = { itemIds: [], keystoneId: "none", keystoneStacks: 0 };
+  const withTrinity: BuildConfig = { itemIds: ["trinity_force"], keystoneId: "none", keystoneStacks: 0 };
+  const close = (predicted: number, measured: number) => Math.abs(predicted - measured) <= 2 || Math.abs(predicted - measured) / measured <= 0.015;
+  const ability = (id: string, rank: number, ev: ReturnType<typeof evaluateBuild>, armorMult = 0.5) => {
+    const a = jax.abilities.find((x) => x.id === id)!;
+    const s = ev.stats;
+    const raw = abilityRawDamage(a, rank - 1, { totalAD: s.totalAD, bonusAD: s.bonusAD, ap: s.ap, bonusHP: s.bonusHP, maxHP: s.maxHP }, 0, 0, dummy) + a.base[rank - 1];
+    return raw * armorMult; // 100 armor or 100 MR: 100 / (100 + 100)
+  };
+  const bare = evaluateBuild(jax, 9, none, [], runes, dummy);
+  const trin = evaluateBuild(jax, 9, withTrinity, items.filter((i) => i.id === "trinity_force"), runes, dummy);
+
+  it("stats match the owner's Jax panel (AD 91, armor 76, MR 53, HP 1576)", () => {
+    expect(close(bare.stats.totalAD, 91)).toBe(true);
+    expect(close(bare.stats.armor, 76)).toBe(true);
+    expect(close(bare.stats.mr, 53)).toBe(true);
+    expect(close(bare.stats.maxHP, 1576)).toBe(true);
+  });
+
+  it("Trinity Force gives AD 36, HP 333 and 15 ability haste (HP 1909, AD 127)", () => {
+    expect(close(trin.stats.maxHP, 1909)).toBe(true);
+    expect(close(trin.stats.totalAD, 127)).toBe(true);
+    expect(trin.stats.abilityHaste).toBe(15);
+  });
+
+  it("A. basic attack = 46 (physical part only, no passive on-hit)", () => {
+    expect(close(bare.avgAutoDamage - bare.onHitPerAuto, 46)).toBe(true);
+  });
+  it("B. Q rank 1 = 35", () => expect(close(ability("jax_q", 1, bare), 35)).toBe(true));
+  it("C. W rank 4 alone = 141 (190 + 100% total AD, magic)", () => expect(close(ability("jax_w", 4, bare), 141)).toBe(true));
+  it("D. E rank 2 = 213 (75 + 3.5% of 10,000 max HP, magic)", () => expect(close(ability("jax_e", 2, bare), 213)).toBe(true));
+  it("F. Trinity basic attack = 64", () => expect(close(trin.avgAutoDamage - trin.onHitPerAuto, 64)).toBe(true));
+  it("G. Trinity spellblade proc = 90 (154 - 64): 200% base AD, physical", () => {
+    const procOnly = evaluateBuild(jax, 9, withTrinity, items.filter((i) => i.id === "trinity_force"), runes, dummy);
+    const bareBurst = evaluateBuild(jax, 9, none, [], runes, dummy);
+    // comboBurst difference includes Trinity's AD on abilities, so check the proc through a stat-free copy.
+    const t = items.find((i) => i.id === "trinity_force")!;
+    const isolated = evaluateBuild(jax, 9, withTrinity, [{ ...t, stats: {} }], runes, dummy).comboBurst - bareBurst.comboBurst;
+    expect(close(isolated, 90)).toBe(true);
+    expect(procOnly.comboBurst).toBeGreaterThan(bareBurst.comboBurst);
+  });
+  it("I. 15 basic attacks = 1271 (autos plus the every-3rd-hit magic passive at ultimate rank 2: 130 x 0.5)", () => {
+    expect(close(trin.avgAutoDamage * 15, 1271)).toBe(true);
+  });
+});
+
 // Rule engine on 2026-12-05: 10 of 21 items (experimental math engine: 3 of 21).
 const AGREEMENT_FLOOR = { items: 10 };
 

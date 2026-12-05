@@ -853,9 +853,9 @@
     ],
     "stats": {
       "ad": 36,
-      "hp": 250,
+      "hp": 333,
       "attackSpeedPct": 30,
-      "abilityHaste": 25
+      "abilityHaste": 15
     },
     "utilityTags": [],
     "passives": [
