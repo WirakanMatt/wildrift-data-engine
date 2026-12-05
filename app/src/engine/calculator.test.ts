@@ -5124,6 +5124,9 @@ describe("Practice Tool fixture: Ambessa level 9 vs 10k HP / 100 armor / 100 MR 
     expect(pen(13)).toBeCloseTo(0.3, 5);
   });
   it("basic attack at R2 = 50 (49.8)", () => expect(close(ev.stats.totalAD * mult, 50)).toBe(true));
+  it("Feint-empowered attack = 64: AD + 5 + 2.5 x (level - 1) raw (25 at level 9), through 20% penetration (owner: 2.5 per level)", () => {
+    expect(close((ev.stats.totalAD + 5 + 2.5 * (9 - 1)) * mult, 64)).toBe(true);
+  });
   it("W unenhanced rank 2 = 56 (55.6, tooltip 70/100/130/160)", () => expect(close(100 * mult, 56)).toBe(true));
   it("R rank 1 = 111 (200 x 0.556)", () => expect(close(200 * mult, 111)).toBe(true));
   it("Q rank 4 edge sweep + slam on one cast = 933, with 7% + 7% max HP (owner combo reading)", () => {
