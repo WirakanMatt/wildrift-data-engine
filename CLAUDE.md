@@ -1,6 +1,6 @@
 # Wild Rift Data Engine — Claude Code Rules & Project Map
 
-Read `HANDOFF.md` first for current status, confirmed flaws, and the roadmap.
+Read `HANDOFF.md` ("Current state" section) first for status, open work and standing rules.
 This file mirrors `AGENTS.md` / `GEMINI.md` (same repo guardrails) and adds the multi-AI handoff rules.
 
 ## Architecture

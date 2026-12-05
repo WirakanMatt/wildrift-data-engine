@@ -2,6 +2,13 @@
 
 Living status file. Update at the end of every slice.
 
+## Current state (read this first; updated 2026-12-05, `main` @ `5d49a78`, pushed)
+- Gates: `cd app && npm test && npm run lint && npm run build` all green (90 tests). Golden snapshot: `npx vitest run src/engine/engine.golden.test.ts -u` (state the reason in the commit).
+- Default engine is the rule-guided optimizer. The rule-free `engine: "math"` is opt-in only. Enchanters stay on templates.
+- Evidence: Measured = `meta_ranks.json`, `global_verified_kits.json` (16 champions), `observed_builds_global73.json` (10 games, aggregated, no player data). Modeled = window math and the duel model. Heuristic = `matchups_wr.json`, presets, counter rules.
+- Open work, in priority order: (1) Measured matchup baseline from Tencent `hero_rank_list_v2` (public; send `Referer: https://lolm.qq.com/`; never scrape wrchina.gg); (2) real enemy damage split instead of fixed 2,800 incoming; (3) CC/range/mobility in the duel; (4) implicit multi-hit abilities (verified kits are the answer key); (5) confirm items for the K'Sante, Wukong, Sion games; (6) Practice Tool checks.
+- Standing rules: one writer per branch; work on `main`; push only when the owner asks; no history rewrite without an explicit "yes, rewrite history" after showing the commands; commits end with the Co-Authored-By trailer; screenshots and player names never enter the repo; pipeline Python runs from `pipeline/.venv` with `-I`.
+
 ## Baseline
 - Commit `e637799` on `main` (Sprint 2: Quick Pick mobile home, Advanced Lab code-split, PWA).
 - Patch target: `7.3g` (Global) / Tencent CN Diamond+ ranked data.
