@@ -2739,7 +2739,7 @@
         "spellblade"
       ],
       "stats": {
-        "ad": 30,
+        "ad": 36,
         "hp": 250,
         "attackSpeedPct": 30,
         "abilityHaste": 25

@@ -8,3 +8,10 @@ Source: owner play experience, Global 7.3. Evidence: **Heuristic / owner-reporte
 
 ## Status after Phase 0 (this commit)
 Math fixes did not change these picks (checked: Jayce still Eclipse first, Ambessa still Cleaver/Shojin/Sundered, both Conqueror). The cause is the item scorer and rune template, which are the Phase 3 rebuild.
+
+## Ambessa vs Garen game (owner-supplied summary, 2026-12-05)
+Source: a match summary the owner pasted from a notes tool (19:36, Legendary ranked, won 41-26). Evidence: **owner-reported, n = 1**. Mechanics claims inside that summary (Garen W reduction, R execute threshold, Ambessa R passive effects, advice such as Eclipse / Death's Dance / Serylda's) were **not verified** and are not used as facts.
+- Ambessa (solo lane) went 3/6/11, 12,593 gold, behind Garen (11/6/5, 15,925 gold). Final items: Black Cleaver, Spear of Shojin, Sundered Sky, Plated Steelcaps, plus unfinished Executioner's Calling and Caulfield's Warhammer (about 2,000 gold unspent in components).
+- Garen's observed build: Black Cleaver, Stridebreaker, Thornmail, Amaranth's Twinguard, Jaurim's Fist, Plated Steelcaps. Enemy team: Garen, Ekko, Corki, Morgana, Nami. Garen ran Conqueror (per the notes). Ambessa's rune page and levels were not recorded.
+- Use: add a lane-specific case (Ambessa vs Garen at a stated level and gold) once the owner confirms the rune page; the preferred alternative build is still the owner's call.
+- Data point added: **Trinity Force gives 36 AD** (owner confirmed in game, Global 7.3). Engine had 30; fixed. HP 333 and haste 15 from live CN data are still unconfirmed for Global.

@@ -4773,6 +4773,11 @@ describe("Phase 0 correctness fixes (docs/reevaluation-2026-12-05.md)", () => {
     expect(highArmorNoMr / lowArmorHighMr).toBeCloseTo(0.5, 1);
   });
 
+  it("Trinity Force gives 36 AD (Measured, owner in-game check, Global 7.3, 2026-12-05)", () => {
+    const trinity = items.find((i) => i.id === "trinity_force")!;
+    expect(trinity.stats.ad).toBe(36);
+  });
+
   it("Lich Bane's spellblade stays magic damage", () => {
     const lich = items.find((i) => i.id === "lich_bane")!;
     const procOnly: Item = { ...lich, stats: {}, passives: lich.passives?.filter((p) => p.type === "spellbladeAp") };
