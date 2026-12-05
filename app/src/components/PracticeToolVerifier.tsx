@@ -31,10 +31,14 @@ export function PracticeToolVerifier({
     observedDamage.trim() !== "" && !Number.isNaN(observedNum) && observedNum > 0;
 
   const delta = hasObservation ? observedNum - chosen.predicted : 0;
-  const pctError =
-    hasObservation && chosen.predicted > 0
+  // A predicted 0 against a non-zero observation is a total miss, never a 0% error.
+  const pctError = !hasObservation
+    ? 0
+    : chosen.predicted > 0
       ? (Math.abs(delta) / chosen.predicted) * 100
-      : 0;
+      : delta === 0
+        ? 0
+        : Infinity;
   const isPass = hasObservation && (Math.abs(delta) <= 2 || pctError <= 1.5);
 
   function diagnoseMismatch(): string {

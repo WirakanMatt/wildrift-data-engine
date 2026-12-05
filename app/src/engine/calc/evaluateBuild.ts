@@ -42,6 +42,9 @@ export function abilityRawDamage(
   );
 }
 
+/** Spellblade items whose CN 7.3 tooltip says physical damage. */
+const PHYSICAL_SPELLBLADE_IDS = new Set(["trinity_force", "iceborn_gauntlet", "essence_reaver"]);
+
 export function evaluateBuild(
   champion: Champion,
   level: number,
@@ -98,8 +101,15 @@ export function evaluateBuild(
         const pct = champion.isRanged ? passive.rangedPct : passive.meleePct;
         bonusPhysicalProcRaw += target.maxHP * pct;
       } else if (passive.type === "spellbladeAp") {
-        const raw = stats.baseAD * passive.baseAdMult + stats.ap * passive.apRatio;
-        bonusMagicProcRaw += raw;
+        // CN 7.3 tooltips: Trinity Force, Iceborn Gauntlet and Essence Reaver deal bonus PHYSICAL
+        // damage (Measured text); Lich Bane and Dusk and Dawn deal magic. The apRatio stored for the
+        // physical ones is not an AP ratio (armor / crit), so only the base AD part is counted.
+        const physicalSpellblade = PHYSICAL_SPELLBLADE_IDS.has(item.id);
+        const raw = physicalSpellblade
+          ? stats.baseAD * passive.baseAdMult
+          : stats.baseAD * passive.baseAdMult + stats.ap * passive.apRatio;
+        if (physicalSpellblade) bonusPhysicalProcRaw += raw;
+        else bonusMagicProcRaw += raw;
         if (passive.doubleOnHit) {
           hasSpellbladeDoubleOnHit = true;
         }

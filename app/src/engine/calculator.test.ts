@@ -4727,5 +4727,80 @@ describe("Kit rules, verified kits and observed builds (Global 7.3)", () => {
   });
 });
 
+describe("Owner-reported failing cases (docs/owner-failing-cases.md; Heuristic, n = 1)", () => {
+  const champions = publishedChampionsRaw as unknown as Champion[];
+  const items = publishedItemsRaw as unknown as Item[];
+  const runes = publishedRunesRaw as unknown as Rune[];
+  const target: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 130, mr: 85 };
+  const threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 3000, enemyComposition: "Balanced" };
+  const standard = (id: string) => generateStarterBuilds(champions.find((c) => c.id === id)!, items, runes, target, threat)[0].build;
+
+  // Remove `.fails` when the rebuilt recommender passes.
+  it.fails("Jayce does not rush Eclipse; owner prefers Manamune first", () => {
+    expect(standard("jayce").itemIds[0]).not.toBe("eclipse");
+  });
+  it.fails("Ambessa's first three items are not Black Cleaver + Spear of Shojin + Sundered Sky", () => {
+    expect(standard("ambessa").itemIds.slice(0, 3).sort()).not.toEqual(["black_cleaver", "spear_of_shojin", "sundered_sky"]);
+  });
+});
+
 // Rule engine on 2026-12-05: 10 of 21 items (experimental math engine: 3 of 21).
 const AGREEMENT_FLOOR = { items: 10 };
+
+describe("Phase 0 correctness fixes (docs/reevaluation-2026-12-05.md)", () => {
+  const champions = publishedChampionsRaw as unknown as Champion[];
+  const items = publishedItemsRaw as unknown as Item[];
+  const runes = publishedRunesRaw as unknown as Rune[];
+  const jax = champions.find((c) => c.id === "jax")!;
+  const base: BuildConfig = { itemIds: [], keystoneId: "none", keystoneStacks: 0 };
+
+  it("Trinity Force's spellblade is physical: armor reduces it and MR does not (Measured CN tooltip text)", () => {
+    const bare = items.find((i) => i.id === "trinity_force")!;
+    // Isolate the proc: strip stats so only the passive contributes.
+    const procOnly: Item = { ...bare, stats: {}, passives: bare.passives?.filter((p) => p.type === "spellbladeAp") };
+    const burst = (armor: number, mr: number) => {
+      const t: TargetDummy = { maxHP: 2800, bonusHP: 800, armor, mr };
+      const withIt = evaluateBuild(jax, 9, { ...base, itemIds: ["trinity_force"] }, [procOnly], runes, t).comboBurst;
+      const without = evaluateBuild(jax, 9, base, [], runes, t).comboBurst;
+      return withIt - without;
+    };
+    const lowArmorHighMr = burst(0, 100);
+    const highArmorNoMr = burst(100, 0);
+    expect(lowArmorHighMr).toBeGreaterThan(0);
+    // 100 armor halves physical damage (100 / (100 + 100)).
+    expect(highArmorNoMr / lowArmorHighMr).toBeCloseTo(0.5, 1);
+  });
+
+  it("Lich Bane's spellblade stays magic damage", () => {
+    const lich = items.find((i) => i.id === "lich_bane")!;
+    const procOnly: Item = { ...lich, stats: {}, passives: lich.passives?.filter((p) => p.type === "spellbladeAp") };
+    const burst = (armor: number, mr: number) => {
+      const t: TargetDummy = { maxHP: 2800, bonusHP: 800, armor, mr };
+      return (
+        evaluateBuild(jax, 9, { ...base, itemIds: ["lich_bane"] }, [procOnly], runes, t).comboBurst -
+        evaluateBuild(jax, 9, base, [], runes, t).comboBurst
+      );
+    };
+    expect(burst(100, 0) / burst(0, 100)).toBeGreaterThan(1.5);
+  });
+
+  it("a spell on a 10s cooldown is credited once inside a 5s window, never fractionally", () => {
+    const spell: Ability = { id: "t_q", name: "Test Q", damageType: "true", base: [100, 100, 100, 100], scaling: {}, cooldown: [10, 10, 10, 10], hits: 1, canCrit: false };
+    const dummy: Champion = { ...jax, abilities: [spell], kitPassive: undefined };
+    const t: TargetDummy = { maxHP: 100000, bonusHP: 0, armor: 0, mr: 0 };
+    const r = evaluateKeystoneWindows(dummy, 9, base, [], runes, t, undefined, "ADFighter");
+    // Between 2s and 5s only auto attacks add damage (no repeat cast before 10s), so growth is linear in time.
+    const perSecond25 = (r.windows[5].damage - r.windows[2].damage) / 3;
+    const perSecond510 = (r.windows[10].damage - r.windows[5].damage - 100) / 5; // the 10s window gains exactly one repeat cast
+    expect(perSecond510).toBeCloseTo(perSecond25, 3);
+  });
+
+  it("a self-shield is counted once in durability", () => {
+    const shielded = items.find((i) => i.id === "gargoyle_stoneplate");
+    const ev = evaluateBuild(jax, 13, { ...base, itemIds: shielded ? [shielded.id] : [] }, shielded ? [shielded] : [], runes, { maxHP: 2800, bonusHP: 800, armor: 130, mr: 85 });
+    // weightedEHP already includes the shield; the keystone window durability must not add it again.
+    const r = evaluateKeystoneWindows(jax, 13, { ...base, itemIds: shielded ? [shielded.id] : [] }, shielded ? items : [], runes, { maxHP: 2800, bonusHP: 800, armor: 130, mr: 85 }, { magicShare: 0.5, incomingBurst: 3000, enemyComposition: "Balanced" }, "ADFighter");
+    const incoming = 3000 * incomingShare(10, { magicShare: 0.5, incomingBurst: 3000, enemyComposition: "Balanced" });
+    expect(r.windows[10].durability).toBeLessThanOrEqual((ev.weightedEHP + 1e-6 + (ev.effectiveCombatHealing ?? 0) * 10) / incoming + 1e-6);
+  });
+});

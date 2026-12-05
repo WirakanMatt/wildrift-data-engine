@@ -105,11 +105,13 @@ function activeStacks(rune: Rune): number {
 }
 
 function snapshotDamage(ev: EvaluationResult, w: number): number {
-  const abilityDps = ev.abilityBreakdown.reduce(
-    (sum, a) => sum + (a.cooldown > 0 && a.cooldown < 60 ? a.damage / a.cooldown : 0),
+  // The opening combo already contains one cast of each ability. A repeat cast only lands once the
+  // cooldown has fully elapsed inside the window (whole casts, never fractions).
+  const repeatCasts = ev.abilityBreakdown.reduce(
+    (sum, a) => sum + (a.cooldown > 0 && a.cooldown < 60 ? a.damage * Math.floor(w / a.cooldown) : 0),
     0
   );
-  return ev.comboBurst + (ev.autoDps + ev.dotDps) * w + abilityDps * Math.max(0, w - COMBO_SECONDS);
+  return ev.comboBurst + (ev.autoDps + ev.dotDps) * w + repeatCasts;
 }
 
 /** Hits on the target by time t: the opening combo plus auto attacks (Modeled). */
@@ -211,12 +213,13 @@ function healing(rune: Rune, champion: Champion, level: number, off: EvaluationR
 function durability(rune: Rune, champion: Champion, off: EvaluationResult, on: EvaluationResult, w: number, heal: number, threat?: ThreatProfile, archetype?: ChampionArchetype): number {
   const trigger = iceTriggerSeconds(archetype);
   const incoming = Math.max(1, (threat?.incomingBurst ?? 3000) * incomingShare(w, threat));
-  let ehp = off.weightedEHP + off.selfShield;
+  // weightedEHP already contains the self-shield (evaluateBuild effectiveHPBase): do not add it again.
+  let ehp = off.weightedEHP;
   if (rune.id === "ice_overlord" && iceTriggers(champion, w as FightWindow) && w > trigger) {
     // Harmonic blend: damage landing inside the 2.5s window meets the boosted resists.
     const end = Math.min(w, trigger + ICE_ACTIVE_SECONDS);
     const share = (incomingShare(end, threat) - incomingShare(trigger, threat)) / Math.max(1e-9, incomingShare(w, threat));
-    const active = on.weightedEHP + off.selfShield;
+    const active = on.weightedEHP;
     ehp = 1 / (share / active + (1 - share) / ehp);
   }
   return (ehp + heal) / incoming;
