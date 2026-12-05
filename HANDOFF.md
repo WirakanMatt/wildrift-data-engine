@@ -1,0 +1,46 @@
+# HANDOFF
+
+Living status file. Update at the end of every slice.
+
+## Baseline
+- Commit `e637799` on `main` (Sprint 2: Quick Pick mobile home, Advanced Lab code-split, PWA).
+- Patch target: `7.3g` (Global) / Tencent CN Diamond+ ranked data.
+- Health at baseline: 60/60 Vitest tests, `oxlint` clean, `tsc -b && vite build` green (main chunk 476 kB, 147 kB gzip).
+- CI (`.github/workflows`) runs the pipeline, `npm test` and `npm run build` daily and on push to `main`; it does **not** run `npm run lint`.
+
+## Confirmed flaws (verified in code at baseline)
+**Flaw 1: Conqueror / Ice Overlord monopoly.** `defaultRuneTemplate()` is called before item optimization (`optimizer.ts` ~L3097 and ~L4024), so runes are chosen first. Fix: co-optimize keystone + 3-item core over 3 combat windows (2s / 5s / 10s) with ramp curves, burst-only uptime for Ice Overlord, and reactive minor runes.
+
+**Flaw 2: Static enemy burst.** `incomingBurst` is hardcoded `2800` (`draftEvaluator.ts` ~L626) or a formula of engage + mobility clamped 2500–4800 (~L740). Fix: split Lane Phase Threat (from the actual enemy laner: poke vs all-in, true damage, anti-heal) from Mid/Late Team Threat (physical/magic/true split, burst vs sustained).
+
+**Flaw 3: Ability kits and Patch 7.3 rules drift.**
+- 126 of 144 champions have empty ability arrays and use `synthesizeArchetypeAbilities()`.
+- Attack speed cap is `2.5` (`calculator.ts` ~L1830, ~L3022); Patch 7.3 is `3.0`.
+- Benchmark Arena "1-Item" / "2-Item Burst" columns pass the **whole** `preset.build` (`BenchmarkArenaPanel.tsx` ~L92–93) instead of slicing the inventory.
+- Spells all fire at Level 1 and cap at rank index 3 for the 18 verified kits.
+- **Base crit (corrected):** the engine already uses `BASE_CRIT_MULTIPLIER = 2.0` (`calculator.ts:97`). The `1.75` in `pipeline/overrides.json:5` is copied into `meta.json` by `fetch_cn.py` but nothing reads it, so it is a stale label, not a math bug. Update it to `2.0` for consistency.
+
+**Flaw 4: Legal/policy guardrail (standing rule).** Never decompile, extract, or import Wild Rift client code, APK, or memory.
+
+## Other risks found in review
+- Very large files: `optimizer.ts` 5,061 lines, `calculator.ts` 3,039, `calculator.test.ts` 4,318. Split before the big engine rewrite.
+- Thin test coverage: 3 test files, no component tests (`QuickPick` untested).
+- `BenchmarkArenaPanel.tsx` is dense one-line JSX with inline styles.
+- Git history still contains the removed personal `match_log.json` and 12 match screenshots (commits `b1208dc`, `c9e2b84`, removed in `021a73d`). The repo is public. History rewrite is **not** done and needs explicit owner approval.
+- CN data is a third party's public endpoint; its terms are not Riot's. Keep attribution honest.
+
+## Roadmap
+1. **Docs (this slice):** `CLAUDE.md`, `README.md`, `HANDOFF.md`.
+2. **Split `optimizer.ts` and `calculator.ts`** into modules; tests stay green, no behavior change.
+3. **Patch 7.3 rules slice:** AS cap 3.0, Benchmark Arena slicing, Level-1 spell unlocks and rank indexing, `overrides.json` crit label. Add Vitest tests for each.
+4. **Flaw 1 co-optimizer and Flaw 2 threat split.** Before coding: 3-AI bake-off (Claude, Gemini, ChatGPT) on "Design the keystone and 3-item co-optimizer with 3 combat windows"; keep the spec the others cannot break.
+5. **Sprint 3 beta backlog:** fake-door Pro tab + waitlist, concierge calibration with `import_match_screenshots.py`, payload diet (minify JSON, drop duplicate `*_full.json`, split `matchups_wr.json` by lane).
+
+## AI roles (provisional)
+- **Brains:** decided by the Flaw 1 bake-off; challenger model attacks every spec.
+- **Coder:** Claude Code (one writer per branch).
+- **Proofreader:** Gemini, reviewing diffs against spec, patch notes, and tests.
+- Business/class material (Lean Canvas, waitlist copy, outreach): ChatGPT.
+
+## Workflow per slice
+Spec in `docs/` -> challenger review -> implement on its own branch with Vitest tests -> independent proofreader reviews diff -> owner merges after `cd app && npm test && npm run lint && npm run build`.
