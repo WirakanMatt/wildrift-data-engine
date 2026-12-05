@@ -39,5 +39,5 @@ esac
 
 # Safety: agy runs in a throwaway copy of tracked files (any edit it makes is discarded) with the
 # sandbox on. Headless mode cannot prompt, so no write/command approvals are granted here.
-( cd "$snap" && agy --print "$prompt" --sandbox ) > "$out"
+( cd "$snap" && agy --print "$prompt" --sandbox --model "${AGY_MODEL:-gemini-4-hydrogen-xhigh}" ) > "$out"
 echo "$out"

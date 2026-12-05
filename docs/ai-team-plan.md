@@ -65,3 +65,5 @@ Notes on `agy`: headless mode cannot prompt for permissions, so the script gives
 |---|---|---|---|---|---|---|---|
 | 2026-12-05 | setup | Codex brains | 1 | 1 (duel has no kill ordering; checked in `duel.ts`) | 0 | 1/1 | |
 | 2026-12-05 | setup | agy ask | 1 | 1 (Evidence Ladder summary matches CLAUDE.md) | 0 | 1/1 | smoke test only |
+| 2026-12-05 | re-evaluation | Codex brains (astra, high) | 5 headline | 5 (Trinity channel, shield double count, fractional recasts, 0.658 AS in 141/144, 32 item stat conflicts) | 0 | 5/5 | rest of report unverified |
+| 2026-12-05 | re-evaluation | agy ask (hydrogen xhigh) | 4 headline | 4 (same data and code checks) | 0 | 4/4 | 68 items without passives and other counts not yet checked |

@@ -38,6 +38,7 @@ Deliver a spec: formula, source, Evidence Ladder label, edge cases, and Vitest c
   *) echo "usage: $0 review [base-ref] | brains \"<question>\"" >&2; exit 2 ;;
 esac
 
-codex exec --sandbox read-only --ephemeral -C "$snap" --skip-git-repo-check \
+CODEX_MODEL="${CODEX_MODEL:-gpt-6.2-astra}"; CODEX_EFFORT="${CODEX_EFFORT:-high}"
+codex exec -m "$CODEX_MODEL" -c "model_reasoning_effort=\"$CODEX_EFFORT\"" --sandbox read-only --ephemeral -C "$snap" --skip-git-repo-check \
   -o "$out" "$prompt" >/dev/null
 echo "$out"
