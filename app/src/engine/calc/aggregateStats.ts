@@ -1,5 +1,5 @@
 import type { Champion, ComputedStats, Item, Rune } from "../types";
-import { BASE_CRIT_MULTIPLIER, CRIT_DAMAGE_MODIFIERS } from "./combatConstants";
+import { BASE_CRIT_MULTIPLIER, CRIT_DAMAGE_MODIFIERS, MAX_ATTACK_SPEED } from "./combatConstants";
 import { computeBurnAffinity } from "./kitAnalysis";
 import { cumulativeGrowthMultiplier, scaleAtLevel } from "./mitigation";
 
@@ -368,7 +368,7 @@ export function aggregateStats(
 
   const clampedCrit = Math.min(1, critChance);
   const attackSpeed = Math.min(
-    2.5,
+    MAX_ATTACK_SPEED,
     champion.stats.attackSpeed.base +
       champion.stats.attackSpeed.ratio * (bonusASPct / 100)
   );

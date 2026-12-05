@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { sliceBuildToItemCount } from "../engine/benchmarkSlice";
 import { evaluateBuild } from "../engine/calculator";
 import type { BuildConfig, BuildPreset, Champion, Item, Rune, TargetDummy, ThreatProfile } from "../engine/types";
 import type { GeneratedStarterBuild } from "../engine/optimizer";
@@ -89,8 +90,8 @@ export function BenchmarkArenaPanel({ champion, starterBuilds, presets, level, t
   }, [starterBuilds, presets, custom, champion]);
 
   const rows = useMemo(() => allPresets.filter((preset) => preset?.build?.itemIds).map((preset): ArenaRow => {
-    const one = evaluateBuild(champion, 7, preset.build, items, runes, { maxHP: 1250, bonusHP: 0, armor: 55, mr: 40 }, threat);
-    const two = evaluateBuild(champion, 10, preset.build, items, runes, { maxHP: 1850, bonusHP: 0, armor: 80, mr: 55 }, threat);
+    const one = evaluateBuild(champion, 7, sliceBuildToItemCount(preset.build, itemMap, 1), items, runes, { maxHP: 1250, bonusHP: 0, armor: 55, mr: 40 }, threat);
+    const two = evaluateBuild(champion, 10, sliceBuildToItemCount(preset.build, itemMap, 2), items, runes, { maxHP: 1850, bonusHP: 0, armor: 80, mr: 55 }, threat);
     const full = evaluateBuild(champion, level, preset.build, items, runes, target, threat);
     const squishy = evaluateBuild(champion, level, preset.build, items, runes, { maxHP: 1750, bonusHP: 0, armor: 60, mr: 40 }, threat);
     return {
@@ -103,7 +104,7 @@ export function BenchmarkArenaPanel({ champion, starterBuilds, presets, level, t
       wpa: full.wpa?.wpaPoints ?? 0,
       tests: tests.filter((test) => test.buildId === preset.id),
     };
-  }), [allPresets, champion, items, runes, level, target, threat, tests]);
+  }), [allPresets, champion, items, runes, itemMap, level, target, threat, tests]);
 
   const sorted = [...rows].sort((a, b) => {
     const av = a[sortKey]; const bv = b[sortKey];

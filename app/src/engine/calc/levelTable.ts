@@ -1,4 +1,5 @@
 import type { Champion, LevelStatRow } from "../types";
+import { MAX_ATTACK_SPEED } from "./combatConstants";
 import { cumulativeGrowthMultiplier } from "./mitigation";
 
 export function getChampionLevelTable(champion: Champion): LevelStatRow[] {
@@ -16,7 +17,7 @@ export function getChampionLevelTable(champion: Champion): LevelStatRow[] {
       (champion.stats.attackSpeed.baseBonusPct ?? 0) +
       champion.stats.attackSpeed.perLevelPct * mult;
     const attackSpeed = Math.min(
-      2.5,
+      MAX_ATTACK_SPEED,
       champion.stats.attackSpeed.base +
         champion.stats.attackSpeed.ratio * (bonusASPct / 100)
     );

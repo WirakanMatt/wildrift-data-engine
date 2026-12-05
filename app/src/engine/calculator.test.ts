@@ -1,9 +1,13 @@
 import publishedChampionsRaw from "../../public/api/latest/champions.json";
 import publishedItemsRaw from "../../public/api/latest/items.json";
 import publishedRunesRaw from "../../public/api/latest/runes.json";
+import publishedMeta from "../../public/api/latest/meta.json";
 import publishedPresetsRaw from "../../public/api/latest/presets.json";
 import { describe, expect, it } from "vitest";
+import { abilityRankIndex } from "./calc/abilityRanks";
+import { sliceBuildToItemCount } from "./benchmarkSlice";
 import {
+  aggregateStats,
   analyzeChampionKit,
   computeCounterTriangleContext,
   computeEffectiveResist,
@@ -4314,5 +4318,79 @@ describe("Wild Rift Combat Math Engine", () => {
         expect(standard.build.itemIds.slice(0, 3)).not.toContain("warmogs_armor");
       }
     }
+  });
+});
+
+describe("Patch 7.3 rules slice", () => {
+  const champions = publishedChampionsRaw as unknown as Champion[];
+  const items = publishedItemsRaw as unknown as Item[];
+  const runes = publishedRunesRaw as unknown as Rune[];
+  const dummy: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 130, mr: 85 };
+  const threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 3000 };
+
+  const speedster: Champion = {
+    id: "test_speedster",
+    name: "Test Speedster",
+    isRanged: true,
+    stats: {
+      hp: { base: 600, perLevel: 90 },
+      mana: { base: 300, perLevel: 40 },
+      ad: { base: 60, perLevel: 3 },
+      armor: { base: 30, perLevel: 4 },
+      mr: { base: 30, perLevel: 1 },
+      attackSpeed: { base: 0.7, ratio: 0.7, baseBonusPct: 0, perLevelPct: 100 },
+    },
+    abilities: [],
+  };
+
+  it("caps attack speed at 3.0 (was 2.5) in aggregated stats and the level table", () => {
+    const stats = aggregateStats(speedster, 15, [], undefined, 0);
+    expect(stats.attackSpeed).toBe(3);
+    const row15 = getChampionLevelTable(speedster).at(-1)!;
+    expect(row15.attackSpeed).toBe(3);
+  });
+
+  it("publishes Patch 7.3 rules metadata (2.0 base crit, 3.0 attack speed cap)", () => {
+    const rules = (publishedMeta as { rules: { baseCritMultiplier: number; maxAttackSpeed: number } }).rules;
+    expect(rules.baseCritMultiplier).toBe(2);
+    expect(rules.maxAttackSpeed).toBe(3);
+  });
+
+  it("unlocks the ultimate at level 5 and ranks it at 9 and 13", () => {
+    const ult = { id: "x_r", base: [1, 2, 3] };
+    expect([1, 4, 5, 8, 9, 12, 13, 15].map((level) => abilityRankIndex(ult, level))).toEqual([-1, -1, 0, 0, 1, 1, 2, 2]);
+  });
+
+  it("ranks basic abilities from rank 1 at level 1 up to rank 4 at level 15", () => {
+    const basic = { id: "x_q", base: [1, 2, 3, 4] };
+    expect(abilityRankIndex(basic, 1)).toBe(0);
+    expect(abilityRankIndex(basic, 15)).toBe(3);
+    const ranks = Array.from({ length: 15 }, (_, i) => abilityRankIndex(basic, i + 1));
+    expect([...ranks].sort((a, b) => a - b)).toEqual(ranks);
+  });
+
+  it("does not count the ultimate in burst before it is unlocked", () => {
+    const ambessa = champions.find((champion) => champion.id === "ambessa")!;
+    const build = generateStarterBuilds(ambessa, items, runes, dummy, threat)[0].build;
+    const early = evaluateBuild(ambessa, 4, build, items, runes, dummy, threat);
+    const unlocked = evaluateBuild(ambessa, 5, build, items, runes, dummy, threat);
+    const ultName = ambessa.abilities.find((ability) => /_r$/.test(ability.id))!.name;
+    expect(early.abilityBreakdown.find((entry) => entry.name === ultName)!.damage).toBe(0);
+    expect(unlocked.abilityBreakdown.find((entry) => entry.name === ultName)!.damage).toBeGreaterThan(0);
+  });
+
+  it("slices benchmark inventories to the first N non-boot items", () => {
+    const itemMap = new Map(items.map((item) => [item.id, item]));
+    const darius = champions.find((champion) => champion.id === "darius")!;
+    const build = generateStarterBuilds(darius, items, runes, dummy, threat)[0].build;
+    const one = sliceBuildToItemCount(build, itemMap, 1);
+    const two = sliceBuildToItemCount(build, itemMap, 2);
+    const nonBoots = build.itemIds.filter((id) => !(itemMap.get(id)?.uniqueGroups ?? []).includes("boots"));
+    expect(one.itemIds).toEqual(nonBoots.slice(0, 1));
+    expect(two.itemIds).toEqual(nonBoots.slice(0, 2));
+    expect(one.keystoneId).toBe(build.keystoneId);
+    const burst = (b: BuildConfig, level: number) => evaluateBuild(darius, level, b, items, runes, dummy, threat).comboBurst;
+    expect(burst(one, 7)).toBeLessThan(burst(build, 7));
+    expect(burst(two, 10)).toBeLessThan(burst(build, 10));
   });
 });

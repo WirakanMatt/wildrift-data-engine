@@ -17,7 +17,7 @@ Living status file. Update at the end of every slice.
 - 126 of 144 champions have empty ability arrays and use `synthesizeArchetypeAbilities()`.
 - Attack speed cap is `2.5` (`calc/aggregateStats.ts:371`, `calc/levelTable.ts:19`); Patch 7.3 is `3.0`.
 - Benchmark Arena "1-Item" / "2-Item Burst" columns pass the **whole** `preset.build` (`BenchmarkArenaPanel.tsx` ~L92–93) instead of slicing the inventory.
-- Spells all fire at Level 1 and cap at rank index 3 for the 18 verified kits.
+- ~~Spells all fire at Level 1 and cap at rank index 3~~ (replaced by the Estimated rank model above).
 - **Base crit (corrected):** the engine already uses `BASE_CRIT_MULTIPLIER = 2.0` (`calc/combatConstants.ts:3`). The `1.75` in `pipeline/overrides.json:5` is copied into `meta.json` by `fetch_cn.py` but nothing reads it, so it is a stale label, not a math bug. Update it to `2.0` for consistency.
 
 **Flaw 4: Legal/policy guardrail (standing rule).** Never decompile, extract, or import Wild Rift client code, APK, or memory.
@@ -32,7 +32,11 @@ Living status file. Update at the end of every slice.
 ## Roadmap
 1. **Docs (done):** `CLAUDE.md`, `README.md`, `HANDOFF.md`, `PROJECT_CONTEXT.md`, `docs/bakeoff/`.
 2. **Split `optimizer.ts` and `calculator.ts` (done):** mechanical move into `app/src/engine/calc/` (18 modules) and `app/src/engine/optimize/` (13 modules). `calculator.ts` and `optimizer.ts` are now barrels with the same public exports, so no importer changed. `engine.golden.test.ts` snapshots engine output for all 144 champions (`__golden__/engine.golden.json`) and was unchanged by the split. Any later change that moves the snapshot must update it in the same commit with a stated reason.
-3. **Patch 7.3 rules slice:** AS cap 3.0, Benchmark Arena slicing, Level-1 spell unlocks and rank indexing, `overrides.json` crit label. Add Vitest tests for each.
+3. **Patch 7.3 rules slice (done):**
+   - Attack speed cap `2.5 -> 3.0` (`MAX_ATTACK_SPEED` in `calc/combatConstants.ts`); base crit `2.0` and `maxAttackSpeed: 3.0` now in `overrides.json` and `meta.json`. Both values match secondary reports of the Patch 7.3 notes; the official notes page was not confirmed directly.
+   - Benchmark Arena 1-item / 2-item burst columns now evaluate only the first 1 / 2 non-boot items (`engine/benchmarkSlice.ts`).
+   - Ability unlock/rank model (`calc/abilityRanks.ts`): ultimate unlocks at level 5 and ranks at 9 and 13; basic abilities get `ceil((level - ultRank) / 3)` ranks, max 4. **These constants are Estimated, not verified** against Patch 7.3 or the game. Confirm in the Practice Tool, then adjust in that one file.
+   - Golden snapshot updated for this slice: all 144 champions changed in some field, 35 of 1,152 starter builds got a different item list, no keystone changed, median `comboBurst` change 0% (range about -10% to +12%).
 4. **Flaw 1 co-optimizer and Flaw 2 threat split.** Before coding: 3-AI bake-off (Claude, Gemini, ChatGPT) on "Design the keystone and 3-item co-optimizer with 3 combat windows"; keep the spec the others cannot break.
 5. **Sprint 3 beta backlog:** fake-door Pro tab + waitlist, concierge calibration with `import_match_screenshots.py`, payload diet (minify JSON, drop duplicate `*_full.json`, split `matchups_wr.json` by lane).
 

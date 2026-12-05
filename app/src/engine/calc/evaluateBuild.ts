@@ -2,6 +2,7 @@ import type { CalibrationProfile } from "../matchLog";
 import type { BuildConfig, Champion, EvaluationResult, Item, Rune, TargetDummy, ThreatProfile } from "../types";
 import { aggregateStats } from "./aggregateStats";
 import { inferChampionArchetype } from "./archetype";
+import { abilityRankIndex } from "./abilityRanks";
 import { stackTimeUptime } from "./combatConstants";
 import { isHybridChampion } from "./hybrid";
 import { computeBurnAffinity } from "./kitAnalysis";
@@ -321,11 +322,15 @@ export function evaluateBuild(
       ? champion.abilities
       : synthesizeArchetypeAbilities(champion);
 
-  const rankIdx = Math.min(3, Math.max(0, Math.floor((level - 1) / 3)));
   const bonusArmor = stats.bonusArmor ?? 0;
   const bonusMR = stats.bonusMR ?? 0;
   const abilityBreakdown = activeAbilities.map((ab) => {
-    const base = ab.base[Math.min(rankIdx, ab.base.length - 1)] ?? 0;
+    const rankIdx = abilityRankIndex(ab, level);
+    if (rankIdx < 0) {
+      // Not unlocked yet at this level (e.g. the ultimate before level 5).
+      return { name: ab.name, damage: 0, cooldown: ab.cooldown[0] ?? 1 };
+    }
+    const base = ab.base[rankIdx] ?? 0;
     const rawPerHit =
       base +
       (ab.scaling.totalAD ?? 0) * stats.totalAD +

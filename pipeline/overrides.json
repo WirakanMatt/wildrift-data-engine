@@ -2,7 +2,8 @@
   "patch": "7.3g",
   "rules": {
     "maxLevel": 15,
-    "baseCritMultiplier": 1.75,
+    "baseCritMultiplier": 2.0,
+    "maxAttackSpeed": 3.0,
     "penetrationOrder": [
       "flatReduction",
       "percentReduction",
