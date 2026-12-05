@@ -677,6 +677,9 @@ def main() -> None:
     parser.add_argument("--cache", action="store_true", help="Reuse cached raw hero dumps")
     args = parser.parse_args()
     asyncio.run(run_parser(limit=args.limit, use_cache=args.cache))
+    # Fill non-hand-calibrated kits from the cached CN 7.3 tooltips (never overwrites overrides).
+    from parse_cn_abilities import TARGETS, apply as apply_cn_abilities
+    apply_cn_abilities(TARGETS[:1])
 
 
 if __name__ == "__main__":

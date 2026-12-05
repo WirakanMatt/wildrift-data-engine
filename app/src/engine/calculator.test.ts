@@ -320,7 +320,9 @@ describe("Unit Test 49 — shared taxonomy and draft resilience", () => {
 
   it("penalizes the full-AD draft and recognizes double-Warden peel", () => {
     const blue = picks("gnar", "jax", "syndra", "ezreal", "sona");
-    const red = picks("garen", "talon", "miss_fortune", "lucian", "nami");
+    // Kit damage types come from CN 7.3 tooltips, so the full-AD fixture uses
+    // champions whose measured kits are physical (MF E, Lucian W and Nami are magic).
+    const red = picks("garen", "talon", "draven", "caitlyn", "pyke");
     const match = evaluateDraft(blue, red, PUBLISHED_CHAMPIONS);
     expect(match.enemy.physicalPct).toBeGreaterThanOrEqual(85);
     expect(match.blueWinProbPct).toBeGreaterThanOrEqual(54);

@@ -28,6 +28,9 @@ export interface Ability {
   hits: number;
   canCrit: boolean;
   triggersOnHit?: boolean;
+  /** Provenance: absent for hand-calibrated kits, "cn-7.3-tooltip" when parsed from Tencent CN 7.3 data. */
+  source?: string;
+  parseNotes?: string[];
   selfShield?: {
     flat?: number;
     maxHpRatio?: number;
@@ -130,6 +133,8 @@ export interface Champion {
   passive?: ChampionPassiveInfo;
   kitPassive?: ChampionKitPassive;
   abilities: Ability[];
+  /** Has an immobilizing hard CC in its kit (Heuristic, from CN tooltip keywords). Gates Ice Overlord. */
+  hardCC?: boolean;
   rawSkills?: Array<{
     spellKey: string;
     name: string;
