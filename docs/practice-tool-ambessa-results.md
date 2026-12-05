@@ -65,3 +65,9 @@ R1 = 111, R2 = 183 (stable), W (unenhanced, rank 2) = 56, basic attack standing 
 - Empowered auto = 64: 14 above a normal auto = about 25 raw extra damage (tooltip: 5 + 25% bonus AD + a "2.5%" term; bonus AD is 0 here). Unmodeled.
 - The "round up" rule does not hold for R (111.1 -> 111, 183.3 -> 183), so rounding is not settled either.
 No data changed.
+
+## Resolution 2 (owner readings: auto 45 / 48 / 50 at R0 / R1 / R2)
+- **Her passive armor penetration is 10% per ultimate rank (0 / 10 / 20 / 30%).** Modeled as `mechanics.innateArmorPenPctByUltRank [0.1, 0.2, 0.3]`. The tooltip's "10%" is the rank 1 value.
+- This reconciles the earlier puzzles: the first session's separate Q readings (432, 453) and auto 48 were taken at R1 (10%); today's auto 50, W2 56, R1 111, E 45 are 20% (R2 pen)... except R1 111 which fits 20% not 10% (see below). The combo readings 933 (Q edge + slam) and 706 (Q center + slam) match 20% penetration exactly: (820 + 860) x 0.556 = 933.3 and (410 + 860) x 0.556 = 705.6. So Q at rank 4 = 7% + 7% max HP is confirmed on four independent readings.
+- The first session's W 69 fits W rank 3 at 10% (68.4), so that session was Q4 W3 E1 R1 (9 points at level 9).
+- **Still unexplained:** R. R1 = 111 (200 raw would give 105 at R1's 10%) and R2 = 183 (300 raw gives 167 at 20%): R seems to use a pen or a base higher than the tooltip. Armor 77 / MR 52 (engine 3-4% low) and the empowered auto (64 vs 50, extra about 25 raw) also stay open.

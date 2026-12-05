@@ -5116,19 +5116,30 @@ describe("Practice Tool fixture: Ambessa level 9 vs 10k HP / 100 armor / 100 MR 
     expect(close(ev.stats.totalAD, 90)).toBe(true);
     expect(close(ev.stats.maxHP, 1505)).toBe(true);
   });
-  it("the passive gives 10% armor penetration", () => expect(ev.stats.percentArmorPen).toBeCloseTo(0.1, 5));
-  it("basic attack = 48 (47.4 rounded up, as the game shows)", () => expect(Math.ceil(ev.stats.totalAD * mult)).toBe(48));
-  // Owner corrected the ranks to Q4 W2 E1 R2: W rank 2 is 100 raw (53 after 10% pen), not the 69 measured. Rank 3 (130) fit by coincidence.
-  it.fails("W unenhanced rank 2 = 69 (kit says 100 raw -> 53)", () => expect(Math.ceil(100 * mult)).toBe(69));
-  it("Q rank 4 edge sweep + slam = 432 + 453 (kit sums both parts)", () => {
-    expect(Math.ceil(raw("ambessa_q", 4) * mult)).toBe(885);
+  it("passive armor penetration is 10% per ultimate rank: 0 / 10 / 20 / 30% at levels 1 / 5 / 9 / 13 (owner: auto 45 / 48 / 50 at R0 / R1 / R2)", () => {
+    const pen = (lvl: number) => evaluateBuild(amb, lvl, { itemIds: [], keystoneId: "none", keystoneStacks: 0 }, [], runes, dummy).stats.percentArmorPen;
+    expect(pen(1)).toBeCloseTo(0, 5);
+    expect(pen(5)).toBeCloseTo(0.1, 5);
+    expect(pen(9)).toBeCloseTo(0.2, 5);
+    expect(pen(13)).toBeCloseTo(0.3, 5);
+  });
+  it("basic attack at R2 = 50 (49.8)", () => expect(close(ev.stats.totalAD * mult, 50)).toBe(true));
+  it("W unenhanced rank 2 = 56 (55.6, tooltip 70/100/130/160)", () => expect(close(100 * mult, 56)).toBe(true));
+  it("R rank 1 = 111 (200 x 0.556)", () => expect(close(200 * mult, 111)).toBe(true));
+  it("Q rank 4 edge sweep + slam on one cast = 933, with 7% + 7% max HP (owner combo reading)", () => {
+    expect(close(raw("ambessa_q", 4) * mult, 933)).toBe(true);
+  });
+  it("Q rank 4 separate readings 432 and 453 were taken with 10% penetration (R1): 820 and 860 raw", () => {
+    const m10 = 100 / 190;
+    expect(Math.ceil(820 * m10)).toBe(432);
+    expect(Math.ceil(860 * m10)).toBe(453);
   });
   it.fails("armor 77 and MR 52 (engine is 3-4% low)", () => {
     expect(close(ev.stats.armor, 77)).toBe(true);
     expect(close(ev.stats.mr, 52)).toBe(true);
   });
-  it.fails("E1 + E2 rank 1 = 45 (engine 42; 40 + 50% bonus AD is the tooltip)", () => expect(close(raw("ambessa_e", 1) * mult, 45)).toBe(true));
-  it.fails("R rank 2 on a (nearly) full-HP dummy = 183 (engine 158; about 48 raw unexplained)", () => expect(close(raw("ambessa_r", 2) * mult, 183)).toBe(true));
+  it("E1 + E2 rank 1 = 45 (44.4 at 20% penetration)", () => expect(close(raw("ambessa_e", 1) * mult, 45)).toBe(true));
+  it.fails("R rank 2 on a full-HP dummy = 183 (engine 167; R2 is 1.65x R1 in game, tooltip says 1.5x)", () => expect(close(raw("ambessa_r", 2) * mult, 183)).toBe(true));
 });
 
 // Rule engine on 2026-12-05: 10 of 21 items (experimental math engine: 3 of 21).

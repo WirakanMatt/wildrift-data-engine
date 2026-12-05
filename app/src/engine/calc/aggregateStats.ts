@@ -1,3 +1,4 @@
+import { ultimateRank } from "./abilityRanks";
 import type { Champion, ComputedStats, Item, Rune } from "../types";
 import { BASE_CRIT_MULTIPLIER, CRIT_DAMAGE_MODIFIERS, MAX_ATTACK_SPEED } from "./combatConstants";
 import { computeBurnAffinity } from "./kitAnalysis";
@@ -363,6 +364,11 @@ export function aggregateStats(
   }
   if (passiveMech?.innateArmorPenPct) {
     armPenRemain *= 1 - passiveMech.innateArmorPenPct;
+  }
+  if (passiveMech?.innateArmorPenPctByUltRank) {
+    const rank = ultimateRank(level);
+    const pen = rank > 0 ? (passiveMech.innateArmorPenPctByUltRank[rank - 1] ?? 0) : 0;
+    armPenRemain *= 1 - pen;
   }
   const innateMagicPen =
     passiveMech?.innateMagicPenPct ?? champion.passive?.bonusPctMagicPen;
