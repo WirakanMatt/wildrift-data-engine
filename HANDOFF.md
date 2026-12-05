@@ -82,3 +82,9 @@ Living status file. Update at the end of every slice.
 
 ## Workflow per slice
 Spec in `docs/` -> challenger review -> implement on its own branch with Vitest tests -> independent proofreader reviews diff -> owner merges after `cd app && npm test && npm run lint && npm run build`.
+
+## Slice 8: five more observed games with enemy teams (2026-12-05)
+- Added 5 games (K'Sante Ice Overlord, Jax Grasp + Dusk and Dawn/Riftmaker/Terminus, Wukong Grasp, Sion Grasp, Vladimir Phase Rush + Cosmic Drive/Riftmaker/Bloodletter's) with enemy champions and result to `observed_builds_global73.json`. Keystone agreement test now covers 8 games, items 27.
+- Sion, Vladimir and Wukong Standard builds now use the Measured keystone (golden updated).
+- Item icon matching is unreliable below ~0.7, so items are listed only for Jax and Vladimir. Owner items for the other three games still need visual confirmation.
+- Flaws: n = 5 is too small to validate counters or the duel model. Next: `hero_rank_list_v2` (Tencent, Referer `https://lolm.qq.com/`) for Measured aggregate win rates; real enemy damage split instead of fixed 2,800 incoming damage; CC/range in the duel.

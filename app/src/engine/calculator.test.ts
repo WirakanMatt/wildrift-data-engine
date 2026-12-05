@@ -4673,13 +4673,24 @@ describe("Kit rules, verified kits and observed builds (Global 7.3)", () => {
       }
     }
     // Items are predicted by the engine: this floor measures the model. Raise it when the model improves.
-    expect(itemTotal).toBe(21);
+    expect(itemTotal).toBe(27);
     expect(itemHits).toBeGreaterThanOrEqual(AGREEMENT_FLOOR.items);
     // Keystones from observed games are used directly (Measured beats Modeled), so all must match.
     // This checks the wiring, not the model's prediction.
-    expect(keystoneTotal).toBe(3);
+    expect(keystoneTotal).toBe(8);
     expect(keystoneHits).toBe(keystoneTotal);
   }, 120000);
+
+  it("observed games carry enemy teams and results that resolve to real champions (no player data)", () => {
+    const withGames = observedBuilds.builds.filter((b) => "enemies" in b) as Array<{ champion: string; enemies: string[]; result: string }>;
+    expect(withGames).toHaveLength(5);
+    for (const g of withGames) {
+      expect(["victory", "defeat"]).toContain(g.result);
+      expect(g.enemies.length).toBeGreaterThanOrEqual(4);
+      for (const id of g.enemies) expect(champ(id)).toBeDefined();
+    }
+    expect(JSON.stringify(observedBuilds)).not.toMatch(/WirakaN|matchId/i);
+  });
 
   it("Measured keystone wins only for the Standard build and keeps the model ranking visible", () => {
     const builds = generateStarterBuilds(champ("gnar"), items, runes, target, threat);

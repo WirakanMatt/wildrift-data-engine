@@ -3,12 +3,138 @@
   "evidence": "Measured",
   "date": "2026-12-05",
   "privacy": "Aggregated champion, keystone and completed items only. No player names, match ids or per-game logs.",
-  "notes": "Only games where the champion is certain are included. keystone null = not visible; items [] = not visible. Components and unfinished items are left out.",
+  "notes": "Only games where the champion is certain are included. keystone null = not visible; items [] = not visible. Components and unfinished items are left out. Games added 2026-12-05 also carry the enemy team (champions only, matched by portrait; low-confidence portraits omitted) and the result. Items are listed only where the icon was read with confidence.",
   "builds": [
-    { "champion": "gnar", "role": "Baron", "keystone": "fleet_footwork", "items": ["trinity_force", "steraks_gage", "black_cleaver", "guinsoos_rageblade", "armorcrusher_boots"] },
-    { "champion": "volibear", "role": "Baron", "keystone": "conqueror", "items": ["sundered_sky", "maw_of_malmortius", "deaths_dance", "seryldas_grudge", "guardian_angel", "chainlaced_crushers"] },
-    { "champion": "jayce", "role": "Baron", "keystone": null, "items": ["eclipse", "spear_of_shojin", "seryldas_grudge", "youmuus_ghostblade", "armorcrusher_boots"] },
-    { "champion": "jayce", "role": "Baron", "keystone": null, "items": ["muramana", "youmuus_ghostblade", "lord_dominiks_regards", "the_collector", "armorcrusher_boots"] },
-    { "champion": "jax", "role": "Baron", "keystone": "grasp_of_the_undying", "items": [] }
+    {
+      "champion": "gnar",
+      "role": "Baron",
+      "keystone": "fleet_footwork",
+      "items": [
+        "trinity_force",
+        "steraks_gage",
+        "black_cleaver",
+        "guinsoos_rageblade",
+        "armorcrusher_boots"
+      ]
+    },
+    {
+      "champion": "volibear",
+      "role": "Baron",
+      "keystone": "conqueror",
+      "items": [
+        "sundered_sky",
+        "maw_of_malmortius",
+        "deaths_dance",
+        "seryldas_grudge",
+        "guardian_angel",
+        "chainlaced_crushers"
+      ]
+    },
+    {
+      "champion": "jayce",
+      "role": "Baron",
+      "keystone": null,
+      "items": [
+        "eclipse",
+        "spear_of_shojin",
+        "seryldas_grudge",
+        "youmuus_ghostblade",
+        "armorcrusher_boots"
+      ]
+    },
+    {
+      "champion": "jayce",
+      "role": "Baron",
+      "keystone": null,
+      "items": [
+        "muramana",
+        "youmuus_ghostblade",
+        "lord_dominiks_regards",
+        "the_collector",
+        "armorcrusher_boots"
+      ]
+    },
+    {
+      "champion": "jax",
+      "role": "Baron",
+      "keystone": "grasp_of_the_undying",
+      "items": []
+    },
+    {
+      "champion": "ksante",
+      "role": "Baron",
+      "keystone": "ice_overlord",
+      "items": [],
+      "enemies": [
+        "kayn_shadow",
+        "warwick",
+        "zyra",
+        "jinx",
+        "nautilus"
+      ],
+      "result": "defeat"
+    },
+    {
+      "champion": "jax",
+      "role": "Baron",
+      "keystone": "grasp_of_the_undying",
+      "items": [
+        "dusk_and_dawn",
+        "riftmaker",
+        "terminus"
+      ],
+      "enemies": [
+        "tristana",
+        "ekko",
+        "twisted_fate",
+        "kai_sa",
+        "yuumi"
+      ],
+      "result": "victory"
+    },
+    {
+      "champion": "wukong",
+      "role": "Baron",
+      "keystone": "grasp_of_the_undying",
+      "items": [],
+      "enemies": [
+        "akali",
+        "pantheon",
+        "brand",
+        "xayah",
+        "nautilus"
+      ],
+      "result": "victory"
+    },
+    {
+      "champion": "sion",
+      "role": "Baron",
+      "keystone": "grasp_of_the_undying",
+      "items": [],
+      "enemies": [
+        "sylas",
+        "amumu",
+        "galio",
+        "nautilus"
+      ],
+      "result": "victory"
+    },
+    {
+      "champion": "vladimir",
+      "role": "Baron",
+      "keystone": "phase_rush",
+      "items": [
+        "cosmic_drive",
+        "riftmaker",
+        "bloodletters_curse"
+      ],
+      "enemies": [
+        "jayce",
+        "galio",
+        "smolder",
+        "yuumi"
+      ],
+      "result": "defeat"
+    }
   ]
 }

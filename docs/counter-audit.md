@@ -40,3 +40,11 @@ Each side's damage is computed against the other side's real HP, armor and MR ov
 2. Add CC, range and mobility to the duel (from `hardCCSlots`, ability ranges), then re-run this audit. Agreement should rise only for the rules that are real.
 3. Replace the fixed 2,800 incoming damage with the actual enemy team's damage split.
 4. For each disagreement class above, decide with data whether to keep the rule, change it or delete it.
+
+## Observed games with enemy teams (2026-12-05)
+
+Five more Global 7.3 ranked games were added to `app/src/engine/data/observed_builds_global73.json` (K'Sante, Jax, Wukong, Sion, Vladimir; Baron lane, 3 wins / 2 losses). Each carries the owner's keystone, the items that were read with confidence (Jax, Vladimir only), the enemy champions and the result. Enemy champions come from portrait matching; low-confidence portraits (Twitch, Zed, Skarner) were left out. No player names or match ids are stored.
+
+Evidence: **Measured**, but n = 5. That is enough to check wiring and to catch obvious keystone or item errors, and not enough to validate counter rules or the duel model. Win rate against a lane opponent cannot be estimated from five games.
+
+Next for counters: collect enemy-team context for many more games, or use the Tencent `hero_rank_list_v2` endpoint (public, send `Referer: https://lolm.qq.com/`) for aggregate win/pick/ban rates, which would give a Measured matchup baseline for the duel audit.

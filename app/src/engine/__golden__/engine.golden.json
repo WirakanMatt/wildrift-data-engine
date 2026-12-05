@@ -5115,7 +5115,7 @@
       "warmogs_armor",
       "chainlaced_crushers"
      ],
-     "keystoneId": "ice_overlord",
+     "keystoneId": "grasp_of_the_undying",
      "keystoneStacks": 1,
      "runePage": {
       "primaryTree": "Resolve",
@@ -5135,11 +5135,11 @@
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 1374.36,
+     "comboBurst": 1332.64,
      "autoDps": 46.18,
-     "weightedEHP": 61722.55,
-     "proj20": 9622.8,
-     "wpa": 19.3
+     "weightedEHP": 40050.6,
+     "proj20": 9376.95,
+     "wpa": 18.1
     }
    },
    {
@@ -5261,33 +5261,33 @@
    }
   ],
   "reeval": {
-   "comboBurst": 1374.36,
-   "weightedEHP": 61722.55,
+   "comboBurst": 1332.64,
+   "weightedEHP": 40050.6,
    "roleImpactGrade": "S+",
    "peelScore": 71.53,
-   "teamImpactScore": 382.22
+   "teamImpactScore": 283.36
   },
   "slot2": [
-   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.6,\"slotWinProb\":4,\"burstDelta\":11.3,\"dpsDelta\":0,\"ehpDelta\":3212.5,\"verdictTag\":\"C",
-   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":3.5,\"slotWinProb\":3.8,\"burstDelta\":9.7,\"dpsDelta\":0,\"ehpDelta\":2486.3",
-   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.4,\"slotWinProb\":3.6,\"burstDelta\":11.3,\"dpsDelta\":0,\"ehpDelta\":2835.7,\"verdictTag\":\"Core Spike",
-   "{\"itemId\":\"redemption\",\"itemName\":\"Redemption\",\"marginalWpa\":3.2,\"slotWinProb\":3.3,\"burstDelta\":9.7,\"dpsDelta\":0,\"ehpDelta\":966.6,\"verdictTag\":\"Core Spike\"}",
-   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.2,\"slotWinProb\":3.3,\"burstDelta\":33.5,\"dpsDelta\":0,\"ehpDelta\":710.4,\"verdic"
+   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.3,\"slotWinProb\":4.1,\"burstDelta\":31.1,\"dpsDelta\":0,\"ehpDelta\":556.4,\"verdic",
+   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":3.1,\"slotWinProb\":3.7,\"burstDelta\":5,\"dpsDelta\":0,\"ehpDelta\":614.2,\"verdi",
+   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3,\"slotWinProb\":3.6,\"burstDelta\":7,\"dpsDelta\":0,\"ehpDelta\":1821.1,\"verdictTag\":\"Core Spike\"}",
+   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":3,\"slotWinProb\":3.6,\"burstDelta\":6,\"dpsDelta\":0,\"ehpDelta\":1595.3,\"ve",
+   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":2.9,\"slotWinProb\":3.4,\"burstDelta\":7,\"dpsDelta\":0,\"ehpDelta\":2038.8,\"verdictTag\":\"Co"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"force_of_nature\",\"selectedMarginalWpa\":1.4,\"cumulativeWpa\":16.2,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.4,\"slotWinProb\":4.2,\"burstDelta\":10.6,\"dpsDelta\":0,\"ehpDelta\":5165.1,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solar",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"force_of_nature\",\"selectedMarginalWpa\":0.6,\"cumulativeWpa\":13.1,\"candidates\":[{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":2.8,\"slotWinProb\":4.3,\"burstDelta\":29.2,\"dpsDelta\":0,\"ehpDelta\":825.4,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mount",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Sion (Frontline CC Vanguard, Build Score +19.3)",
+   "headline": "Standard Ranked (Spike & Scale) — Sion (Frontline CC Vanguard, Build Score +18.1)",
    "coreSynergy": "Iceborn Gauntlet + Amaranths Twinguard anchor a Spellblade/Ability Haste core (67 AH), amplifying Sion's frontline cc vanguard pattern (Armor / MR Frontline EHP & Bonus HP & Shield Ratios).",
-   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 61723 weighted EHP survives 3000 incoming burst with 8231 HP left.",
+   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 40051 weighted EHP survives 3000 incoming burst with 8003 HP left.",
    "powerCurveNote": "Spikes early on Iceborn Gauntlet → Amaranths Twinguard, then scales into Force Of Nature, Gargoyle Stoneplate, Warmogs Armor before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
-   "runeSynergy": "Ice Overlord reinforces Sion's frontline cc vanguard pattern.",
+   "runeSynergy": "Grasp Of The Undying reinforces Sion's frontline cc vanguard pattern.",
    "keyTakeaways": [
     "Core Spike: Iceborn Gauntlet + Amaranths Twinguard unlock frontline cc vanguard tempo and 67 ability haste.",
     "Kit Edge: Iceborn Gauntlet's Spellblade follows Sion's ability weave for repeated empowered hits.",
     "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":19.3,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 8231 HP remaining.\",\"Near-optimal WPA (+19.3 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":2,\"currentItemId\":\"force_of_nature\",\"currentItemName\":\"Force of Nature\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":2,\"slotWinProb\":4.2,\"reason\":\"+2.0 pp WPA (+5165 EHP)\"},{\"slotIndex\":1,\"currentItemId\":\"amaranths_twin",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":18.1,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 8003 HP remaining.\",\"Near-optimal WPA (+18.1 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"amaranths_twinguard\",\"currentItemName\":\"Amaranth's Twinguard\",\"recommendedItemId\":\"talisman_of_ascension\",\"recommendedItemName\":\"Talisman of Ascension\",\"wpaGain\":2.6,\"slotWinProb\":4.1,\"reason\":\"+2.6 pp WPA (+31 Burst, +556 EHP)\"},{\"slotIndex\":2,\"cu",
   "dive": [
    {
     "id": "sion_starter_standard",
@@ -5301,7 +5301,7 @@
       "warmogs_armor",
       "chainlaced_crushers"
      ],
-     "keystoneId": "ice_overlord",
+     "keystoneId": "grasp_of_the_undying",
      "keystoneStacks": 1,
      "runePage": {
       "primaryTree": "Resolve",
@@ -5321,11 +5321,11 @@
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 1379.14,
+     "comboBurst": 1337.42,
      "autoDps": 46.18,
-     "weightedEHP": 58657.64,
-     "proj20": 10625.25,
-     "wpa": 22.7
+     "weightedEHP": 38284.91,
+     "proj20": 10379.41,
+     "wpa": 20.6
     }
    },
    {
@@ -50097,8 +50097,8 @@
       "force_of_nature",
       "spellslingers_shoes"
      ],
-     "keystoneId": "conqueror",
-     "keystoneStacks": 6,
+     "keystoneId": "phase_rush",
+     "keystoneStacks": 1,
      "runePage": {
       "primaryTree": "Precision",
       "primaryRow1": "battle_zeal",
@@ -50117,11 +50117,11 @@
      "5:crimson_lucidity:0.1"
     ],
     "eval": {
-     "comboBurst": 1485.75,
-     "autoDps": 179.31,
+     "comboBurst": 1398.58,
+     "autoDps": 167.06,
      "weightedEHP": 8896.87,
-     "proj20": 20114.88,
-     "wpa": 6.2
+     "proj20": 18856.38,
+     "wpa": 5.8
     }
    },
    {
@@ -50243,33 +50243,33 @@
    }
   ],
   "reeval": {
-   "comboBurst": 1485.75,
+   "comboBurst": 1398.58,
    "weightedEHP": 8896.87,
    "roleImpactGrade": "B",
-   "peelScore": 64.11,
-   "teamImpactScore": 94.49
+   "peelScore": 67,
+   "teamImpactScore": 95.65
   },
   "slot2": [
-   "{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.3,\"slotWinProb\":4.4,\"burstDelta\":7.1,\"dpsDelta\":0,\"ehpDelta\":2202,\"verdictTag\":",
-   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.2,\"slotWinProb\":4.2,\"burstDelta\":12.4,\"dpsDelta\":0,\"ehpDelta\":1453.8,\"verdictTag\":",
-   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":3.8,\"slotWinProb\":3.4,\"burstDelta\":10.6,\"dpsDelta\":0,\"ehpDelta\":1135.",
-   "{\"itemId\":\"iceborn_gauntlet\",\"itemName\":\"Iceborn Gauntlet\",\"marginalWpa\":3.4,\"slotWinProb\":2.8,\"burstDelta\":83.5,\"dpsDelta\":0,\"ehpDelta\":772.7,\"verdictTag\":\"Cor",
-   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.4,\"slotWinProb\":2.8,\"burstDelta\":12.4,\"dpsDelta\":0,\"ehpDelta\":1188.6,\"verdictTag\":\"Core Spike"
+   "{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.3,\"slotWinProb\":4.5,\"burstDelta\":7.1,\"dpsDelta\":0,\"ehpDelta\":2202,\"verdictTag\":",
+   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.1,\"slotWinProb\":4,\"burstDelta\":12.4,\"dpsDelta\":0,\"ehpDelta\":1453.8,\"verdictTag\":\"C",
+   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":3.8,\"slotWinProb\":3.5,\"burstDelta\":10.6,\"dpsDelta\":0,\"ehpDelta\":1135.",
+   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.4,\"slotWinProb\":2.8,\"burstDelta\":12.4,\"dpsDelta\":0,\"ehpDelta\":1188.6,\"verdictTag\":\"Core Spike",
+   "{\"itemId\":\"iceborn_gauntlet\",\"itemName\":\"Iceborn Gauntlet\",\"marginalWpa\":3.2,\"slotWinProb\":2.6,\"burstDelta\":76.5,\"dpsDelta\":0,\"ehpDelta\":772.7,\"verdictTag\":\"Cor"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"riftmaker\",\"selectedMarginalWpa\":1.5,\"cumulativeWpa\":3,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.8,\"slotWinProb\":7,\"burstDelta\":7.5,\"dpsDelta\":0,\"ehpDelta\":3202.9,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.4,\"sl",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"riftmaker\",\"selectedMarginalWpa\":1.4,\"cumulativeWpa\":2.9,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.8,\"slotWinProb\":7.5,\"burstDelta\":7.5,\"dpsDelta\":0,\"ehpDelta\":3202.9,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.2",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Vladimir (AP Drain / Skirmish Bruiser, Build Score ~+6.2)",
-   "coreSynergy": "Cosmic Drive + Bloodletters Curse establish Vladimir's core stat profile (1486 combo burst, 179 auto DPS) aligned with Spellblade Weaving.",
+   "headline": "Standard Ranked (Spike & Scale) — Vladimir (AP Drain / Skirmish Bruiser, Build Score ~+5.8)",
+   "coreSynergy": "Cosmic Drive + Bloodletters Curse establish Vladimir's core stat profile (1399 combo burst, 167 auto DPS) aligned with Spellblade Weaving.",
    "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Spellslingers Shoes in Slot 6 plus 8897 weighted EHP survives 3000 incoming burst with 2467 HP left.",
    "powerCurveNote": "Spikes early on Cosmic Drive → Bloodletters Curse, then scales into Riftmaker, Nashors Tooth, Force Of Nature before completing Spellslingers Shoes. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
-   "runeSynergy": "Conqueror reinforces Vladimir's ap drain / skirmish bruiser pattern.",
+   "runeSynergy": "Phase Rush reinforces Vladimir's ap drain / skirmish bruiser pattern.",
    "keyTakeaways": [
-    "Core Spike: Cosmic Drive + Bloodletters Curse unlock ap drain / skirmish bruiser tempo and 90 ability haste.",
-    "Kit Edge: Conqueror amplifies Spellblade Weaving through this item profile.",
+    "Core Spike: Cosmic Drive + Bloodletters Curse unlock ap drain / skirmish bruiser tempo and 100 ability haste.",
+    "Kit Edge: Phase Rush amplifies Spellblade Weaving through this item profile.",
     "Matchup / Boot Call: Spellslingers Shoes and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":6.2,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Spellslinger's Shoes (T3)).\",\"Survives 3000 incoming burst with 2467 HP remaining.\",\"Near-optimal WPA (+6.2 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":3,\"currentItemId\":\"nashors_tooth\",\"currentItemName\":\"Nashor's Tooth\",\"recommendedItemId\":\"gargoyle_stoneplate\",\"recommendedItemName\":\"Gargoyle Stoneplate\",\"wpaGain\":3.4,\"slotWinProb\":9.1,\"reason\":\"+3.4 pp WPA (+4381 EHP)\"},{\"slotIndex\":2,\"currentItemId\":\"riftmaker\",\"c",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":5.8,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Spellslinger's Shoes (T3)).\",\"Survives 3000 incoming burst with 2467 HP remaining.\",\"Near-optimal WPA (+5.8 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":3,\"currentItemId\":\"nashors_tooth\",\"currentItemName\":\"Nashor's Tooth\",\"recommendedItemId\":\"gargoyle_stoneplate\",\"recommendedItemName\":\"Gargoyle Stoneplate\",\"wpaGain\":3.8,\"slotWinProb\":9.4,\"reason\":\"+3.8 pp WPA (+4381 EHP)\"},{\"slotIndex\":2,\"currentItemId\":\"riftmaker\",\"c",
   "dive": [
    {
     "id": "vladimir_starter_standard",
@@ -50283,8 +50283,8 @@
       "randuins_omen",
       "spellslingers_shoes"
      ],
-     "keystoneId": "conqueror",
-     "keystoneStacks": 6,
+     "keystoneId": "phase_rush",
+     "keystoneStacks": 1,
      "runePage": {
       "primaryTree": "Precision",
       "primaryRow1": "battle_zeal",
@@ -50299,15 +50299,15 @@
      "3:infinity_orb:0.1",
      "4:force_of_nature:2.1",
      "4:force_of_nature:0.1",
-     "5:chainlaced_crushers:1",
+     "5:chainlaced_crushers:1.1",
      "5:crimson_lucidity:0.1"
     ],
     "eval": {
-     "comboBurst": 1485.75,
-     "autoDps": 179.31,
+     "comboBurst": 1398.58,
+     "autoDps": 167.06,
      "weightedEHP": 8203.88,
-     "proj20": 20114.88,
-     "wpa": 8
+     "proj20": 18856.38,
+     "wpa": 7.5
     }
    },
    {
@@ -50917,8 +50917,8 @@
       "deaths_dance",
       "chainlaced_crushers"
      ],
-     "keystoneId": "conqueror",
-     "keystoneStacks": 6,
+     "keystoneId": "grasp_of_the_undying",
+     "keystoneStacks": 1,
      "runePage": {
       "primaryTree": "Precision",
       "primaryRow1": "brutal",
@@ -50937,11 +50937,11 @@
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 2449.24,
-     "autoDps": 272.99,
+     "comboBurst": 2402.09,
+     "autoDps": 251.45,
      "weightedEHP": 9493.87,
-     "proj20": 39986.1,
-     "wpa": 11.7
+     "proj20": 38368.15,
+     "wpa": 10.9
     }
    },
    {
@@ -51063,33 +51063,33 @@
    }
   ],
   "reeval": {
-   "comboBurst": 2449.24,
+   "comboBurst": 2402.09,
    "weightedEHP": 9493.87,
    "roleImpactGrade": "A",
    "peelScore": 78.84,
-   "teamImpactScore": 114.81
+   "teamImpactScore": 114.42
   },
   "slot2": [
-   "{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.1,\"slotWinProb\":6.4,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":3008.4,\"verdictTag\":",
-   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":2.8,\"slotWinProb\":3.3,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1637.2,\"verdictTag\":\"Co",
-   "{\"itemId\":\"black_mist_scythe\",\"itemName\":\"Black Mist Scythe\",\"marginalWpa\":2.6,\"slotWinProb\":3,\"burstDelta\":76.1,\"dpsDelta\":14.9,\"ehpDelta\":0,\"verdictTag\":\"Core",
-   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":2.6,\"slotWinProb\":3,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":422,\"verdictTa",
-   "{\"itemId\":\"spear_of_shojin\",\"itemName\":\"Spear of Shojin\",\"marginalWpa\":2.5,\"slotWinProb\":2.9,\"burstDelta\":303.5,\"dpsDelta\":45.7,\"ehpDelta\":759.5,\"verdictTag\":\"C"
+   "{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.3,\"slotWinProb\":6.2,\"burstDelta\":4.2,\"dpsDelta\":0,\"ehpDelta\":3008.4,\"verdictTag",
+   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3,\"slotWinProb\":3.2,\"burstDelta\":7.3,\"dpsDelta\":0,\"ehpDelta\":1637.2,\"verdictTag\":\"Co",
+   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":2.8,\"slotWinProb\":2.9,\"burstDelta\":5.2,\"dpsDelta\":0,\"ehpDelta\":422,\"verdi",
+   "{\"itemId\":\"spear_of_shojin\",\"itemName\":\"Spear of Shojin\",\"marginalWpa\":2.7,\"slotWinProb\":2.8,\"burstDelta\":307.8,\"dpsDelta\":43.6,\"ehpDelta\":759.5,\"verdictTag\":\"C",
+   "{\"itemId\":\"black_mist_scythe\",\"itemName\":\"Black Mist Scythe\",\"marginalWpa\":2.7,\"slotWinProb\":2.8,\"burstDelta\":76.1,\"dpsDelta\":14.9,\"ehpDelta\":0,\"verdictTag\":\"Co"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"sundered_sky\",\"selectedMarginalWpa\":1.2,\"cumulativeWpa\":11.1,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.3,\"slotWinProb\":8.1,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":4341.1,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":2",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"sundered_sky\",\"selectedMarginalWpa\":1.3,\"cumulativeWpa\":10.1,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.5,\"slotWinProb\":8.1,\"burstDelta\":4.4,\"dpsDelta\":0,\"ehpDelta\":4341.1,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\"",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Wukong (AD-Combo Caster Diver, Build Score ~+11.7)",
-   "coreSynergy": "Black Cleaver + Spear Of Shojin establish Wukong's core stat profile (2449 combo burst, 273 auto DPS) aligned with High Bonus-AD Ability Ratios.",
+   "headline": "Standard Ranked (Spike & Scale) — Wukong (AD-Combo Caster Diver, Build Score ~+10.9)",
+   "coreSynergy": "Black Cleaver + Spear Of Shojin establish Wukong's core stat profile (2402 combo burst, 251 auto DPS) aligned with High Bonus-AD Ability Ratios.",
    "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 9494 weighted EHP survives 3000 incoming burst with 2981 HP left.",
    "powerCurveNote": "Spikes early on Black Cleaver → Spear Of Shojin, then scales into Sundered Sky, Eclipse, Deaths Dance before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
-   "runeSynergy": "Conqueror reinforces Wukong's ad-combo caster diver pattern.",
+   "runeSynergy": "Grasp Of The Undying reinforces Wukong's ad-combo caster diver pattern.",
    "keyTakeaways": [
     "Core Spike: Black Cleaver + Spear Of Shojin unlock ad-combo caster diver tempo and 105 ability haste.",
-    "Kit Edge: Conqueror amplifies High Bonus-AD Ability Ratios through this item profile.",
+    "Kit Edge: Grasp Of The Undying amplifies High Bonus-AD Ability Ratios through this item profile.",
     "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":11.7,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 2981 HP remaining.\",\"Near-optimal WPA (+11.7 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":4,\"currentItemId\":\"deaths_dance\",\"currentItemName\":\"Death's Dance\",\"recommendedItemId\":\"gargoyle_stoneplate\",\"recommendedItemName\":\"Gargoyle Stoneplate\",\"wpaGain\":4.4,\"slotWinProb\":8.3,\"reason\":\"+4.4 pp WPA (+5670 EHP)\"},{\"slotIndex\":3,\"currentItemId\":\"eclipse\",\"curr",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":10.9,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 2981 HP remaining.\",\"Near-optimal WPA (+10.9 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":4,\"currentItemId\":\"deaths_dance\",\"currentItemName\":\"Death's Dance\",\"recommendedItemId\":\"gargoyle_stoneplate\",\"recommendedItemName\":\"Gargoyle Stoneplate\",\"wpaGain\":4.4,\"slotWinProb\":8.4,\"reason\":\"+4.4 pp WPA (+5670 EHP)\"},{\"slotIndex\":3,\"currentItemId\":\"eclipse\",\"curr",
   "dive": [
    {
     "id": "wukong_starter_standard",
@@ -51103,8 +51103,8 @@
       "eclipse",
       "armored_advance"
      ],
-     "keystoneId": "conqueror",
-     "keystoneStacks": 6,
+     "keystoneId": "grasp_of_the_undying",
+     "keystoneStacks": 1,
      "runePage": {
       "primaryTree": "Precision",
       "primaryRow1": "brutal",
@@ -51123,11 +51123,11 @@
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 2449.24,
-     "autoDps": 272.99,
+     "comboBurst": 2402.09,
+     "autoDps": 251.45,
      "weightedEHP": 10016.13,
-     "proj20": 39986.1,
-     "wpa": 13.8
+     "proj20": 38368.15,
+     "wpa": 13
     }
    },
    {
