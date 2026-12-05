@@ -1605,6 +1605,14 @@
       },
       "rangeType": "melee",
       "isRanged": false,
+      "passive": {
+        "id": "ambessa_passive",
+        "name": "Drakehound's Step",
+        "description": "Gains 10% Armor Penetration. Active abilities heal her for 12.5% of the damage dealt (25% of that on minions, 40% on monsters). Feint (joystick right after a cast) makes her next attack within 4s 50% faster with extra range, +5 (+25% bonus AD) physical damage and restores energy; stacks up to 3.",
+        "scalingSummary": "10% armor penetration (Measured 2026-12-05: 48 auto and 69 W on a 100-armor dummy); 12.5% ability vamp (tooltip, unverified)",
+        "physicalAbilityVamp": 0.125,
+        "mechanics": { "innateArmorPenPct": 0.10 }
+      },
       "abilities": [
         {
           "id": "ambessa_q",

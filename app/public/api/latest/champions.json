@@ -70,9 +70,14 @@
     "rangeType": "melee",
     "passive": {
       "id": "ambessa_passive",
-      "name": "Ambessa — Innate Passive",
+      "name": "Drakehound's Step",
+      "description": "Gains 10% Armor Penetration. Active abilities heal her for 12.5% of the damage dealt (25% of that on minions, 40% on monsters). Feint (joystick right after a cast) makes her next attack within 4s 50% faster with extra range, +5 (+25% bonus AD) physical damage and restores energy; stacks up to 3.",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10820001_Ambessa_Passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "scalingSummary": "10% armor penetration (Measured 2026-12-05: 48 auto and 69 W on a 100-armor dummy); 12.5% ability vamp (tooltip, unverified)",
+      "physicalAbilityVamp": 0.125,
+      "mechanics": {
+        "innateArmorPenPct": 0.1
+      }
     },
     "abilities": [
       {
@@ -101,15 +106,15 @@
         "scalingByRank": {
           "targetMaxHP": [
             0.08,
-            0.09,
             0.1,
-            0.11
+            0.12,
+            0.14
           ]
         },
         "source": "global-7.3-ingame",
         "parseNotes": [
           "Pages 56-60",
-          "Sweep edge 60/80/100/120 + 60% bonus AD + 4/5/6/7% max HP, then Slam 70/100/130/160 + 90% bonus AD + 4% max HP; each %HP also +0.04% per bonus AD."
+          "Sweep edge 60/80/100/120 + 60% bonus AD + 4/5/6/7% max HP, then Slam 70/100/130/160 + 90% bonus AD + 4/5/6/7% max HP (rank 4 Measured 2026-12-05: edge 432 and slam 453 on a 10k HP / 100 armor dummy with 10% pen; ranks 2-3 interpolated, Estimated); each %HP also +0.04% per bonus AD."
         ]
       },
       {
@@ -832,7 +837,11 @@
       "onHitMagicPerLevel": 7.8,
       "onHitMagicApRatio": 0.7,
       "onHitEveryN": 3,
-        "onHitMagicByUltRank": [75, 130, 185]
+      "onHitMagicByUltRank": [
+        75,
+        130,
+        185
+      ]
     },
     "abilities": [
       {

@@ -60,7 +60,7 @@
      }
     },
     "flex": [
-     "3:chempunk_chainsword:0.2",
+     "3:chempunk_chainsword:0.1",
      "3:guinsoos_rageblade:0.1",
      "4:maw_of_malmortius:1",
      "4:steraks_gage:0.1",
@@ -68,11 +68,11 @@
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 2353.97,
-     "autoDps": 232.48,
+     "comboBurst": 2526.04,
+     "autoDps": 244.11,
      "weightedEHP": 10245.23,
-     "proj20": 36874.37,
-     "wpa": 11.9
+     "proj20": 39290.48,
+     "wpa": 13.2
     }
    },
    {
@@ -103,15 +103,15 @@
      "3:guinsoos_rageblade:0.1",
      "4:maw_of_malmortius:1.1",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:0.5",
+     "5:chainlaced_crushers:0.4",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 2658.29,
-     "autoDps": 266.49,
+     "comboBurst": 2853.62,
+     "autoDps": 280.14,
      "weightedEHP": 8355,
-     "proj20": 41847.31,
-     "wpa": 11.4
+     "proj20": 44613.37,
+     "wpa": 12.8
     }
    },
    {
@@ -142,15 +142,15 @@
      "3:guinsoos_rageblade:0.1",
      "4:maw_of_malmortius:1.1",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:0.5",
+     "5:chainlaced_crushers:0.4",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 2658.29,
-     "autoDps": 266.49,
+     "comboBurst": 2853.62,
+     "autoDps": 280.14,
      "weightedEHP": 8355,
-     "proj20": 41847.31,
-     "wpa": 11.4
+     "proj20": 44613.37,
+     "wpa": 12.8
     }
    },
    {
@@ -177,40 +177,40 @@
      }
     },
     "flex": [
-     "3:chempunk_chainsword:0.9",
+     "3:chempunk_chainsword:1",
      "3:guinsoos_rageblade:0.1",
-     "4:maw_of_malmortius:0.1",
+     "4:maw_of_malmortius:0.3",
      "4:randuins_omen:0.3",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 1168.08,
-     "autoDps": 104.86,
+     "comboBurst": 1275.01,
+     "autoDps": 110.11,
      "weightedEHP": 32990.1,
-     "proj20": 17750.82,
-     "wpa": 12.7
+     "proj20": 19149.01,
+     "wpa": 13.7
     }
    }
   ],
   "reeval": {
-   "comboBurst": 2353.97,
+   "comboBurst": 2526.04,
    "weightedEHP": 10245.23,
    "roleImpactGrade": "A",
    "peelScore": 78.84,
-   "teamImpactScore": 117.43
+   "teamImpactScore": 118.87
   },
   "slot2": [
-   "{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.2,\"slotWinProb\":6.5,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":3063.9,\"verdictTag\":",
-   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":2.8,\"slotWinProb\":3.2,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1682,\"verdictTag\":\"Core",
-   "{\"itemId\":\"black_mist_scythe\",\"itemName\":\"Black Mist Scythe\",\"marginalWpa\":2.7,\"slotWinProb\":3.1,\"burstDelta\":72.4,\"dpsDelta\":13.7,\"ehpDelta\":39.5,\"verdictTag\":",
-   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":2.7,\"slotWinProb\":3.1,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":434.7,\"verdi",
-   "{\"itemId\":\"spear_of_shojin\",\"itemName\":\"Spear of Shojin\",\"marginalWpa\":2.5,\"slotWinProb\":2.8,\"burstDelta\":291.1,\"dpsDelta\":41.3,\"ehpDelta\":842.5,\"verdictTag\":\"C"
+   "{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4,\"slotWinProb\":6.3,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":3063.9,\"verdictTag\":\"C",
+   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":2.6,\"slotWinProb\":3.1,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1682,\"verdictTag\":\"Core",
+   "{\"itemId\":\"black_mist_scythe\",\"itemName\":\"Black Mist Scythe\",\"marginalWpa\":2.6,\"slotWinProb\":3.1,\"burstDelta\":75.1,\"dpsDelta\":14.2,\"ehpDelta\":39.5,\"verdictTag\":",
+   "{\"itemId\":\"spear_of_shojin\",\"itemName\":\"Spear of Shojin\",\"marginalWpa\":2.5,\"slotWinProb\":3,\"burstDelta\":305.1,\"dpsDelta\":42.9,\"ehpDelta\":842.5,\"verdictTag\":\"Cor",
+   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":2.5,\"slotWinProb\":3,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":434.7,\"verdict"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"sundered_sky\",\"selectedMarginalWpa\":1.3,\"cumulativeWpa\":11.5,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.2,\"slotWinProb\":7.5,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":4426.5,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":2",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"sundered_sky\",\"selectedMarginalWpa\":1.2,\"cumulativeWpa\":12.8,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4,\"slotWinProb\":7.1,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":4426.5,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"blade_of_the_ruined_king\",\"itemName\":\"Blade of the Ruined King\",\"mar",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Ambessa (AD-Combo Caster Diver, Build Score +11.9)",
-   "coreSynergy": "Black Cleaver + Spear Of Shojin establish Ambessa's core stat profile (2354 combo burst, 232 auto DPS) aligned with High Bonus-AD Ability Ratios.",
+   "headline": "Standard Ranked (Spike & Scale) — Ambessa (AD-Combo Caster Diver, Build Score +13.2)",
+   "coreSynergy": "Black Cleaver + Spear Of Shojin establish Ambessa's core stat profile (2526 combo burst, 244 auto DPS) aligned with High Bonus-AD Ability Ratios.",
    "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 10245 weighted EHP survives 3000 incoming burst with 3311 HP left.",
    "powerCurveNote": "Spikes early on Black Cleaver → Spear Of Shojin, then scales into Sundered Sky, Eclipse, Deaths Dance before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
    "runeSynergy": "Conqueror reinforces Ambessa's ad-combo caster diver pattern.",
@@ -220,7 +220,7 @@
     "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":11.9,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 3311 HP remaining.\",\"Near-optimal WPA (+11.9 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":4,\"currentItemId\":\"deaths_dance\",\"currentItemName\":\"Death's Dance\",\"recommendedItemId\":\"gargoyle_stoneplate\",\"recommendedItemName\":\"Gargoyle Stoneplate\",\"wpaGain\":3.9,\"slotWinProb\":7,\"reason\":\"+3.9 pp WPA (+5818 EHP)\"},{\"slotIndex\":3,\"currentItemId\":\"eclipse\",\"curren",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":13.2,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 3311 HP remaining.\",\"Near-optimal WPA (+13.2 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":4,\"currentItemId\":\"deaths_dance\",\"currentItemName\":\"Death's Dance\",\"recommendedItemId\":\"gargoyle_stoneplate\",\"recommendedItemName\":\"Gargoyle Stoneplate\",\"wpaGain\":3.8,\"slotWinProb\":6.8,\"reason\":\"+3.8 pp WPA (+5818 EHP)\"},{\"slotIndex\":3,\"currentItemId\":\"eclipse\",\"curr",
   "dive": [
    {
     "id": "ambessa_starter_standard",
@@ -250,15 +250,15 @@
      "3:guinsoos_rageblade:0.1",
      "4:maw_of_malmortius:0.9",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:1",
+     "5:chainlaced_crushers:1.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 2353.97,
-     "autoDps": 232.48,
+     "comboBurst": 2526.04,
+     "autoDps": 244.11,
      "weightedEHP": 10835.65,
-     "proj20": 36874.37,
-     "wpa": 14.1
+     "proj20": 39290.48,
+     "wpa": 15.5
     }
    },
    {
@@ -285,19 +285,19 @@
      }
     },
     "flex": [
-     "3:chempunk_chainsword:0.3",
+     "3:chempunk_chainsword:0.2",
      "3:guinsoos_rageblade:0.1",
-     "4:maw_of_malmortius:1.3",
+     "4:maw_of_malmortius:1.4",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:0.8",
+     "5:chainlaced_crushers:0.7",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 2658.29,
-     "autoDps": 266.49,
+     "comboBurst": 2853.62,
+     "autoDps": 280.14,
      "weightedEHP": 9119.74,
-     "proj20": 41847.31,
-     "wpa": 13.8
+     "proj20": 44613.37,
+     "wpa": 15.3
     }
    },
    {
@@ -326,17 +326,17 @@
     "flex": [
      "3:chempunk_chainsword:0.1",
      "3:guinsoos_rageblade:0.1",
-     "4:maw_of_malmortius:1.3",
+     "4:maw_of_malmortius:1.4",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:0.8",
+     "5:chainlaced_crushers:0.7",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 2658.29,
-     "autoDps": 266.49,
+     "comboBurst": 2853.62,
+     "autoDps": 280.14,
      "weightedEHP": 9119.74,
-     "proj20": 41847.31,
-     "wpa": 13.8
+     "proj20": 44613.37,
+     "wpa": 15.3
     }
    },
    {
@@ -363,19 +363,19 @@
      }
     },
     "flex": [
-     "3:chempunk_chainsword:0.7",
+     "3:chempunk_chainsword:0.9",
      "3:guinsoos_rageblade:0.1",
-     "4:force_of_nature:0.9",
+     "4:force_of_nature:0.8",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:0.7",
+     "5:chainlaced_crushers:0.6",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 1168.08,
-     "autoDps": 104.86,
+     "comboBurst": 1275.01,
+     "autoDps": 110.11,
      "weightedEHP": 32197.45,
-     "proj20": 17750.82,
-     "wpa": 15.9
+     "proj20": 19149.01,
+     "wpa": 16.9
     }
    }
   ]

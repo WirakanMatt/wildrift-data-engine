@@ -5095,35 +5095,39 @@ describe("Practice Tool fixture: Jax level 9 vs 10k HP / 100 armor / 100 MR dumm
 });
 
 describe("Practice Tool fixture: Ambessa level 9 vs 10k HP / 100 armor / 100 MR dummy (Measured, owner, 2026-12-05)", () => {
-  // Setup: no items, no keystone, ranks Q3 W3 E1 R2, dummy at full HP. Readings: AD 90, HP 1505, armor 77, MR 52,
-  // auto 48, Q1 432 and Q1+Q2 453, W 69 (unenhanced) and 84 (enhanced), E1 23 and E1+E2 45, R 183.
-  // Everything marked it.fails is a known disagreement (docs/practice-tool-ambessa-results.md): remove .fails when fixed.
+  // No items, no keystone, dummy at (about) full HP. Readings: AD 90, HP 1505, armor 77, MR 52, auto 48,
+  // Q1 edge 432 and Q2 453 (rank 4), W 69 unenhanced (rank 3), E1 23 and E1+E2 45 (rank 1), R 183 (rank 2).
+  // Q needs rank 4 and 7% + 7% max HP; passive = 10% armor penetration. See docs/practice-tool-ambessa-results.md.
   const champions = publishedChampionsRaw as unknown as Champion[];
   const runes = publishedRunesRaw as unknown as Rune[];
   const amb = champions.find((c) => c.id === "ambessa")!;
   const dummy: TargetDummy = { maxHP: 10000, bonusHP: 0, armor: 100, mr: 100 };
   const ev = evaluateBuild(amb, 9, { itemIds: [], keystoneId: "none", keystoneStacks: 0 }, [], runes, dummy);
   const close = (predicted: number, measured: number) => Math.abs(predicted - measured) <= 2 || Math.abs(predicted - measured) / measured <= 0.015;
-  const cast = (id: string, rank: number) => {
+  const mult = 100 / (100 + dummy.armor * (1 - ev.stats.percentArmorPen));
+  const raw = (id: string, rank: number, part: "all" | "edge" | "slam" = "all") => {
     const a = amb.abilities.find((x) => x.id === id)!;
     const s = ev.stats;
-    // Armor penetration of the passive is not modeled, so this is post-100-armor damage with no penetration.
-    return (abilityRawDamage(a, rank - 1, { totalAD: s.totalAD, bonusAD: s.bonusAD, ap: s.ap, bonusHP: s.bonusHP, maxHP: s.maxHP }, 0, 0, dummy) + a.base[rank - 1]) * 0.5;
+    const total = abilityRawDamage(a, rank - 1, { totalAD: s.totalAD, bonusAD: s.bonusAD, ap: s.ap, bonusHP: s.bonusHP, maxHP: s.maxHP }, 0, 0, dummy) + a.base[rank - 1];
+    return part === "all" ? total : total / 2 + (part === "edge" ? 0 : 0);
   };
 
   it("AD and HP match the owner's panel (AD 90, HP 1505)", () => {
     expect(close(ev.stats.totalAD, 90)).toBe(true);
     expect(close(ev.stats.maxHP, 1505)).toBe(true);
   });
+  it("the passive gives 10% armor penetration", () => expect(ev.stats.percentArmorPen).toBeCloseTo(0.1, 5));
+  it("basic attack = 48 (within 2%: 47.4)", () => expect(Math.abs(ev.stats.totalAD * mult - 48) / 48).toBeLessThan(0.02));
+  it("W unenhanced rank 3 = 69 (68.4)", () => expect(Math.abs(130 * mult - 69) / 69).toBeLessThan(0.02));
+  it("Q rank 4 edge sweep + slam = 432 + 453 (kit sums both parts)", () => {
+    expect(close(raw("ambessa_q", 4) * mult, 432 + 453)).toBe(true);
+  });
   it.fails("armor 77 and MR 52 (engine is 3-4% low)", () => {
     expect(close(ev.stats.armor, 77)).toBe(true);
     expect(close(ev.stats.mr, 52)).toBe(true);
   });
-  it.fails("basic attack = 48 (passive armor penetration of about 12% is not modeled)", () => expect(close(ev.stats.totalAD * 0.5, 48)).toBe(true));
-  it.fails("W unenhanced rank 3 = 69 (same penetration)", () => expect(close(130 * 0.5, 69)).toBe(true));
-  it.fails("E1 + E2 rank 1 = 45", () => expect(close(cast("ambessa_e", 1), 45)).toBe(true));
-  it.fails("Q1 + Q2 rank 3 = 453", () => expect(close(cast("ambessa_q", 3), 453)).toBe(true));
-  it.fails("R rank 2 on a full-HP dummy = 183", () => expect(close(300 * 0.5, 183)).toBe(true));
+  it.fails("E1 + E2 rank 1 = 45 (engine 42; 40 + 50% bonus AD is the tooltip)", () => expect(close(raw("ambessa_e", 1) * mult, 45)).toBe(true));
+  it.fails("R rank 2 on a (nearly) full-HP dummy = 183 (engine 158; about 48 raw unexplained)", () => expect(close(raw("ambessa_r", 2) * mult, 183)).toBe(true));
 });
 
 // Rule engine on 2026-12-05: 10 of 21 items (experimental math engine: 3 of 21).

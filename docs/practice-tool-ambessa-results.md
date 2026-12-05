@@ -39,3 +39,11 @@ What the confirmed numbers say (all vs the 100-armor dummy):
 - **Enhanced W (84)** is below the engine's 97.5 or 102 (with penetration): the stored enhanced base values may be for a different rank or condition.
 
 Tests: each of these is encoded as an expected-fail fixture in `calculator.test.ts` ("Practice Tool fixture: Ambessa ..."), so they flip when the data is fixed. No kit data was changed: the tooltip numbers are still needed to fix Q, E, R and W without fitting.
+
+## Resolution (2026-12-05, after the owner sent the tooltips)
+Owner confirmed: Q1 (432) is the sweep at the EDGE, Q2 (453) is the slam alone; the 933 and 706 combos contain no basic attack.
+- **Q was at rank 4, not 3.** Rank 4 edge = 120 + 7% of 10,000 = 820 raw; x 100/190 (10% penetration) = 431.6 (owner 432). Slam = 160 + 7% = 860 raw -> 452.6 (owner 453). The old kit had 11% total max-HP at rank 4; the real total is 14% (7% sweep + 7% slam). Ranks 2 and 3 are interpolated (4/5/6/7 for both parts) and stay Estimated.
+- **Passive = 10% armor penetration and 12.5% ability vamp** (owner tooltip). It was not modeled. Added (`mechanics.innateArmorPenPct 0.10`, `physicalAbilityVamp 0.125`). Auto 47.4 vs owner 48 and W 68.4 vs 69 now match within 1.5%.
+- Tooltip says the ultimate-rank scaling does not apply: it is a flat 10%.
+- Still unexplained (expected-fail tests kept): armor 77 / MR 52 (engine 3-4% low); E1+E2 45 (engine 42); R 183 (engine 158, about 48 raw above the tooltip's 200 + 10% missing HP at rank 2 = 300 on a dummy at exactly full HP); enhanced W 84 vs 105-based expectation; 933 and 706 combos are 5% and 6% above the sum of the parts (884 and 668).
+- Edge vs center: center sweep = half of edge, so the engine's average Q depends on how often the sweep lands at the edge. The engine assumes the edge (the kit stores the edge value).

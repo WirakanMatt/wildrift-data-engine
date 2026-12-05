@@ -706,9 +706,9 @@
           "scalingByRank": {
             "targetMaxHP": [
               0.08,
-              0.09,
               0.1,
-              0.11
+              0.12,
+              0.14
             ]
           },
           "cooldown": [
@@ -718,7 +718,7 @@
             9
           ],
           "notes": [
-            "Sweep edge 60/80/100/120 + 60% bonus AD + 4/5/6/7% max HP, then Slam 70/100/130/160 + 90% bonus AD + 4% max HP; each %HP also +0.04% per bonus AD."
+            "Sweep edge 60/80/100/120 + 60% bonus AD + 4/5/6/7% max HP, then Slam 70/100/130/160 + 90% bonus AD + 4/5/6/7% max HP (rank 4 Measured 2026-12-05: edge 432 and slam 453 on a 10k HP / 100 armor dummy with 10% pen; ranks 2-3 interpolated, Estimated); each %HP also +0.04% per bonus AD."
           ]
         },
         "ambessa_w": {
