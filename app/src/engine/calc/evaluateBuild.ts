@@ -418,12 +418,16 @@ export function evaluateBuild(
     archetype === "APBruiser" ||
     archetype === "CritMarksman" ||
     isHybridChampion(champion);
+  // On-hit damage folded into comboBurst (two autos, plus a spellblade double hit). The fight simulator
+  // already deals on-hit damage on every auto, so it subtracts this share from its proc burst.
+  let onHitComboContribution = 0;
   if (onHitComboEligible && onHitPerAuto > 0) {
-    comboBurst += onHitPerAuto * 2;
+    onHitComboContribution += onHitPerAuto * 2;
   }
   if (hasSpellbladeDoubleOnHit && onHitPerAuto > 0) {
-    comboBurst += onHitPerAuto;
+    onHitComboContribution += onHitPerAuto;
   }
+  comboBurst += onHitComboContribution;
   const passiveMech = champion.passive?.mechanics;
   if (
     passiveMech?.targetMaxHpProcPct ||
@@ -732,6 +736,7 @@ export function evaluateBuild(
     autoDps,
     dotDps,
     dotBurstContribution,
+    onHitComboContribution,
     onHitPerAuto,
     comboBurst,
     effectivePhysicalHP,

@@ -537,6 +537,8 @@ export interface EvaluationResult {
   autoDps: number;
   dotDps: number;
   dotBurstContribution: number;
+  /** On-hit damage already added to comboBurst (the simulator deals it per auto instead). */
+  onHitComboContribution: number;
   onHitPerAuto: number;
   comboBurst: number;
   effectivePhysicalHP: number;

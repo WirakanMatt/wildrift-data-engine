@@ -45,6 +45,7 @@ import { getRuneTooltip } from "./runes";
 import { formatItemStatsSummary } from "./format";
 import type { BuildConfig, Champion, ChampionArchetype, Item, Rune, TargetDummy, ThreatProfile } from "./types";
 import observedBuilds from "./data/observed_builds_global73.json";
+import { rankBuildsVsEnemy } from "./optimize/duelRanking";
 import { runFight, simulateDuel, type SimActor } from "./calc/fightSim";
 import { ICE_LATE_CC_MIN_WINDOW, iceTriggers } from "./calc/keystoneWindows";
 import { abilityRawDamage } from "./calc/evaluateBuild";
@@ -4879,6 +4880,31 @@ describe("Fight simulator: kill order, shields, healing, cooldowns (Modeled)", (
     expect(r.ledger.some((e) => e.healed > 0)).toBe(true);
   });
 
+  it("on-hit damage is dealt once per auto, not again inside the proc burst", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const garen = champions.find((c) => c.id === "garen")!;
+    const witsEnd = items.find((i) => i.id === "wits_end");
+    if (!witsEnd) return;
+    const build: BuildConfig = { itemIds: ["wits_end"], keystoneId: "none", keystoneStacks: 0 };
+    const side = { champion: garen, level: 11, build, archetype: "ADFighter" as ChampionArchetype };
+    const r = simulateDuel(side, side, items, runes);
+    const firstAuto = r.ledger.find((e) => e.source === "A" && e.kind === "auto")!;
+    const proc = r.ledger.find((e) => e.source === "A" && e.kind === "proc");
+    // A Wit's End-only build has no spellblade: any proc burst would be duplicated on-hit damage.
+    expect(proc === undefined || proc.damage < firstAuto.damage * 0.5).toBe(true);
+  });
+
+  it("levels below 5 are flagged as unsupported skill allocation", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const jax = champions.find((c) => c.id === "jax")!;
+    const side = { champion: jax, level: 3, build: { itemIds: [], keystoneId: "none", keystoneStacks: 0 }, archetype: "ADFighter" as ChampionArchetype };
+    expect(simulateDuel(side, side, items, runes).unsupported.join(" ")).toMatch(/skill-point allocation/);
+  });
+
   it("real champions: simulateDuel is deterministic and anti-symmetric, and lists unsupported mechanics", () => {
     const champions = publishedChampionsRaw as unknown as Champion[];
     const items = publishedItemsRaw as unknown as Item[];
@@ -4897,6 +4923,43 @@ describe("Fight simulator: kill order, shields, healing, cooldowns (Modeled)", (
     expect(ab.advantage).toBeCloseTo(-ba.advantage, 6);
     expect(ab.unsupported).toContain("crowd control");
     expect(ab.ledger.length).toBeGreaterThan(0);
+  });
+});
+
+describe("Build ranking against a real enemy (duelRanking, Modeled)", () => {
+  const champions = publishedChampionsRaw as unknown as Champion[];
+  const items = publishedItemsRaw as unknown as Item[];
+  const runes = publishedRunesRaw as unknown as Rune[];
+  const target: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 130, mr: 85 };
+  const threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 3000, enemyComposition: "Balanced" };
+  const jax = champions.find((c) => c.id === "jax")!;
+  const garen = champions.find((c) => c.id === "garen")!;
+  const jaxBuilds = generateStarterBuilds(jax, items, runes, target, threat);
+  const garenBuild = generateStarterBuilds(garen, items, runes, target, threat)[0].build;
+
+  it("ranks candidates by simulated advantage and is deterministic", () => {
+    const run = () => rankBuildsVsEnemy({ me: jax, enemy: garen, enemyBuild: garenBuild, level: 9, itemCount: 2, items, runes,
+      candidates: jaxBuilds.map((b) => ({ label: b.label, build: b.build })) });
+    const a = run();
+    const b = run();
+    expect(a.rows.map((r) => r.advantage)).toEqual(b.rows.map((r) => r.advantage));
+    for (let i = 1; i < a.rows.length; i++) expect(a.rows[i - 1].advantage).toBeGreaterThanOrEqual(a.rows[i].advantage);
+    expect(a.best).toBe(a.rows[0]);
+    expect(a.unsupported).toContain("crowd control");
+  });
+
+  it("abstains (close) when two candidates are the same build", () => {
+    const same = jaxBuilds[0].build;
+    const r = rankBuildsVsEnemy({ me: jax, enemy: garen, enemyBuild: garenBuild, level: 9, itemCount: 2, items, runes,
+      candidates: [{ label: "A", build: same }, { label: "B", build: same }] });
+    expect(r.close).toBe(true);
+  });
+
+  it("a build with no items loses to the same champion with 2 items", () => {
+    const itemBuild = jaxBuilds[0].build;
+    const r = rankBuildsVsEnemy({ me: jax, enemy: garen, enemyBuild: garenBuild, level: 9, itemCount: 2, items, runes,
+      candidates: [{ label: "empty", build: { ...itemBuild, itemIds: [] } }, { label: "two items", build: itemBuild }] });
+    expect(r.rows[0].label).toBe("two items");
   });
 });
 

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { generateLanePurchasePlan, selectLaneBootId } from "../engine/calculator";
 import { evaluateDraft } from "../engine/draft";
 import { lookupRoleMatchup } from "../engine/matchups";
+import { rankBuildsVsEnemy } from "../engine/optimize/duelRanking";
 import { generateStarterBuilds } from "../engine/optimizer";
 import { DRAFT_ROLES, getSubclassMatchup } from "../engine/taxonomy";
 import type {
@@ -230,8 +231,19 @@ function DecisionCard({ champion, enemy, role, items, runes, draftThreat, matchu
     enemyLanerId: enemy.id,
     enemyLaner: { id: enemy.id, subclass: enemy.subclass, magicShare: enemy.damageProfile?.magic ?? draftThreat.magicShare },
   }), [draftThreat, enemy, matchupEdge]);
-  const starter = useMemo(() => generateStarterBuilds(champion, items, runes, LANE_TARGET, baseThreat, undefined, role)[0],
+  const starters = useMemo(() => generateStarterBuilds(champion, items, runes, LANE_TARGET, baseThreat, undefined, role),
     [champion, items, runes, baseThreat, role]);
+  const starter = starters[0];
+  // Modeled 1v1 against the real enemy build (docs/calculation-contract.md). Two checkpoints: 2 items at level 9, 4 items at level 13.
+  const duelChecks = useMemo(() => {
+    const enemyStarter = generateStarterBuilds(enemy as unknown as Champion, items, runes, LANE_TARGET, baseThreat)[0];
+    if (!enemyStarter || starters.length === 0) return [];
+    return ([[9, 2], [13, 4]] as const).map(([level, itemCount]) =>
+      rankBuildsVsEnemy({
+        me: champion, enemy: enemy as unknown as Champion, enemyBuild: enemyStarter.build, level, itemCount, items, runes,
+        candidates: starters.map((s) => ({ label: s.label, build: s.build })),
+      }));
+  }, [champion, enemy, items, runes, baseThreat, starters]);
   const itemMap = useMemo(() => new Map(items.map((item) => [item.id, item])), [items]);
 
   if (!starter) return <p role="status">A starter build is unavailable for {champion.name}.</p>;
@@ -289,6 +301,27 @@ function DecisionCard({ champion, enemy, role, items, runes, draftThreat, matchu
           <button key={state} type="button" aria-pressed={state === laneState} onClick={() => setLaneState(state)}>{state}</button>
         ))}
       </div>
+      {duelChecks.length > 0 && (
+        <div className="qp-duel" aria-label="Simulated duel check">
+          <h3>Duel check vs {enemy.name} <small>(Modeled)</small></h3>
+          {duelChecks.map((check) => {
+            const best = check.best;
+            if (!best) return null;
+            const winner = best.result.winner;
+            const verdict = winner === "A" ? `wins${best.result.deathTime.B !== undefined ? ` in ${best.result.deathTime.B.toFixed(1)}s` : ""}`
+              : winner === "B" ? `loses${best.result.deathTime.A !== undefined ? ` in ${best.result.deathTime.A.toFixed(1)}s` : ""}`
+              : winner === "draw" ? "trades evenly" : "neither dies in 10s";
+            const runner = check.rows[1];
+            return (
+              <p key={check.level}>
+                <strong>Level {check.level}, {check.itemCount} items:</strong> best of your {check.rows.length} builds is “{best.label}” and it {verdict}.
+                {check.close && runner ? ` Close call with “${runner.label}”: do not treat this as a clear pick.` : ""}
+              </p>
+            );
+          })}
+          <p className="qp-muted"><small>Not modeled: {duelChecks[0].unsupported.join(", ")}. Timing values are estimates.</small></p>
+        </div>
+      )}
       <ul className="qp-loadout" aria-label="Purchase plan">
         {purchases.map(({ label, name, icon }) => (
           <li key={label}>

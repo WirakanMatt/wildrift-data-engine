@@ -300,12 +300,17 @@ export function simulateDuel(a: SimSide, b: SimSide, items: Item[], runes: Rune[
   });
   const offA = evaluateBuild(a.champion, a.level, a.build, items, runes, asTarget(selfB));
   const offB = evaluateBuild(b.champion, b.level, b.build, items, runes, asTarget(selfA));
-  return runFight(actorFrom("A", offA, selfA), actorFrom("B", offB, selfB), horizon);
+  const result = runFight(actorFrom("A", offA, selfA), actorFrom("B", offB, selfB), horizon);
+  // Level 1-4: the engine gives every basic ability a rank at level 1, which is not how skill points work.
+  if (Math.min(a.level, b.level) < 5) {
+    return { ...result, unsupported: [...result.unsupported, "skill-point allocation below level 5 (all basic abilities assumed learned)"] };
+  }
+  return result;
 }
 
 function actorFrom(label: string, off: ReturnType<typeof evaluateBuild>, self: ReturnType<typeof evaluateBuild>): SimActor {
   const abilityTotal = off.abilityBreakdown.reduce((s, x) => s + x.damage, 0);
-  const procBurst = Math.max(0, off.comboBurst - abilityTotal - off.dotBurstContribution);
+  const procBurst = Math.max(0, off.comboBurst - abilityTotal - off.dotBurstContribution - off.onHitComboContribution);
   return {
     label,
     maxHP: self.stats.maxHP,
