@@ -14,7 +14,7 @@ Living status file. Update at the end of every slice.
 **Flaw 2: Static enemy burst.** `incomingBurst` is hardcoded `2800` (`draftEvaluator.ts` ~L626) or a formula of engage + mobility clamped 2500–4800 (~L740). Fix: split Lane Phase Threat (from the actual enemy laner: poke vs all-in, true damage, anti-heal) from Mid/Late Team Threat (physical/magic/true split, burst vs sustained).
 
 **Flaw 3: Ability kits and Patch 7.3 rules drift.**
-- 126 of 144 champions have empty ability arrays and use `synthesizeArchetypeAbilities()`.
+- ~~126 of 144 champions have empty ability arrays~~ Filled from CN 7.3 tooltips by `pipeline/parse_cn_abilities.py` (431/470 abilities; first damage instance only). See `docs/reliability-audit.md` section 3.
 - Attack speed cap is `2.5` (`calc/aggregateStats.ts:371`, `calc/levelTable.ts:19`); Patch 7.3 is `3.0`.
 - Benchmark Arena "1-Item" / "2-Item Burst" columns pass the **whole** `preset.build` (`BenchmarkArenaPanel.tsx` ~L92–93) instead of slicing the inventory.
 - ~~Spells all fire at Level 1 and cap at rank index 3~~ (replaced by the Estimated rank model above).
@@ -37,7 +37,13 @@ Living status file. Update at the end of every slice.
    - Benchmark Arena 1-item / 2-item burst columns now evaluate only the first 1 / 2 non-boot items (`engine/benchmarkSlice.ts`).
    - Ability unlock/rank model (`calc/abilityRanks.ts`): ultimate unlocks at level 5 and ranks at 9 and 13; basic abilities get `ceil((level - ultRank) / 3)` ranks, max 4. **These constants are Estimated, not verified** against Patch 7.3 or the game. Confirm in the Practice Tool, then adjust in that one file.
    - Golden snapshot updated for this slice: all 144 champions changed in some field, 35 of 1,152 starter builds got a different item list, no keystone changed, median `comboBurst` change 0% (range about -10% to +12%).
-4. **Flaw 1 co-optimizer and Flaw 2 threat split.** Before coding: 3-AI bake-off (Claude, Gemini, ChatGPT) on "Design the keystone and 3-item co-optimizer with 3 combat windows"; keep the spec the others cannot break.
+4. **Flaw 1 keystone co-optimizer (keystone part done) and Flaw 2 threat split (open).** Spec: `docs/engine-spec.md`. Audit: `docs/reliability-audit.md`.
+   - Done: keystone chosen by 2s/5s/10s window math (`calc/keystoneWindows.ts`, `optimize/keystoneCoOpt.ts`), kept on the template inside a 2% close-call margin; Ice Overlord gated on `hardCC`; Enchanters keep the template; Legend Haste/Alacrity locked in minor tuning.
+   - Tests: window maths, Ice gate, Enchanter skip, close-call contract, roster anti-monopoly (no keystone > 50%, no Ice on damage archetypes, Ice <= 35% of fighters). Old template keystone pins (Smolder, Jayce, wave-1 fighters) were Heuristic and now use the "within margin of window top" contract.
+   - **Not done:** item re-optimization around the keystone. It was tried and removed because it pulled bruisers into full-tank builds and broke the boots rules. Re-enable only after item scoring moves from `scoring.ts` bonuses to window scores.
+   - **Needs ground truth:** all tanks pick Ice; Lethal Tempo on 28/29 marksmen; Darius ranks Conqueror below Comet (passive not modeled). All timing constants are Estimated.
+   - Golden snapshot updated: 574 of 1,221 snapshotted builds changed keystone; 3 changed items (Ice resists now gated on hard CC in `aggregateStats`, which the rule optimizer reads).
+   - Next: measured "observed builds" dataset and an agreement test, then window-scored item search, then Flaw 2.
 5. **Sprint 3 beta backlog:** fake-door Pro tab + waitlist, concierge calibration with `import_match_screenshots.py`, payload diet (minify JSON, drop duplicate `*_full.json`, split `matchups_wr.json` by lane).
 
 ## AI roles (provisional)

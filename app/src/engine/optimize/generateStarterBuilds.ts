@@ -5,6 +5,7 @@ import { explainBuild } from "./explainBuild";
 import { generateFlexPivots } from "./flexPivots";
 import { MANA_BURN_ITEM_IDS, hasBonusResistAbilityScaling, isApBurstAssassin, isKitHybridCandidate, isManalessChampion, isSupportChampion } from "./idSets";
 import { isBootItem } from "./itemPredicates";
+import { coOptimizeKeystone } from "./keystoneCoOpt";
 import { isItemAllowedForArchetype } from "./legality";
 import { optimizeSingleBuild } from "./optimizeSingleBuild";
 import { defaultRuneTemplate } from "./runeTemplate";
@@ -179,7 +180,7 @@ export function generateStarterBuilds(
     );
     const usableCorePool = corePool.length >= 5 ? corePool : nonBootPool;
 
-    const build = optimizeSingleBuild(
+    const ruleBuild = optimizeSingleBuild(
       champion,
       archetype,
       spec.focus,
@@ -193,6 +194,19 @@ export function generateStarterBuilds(
       { role },
       calibration
     );
+    // Keystone chosen by 2s/5s/10s window math, not the rule template (docs/engine-spec.md).
+    // Items stay on the rule optimizer's build; see keystoneCoOpt.ts for why.
+    const decision = coOptimizeKeystone(
+      champion,
+      archetype,
+      spec.focus,
+      ruleBuild,
+      items,
+      runes,
+      target,
+      safeThreat
+    );
+    const build = decision.build;
 
     const evaluation = evaluateBuild(
       champion,
@@ -214,6 +228,7 @@ export function generateStarterBuilds(
       build,
       evaluation,
       flexPivots: [],
+      keystoneRanking: decision.ranking,
     };
   });
 

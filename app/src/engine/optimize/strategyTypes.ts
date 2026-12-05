@@ -12,6 +12,8 @@ export interface GeneratedStarterBuild {
   evaluation: EvaluationResult;
   flexPivots: FlexPivot[];
   explanation?: BuildExplanation;
+  /** Window-score ranking of every eligible keystone on this build (pure math, highest first). */
+  keystoneRanking?: Array<{ keystoneId: string; score: number }>;
 }
 
 export interface HybridThreeWayComparison {

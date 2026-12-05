@@ -6,6 +6,8 @@ import publishedPresetsRaw from "../../public/api/latest/presets.json";
 import { describe, expect, it } from "vitest";
 import { abilityRankIndex } from "./calc/abilityRanks";
 import { sliceBuildToItemCount } from "./benchmarkSlice";
+import { FIGHT_WINDOWS, eligibleKeystones, evaluateKeystoneWindows, incomingShare, windowScore, windowWeights } from "./calc/keystoneWindows";
+import { KEYSTONE_CLOSE_CALL_MARGIN, coOptimizeKeystone, rankKeystones } from "./optimize/keystoneCoOpt";
 import {
   aggregateStats,
   analyzeChampionKit,
@@ -41,7 +43,7 @@ import { getSecondaryCombatProfile, getSubclassMatchup } from "./taxonomy";
 import { getItemKitTooltip } from "./explanations";
 import { getRuneTooltip } from "./runes";
 import { formatItemStatsSummary } from "./format";
-import type { BuildConfig, Champion, Item, Rune, TargetDummy, ThreatProfile } from "./types";
+import type { BuildConfig, Champion, ChampionArchetype, Item, Rune, TargetDummy, ThreatProfile } from "./types";
 
 const MOCK_JAYCE: Champion = {
   id: "jayce",
@@ -93,6 +95,16 @@ it("generates legal full rune pages across the published roster and all four str
   }
   expect(illegal).toEqual([]);
 }, 180_000);
+
+
+/** Chosen keystone must be within KEYSTONE_CLOSE_CALL_MARGIN of the window-ranking winner. */
+function expectKeystoneNearWindowTop(starter: { build: BuildConfig; keystoneRanking?: Array<{ keystoneId: string; score: number }> }) {
+  const ranking = starter.keystoneRanking ?? [];
+  if (ranking.length === 0) return; // Enchanters keep the template keystone.
+  const chosen = ranking.find((k) => k.keystoneId === starter.build.keystoneId);
+  expect(chosen, `${starter.build.keystoneId} missing from window ranking`).toBeDefined();
+  expect(chosen!.score * (1 + KEYSTONE_CLOSE_CALL_MARGIN)).toBeGreaterThanOrEqual(ranking[0].score - 1e-9);
+}
 
 describe("Unit Test 54 — complete benchmark roster", () => {
   it("covers benchmark builds with legal items, runes, and finite evaluation metrics", () => {
@@ -3138,7 +3150,9 @@ describe("Wild Rift Combat Math Engine", () => {
       expect(starter.build.keystoneId).not.toBe("lethal_tempo");
     }
     const smolderStd = smolderStarters[0];
-    expect(["fleet_footwork", "first_strike"]).toContain(smolderStd.build.keystoneId);
+    // Keystone is now chosen by window math (Modeled), not the Fleet/First Strike
+    // template (Heuristic). Contract: within the close-call margin of the window top.
+    for (const starter of smolderStarters) expectKeystoneNearWindowTop(starter);
     expect(smolderStd.build.keystoneId).not.toBe("lethal_tempo");
     expect(
       smolderStd.build.itemIds.some((id) =>
@@ -3202,11 +3216,12 @@ describe("Wild Rift Combat Math Engine", () => {
     const jayceBurst = jayceStarters[1];
     const jayceSurvive = jayceStarters[3];
     expect(jayceStd.evaluation.comboBurst).toBeGreaterThanOrEqual(2000);
-    expect(jayceStd.build.keystoneId).toBe("first_strike");
+    // Was pinned to First Strike (Heuristic template); now the window-math contract.
+    expectKeystoneNearWindowTop(jayceStd);
     expect(jayceStd.build.itemIds[5]).toBe("armorcrusher_boots");
-    expect(jayceBurst.build.keystoneId).toBe("first_strike");
+    expectKeystoneNearWindowTop(jayceBurst);
     expect(jayceBurst.build.itemIds[5]).toBe("armorcrusher_boots");
-    expect(jayceSurvive.build.keystoneId).toBe("conqueror");
+    expectKeystoneNearWindowTop(jayceSurvive);
     expect(["chainlaced_crushers", "armored_advance", "mercurys_treads", "plated_steelcaps"]).toContain(
       jayceSurvive.build.itemIds[5]
     );
@@ -4197,9 +4212,11 @@ describe("Wild Rift Combat Math Engine", () => {
         const groups = equipped.flatMap((item) => item.uniqueGroups);
         expect(new Set(groups).size, `${id} unique-group conflict`).toBe(groups.length);
         expect(starter.build.runePage).toBeDefined();
-        expect(["conqueror", "grasp_of_the_undying", "fleet_footwork"]).toContain(
-          starter.build.keystoneId
-        );
+        // Fighter keystones: the rule template (Heuristic) used to be pinned to
+        // conqueror/grasp/fleet. Window math (Modeled) now decides; the pick must be
+        // a non-support keystone within the close-call margin of the window top.
+        expect(["aery", "guardian"]).not.toContain(starter.build.keystoneId);
+        expectKeystoneNearWindowTop(starter);
         expect(
           ["legend_haste", "legend_alacrity"].includes(starter.build.runePage!.primaryRow3) ||
             ["legend_haste", "legend_alacrity"].includes(starter.build.runePage!.secondaryRune)
@@ -4395,4 +4412,113 @@ describe("Patch 7.3 rules slice", () => {
     expect(burst(one, 7)).toBeLessThan(burst(build, 7));
     expect(burst(two, 10)).toBeLessThan(burst(build, 10));
   });
+});
+
+describe("Keystone window co-optimization (docs/engine-spec.md)", () => {
+  const champions = publishedChampionsRaw as unknown as Champion[];
+  const items = publishedItemsRaw as unknown as Item[];
+  const runes = publishedRunesRaw as unknown as Rune[];
+  const champ = (id: string) => champions.find((c) => c.id === id)!;
+  const target: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 130, mr: 85 };
+  const threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 3000, enemyComposition: "Balanced" };
+  const archetypes: ChampionArchetype[] = ["ADAssassin", "APMage", "APBruiser", "ADFighter", "CritMarksman", "VanguardTank", "Enchanter"];
+
+  it("incoming-damage curves are monotone and reach 100% at 10s", () => {
+    for (const enemyComposition of ["DiveAssassin", "Balanced", "HeavyFrontline", "PokeKite"] as const) {
+      const t = { ...threat, enemyComposition };
+      let last = 0;
+      for (let s = 0; s <= 10; s += 0.5) {
+        const v = incomingShare(s, t);
+        expect(v).toBeGreaterThanOrEqual(last);
+        last = v;
+      }
+      expect(incomingShare(10, t)).toBeCloseTo(1);
+      expect(incomingShare(0, t)).toBe(0);
+    }
+  });
+
+  it("window weights are normalized for every archetype and focus", () => {
+    for (const a of archetypes) {
+      for (const f of ["Standard", "Burst", "SustainedDPS", "Survivability"] as const) {
+        const w = windowWeights(a, f);
+        expect(w.omega.reduce((x, y) => x + y, 0)).toBeCloseTo(1);
+        expect(w.damage + w.durability).toBeCloseTo(1);
+      }
+    }
+  });
+
+  it("window score is 1.0 against itself and every window is positive", () => {
+    const build = generateStarterBuilds(champ("darius"), items, runes, target, threat)[0].build;
+    const r = evaluateKeystoneWindows(champ("darius"), 15, build, items, runes, target, threat, "ADFighter");
+    for (const w of FIGHT_WINDOWS) {
+      expect(r.windows[w].damage).toBeGreaterThan(0);
+      expect(r.windows[w].durability).toBeGreaterThan(0);
+    }
+    expect(windowScore(r, r, windowWeights("ADFighter"))).toBeCloseTo(1);
+  });
+
+  it("Ice Overlord needs hard CC: not eligible and grants no resists without it", () => {
+    const base = champ("darius");
+    const noCC = { ...base, hardCC: false };
+    expect(eligibleKeystones(noCC, "ADFighter", runes).some((r) => r.id === "ice_overlord")).toBe(false);
+    expect(eligibleKeystones(base, "ADFighter", runes).some((r) => r.id === "aery" || r.id === "guardian")).toBe(false);
+    const ice = runes.find((r) => r.id === "ice_overlord")!;
+    const withCC = aggregateStats({ ...base, hardCC: true }, 15, [], ice, 1);
+    const without = aggregateStats(noCC, 15, [], ice, 1);
+    expect(without.armor).toBeLessThan(withCC.armor);
+  });
+
+  it("rankKeystones is sorted and deterministic", () => {
+    const build = generateStarterBuilds(champ("zed"), items, runes, target, threat)[0].build;
+    const a = rankKeystones(champ("zed"), "ADAssassin", "Standard", build, items, runes, target, threat);
+    const b = rankKeystones(champ("zed"), "ADAssassin", "Standard", build, items, runes, target, threat);
+    expect(a).toEqual(b);
+    for (let i = 1; i < a.length; i++) expect(a[i - 1].score).toBeGreaterThanOrEqual(a[i].score);
+  });
+
+  it("enchanters keep the template keystone; close calls keep the template", () => {
+    const lulu = champ("lulu") ?? champions.find((c) => inferChampionArchetype(c) === "Enchanter")!;
+    const luluBuild = generateStarterBuilds(lulu, items, runes, target, threat)[0].build;
+    const enchanter = coOptimizeKeystone(lulu, "Enchanter", "Standard", luluBuild, items, runes, target, threat);
+    expect(enchanter.changed).toBe(false);
+    expect(enchanter.build).toBe(luluBuild);
+
+    // Template keystone held unless the winner beats it by the close-call margin.
+    const jax = champ("jax");
+    const template: BuildConfig = { ...generateStarterBuilds(jax, items, runes, target, threat)[0].build };
+    const decision = coOptimizeKeystone(jax, "ADFighter", "Standard", template, items, runes, target, threat);
+    const top = decision.ranking[0];
+    const templateScore = decision.ranking.find((k) => k.keystoneId === template.keystoneId)?.score ?? 0;
+    if (top.score < templateScore * (1 + KEYSTONE_CLOSE_CALL_MARGIN)) {
+      expect(decision.build.keystoneId).toBe(template.keystoneId);
+    } else {
+      expect(decision.build.keystoneId).toBe(top.keystoneId);
+    }
+    // Items never change: co-opt only swaps the rune page.
+    expect(decision.build.itemIds).toEqual(template.itemIds);
+  });
+
+  it("no keystone monopoly across the published roster (Standard builds)", () => {
+    const overall: Record<string, number> = {};
+    const byArchetype: Record<string, Record<string, number>> = {};
+    for (const c of champions) {
+      const starter = generateStarterBuilds(c, items, runes, target, threat)[0];
+      const k = starter.build.keystoneId;
+      const a = inferChampionArchetype(c);
+      overall[k] = (overall[k] ?? 0) + 1;
+      byArchetype[a] ??= {};
+      byArchetype[a][k] = (byArchetype[a][k] ?? 0) + 1;
+      expectKeystoneNearWindowTop(starter);
+    }
+    const total = champions.length;
+    expect(Object.keys(overall).length).toBeGreaterThanOrEqual(6);
+    for (const [k, n] of Object.entries(overall)) expect(n / total, `${k} share`).toBeLessThanOrEqual(0.5);
+    // Ice Overlord is a frontline keystone; it must not take over damage archetypes.
+    for (const a of ["ADAssassin", "APMage", "CritMarksman"]) {
+      expect(byArchetype[a]?.ice_overlord ?? 0, `${a} ice`).toBe(0);
+    }
+    const fighters = byArchetype.ADFighter ?? {};
+    const fighterTotal = Object.values(fighters).reduce((x, y) => x + y, 0);
+    expect((fighters.ice_overlord ?? 0) / fighterTotal).toBeLessThanOrEqual(0.35);
+  }, 120000);
 });

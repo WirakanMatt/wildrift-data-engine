@@ -153,7 +153,9 @@ export function aggregateStats(
         rune.id === "ice_overlord" ||
         rune.id === "glacial_augment" ||
         rune.id === "aftershock") &&
-      runeStacks > 0
+      runeStacks > 0 &&
+      // Ice Overlord triggers on immobilizing a champion; no hard CC, no shield.
+      !(rune.id === "ice_overlord" && champion.hardCC === false)
     ) {
       const flatRes = rune.bonusResistFlat ?? 35;
       const bonusPct =
