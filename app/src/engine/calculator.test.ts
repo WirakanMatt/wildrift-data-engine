@@ -5117,10 +5117,10 @@ describe("Practice Tool fixture: Ambessa level 9 vs 10k HP / 100 armor / 100 MR 
     expect(close(ev.stats.maxHP, 1505)).toBe(true);
   });
   it("the passive gives 10% armor penetration", () => expect(ev.stats.percentArmorPen).toBeCloseTo(0.1, 5));
-  it("basic attack = 48 (within 2%: 47.4)", () => expect(Math.abs(ev.stats.totalAD * mult - 48) / 48).toBeLessThan(0.02));
-  it("W unenhanced rank 3 = 69 (68.4)", () => expect(Math.abs(130 * mult - 69) / 69).toBeLessThan(0.02));
+  it("basic attack = 48 (47.4 rounded up, as the game shows)", () => expect(Math.ceil(ev.stats.totalAD * mult)).toBe(48));
+  it("W unenhanced rank 3 = 69 (68.4 rounded up)", () => expect(Math.ceil(130 * mult)).toBe(69));
   it("Q rank 4 edge sweep + slam = 432 + 453 (kit sums both parts)", () => {
-    expect(close(raw("ambessa_q", 4) * mult, 432 + 453)).toBe(true);
+    expect(Math.ceil(raw("ambessa_q", 4) * mult)).toBe(885);
   });
   it.fails("armor 77 and MR 52 (engine is 3-4% low)", () => {
     expect(close(ev.stats.armor, 77)).toBe(true);

@@ -30,17 +30,19 @@ export function PracticeToolVerifier({
   const hasObservation =
     observedDamage.trim() !== "" && !Number.isNaN(observedNum) && observedNum > 0;
 
-  const delta = hasObservation ? observedNum - chosen.predicted : 0;
+  // The game rounds every damage number UP to the next whole number (owner, 2026-12-05), so compare against that.
+  const predictedShown = Math.ceil(chosen.predicted - 1e-9);
+  const delta = hasObservation ? observedNum - predictedShown : 0;
   // A predicted 0 against a non-zero observation is a total miss, never a 0% error.
   const pctError = !hasObservation
     ? 0
-    : chosen.predicted > 0
-      ? (Math.abs(delta) / chosen.predicted) * 100
+    : predictedShown > 0
+      ? (Math.abs(delta) / predictedShown) * 100
       : delta === 0
         ? 0
         : Infinity;
   // With a predicted 0 the absolute slack must not excuse a miss: only an exact 0 passes.
-  const isPass = hasObservation && (chosen.predicted > 0 ? Math.abs(delta) <= 2 || pctError <= 1.5 : delta === 0);
+  const isPass = hasObservation && (predictedShown > 0 ? Math.abs(delta) <= 2 || pctError <= 1.5 : delta === 0);
 
   function diagnoseMismatch(): string {
     if (!hasObservation || isPass) return "";
@@ -109,7 +111,7 @@ export function PracticeToolVerifier({
       </div>
 
       <div style={{ marginTop: 14, fontSize: 14 }}>
-        <strong>Engine Predicted:</strong> {chosen.predicted.toFixed(1)} dmg
+        <strong>Engine Predicted:</strong> {chosen.predicted.toFixed(1)} dmg (shown in game as {predictedShown})
         {hasObservation && (
           <>
             {" • "}

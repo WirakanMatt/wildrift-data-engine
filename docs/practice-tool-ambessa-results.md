@@ -47,3 +47,7 @@ Owner confirmed: Q1 (432) is the sweep at the EDGE, Q2 (453) is the slam alone; 
 - Tooltip says the ultimate-rank scaling does not apply: it is a flat 10%.
 - Still unexplained (expected-fail tests kept): armor 77 / MR 52 (engine 3-4% low); E1+E2 45 (engine 42); R 183 (engine 158, about 48 raw above the tooltip's 200 + 10% missing HP at rank 2 = 300 on a dummy at exactly full HP); enhanced W 84 vs 105-based expectation; 933 and 706 combos are 5% and 6% above the sum of the parts (884 and 668).
 - Edge vs center: center sweep = half of edge, so the engine's average Q depends on how often the sweep lands at the edge. The engine assumes the edge (the kit stores the edge value).
+
+## Owner facts added later the same day
+- Skill ranks used were Q4 W3 E1 R2; the dummy was at exactly 10,000 HP for R (so R's missing-HP term is 0 and the 183 is still 25 above the engine's 158: unexplained).
+- **The game rounds every damage number up** (47.4 -> 48, 431.6 -> 432, 452.6 -> 453). The fixture tests and the Practice Tool verifier now compare against the rounded-up prediction. E1 (21.05 -> 22, owner 23), E1+E2 (42.1 -> 43, owner 45) and armor/MR are still off after rounding.
