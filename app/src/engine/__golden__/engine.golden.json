@@ -1263,17 +1263,17 @@
     "flex": [
      "3:chempunk_chainsword:0.1",
      "3:seryldas_grudge:0.1",
-     "4:maw_of_malmortius:1.6",
-     "4:deaths_dance:1.4",
+     "4:maw_of_malmortius:1.5",
+     "4:deaths_dance:1.2",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 1427.79,
+     "comboBurst": 1251.27,
      "autoDps": 428.71,
      "weightedEHP": 9739.2,
-     "proj20": 35605.48,
-     "wpa": 7.7
+     "proj20": 33963.78,
+     "wpa": 7
     }
    },
    {
@@ -1302,17 +1302,17 @@
     "flex": [
      "3:chempunk_chainsword:0.1",
      "3:seryldas_grudge:0.1",
-     "4:wits_end:0.9",
+     "4:wits_end:1.1",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:0.4",
+     "5:chainlaced_crushers:0.5",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 1664.83,
+     "comboBurst": 1410.36,
      "autoDps": 813.85,
      "weightedEHP": 8483.02,
-     "proj20": 57868.28,
-     "wpa": 11.3
+     "proj20": 55501.71,
+     "wpa": 10.3
     }
    },
    {
@@ -1327,7 +1327,7 @@
       "maw_of_malmortius",
       "armorcrusher_boots"
      ],
-     "keystoneId": "conqueror",
+     "keystoneId": "lethal_tempo",
      "keystoneStacks": 6,
      "runePage": {
       "primaryTree": "Precision",
@@ -1339,19 +1339,19 @@
      }
     },
     "flex": [
-     "3:chempunk_chainsword:9.8",
+     "3:chempunk_chainsword:0.1",
      "3:statikk_shiv:0.1",
-     "4:wits_end:0.5",
+     "4:wits_end:0.8",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:1.1",
+     "5:chainlaced_crushers:1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 1400.7,
-     "autoDps": 765.9,
+     "comboBurst": 1168.39,
+     "autoDps": 902.51,
      "weightedEHP": 7303.44,
-     "proj20": 52914.85,
-     "wpa": 8.5
+     "proj20": 57868.69,
+     "wpa": 8.4
     }
    },
    {
@@ -1378,39 +1378,39 @@
      }
     },
     "flex": [
-     "3:chempunk_chainsword:1",
-     "3:seryldas_grudge:0.5",
-     "4:maw_of_malmortius:0.3",
+     "3:chempunk_chainsword:0.8",
+     "3:seryldas_grudge:0.4",
+     "4:maw_of_malmortius:0.1",
      "4:randuins_omen:0.1",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 842.24,
+     "comboBurst": 773.17,
      "autoDps": 114.58,
      "weightedEHP": 53513.43,
-     "proj20": 13800.39,
-     "wpa": 12.7
+     "proj20": 13158.01,
+     "wpa": 12.5
     }
    }
   ],
   "reeval": {
-   "comboBurst": 1427.79,
+   "comboBurst": 1251.27,
    "weightedEHP": 9739.2,
    "roleImpactGrade": "A",
    "peelScore": 70.73,
-   "teamImpactScore": 102.14
+   "teamImpactScore": 100.67
   },
   "slot2": [
-   "{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.1,\"slotWinProb\":5.7,\"burstDelta\":4.2,\"dpsDelta\":0,\"ehpDelta\":2899.1,\"verdictTag",
+   "{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.2,\"slotWinProb\":5.9,\"burstDelta\":4.2,\"dpsDelta\":0,\"ehpDelta\":2899.1,\"verdictTag",
    "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.3,\"slotWinProb\":3.8,\"burstDelta\":69.8,\"dpsDelta\":8.1,\"ehpDelta\":342.6,\"verd",
-   "{\"itemId\":\"black_mist_scythe\",\"itemName\":\"Black Mist Scythe\",\"marginalWpa\":3.1,\"slotWinProb\":3.5,\"burstDelta\":100.2,\"dpsDelta\":25.5,\"ehpDelta\":0,\"verdictTag\":\"C",
-   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3,\"slotWinProb\":3.3,\"burstDelta\":7.3,\"dpsDelta\":0,\"ehpDelta\":1641.2,\"verdictTag\":\"Co",
-   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":2.8,\"slotWinProb\":3,\"burstDelta\":5.2,\"dpsDelta\":0,\"ehpDelta\":428.2,\"verdi"
+   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.1,\"slotWinProb\":3.4,\"burstDelta\":7.3,\"dpsDelta\":0,\"ehpDelta\":1641.2,\"verdictTag\":\"",
+   "{\"itemId\":\"black_mist_scythe\",\"itemName\":\"Black Mist Scythe\",\"marginalWpa\":3,\"slotWinProb\":3.2,\"burstDelta\":86.6,\"dpsDelta\":25.5,\"ehpDelta\":0,\"verdictTag\":\"Core",
+   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":2.8,\"slotWinProb\":2.9,\"burstDelta\":5.2,\"dpsDelta\":0,\"ehpDelta\":428.2,\"ver"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"blade_of_the_ruined_king\",\"selectedMarginalWpa\":1.6,\"cumulativeWpa\":6.7,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.7,\"slotWinProb\":7.8,\"burstDelta\":3.9,\"dpsDelta\":0,\"ehpDelta\":4008.5,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"m",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"blade_of_the_ruined_king\",\"selectedMarginalWpa\":1.6,\"cumulativeWpa\":5.9,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.8,\"slotWinProb\":8,\"burstDelta\":3.9,\"dpsDelta\":0,\"ehpDelta\":4008.5,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"mar",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Jax (AP/On-Hit Skirmisher, Build Score +7.7)",
+   "headline": "Standard Ranked (Spike & Scale) — Jax (AP/On-Hit Skirmisher, Build Score +7.0)",
    "coreSynergy": "Trinity Force + Sundered Sky anchor a Spellblade/Ability Haste core (65 AH), amplifying Jax's ap/on-hit skirmisher pattern (Stacked AS & Magic On-Hit & Spellblade Weaving (Trinity / Dusk & Dawn)).",
    "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 9739 weighted EHP survives 3000 incoming burst with 3347 HP left.",
    "powerCurveNote": "Spikes early on Trinity Force → Sundered Sky, then scales into Blade Of The Ruined King, Spear Of Shojin, Steraks Gage before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
@@ -1421,7 +1421,7 @@
     "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":7.7,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 3347 HP remaining.\",\"Near-optimal WPA (+7.7 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":4,\"currentItemId\":\"steraks_gage\",\"currentItemName\":\"Sterak's Gage\",\"recommendedItemId\":\"gargoyle_stoneplate\",\"recommendedItemName\":\"Gargoyle Stoneplate\",\"wpaGain\":5.9,\"slotWinProb\":7.2,\"reason\":\"+5.9 pp WPA (+5606 EHP)\"},{\"slotIndex\":1,\"currentItemId\":\"sundered_sky\",\"c",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":7,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 3347 HP remaining.\",\"Near-optimal WPA (+7.0 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":4,\"currentItemId\":\"steraks_gage\",\"currentItemName\":\"Sterak's Gage\",\"recommendedItemId\":\"gargoyle_stoneplate\",\"recommendedItemName\":\"Gargoyle Stoneplate\",\"wpaGain\":5.9,\"slotWinProb\":7.5,\"reason\":\"+5.9 pp WPA (+5606 EHP)\"},{\"slotIndex\":1,\"currentItemId\":\"sundered_sky\",\"cur",
   "dive": [
    {
     "id": "jax_starter_standard",
@@ -1449,17 +1449,17 @@
     "flex": [
      "3:chempunk_chainsword:0.1",
      "3:seryldas_grudge:0.1",
-     "4:maw_of_malmortius:1.9",
-     "4:deaths_dance:1.5",
-     "5:chainlaced_crushers:0.9",
+     "4:maw_of_malmortius:1.7",
+     "4:deaths_dance:1.3",
+     "5:chainlaced_crushers:0.8",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 1427.79,
+     "comboBurst": 1251.27,
      "autoDps": 428.71,
      "weightedEHP": 10159.93,
-     "proj20": 35605.48,
-     "wpa": 9.6
+     "proj20": 33963.78,
+     "wpa": 8.9
     }
    },
    {
@@ -1468,7 +1468,7 @@
     "build": {
      "itemIds": [
       "divine_sunderer",
-      "spear_of_shojin",
+      "sundered_sky",
       "terminus",
       "blade_of_the_ruined_king",
       "maw_of_malmortius",
@@ -1488,17 +1488,17 @@
     "flex": [
      "3:chempunk_chainsword:0.1",
      "3:statikk_shiv:0.1",
-     "4:wits_end:1",
+     "4:wits_end:0.8",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:0.5",
+     "5:chainlaced_crushers:0.6",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 1664.83,
-     "autoDps": 813.85,
-     "weightedEHP": 8453.99,
-     "proj20": 57868.28,
-     "wpa": 13.1
+     "comboBurst": 1448.98,
+     "autoDps": 726.65,
+     "weightedEHP": 8214.84,
+     "proj20": 51319.62,
+     "wpa": 11
     }
    },
    {
@@ -1507,13 +1507,13 @@
     "build": {
      "itemIds": [
       "trinity_force",
-      "spear_of_shojin",
-      "terminus",
       "blade_of_the_ruined_king",
+      "black_cleaver",
+      "guinsoos_rageblade",
       "deaths_dance",
       "armorcrusher_boots"
      ],
-     "keystoneId": "conqueror",
+     "keystoneId": "lethal_tempo",
      "keystoneStacks": 6,
      "runePage": {
       "primaryTree": "Precision",
@@ -1527,17 +1527,17 @@
     "flex": [
      "3:chempunk_chainsword:0.1",
      "3:statikk_shiv:0.1",
-     "4:maw_of_malmortius:0.8",
+     "4:maw_of_malmortius:0.9",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:1.2",
-     "5:spellslingers_shoes:0.2"
+     "5:chainlaced_crushers:1.3",
+     "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 1637.09,
-     "autoDps": 792.94,
-     "weightedEHP": 8617.58,
-     "proj20": 56521.5,
-     "wpa": 12.3
+     "comboBurst": 1165.4,
+     "autoDps": 895.4,
+     "weightedEHP": 7622.21,
+     "proj20": 57470.38,
+     "wpa": 10.3
     }
    },
    {
@@ -1564,19 +1564,19 @@
      }
     },
     "flex": [
-     "3:chempunk_chainsword:1",
-     "3:seryldas_grudge:0.5",
+     "3:chempunk_chainsword:0.8",
+     "3:seryldas_grudge:0.4",
      "4:maw_of_malmortius:0.1",
      "4:randuins_omen:0.1",
      "5:chainlaced_crushers:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 842.24,
+     "comboBurst": 773.17,
      "autoDps": 114.58,
      "weightedEHP": 53497.43,
-     "proj20": 13800.39,
-     "wpa": 15.4
+     "proj20": 13158.01,
+     "wpa": 15.2
     }
    }
   ],

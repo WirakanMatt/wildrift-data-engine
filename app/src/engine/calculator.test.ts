@@ -5062,7 +5062,13 @@ describe("Practice Tool fixture: Jax level 9 vs 10k HP / 100 armor / 100 MR dumm
     expect(close(bare.avgAutoDamage - bare.onHitPerAuto, 46)).toBe(true);
   });
   it("B. Q rank 1 = 35", () => expect(close(ability("jax_q", 1, bare), 35)).toBe(true));
-  it("C. W rank 4 alone = 141 (190 + 100% total AD, magic)", () => expect(close(ability("jax_w", 4, bare), 141)).toBe(true));
+  it("C. W rank 4 = 95 magic (no AD scaling); the 141 on screen is W plus the empowered auto it carries (95 + 46); 186 adds one more auto", () => {
+    const w = ability("jax_w", 4, bare);
+    const auto = bare.avgAutoDamage - bare.onHitPerAuto;
+    expect(close(w, 95)).toBe(true);
+    expect(close(w + auto, 141)).toBe(true);
+    expect(close(w + 2 * auto, 186)).toBe(true);
+  });
   it("D. E rank 2 = 213 (75 + 3.5% of 10,000 max HP, magic)", () => expect(close(ability("jax_e", 2, bare), 213)).toBe(true));
   it("F. Trinity basic attack = 64", () => expect(close(trin.avgAutoDamage - trin.onHitPerAuto, 64)).toBe(true));
   it("G. Trinity spellblade proc = 90 (154 - 64): 200% base AD, physical", () => {
@@ -5073,6 +5079,15 @@ describe("Practice Tool fixture: Jax level 9 vs 10k HP / 100 armor / 100 MR dumm
     const isolated = evaluateBuild(jax, 9, withTrinity, [{ ...t, stats: {} }], runes, dummy).comboBurst - bareBurst.comboBurst;
     expect(close(isolated, 90)).toBe(true);
     expect(procOnly.comboBurst).toBeGreaterThan(bareBurst.comboBurst);
+  });
+  it("I2. 15 basic attacks with no items = 1001 (15 x 46 + 5 passive procs of 65)", () => {
+    expect(close(bare.avgAutoDamage * 15, 1001)).toBe(true);
+  });
+  it("H. E (no hit), auto with Trinity proc, then W and an auto with the proc again = 402", () => {
+    const t = items.find((i) => i.id === "trinity_force")!;
+    const procOnly = evaluateBuild(jax, 9, withTrinity, [{ ...t, stats: {} }], runes, dummy).comboBurst - bare.comboBurst;
+    const auto = trin.avgAutoDamage - trin.onHitPerAuto;
+    expect(close(auto + procOnly + (ability("jax_w", 4, trin) + auto + procOnly), 402)).toBe(true);
   });
   it("I. 15 basic attacks = 1271 (autos plus the every-3rd-hit magic passive at ultimate rank 2: 130 x 0.5)", () => {
     expect(close(trin.avgAutoDamage * 15, 1271)).toBe(true);

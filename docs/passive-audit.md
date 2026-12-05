@@ -17,7 +17,7 @@ Method: listed every passive in `app/public/api/latest/champions.json` that has 
 
 ## Findings
 1. **Only 7 of 144 passives have any numbers.** The other 137 passives are modeled as nothing. That is a silent zero, not a measured zero. Four of them describe damage, healing or shields in their text: Jayce, Kayn (Shadow), Renekton, Sylas.
-2. **"Verified kit" does not mean verified passive.** Jax's verified-kit note said "All four abilities match the app kit", yet W was missing its AD scaling (Practice Tool: 141 vs engine 95). Volibear's note says the same about abilities and says nothing about his passive. The 16 verified kits are checked against in-game tooltips; none has been checked against a hit on a dummy except Jax now.
+2. **"Verified kit" does not mean verified passive.** Jax's verified abilities (Q, W, E) held up in the Practice Tool: all matched the app kit. What was wrong was his passive, which the verified note had marked as "not modeled" while the engine carried an invented on-hit instead. (An earlier version of this audit claimed W was missing AD scaling. That was my misreading of the readings; the owner corrected it and the data was restored.) The 16 verified kits are checked against in-game tooltips; only Jax has also been checked against hits on a dummy.
 3. **Ambessa's passive** (armor penetration and ability vamp) is listed in the verified notes as not modeled. It matters for the Ambessa vs Garen case.
 4. **Other shared issues from the review:** abilities with a 1 second cooldown (Teemo R, Shyvana R) and the Sylas passive entry are charge or resource gated, not spells.
 

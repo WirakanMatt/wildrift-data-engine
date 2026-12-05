@@ -872,8 +872,7 @@
           190
         ],
         "scaling": {
-          "ap": 0.6,
-          "totalAD": 1.0
+          "ap": 0.6
         },
         "cooldown": [
           6,
