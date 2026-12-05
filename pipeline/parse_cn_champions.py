@@ -680,6 +680,9 @@ def main() -> None:
     # Fill non-hand-calibrated kits from the cached CN 7.3 tooltips (never overwrites overrides).
     from parse_cn_abilities import TARGETS, apply as apply_cn_abilities
     apply_cn_abilities(TARGETS[:1])
+    # Global 7.3 in-game verified values (Measured) win over CN and hand kits.
+    from apply_global_verified import TARGETS as GLOBAL_TARGETS, apply as apply_global_verified
+    apply_global_verified(GLOBAL_TARGETS[:1])
 
 
 if __name__ == "__main__":

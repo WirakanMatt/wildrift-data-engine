@@ -14,6 +14,8 @@ export interface GeneratedStarterBuild {
   explanation?: BuildExplanation;
   /** Window-score ranking of every eligible keystone on this build (pure math, highest first). */
   keystoneRanking?: Array<{ keystoneId: string; score: number }>;
+  /** Top two keystones within the 2% model margin: show both (owner decision). */
+  closeCall?: { runnerUpId: string; margin: number };
 }
 
 export interface HybridThreeWayComparison {
@@ -21,3 +23,9 @@ export interface HybridThreeWayComparison {
   apBuild: GeneratedStarterBuild;
   hybridBuild: GeneratedStarterBuild;
 }
+
+/**
+ * "rules" (default): rule-guided item search + window-math keystone.
+ * "math" (experimental): rule-free item and keystone search; Enchanters still use rules.
+ */
+export type BuildEngine = "rules" | "math";

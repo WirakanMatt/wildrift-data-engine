@@ -44,7 +44,18 @@ Living status file. Update at the end of every slice.
    - **Needs ground truth:** all tanks pick Ice; Lethal Tempo on 28/29 marksmen; Darius ranks Conqueror below Comet (passive not modeled). All timing constants are Estimated.
    - Golden snapshot updated: 574 of 1,221 snapshotted builds changed keystone; 3 changed items (Ice resists now gated on hard CC in `aggregateStats`, which the rule optimizer reads).
    - Next: measured "observed builds" dataset and an agreement test, then window-scored item search, then Flaw 2.
-5. **Sprint 3 beta backlog:** fake-door Pro tab + waitlist, concierge calibration with `import_match_screenshots.py`, payload diet (minify JSON, drop duplicate `*_full.json`, split `matchups_wr.json` by lane).
+5. **Rule-guided engine, verified kits, observed-builds baseline (done, 2026-12-05).**
+   - Owner decision: keep the rule engine as default, with game-knowledge rules per champion function; keep the rule-free engine as an experiment (`generateStarterBuilds(..., { engine: "math" })`, `optimize/itemSearch.ts`, `optimize/mathBuild.ts`). It ran in about 60 ms per champion (4 builds) but matched observed builds worse: 3 of 21 items and 0 of 3 keystones, against 10 of 21 and 1 of 3 for the rule engine.
+   - Why the math engine loses (fix these before trying it again): (a) the CN parser reads only the first damage instance, and about 120 tooltips have more (Ahri Q return, W fox-fires, R recasts), so ability damage is undercounted and auto-attack items win; (b) durability is overvalued (Gargoyle Stoneplate, Force of Nature, Amaranth's Twinguard each roughly double 10s durability), so fighters drift to full tank.
+   - Measured: `pipeline/global_verified_kits.json` (16 champions) from the owner's Global 7.3 screenshots, applied by `pipeline/apply_global_verified.py` (`source: "global-7.3-ingame"`). CN 7.3 differs from Global in places, e.g. Gwen Q cooldown 6.5/5.5/4.5/3.5 on Global. Engine support: `Ability.scalingByRank`, `targetMaxHPPer100AD/BonusAD/AP`.
+   - Measured: keystones do not fix the minor rune page (owner games: Grasp with Brutal / Last Stand / Legend: Haste). `pageForKeystone` keeps the current page, so every keystone is ranked on the same minors.
+   - Kit rule (Heuristic): `hardCCSlots` / `conditionalCCSlots` parsed from CN tooltips ("if" clauses and minion-only CC excluded). Ice Overlord counts in 2s/5s trades only with a reliable basic-ability CC; ultimate-only or conditional CC counts only in the 10s fight. Effect: fighters on Ice 13 -> 10 of 35 (Sett, Camille, Ambessa off).
+   - Item sustain (vamp) now adds healing to window durability.
+   - Quick Pick shows a "Close call" line when the runner-up keystone is within 2%.
+   - Agreement test: `__fixtures__/observed_builds_global73.json` (aggregated, no player data) with a floor of 10/21 items and 1/3 keystones. Raise the floor when the model improves.
+   - Golden snapshot updated: 245 of 1,221 builds changed keystone, 25 changed items (same-minor-page keystone ranking, CC rule, verified kits).
+   - Next: per-champion rule fixes where observed builds disagree (Volibear builds AP in the engine but AD bruiser in the GM game; Gnar picks Ice over Fleet; Jax picks Lethal Tempo over Grasp); parse multi-instance damage; a Practice Tool pass for ult unlock levels and keystone timings (none were in the screenshots).
+6. **Sprint 3 beta backlog:** fake-door Pro tab + waitlist, concierge calibration with `import_match_screenshots.py`, payload diet (minify JSON, drop duplicate `*_full.json`, split `matchups_wr.json` by lane).
 
 ## AI roles (provisional)
 - **Brains:** decided by the Flaw 1 bake-off; challenger model attacks every spec.

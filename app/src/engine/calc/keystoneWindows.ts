@@ -23,6 +23,22 @@ const COMBO_SECONDS = 1.5;
 function iceTriggerSeconds(archetype?: ChampionArchetype): number {
   return archetype === "VanguardTank" || archetype === "Enchanter" ? 0.5 : COMBO_SECONDS;
 }
+/**
+ * Ice Overlord triggers on immobilizing a champion. Kit rule (Heuristic, from
+ * champion.hardCCSlots / conditionalCCSlots parsed from CN tooltips):
+ * - an unconditional hard CC on a basic ability or passive lands in any trade;
+ * - CC only on the ultimate, or only behind a condition (wall, both sides),
+ *   is not counted on in short trades, only in the extended fight window.
+ */
+export const ICE_LATE_CC_MIN_WINDOW: FightWindow = 10;
+export function iceTriggers(champion: Champion, w: FightWindow): boolean {
+  if (champion.hardCC === false) return false;
+  const reliable = champion.hardCCSlots;
+  if (!reliable) return true; // kit not classified (hand-made mocks): keep the old behavior
+  if (reliable.some((s) => s !== "r")) return true;
+  const late = reliable.length > 0 || (champion.conditionalCCSlots?.length ?? 0) > 0;
+  return late && w >= ICE_LATE_CC_MIN_WINDOW;
+}
 const ICE_ACTIVE_SECONDS = 2.5; // CN 7.3 tooltip
 const GRASP_INTERVAL_SECONDS = 3; // CN 7.3 tooltip
 const FIRST_STRIKE_SECONDS = 3; // CN 7.3 tooltip
@@ -161,7 +177,7 @@ function blendDamage(rune: Rune, champion: Champion, level: number, off: Evaluat
       // CN 7.3: "every 3s in combat" - a fresh fight's first proc is at 3s.
       return d0 + procGain * Math.floor(w / GRASP_INTERVAL_SECONDS);
     case "ice_overlord":
-      return d0 + (champion.hardCC !== false && w >= iceTriggerSeconds(archetype) + ICE_ACTIVE_SECONDS ? procGain : 0);
+      return d0 + (iceTriggers(champion, w as FightWindow) && w >= iceTriggerSeconds(archetype) + ICE_ACTIVE_SECONDS ? procGain : 0);
     case "fleet_footwork": {
       const procs = 1 + Math.floor(w / FLEET_RECHARGE_SECONDS);
       const attacks = Math.max(1, hitsBy(on, w, true));
@@ -196,7 +212,7 @@ function durability(rune: Rune, champion: Champion, off: EvaluationResult, on: E
   const trigger = iceTriggerSeconds(archetype);
   const incoming = Math.max(1, (threat?.incomingBurst ?? 3000) * incomingShare(w, threat));
   let ehp = off.weightedEHP + off.selfShield;
-  if (rune.id === "ice_overlord" && champion.hardCC !== false && w > trigger) {
+  if (rune.id === "ice_overlord" && iceTriggers(champion, w as FightWindow) && w > trigger) {
     // Harmonic blend: damage landing inside the 2.5s window meets the boosted resists.
     const end = Math.min(w, trigger + ICE_ACTIVE_SECONDS);
     const share = (incomingShare(end, threat) - incomingShare(trigger, threat)) / Math.max(1e-9, incomingShare(w, threat));
@@ -222,10 +238,12 @@ export function evaluateKeystoneWindows(
     ? evaluateBuild(champion, level, { ...build, keystoneStacks: activeStacks(rune) }, allItems, allRunes, target, threat)
     : off;
   const windows = {} as Record<FightWindow, WindowMetrics>;
+  // Item/kit sustain (lifesteal, omnivamp, spellblade and drain heals) as healing per damage dealt.
+  const healPerDamage = off.effectiveCombatHealing / Math.max(1, off.comboBurst + off.autoDps * 4);
   for (const w of FIGHT_WINDOWS) {
     const damage = rune ? blendDamage(rune, champion, level, off, on, w, archetype) : snapshotDamage(off, w);
-    const heal = rune ? healing(rune, champion, level, off, on, w, damage) : 0;
-    windows[w] = { damage, durability: rune ? durability(rune, champion, off, on, w, heal, threat, archetype) : durability({ id: "none", name: "none", slot: "keystone", maxStacks: 0 }, champion, off, off, w, 0, threat) };
+    const heal = (rune ? healing(rune, champion, level, off, on, w, damage) : 0) + healPerDamage * damage;
+    windows[w] = { damage, durability: rune ? durability(rune, champion, off, on, w, heal, threat, archetype) : durability({ id: "none", name: "none", slot: "keystone", maxStacks: 0 }, champion, off, off, w, heal, threat) };
   }
   return { keystoneId: build.keystoneId, windows };
 }
@@ -251,7 +269,7 @@ export function windowScore(result: KeystoneWindowResult, reference: KeystoneWin
 export function eligibleKeystones(champion: Champion, archetype: ChampionArchetype, allRunes: Rune[]): Rune[] {
   return allRunes.filter((r) => {
     if (r.slot !== "keystone" || r.id === "none") return false;
-    if (r.id === "ice_overlord" && champion.hardCC === false) return false;
+    if (r.id === "ice_overlord" && !iceTriggers(champion, ICE_LATE_CC_MIN_WINDOW)) return false;
     if ((r.id === "aery" || r.id === "guardian") && archetype !== "Enchanter") return false;
     return true;
   });

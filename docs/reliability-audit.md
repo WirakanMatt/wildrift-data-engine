@@ -10,7 +10,7 @@ The owner states the CN 7.3 data matches Global 7.3; this audit treats Tencent C
 | Champion and item stats | `pipeline/parse_cn_*.py` -> `public/api/latest/*.json` | Measured (CN 7.3 endpoints) | High |
 | Ability kits | `pipeline/parse_cn_abilities.py` (126 champions), `overrides.json` (hand-calibrated) | Measured for parsed numbers; parse rules are Modeled | Medium (see section 3) |
 | Damage, EHP, DPS for a fixed build | `engine/calc/evaluateBuild.ts` | Modeled | Medium-high |
-| Item selection | `engine/optimize/optimizeSingleBuild.ts` + `scoring.ts` | **Heuristic** (hand-tuned bonuses and per-champion rules) | Low-medium |
+| Item selection | `engine/optimize/optimizeSingleBuild.ts` + `scoring.ts` | **Heuristic** (hand-tuned bonuses and per-champion rules); measured by the observed-builds agreement test | Low-medium |
 | Keystone selection | `engine/optimize/keystoneCoOpt.ts` + `calc/keystoneWindows.ts` (new) | Modeled, with Estimated timing constants | Medium |
 | Minor runes | template + `tuneMinorRunes` on a new tree only | Heuristic | Low |
 
@@ -74,7 +74,21 @@ All are in one file each, so a Practice Tool check is a one-line change.
 | Archetype window weights | spec section 4 | `calc/keystoneWindows.ts` |
 | Close-call margin | 2% | `optimize/keystoneCoOpt.ts` |
 
-## 5. Recommended next slices (in order)
+## 5. Slice 2026-12-05: rule-free engine trial and observed builds
+
+- A rule-free item and keystone search (`optimize/itemSearch.ts`, `optimize/mathBuild.ts`) was built and measured. It is fast (about 60 ms per champion) but agrees less with the owner's observed GM/Challenger builds than the rule engine:
+
+  | Engine | Items matched | Keystones matched |
+  | :--- | :--- | :--- |
+  | Rule-guided (default) | 10 of 21 | 1 of 3 |
+  | Rule-free (experimental) | 3 of 21 | 0 of 3 |
+
+- Owner decision: the rule engine stays the default, improved with per-champion game rules; the rule-free engine stays opt-in until it beats the rule engine on the agreement test.
+- Two model gaps explain the rule-free result: multi-instance ability damage is not parsed (about 120 tooltips), and durability items are overvalued in the window score.
+- Ice Overlord now uses a kit rule from CN tooltips (reliable vs conditional or ultimate-only hard CC).
+- 16 champion kits now use Global 7.3 in-game values (Measured, owner screenshots); they replace both CN values and old hand values.
+
+## 6. Recommended next slices (in order)
 
 1. **Validate against observed builds.**
    - Add a measured "what top players actually build" dataset per champion (CN Diamond+ public stats or owner-supplied Global data).

@@ -1,0 +1,14 @@
+{
+  "source": "Owner-supplied screenshots of GM/Challenger ranked games, Wild Rift Global patch 7.3",
+  "evidence": "Measured",
+  "date": "2026-12-05",
+  "privacy": "Aggregated champion, keystone and completed items only. No player names, match ids or per-game logs.",
+  "notes": "Only games where the champion is certain are included. keystone null = not visible; items [] = not visible. Components and unfinished items are left out.",
+  "builds": [
+    { "champion": "gnar", "role": "Baron", "keystone": "fleet_footwork", "items": ["trinity_force", "steraks_gage", "black_cleaver", "guinsoos_rageblade", "armorcrusher_boots"] },
+    { "champion": "volibear", "role": "Baron", "keystone": "conqueror", "items": ["sundered_sky", "maw_of_malmortius", "deaths_dance", "seryldas_grudge", "guardian_angel", "chainlaced_crushers"] },
+    { "champion": "jayce", "role": "Baron", "keystone": null, "items": ["eclipse", "spear_of_shojin", "seryldas_grudge", "youmuus_ghostblade", "armorcrusher_boots"] },
+    { "champion": "jayce", "role": "Baron", "keystone": null, "items": ["muramana", "youmuus_ghostblade", "lord_dominiks_regards", "the_collector", "armorcrusher_boots"] },
+    { "champion": "jax", "role": "Baron", "keystone": "grasp_of_the_undying", "items": [] }
+  ]
+}

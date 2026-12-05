@@ -8,7 +8,7 @@ import { defaultRuneTemplate } from "./runeTemplate";
 import { scoreEvaluation } from "./scoring";
 import type { StrategyFocus } from "./strategyTypes";
 
-interface OptimizeCustomOptions {
+export interface OptimizeCustomOptions {
   runeOverride?: { keystoneId: string; keystoneStacks: number; runePage: RunePage };
   customScorer?: (ev: EvaluationResult, slot: number, slotMarginalWpa?: number) => number;
   slotConstraint?: (
@@ -21,31 +21,18 @@ interface OptimizeCustomOptions {
   role?: DraftRole;
 }
 
-export function optimizeSingleBuild(
+/** Keystone seed and a minor rune page legal for the given rune catalog (template minors, Heuristic). */
+export function resolveRuneSeed(
   champion: Champion,
   archetype: ChampionArchetype,
   focus: StrategyFocus,
-  corePool: Item[],
-  bootPool: Item[],
-  allItems: Item[],
-  allRunes: Rune[],
-  evalTarget: TargetDummy,
-  evalThreat: ThreatProfile,
   isManaless: boolean,
-  options: OptimizeCustomOptions = {},
-  calibration?: CalibrationProfile
-): BuildConfig {
-  const isMeleeHybrid = !champion.isRanged && isHybridChampion(champion);
+  allRunes: Rune[],
+  runeOverride?: OptimizeCustomOptions["runeOverride"]
+): { keystoneId: string; keystoneStacks: number; runePage: RunePage } {
   const kitAnalysis = analyzeChampionKit(champion);
-  const counterCtx = computeCounterTriangleContext(champion, evalTarget, evalThreat);
-  const laneEdge: MatchupAdvantage = evalThreat.matchupEdge ?? (counterCtx.laneMatchupWeight > 0.08 ? "Advantaged" : counterCtx.laneMatchupWeight < -0.08 ? "Countered" : "Even");
-  const laneScenario = getLaneScenarioCode(laneEdge, evalThreat.liveGameState ?? "EvenOrAhead");
-  const counteredArmorLane = Boolean(
-    evalThreat.enemyLaner &&
-      ["ambessa", "renekton", "jax", "riven", "camille", "irelia"].includes(champion.id.toLowerCase()) &&
-      ["garen", "darius", "sett", "mordekaiser"].includes(evalThreat.enemyLaner.id.toLowerCase()) &&
-      laneEdge === "Countered"
-  );
+  const isMeleeHybrid = !champion.isRanged && isHybridChampion(champion);
+  const options = { runeOverride };
   const runeTemplate =
     options.runeOverride ??
     defaultRuneTemplate(
@@ -91,6 +78,40 @@ export function optimizeSingleBuild(
     secondaryTree,
     secondaryRune: pickMinor(page.secondaryRune, secondaryTree),
   };
+
+  return { keystoneId, keystoneStacks, runePage };
+}
+
+/**
+ * Rule-guided optimizer (default engine). Item legality and scoring encode
+ * per-archetype and per-champion game knowledge (Heuristic); the calculator
+ * that scores each candidate is Modeled. See docs/reliability-audit.md.
+ */
+export function optimizeSingleBuild(
+  champion: Champion,
+  archetype: ChampionArchetype,
+  focus: StrategyFocus,
+  corePool: Item[],
+  bootPool: Item[],
+  allItems: Item[],
+  allRunes: Rune[],
+  evalTarget: TargetDummy,
+  evalThreat: ThreatProfile,
+  isManaless: boolean,
+  options: OptimizeCustomOptions = {},
+  calibration?: CalibrationProfile
+): BuildConfig {
+  const kitAnalysis = analyzeChampionKit(champion);
+  const counterCtx = computeCounterTriangleContext(champion, evalTarget, evalThreat);
+  const laneEdge: MatchupAdvantage = evalThreat.matchupEdge ?? (counterCtx.laneMatchupWeight > 0.08 ? "Advantaged" : counterCtx.laneMatchupWeight < -0.08 ? "Countered" : "Even");
+  const laneScenario = getLaneScenarioCode(laneEdge, evalThreat.liveGameState ?? "EvenOrAhead");
+  const counteredArmorLane = Boolean(
+    evalThreat.enemyLaner &&
+      ["ambessa", "renekton", "jax", "riven", "camille", "irelia"].includes(champion.id.toLowerCase()) &&
+      ["garen", "darius", "sett", "mordekaiser"].includes(evalThreat.enemyLaner.id.toLowerCase()) &&
+      laneEdge === "Countered"
+  );
+  const { keystoneId, keystoneStacks, runePage } = resolveRuneSeed(champion, archetype, focus, isManaless, allRunes, options.runeOverride);
 
   const chosenIds: string[] = [];
   const chosenItems: Item[] = [];

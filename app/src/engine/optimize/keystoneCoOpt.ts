@@ -16,25 +16,22 @@ function minorsFor(allRunes: Rune[], tree: string, row?: number): Rune[] {
   return allRunes.filter((r) => r.slot === "minor" && r.tree === tree && (row === undefined || r.row === row));
 }
 
-/** A legal rune page whose primary tree matches `keystone`, reusing the current page where possible. */
+/** A legal rune page for `keystone`: the current page if there is one (keystones are independent of the minor page). */
 export function pageForKeystone(keystone: Rune, current: RunePage | undefined, allRunes: Rune[]): RunePage {
+  // Measured (owner GM/Challenger games, Global 7.3): the keystone does not fix the
+  // minor page's tree (e.g. Grasp of the Undying with Brutal / Last Stand / Legend: Haste).
+  if (current) return current;
   const tree = keystone.tree ?? "Precision";
-  if (current && current.primaryTree === tree) return current;
   const row = (n: 1 | 2 | 3) => minorsFor(allRunes, tree, n)[0]?.id ?? "";
-  let secondaryTree = current?.primaryTree && current.primaryTree !== tree ? current.primaryTree : current?.secondaryTree;
-  if (!secondaryTree || secondaryTree === tree) secondaryTree = TREES.find((t) => t !== tree) ?? "Resolve";
+  const secondaryTree = TREES.find((t) => t !== tree) ?? "Resolve";
   const secondaryOptions = minorsFor(allRunes, secondaryTree);
-  // Row 3 (Legend Haste/Alacrity) is the most build-defining minor, so it is kept first.
-  const keep = [current?.primaryRow3, current?.primaryRow2, current?.primaryRow1, current?.secondaryRune].find((id) =>
-    secondaryOptions.some((r) => r.id === id)
-  );
   return {
     primaryTree: tree as RunePage["primaryTree"],
     primaryRow1: row(1),
     primaryRow2: row(2),
     primaryRow3: row(3),
     secondaryTree: secondaryTree as RunePage["secondaryTree"],
-    secondaryRune: keep ?? secondaryOptions[0]?.id ?? "",
+    secondaryRune: secondaryOptions[0]?.id ?? "",
   };
 }
 

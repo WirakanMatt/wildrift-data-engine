@@ -77,7 +77,7 @@
     "abilities": [
       {
         "id": "ambessa_q",
-        "name": "Cunning Sweep / Sundering Slam",
+        "name": "Cunning Sweep + Sundering Slam",
         "damageType": "physical",
         "base": [
           130,
@@ -87,20 +87,34 @@
         ],
         "scaling": {
           "bonusAD": 1.5,
-          "targetMaxHP": 0.14
+          "targetMaxHP": 0.08,
+          "targetMaxHPPer100BonusAD": 0.08
         },
         "cooldown": [
+          12,
+          11,
           10,
-          9,
-          8,
-          7
+          9
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "scalingByRank": {
+          "targetMaxHP": [
+            0.08,
+            0.09,
+            0.1,
+            0.11
+          ]
+        },
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 56-60",
+          "Sweep edge 60/80/100/120 + 60% bonus AD + 4/5/6/7% max HP, then Slam 70/100/130/160 + 90% bonus AD + 4% max HP; each %HP also +0.04% per bonus AD."
+        ]
       },
       {
         "id": "ambessa_w",
-        "name": "Repudiation",
+        "name": "Repudiation (enhanced)",
         "damageType": "physical",
         "base": [
           105,
@@ -112,21 +126,26 @@
           "bonusAD": 1.2
         },
         "cooldown": [
-          14,
-          13,
-          12,
-          11
+          17,
+          16,
+          15,
+          14
         ],
         "hits": 1,
         "canCrit": false,
         "selfShield": {
           "flat": 50,
           "bonusAD": 1.2
-        }
+        },
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 56-60",
+          "Unenhanced: 70/100/130/160 + 80% bonus AD."
+        ]
       },
       {
         "id": "ambessa_e",
-        "name": "Lacerate",
+        "name": "Lacerate (cast + recast)",
         "damageType": "physical",
         "base": [
           80,
@@ -135,7 +154,7 @@
           320
         ],
         "scaling": {
-          "bonusAD": 1.3
+          "bonusAD": 1.0
         },
         "cooldown": [
           12,
@@ -144,7 +163,19 @@
           9
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "scalingByRank": {
+          "bonusAD": [
+            1.0,
+            1.1,
+            1.2,
+            1.3
+          ]
+        },
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 56-60"
+        ]
       },
       {
         "id": "ambessa_r",
@@ -164,7 +195,12 @@
           60
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 56-60",
+          "Passive 10/20/30% armor pen and 12.5/15/17.5% ability vamp are not modeled yet."
+        ]
       }
     ],
     "rawSkills": [
@@ -221,7 +257,11 @@
       "banRate": 1.56,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "chogath",
@@ -319,7 +359,11 @@
           6
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 20-24"
+        ]
       },
       {
         "id": "cho_w",
@@ -335,17 +379,21 @@
           "ap": 0.7
         },
         "cooldown": [
+          12,
           11,
           10,
-          9,
-          8
+          9
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 20-24"
+        ]
       },
       {
         "id": "cho_e",
-        "name": "Vorpal Spikes (3 Hits)",
+        "name": "Vorpal Spikes",
         "damageType": "magic",
         "base": [
           60,
@@ -355,16 +403,30 @@
         ],
         "scaling": {
           "ap": 0.9,
-          "targetMaxHP": 0.105
+          "targetMaxHP": 0.069
         },
         "cooldown": [
-          8,
           7,
           6,
-          5
+          5,
+          4
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "scalingByRank": {
+          "targetMaxHP": [
+            0.069,
+            0.081,
+            0.093,
+            0.105
+          ]
+        },
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 20-24",
+          "Next 3 attacks: 20/45/70/95 + 30% AP + 2.3/2.7/3.1/3.5% target max HP each, summed x3.",
+          "+0.6% max HP per Feast stack per spike is not modeled (0 stacks)."
+        ]
       },
       {
         "id": "cho_r",
@@ -380,12 +442,16 @@
           "bonusHP": 0.1
         },
         "cooldown": [
+          70,
           60,
-          50,
-          40
+          50
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 20-24"
+        ]
       }
     ],
     "rawSkills": [
@@ -442,7 +508,11 @@
       "banRate": 8.07,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "q"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "gnar",
@@ -522,7 +592,7 @@
     "abilities": [
       {
         "id": "gnar_q",
-        "name": "Boomerang Throw / Boulder Toss",
+        "name": "Boulder Toss (Mega)",
         "damageType": "physical",
         "base": [
           40,
@@ -534,13 +604,18 @@
           "totalAD": 1.4
         },
         "cooldown": [
-          15,
-          13.5,
+          16,
+          14,
           12,
-          10.5
+          10
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 38-42",
+          "Mini Boomerang: 5/55/105/155 + 125% AD (not used; Mega form is the combo form)."
+        ]
       },
       {
         "id": "gnar_w",
@@ -566,7 +641,7 @@
       },
       {
         "id": "gnar_e",
-        "name": "Hop / Crunch",
+        "name": "Crunch (Mega Hop)",
         "damageType": "physical",
         "base": [
           80,
@@ -578,13 +653,17 @@
           "maxHP": 0.06
         },
         "cooldown": [
+          21,
           18,
-          16,
-          14,
+          15,
           12
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 38-42"
+        ]
       },
       {
         "id": "gnar_r",
@@ -600,12 +679,16 @@
           "ap": 1.0
         },
         "cooldown": [
-          75,
           60,
-          45
+          45,
+          30
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 38-42"
+        ]
       }
     ],
     "rawSkills": [
@@ -662,7 +745,13 @@
       "banRate": 0.72,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "w"
+    ],
+    "conditionalCCSlots": [
+      "r"
+    ]
   },
   {
     "id": "jax",
@@ -766,7 +855,11 @@
           6
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "All four abilities match the app kit. R passive (75/130/185 + 70% AP every 3rd attack) is not modeled."
+        ]
       },
       {
         "id": "jax_w",
@@ -788,7 +881,11 @@
           3
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "All four abilities match the app kit. R passive (75/130/185 + 70% AP every 3rd attack) is not modeled."
+        ]
       },
       {
         "id": "jax_e",
@@ -811,7 +908,11 @@
           8
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "All four abilities match the app kit. R passive (75/130/185 + 70% AP every 3rd attack) is not modeled."
+        ]
       },
       {
         "id": "jax_r",
@@ -831,7 +932,11 @@
           55
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "All four abilities match the app kit. R passive (75/130/185 + 70% AP every 3rd attack) is not modeled."
+        ]
       }
     ],
     "rawSkills": [
@@ -888,7 +993,11 @@
       "banRate": 1.93,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "jayce",
@@ -989,7 +1098,11 @@
           6
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 74-77"
+        ]
       },
       {
         "id": "jayce_q_cannon_accel",
@@ -1037,7 +1150,11 @@
           10
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 74-77"
+        ]
       },
       {
         "id": "jayce_e_hammer",
@@ -1052,7 +1169,7 @@
         ],
         "scaling": {
           "bonusAD": 1.0,
-          "targetMaxHP": 0.2
+          "targetMaxHP": 0.1
         },
         "cooldown": [
           18,
@@ -1062,7 +1179,20 @@
           10
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "scalingByRank": {
+          "targetMaxHP": [
+            0.1,
+            0.125,
+            0.15,
+            0.175,
+            0.2
+          ]
+        },
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 74-77"
+        ]
       }
     ],
     "rawSkills": [
@@ -1119,7 +1249,9 @@
       "banRate": 1.5,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "ksante",
@@ -1223,7 +1355,11 @@
           3.5
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 60-64"
+        ]
       },
       {
         "id": "ksante_w",
@@ -1245,7 +1381,12 @@
           10
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 60-64",
+          "+0.02% max HP per bonus armor and per bonus MR is not modeled."
+        ]
       },
       {
         "id": "ksante_e",
@@ -1269,11 +1410,15 @@
         "selfShield": {
           "flat": 210,
           "bonusHpRatio": 0.15
-        }
+        },
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 60-64"
+        ]
       },
       {
         "id": "ksante_r",
-        "name": "All Out + Wall Slam",
+        "name": "All Out",
         "damageType": "physical",
         "base": [
           160,
@@ -1289,7 +1434,12 @@
           60
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 60-64",
+          "80/115/150 knockback plus follow-up 80/115/150 + 5% bonus HP, summed."
+        ]
       }
     ],
     "rawSkills": [
@@ -1346,7 +1496,13 @@
       "banRate": 16.18,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "q",
+      "w",
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "kayn_rhaast",
@@ -1548,7 +1704,12 @@
       "banRate": 1.14,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "w",
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "kayn_shadow",
@@ -1770,7 +1931,12 @@
       "banRate": 1.14,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "w",
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "mordekaiser",
@@ -1858,13 +2024,13 @@
     "abilities": [
       {
         "id": "morde_q",
-        "name": "Obliterate — Isolated",
+        "name": "Obliterate",
         "damageType": "magic",
         "base": [
           116,
-          160,
-          203,
-          247
+          165,
+          217,
+          272
         ],
         "scaling": {
           "ap": 1.015,
@@ -1877,7 +2043,27 @@
           4
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "scalingByRank": {
+          "ap": [
+            1.015,
+            1.05,
+            1.085,
+            1.12
+          ],
+          "bonusAD": [
+            1.74,
+            1.8,
+            1.86,
+            1.92
+          ]
+        },
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 33-37",
+          "Single-target: (80/110/140/170 + 70% AP + 120% bonus AD) x (1.45/1.5/1.55/1.6).",
+          "Level-based bonus (+4 to +70) is not modeled."
+        ]
       },
       {
         "id": "morde_w",
@@ -1900,7 +2086,11 @@
         "canCrit": false,
         "selfShield": {
           "maxHpRatio": 0.3
-        }
+        },
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 33-37"
+        ]
       },
       {
         "id": "morde_e",
@@ -1922,7 +2112,11 @@
           9
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 33-37"
+        ]
       },
       {
         "id": "morde_passive_aura",
@@ -2002,7 +2196,9 @@
       "banRate": 24.71,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "ornn",
@@ -2100,7 +2296,11 @@
           7.5
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 29-33"
+        ]
       },
       {
         "id": "ornn_w",
@@ -2113,16 +2313,30 @@
           0
         ],
         "scaling": {
-          "targetMaxHP": 0.25
+          "targetMaxHP": 0.1
         },
         "cooldown": [
-          12,
+          11.5,
           11,
-          10,
-          9
+          10.5,
+          10
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "scalingByRank": {
+          "targetMaxHP": [
+            0.1,
+            0.11,
+            0.12,
+            0.13
+          ]
+        },
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 29-33",
+          "The hand kit had 25% target max HP; the tooltip is 10-13%.",
+          "Brittle bonus (7% max HP on immobilize) is not modeled."
+        ]
       },
       {
         "id": "ornn_e",
@@ -2139,13 +2353,17 @@
           "bonusMR": 0.4
         },
         "cooldown": [
-          14,
           13,
           12,
-          11
+          11,
+          10
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 29-33"
+        ]
       },
       {
         "id": "ornn_r",
@@ -2161,11 +2379,16 @@
         },
         "cooldown": [
           90,
-          75,
-          60
+          80,
+          70
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 29-33",
+          "Elemental 125/175/225 + 20% AP, hit twice (stampede + headbutt recast), summed."
+        ]
       }
     ],
     "rawSkills": [
@@ -2222,7 +2445,14 @@
       "banRate": 0.8,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "w"
+    ],
+    "conditionalCCSlots": [
+      "e",
+      "r"
+    ]
   },
   {
     "id": "renekton",
@@ -2303,16 +2533,16 @@
     "abilities": [
       {
         "id": "renekton_q",
-        "name": "Cull the Meek — Empowered",
+        "name": "Cull the Meek",
         "damageType": "physical",
         "base": [
-          120,
-          195,
-          270,
-          345
+          80,
+          130,
+          180,
+          230
         ],
         "scaling": {
-          "bonusAD": 1.35
+          "bonusAD": 1.0
         },
         "cooldown": [
           7,
@@ -2321,11 +2551,16 @@
           7
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 69-73",
+          "Fury-empowered: 120/195/270/345 + 135% bonus AD (Fury spent on W in this model)."
+        ]
       },
       {
         "id": "renekton_w",
-        "name": "Ruthless Predator — Empowered",
+        "name": "Ruthless Predator (empowered)",
         "damageType": "physical",
         "base": [
           30,
@@ -2344,20 +2579,25 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "triggersOnHit": true
+        "triggersOnHit": true,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 69-73",
+          "Unempowered: 20/60/100/140 + 150% AD."
+        ]
       },
       {
         "id": "renekton_e",
-        "name": "Slice and Dice — Empowered",
+        "name": "Slice and Dice (dash + recast)",
         "damageType": "physical",
         "base": [
-          70,
-          130,
-          190,
-          250
+          80,
+          160,
+          240,
+          320
         ],
         "scaling": {
-          "bonusAD": 1.35
+          "bonusAD": 1.8
         },
         "cooldown": [
           14.5,
@@ -2366,25 +2606,37 @@
           10
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 69-73",
+          "Two dashes of 40/80/120/160 + 90% bonus AD, summed."
+        ]
       },
       {
         "id": "renekton_r",
-        "name": "Dominus — 4s burst window",
+        "name": "Dominus (4s)",
         "damageType": "magic",
         "base": [
           280,
           480,
           680
         ],
-        "scaling": {},
+        "scaling": {
+          "ap": 0.8
+        },
         "cooldown": [
           75,
           70,
           65
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 69-73",
+          "70/120/170 + 20% AP per second for 12s; 4 seconds counted per fight. Also +300/575/850 HP (not modeled)."
+        ]
       }
     ],
     "rawSkills": [
@@ -2441,7 +2693,11 @@
       "banRate": 2.53,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "w"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "rumble",
@@ -2521,7 +2777,7 @@
     "abilities": [
       {
         "id": "rumble_q",
-        "name": "Flamespitter",
+        "name": "Flamespitter (Danger Zone)",
         "damageType": "magic",
         "base": [
           150,
@@ -2534,13 +2790,18 @@
           "targetMaxHP": 0.11
         },
         "cooldown": [
-          9,
           8,
           7,
-          6
+          6,
+          5
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 42-46",
+          "Normal: 100/140/180/220 + 125% AP + 7/8/9/10% max HP over 3s."
+        ]
       },
       {
         "id": "rumble_w",
@@ -2569,7 +2830,7 @@
       },
       {
         "id": "rumble_e",
-        "name": "Electro Harpoon",
+        "name": "Electro Harpoon (Danger Zone)",
         "damageType": "magic",
         "base": [
           90,
@@ -2587,7 +2848,12 @@
           6
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 42-46",
+          "2 charges, 6s recharge. Normal: 60/90/120/150 + 50% AP."
+        ]
       },
       {
         "id": "rumble_r",
@@ -2602,12 +2868,16 @@
           "ap": 2.2
         },
         "cooldown": [
-          85,
-          75,
-          65
+          80,
+          70,
+          60
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 42-46"
+        ]
       }
     ],
     "rawSkills": [
@@ -2664,7 +2934,9 @@
       "banRate": 0.77,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "sett",
@@ -2753,16 +3025,30 @@
           100
         ],
         "scaling": {
-          "targetMaxHP": 0.032
+          "targetMaxHP": 0.02,
+          "targetMaxHPPer100AD": 0.02
         },
         "cooldown": [
+          9.5,
           8,
-          7,
-          6,
+          6.5,
           5
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "scalingByRank": {
+          "targetMaxHPPer100AD": [
+            0.02,
+            0.03,
+            0.04,
+            0.05
+          ]
+        },
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 51-55",
+          "Two empowered attacks, each 5/20/35/50 + (1% + 0.01/0.015/0.02/0.025% per AD) target max HP, summed."
+        ]
       },
       {
         "id": "sett_w",
@@ -2775,19 +3061,24 @@
           155
         ],
         "scaling": {
-          "maxHP": 0.125
+          "bonusHP": 0.125
         },
         "cooldown": [
-          14,
+          16,
+          14.5,
           13,
-          12,
-          11
+          11.5
         ],
         "hits": 1,
         "canCrit": false,
         "selfShield": {
           "maxHpRatio": 0.5
-        }
+        },
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 51-55",
+          "Plus 25% of Grit consumed; Grit caps at 50% bonus HP, so full Grit = 12.5% bonus HP (assumed full)."
+        ]
       },
       {
         "id": "sett_e",
@@ -2803,13 +3094,17 @@
           "totalAD": 0.6
         },
         "cooldown": [
-          12,
-          11,
+          13,
+          11.5,
           10,
-          9
+          8.5
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 51-55"
+        ]
       },
       {
         "id": "sett_r",
@@ -2822,15 +3117,26 @@
         ],
         "scaling": {
           "bonusAD": 1.0,
-          "targetBonusHP": 0.55
+          "targetBonusHP": 0.35
         },
         "cooldown": [
-          80,
           70,
+          65,
           60
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "scalingByRank": {
+          "targetBonusHP": [
+            0.35,
+            0.45,
+            0.55
+          ]
+        },
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 51-55"
+        ]
       }
     ],
     "rawSkills": [
@@ -2887,7 +3193,13 @@
       "banRate": 2.35,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "r"
+    ],
+    "conditionalCCSlots": [
+      "e"
+    ]
   },
   {
     "id": "sion",
@@ -2967,7 +3279,7 @@
     "abilities": [
       {
         "id": "sion_q",
-        "name": "Decimating Smash",
+        "name": "Decimating Smash (full charge)",
         "damageType": "physical",
         "base": [
           100,
@@ -2976,16 +3288,29 @@
           355
         ],
         "scaling": {
-          "totalAD": 2.25
+          "totalAD": 1.35
         },
         "cooldown": [
-          10,
           9,
           8,
-          7
+          7,
+          6
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "scalingByRank": {
+          "totalAD": [
+            1.35,
+            1.65,
+            1.95,
+            2.25
+          ]
+        },
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 47-51",
+          "Minimum charge: 50/75/100/125 + 45/55/65/75% AD."
+        ]
       },
       {
         "id": "sion_w",
@@ -2999,13 +3324,13 @@
         ],
         "scaling": {
           "ap": 0.4,
-          "targetMaxHP": 0.13
+          "targetMaxHP": 0.1
         },
         "cooldown": [
+          14,
           13,
           12,
-          11,
-          10
+          11
         ],
         "hits": 1,
         "canCrit": false,
@@ -3013,7 +3338,20 @@
           "flat": 150,
           "maxHpRatio": 0.16,
           "ap": 0.4
-        }
+        },
+        "scalingByRank": {
+          "targetMaxHP": [
+            0.1,
+            0.11,
+            0.12,
+            0.13
+          ]
+        },
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 47-51",
+          "Shield 75/100/125/150 + 40% AP + 10/12/14/16% max HP is not modeled as selfShield yet."
+        ]
       },
       {
         "id": "sion_e",
@@ -3035,11 +3373,15 @@
           8
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 47-51"
+        ]
       },
       {
         "id": "sion_r",
-        "name": "Unstoppable Onslaught",
+        "name": "Unstoppable Onslaught (max)",
         "damageType": "physical",
         "base": [
           400,
@@ -3050,12 +3392,17 @@
           "bonusAD": 0.8
         },
         "cooldown": [
-          75,
-          65,
-          55
+          90,
+          70,
+          50
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 47-51",
+          "Minimum: 150/300/450 + 40% bonus AD."
+        ]
       }
     ],
     "rawSkills": [
@@ -3112,7 +3459,14 @@
       "banRate": 0.4,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "passive",
+      "r"
+    ],
+    "conditionalCCSlots": [
+      "q"
+    ]
   },
   {
     "id": "smolder",
@@ -3341,7 +3695,9 @@
       "banRate": 7.02,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "sylas",
@@ -3422,7 +3778,7 @@
     "abilities": [
       {
         "id": "sylas_q",
-        "name": "Chain Lash (Q1 + Explosion)",
+        "name": "Chain Lash",
         "damageType": "magic",
         "base": [
           120,
@@ -3440,11 +3796,16 @@
           6
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 24-28",
+          "Lash 40/70/100/130 + 40% AP plus explosion 80/140/200/260 + 80% AP, summed."
+        ]
       },
       {
         "id": "sylas_w",
-        "name": "Kingslayer (W)",
+        "name": "Kingslayer",
         "damageType": "magic",
         "base": [
           75,
@@ -3462,11 +3823,15 @@
           6
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 24-28"
+        ]
       },
       {
         "id": "sylas_e",
-        "name": "Abscond / Abduct (E2)",
+        "name": "Abscond / Abduct",
         "damageType": "magic",
         "base": [
           80,
@@ -3484,17 +3849,21 @@
           9
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 24-28"
+        ]
       },
       {
         "id": "sylas_passive",
-        "name": "Petricite Burst (3 Passive Autos)",
+        "name": "Petricite Burst",
         "damageType": "magic",
         "base": [
-          60,
-          105,
-          150,
-          195
+          0,
+          0,
+          0,
+          0
         ],
         "scaling": {
           "totalAD": 1.3,
@@ -3507,7 +3876,12 @@
           1
         ],
         "hits": 3,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 24-28",
+          "Tooltip shows 130% AD + 30% AP and no base damage; the hand kit's 60-195 base was removed."
+        ]
       }
     ],
     "rawSkills": [
@@ -3564,7 +3938,11 @@
       "banRate": 50.03,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "volibear",
@@ -3668,7 +4046,11 @@
           10
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "All four abilities match the app kit."
+        ]
       },
       {
         "id": "voli_w2",
@@ -3692,7 +4074,11 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "triggersOnHit": true
+        "triggersOnHit": true,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "All four abilities match the app kit."
+        ]
       },
       {
         "id": "voli_e",
@@ -3719,7 +4105,11 @@
         "selfShield": {
           "maxHpRatio": 0.14,
           "ap": 0.75
-        }
+        },
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "All four abilities match the app kit."
+        ]
       },
       {
         "id": "voli_r",
@@ -3740,7 +4130,11 @@
           70
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "All four abilities match the app kit."
+        ]
       }
     ],
     "rawSkills": [
@@ -3797,7 +4191,11 @@
       "banRate": 11.65,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "q"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "aatrox",
@@ -3971,7 +4369,11 @@
       "banRate": 20.19,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "q"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "ahri",
@@ -4192,7 +4594,12 @@
       "banRate": 1.29,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "w",
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "akali",
@@ -4387,7 +4794,9 @@
       "banRate": 3.0,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "akshan",
@@ -4580,7 +4989,9 @@
       "banRate": 0.1,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "alistar",
@@ -4774,7 +5185,14 @@
       "banRate": 1.64,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "passive",
+      "q"
+    ],
+    "conditionalCCSlots": [
+      "e"
+    ]
   },
   {
     "id": "amumu",
@@ -4966,7 +5384,12 @@
       "banRate": 0.26,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "q",
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "annie",
@@ -5158,7 +5581,12 @@
       "banRate": 0.65,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "passive",
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "ashe",
@@ -5327,7 +5755,11 @@
       "banRate": 0.69,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "aurelion_sol",
@@ -5526,7 +5958,11 @@
       "banRate": 1.47,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "aurora",
@@ -5718,7 +6154,9 @@
       "banRate": 2.32,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "bard",
@@ -5866,7 +6304,11 @@
       "banRate": 0.35,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [],
+    "conditionalCCSlots": [
+      "q"
+    ]
   },
   {
     "id": "blitzcrank",
@@ -6061,7 +6503,11 @@
       "banRate": 8.72,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "brand",
@@ -6279,7 +6725,11 @@
       "banRate": 15.93,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [],
+    "conditionalCCSlots": [
+      "q"
+    ]
   },
   {
     "id": "braum",
@@ -6451,7 +6901,12 @@
       "banRate": 3.39,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "passive",
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "caitlyn",
@@ -6669,7 +7124,11 @@
       "banRate": 5.95,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "w"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "camille",
@@ -6843,7 +7302,11 @@
       "banRate": 0.26,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [],
+    "conditionalCCSlots": [
+      "e"
+    ]
   },
   {
     "id": "corki",
@@ -7063,7 +7526,9 @@
       "banRate": 0.11,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "darius",
@@ -7259,7 +7724,9 @@
       "banRate": 14.8,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "diana",
@@ -7483,7 +7950,9 @@
       "banRate": 0.13,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "dr_mundo",
@@ -7681,7 +8150,11 @@
       "banRate": 4.38,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "passive"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "draven",
@@ -7876,7 +8349,9 @@
       "banRate": 14.72,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "ekko",
@@ -8068,7 +8543,11 @@
       "banRate": 0.62,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [],
+    "conditionalCCSlots": [
+      "w"
+    ]
   },
   {
     "id": "evelynn",
@@ -8260,7 +8739,11 @@
       "banRate": 0.95,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [],
+    "conditionalCCSlots": [
+      "w"
+    ]
   },
   {
     "id": "ezreal",
@@ -8483,7 +8966,9 @@
       "banRate": 1.43,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "fiddlesticks",
@@ -8702,7 +9187,12 @@
       "banRate": 0.34,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "passive",
+      "q"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "fiora",
@@ -8898,7 +9388,11 @@
       "banRate": 0.94,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [],
+    "conditionalCCSlots": [
+      "w"
+    ]
   },
   {
     "id": "fizz",
@@ -9093,7 +9587,11 @@
       "banRate": 12.63,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "galio",
@@ -9308,7 +9806,13 @@
       "banRate": 6.12,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "w",
+      "e",
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "garen",
@@ -9505,7 +10009,9 @@
       "banRate": 3.88,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "gragas",
@@ -9720,7 +10226,11 @@
       "banRate": 0.04,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "graves",
@@ -9912,7 +10422,9 @@
       "banRate": 1.75,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "gwen",
@@ -9984,70 +10496,81 @@
     "abilities": [
       {
         "id": "gwen_q",
-        "name": "快刀剪乱",
+        "name": "Snip Snip! (4 charges)",
         "damageType": "magic",
         "base": [
-          14.0,
-          18.0,
-          22.0,
-          26.0
+          140,
+          180,
+          220,
+          260
         ],
         "scaling": {
-          "ap": 0.06
+          "ap": 0.6
         },
         "cooldown": [
-          6.0,
-          5.0,
-          4.0,
-          3.0
+          6.5,
+          5.5,
+          4.5,
+          3.5
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 65-69",
+          "5 snips of 14/18/22/26 + 6% AP plus final snip 70/90/110/130 + 30% AP. CN data had cooldown 6/5/4/3; Global is 6.5/5.5/4.5/3.5."
+        ]
       },
       {
         "id": "gwen_e",
-        "name": "断续疾走",
+        "name": "Skip 'n Slash",
         "damageType": "magic",
         "base": [
-          10.0,
-          10.0,
-          10.0,
-          10.0
+          10,
+          10,
+          10,
+          10
         ],
         "scaling": {
           "ap": 0.18
         },
         "cooldown": [
-          13.0,
-          12.0,
-          10.0,
-          9.0
+          13.5,
+          12,
+          10.5,
+          9
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 65-69"
+        ]
       },
       {
         "id": "gwen_r",
-        "name": "引针簇射",
+        "name": "Needlework (3 casts)",
         "damageType": "magic",
         "base": [
-          35.0,
-          50.0,
-          65.0
+          315,
+          450,
+          585
         ],
         "scaling": {
-          "ap": 0.1
+          "ap": 0.9
         },
         "cooldown": [
-          75.0,
-          65.0,
-          55.0
+          75,
+          65,
+          55
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 65-69",
+          "1 + 3 + 5 needles of 35/50/65 + 10% AP each, summed. CN parse had only the first needle."
+        ]
       }
     ],
     "rawSkills": [
@@ -10104,7 +10627,9 @@
       "banRate": 3.48,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "hecarim",
@@ -10319,7 +10844,11 @@
       "banRate": 0.63,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "heimerdinger",
@@ -10534,7 +11063,12 @@
       "banRate": 3.48,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e",
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "hwei",
@@ -10749,7 +11283,13 @@
       "banRate": 9.64,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e"
+    ],
+    "conditionalCCSlots": [
+      "q"
+    ]
   },
   {
     "id": "irelia",
@@ -10965,7 +11505,11 @@
       "banRate": 1.96,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "janna",
@@ -11139,7 +11683,11 @@
       "banRate": 0.49,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "q"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "jarvan_iv",
@@ -11331,7 +11879,11 @@
       "banRate": 1.32,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [],
+    "conditionalCCSlots": [
+      "q"
+    ]
   },
   {
     "id": "jhin",
@@ -11551,7 +12103,11 @@
       "banRate": 1.39,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [],
+    "conditionalCCSlots": [
+      "w"
+    ]
   },
   {
     "id": "jinx",
@@ -11722,7 +12278,11 @@
       "banRate": 2.12,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "kai_sa",
@@ -11895,7 +12455,11 @@
       "banRate": 1.5,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "passive"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "kalista",
@@ -12066,7 +12630,11 @@
       "banRate": 16.53,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "karma",
@@ -12258,7 +12826,11 @@
       "banRate": 0.64,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "w"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "kassadin",
@@ -12476,7 +13048,9 @@
       "banRate": 0.27,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "katarina",
@@ -12670,7 +13244,9 @@
       "banRate": 1.51,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "kayle",
@@ -12865,7 +13441,9 @@
       "banRate": 0.78,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "kennen",
@@ -13085,7 +13663,11 @@
       "banRate": 1.3,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "passive"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "kha_zix",
@@ -13279,7 +13861,11 @@
       "banRate": 0.96,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "q"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "kindred",
@@ -13427,7 +14013,9 @@
       "banRate": 0.36,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "kogmaw",
@@ -13620,7 +14208,9 @@
       "banRate": 0.37,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "lee_sin",
@@ -13840,7 +14430,11 @@
       "banRate": 11.36,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "leona",
@@ -14067,7 +14661,13 @@
       "banRate": 9.86,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "q",
+      "e",
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "lillia",
@@ -14282,7 +14882,11 @@
       "banRate": 0.81,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "lissandra",
@@ -14497,7 +15101,12 @@
       "banRate": 3.25,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "w",
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "lucian",
@@ -14690,7 +15299,11 @@
       "banRate": 0.66,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "passive"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "lulu",
@@ -14861,7 +15474,11 @@
       "banRate": 4.98,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "lux",
@@ -15053,7 +15670,9 @@
       "banRate": 24.96,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "malphite",
@@ -15270,7 +15889,11 @@
       "banRate": 33.73,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "maokai",
@@ -15465,7 +16088,12 @@
       "banRate": 1.36,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "w",
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "master_yi",
@@ -15636,7 +16264,9 @@
       "banRate": 38.62,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "mel",
@@ -15828,7 +16458,11 @@
       "banRate": 13.87,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "milio",
@@ -15976,7 +16610,11 @@
       "banRate": 3.07,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "miss_fortune",
@@ -16174,7 +16812,9 @@
       "banRate": 2.16,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "morgana",
@@ -16389,7 +17029,12 @@
       "banRate": 28.68,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "q",
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "nami",
@@ -16607,7 +17252,12 @@
       "banRate": 0.65,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "q",
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "nasus",
@@ -16779,7 +17429,9 @@
       "banRate": 2.38,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "nautilus",
@@ -16994,7 +17646,12 @@
       "banRate": 8.52,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "passive",
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "nidalee",
@@ -17168,7 +17825,9 @@
       "banRate": 1.54,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "nilah",
@@ -17360,7 +18019,9 @@
     ],
     "cnVerified": true,
     "cnRankStats": null,
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "nocturne",
@@ -17552,7 +18213,11 @@
       "banRate": 17.79,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "norra",
@@ -17767,7 +18432,9 @@
       "banRate": 5.45,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "nunu_willump",
@@ -17985,7 +18652,11 @@
       "banRate": 0.09,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "olaf",
@@ -18156,7 +18827,9 @@
       "banRate": 2.45,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "orianna",
@@ -18371,7 +19044,9 @@
       "banRate": 0.93,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "pantheon",
@@ -18587,7 +19262,11 @@
       "banRate": 4.58,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "w"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "poppy",
@@ -18779,7 +19458,13 @@
       "banRate": 0.21,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "r"
+    ],
+    "conditionalCCSlots": [
+      "e"
+    ]
   },
   {
     "id": "pyke",
@@ -18950,7 +19635,11 @@
       "banRate": 4.56,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "rakan",
@@ -19142,7 +19831,12 @@
       "banRate": 1.14,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "w",
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "rammus",
@@ -19335,7 +20029,11 @@
       "banRate": 2.54,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "rell",
@@ -19527,7 +20225,12 @@
       "banRate": 1.71,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "q",
+      "w"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "rengar",
@@ -19725,7 +20428,11 @@
       "banRate": 2.92,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "riven",
@@ -19920,7 +20627,12 @@
       "banRate": 1.73,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "q",
+      "w"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "ryze",
@@ -20123,7 +20835,14 @@
       "banRate": 2.23,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "q"
+    ],
+    "conditionalCCSlots": [
+      "w",
+      "r"
+    ]
   },
   {
     "id": "samira",
@@ -20340,7 +21059,11 @@
       "banRate": 8.26,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [],
+    "conditionalCCSlots": [
+      "passive"
+    ]
   },
   {
     "id": "senna",
@@ -20534,7 +21257,11 @@
       "banRate": 2.7,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "w"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "seraphine",
@@ -20726,7 +21453,13 @@
       "banRate": 6.65,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "r"
+    ],
+    "conditionalCCSlots": [
+      "e"
+    ]
   },
   {
     "id": "shen",
@@ -20875,7 +21608,9 @@
       "banRate": 0.61,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "shyvana",
@@ -21068,7 +21803,9 @@
       "banRate": 1.89,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "singed",
@@ -21240,7 +21977,12 @@
       "banRate": 0.66,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [],
+    "conditionalCCSlots": [
+      "w",
+      "e"
+    ]
   },
   {
     "id": "sivir",
@@ -21413,7 +22155,9 @@
       "banRate": 0.32,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "skarner",
@@ -21632,7 +22376,13 @@
       "banRate": 0.83,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "r"
+    ],
+    "conditionalCCSlots": [
+      "e"
+    ]
   },
   {
     "id": "sona",
@@ -21801,7 +22551,11 @@
       "banRate": 0.9,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "soraka",
@@ -21972,7 +22726,11 @@
       "banRate": 2.16,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "swain",
@@ -22187,7 +22945,13 @@
       "banRate": 10.97,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e"
+    ],
+    "conditionalCCSlots": [
+      "w"
+    ]
   },
   {
     "id": "syndra",
@@ -22402,7 +23166,11 @@
       "banRate": 10.09,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "taliyah",
@@ -22573,7 +23341,12 @@
       "banRate": 0.64,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e",
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "talon",
@@ -22765,7 +23538,9 @@
       "banRate": 0.92,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "teemo",
@@ -22935,7 +23710,9 @@
       "banRate": 25.81,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "thresh",
@@ -23127,7 +23904,11 @@
       "banRate": 18.44,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "q"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "tristana",
@@ -23321,7 +24102,9 @@
       "banRate": 0.6,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "tryndamere",
@@ -23470,7 +24253,11 @@
       "banRate": 26.75,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "w"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "twisted_fate",
@@ -23668,7 +24455,11 @@
       "banRate": 0.75,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "w"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "twitch",
@@ -23816,7 +24607,9 @@
       "banRate": 1.28,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "urgot",
@@ -24035,7 +24828,12 @@
       "banRate": 2.21,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e",
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "varus",
@@ -24254,7 +25052,11 @@
       "banRate": 1.23,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "vayne",
@@ -24454,7 +25256,11 @@
       "banRate": 11.37,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [],
+    "conditionalCCSlots": [
+      "e"
+    ]
   },
   {
     "id": "veigar",
@@ -24649,7 +25455,11 @@
       "banRate": 22.1,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "vel_koz",
@@ -24864,7 +25674,11 @@
       "banRate": 0.62,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "vex",
@@ -25080,7 +25894,12 @@
       "banRate": 1.37,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "passive",
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "vi",
@@ -25273,7 +26092,11 @@
       "banRate": 0.56,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "viego",
@@ -25472,7 +26295,11 @@
       "banRate": 4.29,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "w"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "viktor",
@@ -25667,7 +26494,11 @@
       "banRate": 2.98,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "w"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "vladimir",
@@ -25884,7 +26715,9 @@
       "banRate": 2.93,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "warwick",
@@ -26034,7 +26867,12 @@
       "banRate": 0.35,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e",
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "wukong",
@@ -26106,52 +26944,96 @@
     "abilities": [
       {
         "id": "wukong_q",
-        "name": "定海神针",
+        "name": "Golden Staff",
         "damageType": "physical",
         "base": [
-          60.0,
-          90.0,
-          120.0,
-          150.0
+          60,
+          90,
+          120,
+          150
         ],
         "scaling": {
-          "totalAD": 0.425
+          "totalAD": 0.35
         },
         "cooldown": [
-          8.0,
-          7.0,
-          7.0,
-          6.0
+          8,
+          7.5,
+          7,
+          6.5
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip",
+        "source": "global-7.3-ingame",
         "parseNotes": [
-          "ratio varies by rank; using mean"
-        ]
+          "Pages 78-82"
+        ],
+        "scalingByRank": {
+          "totalAD": [
+            0.35,
+            0.4,
+            0.45,
+            0.5
+          ]
+        }
       },
       {
         "id": "wukong_e",
-        "name": "腾云突击",
+        "name": "Nimbus Strike",
         "damageType": "physical",
         "base": [
-          70.0,
-          110.0,
-          150.0,
-          190.0
+          70,
+          110,
+          150,
+          190
         ],
         "scaling": {
           "bonusAD": 0.8
         },
         "cooldown": [
-          8.0,
-          8.0,
-          8.0,
-          8.0
+          8,
+          8,
+          8,
+          8
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 78-82"
+        ]
+      },
+      {
+        "id": "wukong_r",
+        "hits": 1,
+        "canCrit": false,
+        "scaling": {
+          "totalAD": 4.4,
+          "targetMaxHP": 0.2
+        },
+        "name": "Cyclone (cast + recast)",
+        "damageType": "physical",
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "scalingByRank": {
+          "targetMaxHP": [
+            0.2,
+            0.28,
+            0.36
+          ]
+        },
+        "cooldown": [
+          80,
+          70,
+          60
+        ],
+        "source": "global-7.3-ingame",
+        "parseNotes": [
+          "Pages 78-82",
+          "220% AD + 10/14/18% target max HP per cast, recast once, summed. Missing from the CN parse."
+        ]
       }
     ],
     "rawSkills": [
@@ -26208,7 +27090,11 @@
       "banRate": 0.82,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "xayah",
@@ -26400,7 +27286,11 @@
       "banRate": 0.83,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "xin_zhao",
@@ -26594,7 +27484,11 @@
       "banRate": 2.63,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "q"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "yasuo",
@@ -26788,7 +27682,12 @@
       "banRate": 14.6,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "q",
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "yone",
@@ -26958,7 +27857,12 @@
       "banRate": 9.43,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "q",
+      "r"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "yunara",
@@ -27131,7 +28035,9 @@
       "banRate": 7.32,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "yuumi",
@@ -27302,7 +28208,11 @@
       "banRate": 27.19,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "w"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "zed",
@@ -27473,7 +28383,9 @@
       "banRate": 3.24,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "zeri",
@@ -27698,7 +28610,9 @@
       "banRate": 0.16,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "ziggs",
@@ -27913,7 +28827,9 @@
       "banRate": 4.6,
       "statDate": "20261130"
     },
-    "hardCC": false
+    "hardCC": false,
+    "hardCCSlots": [],
+    "conditionalCCSlots": []
   },
   {
     "id": "zilean",
@@ -28061,7 +28977,11 @@
       "banRate": 0.76,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "q"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "zoe",
@@ -28258,7 +29178,11 @@
       "banRate": 0.57,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e"
+    ],
+    "conditionalCCSlots": []
   },
   {
     "id": "zyra",
@@ -28450,6 +29374,11 @@
       "banRate": 28.33,
       "statDate": "20261130"
     },
-    "hardCC": true
+    "hardCC": true,
+    "hardCCSlots": [
+      "e",
+      "r"
+    ],
+    "conditionalCCSlots": []
   }
 ]

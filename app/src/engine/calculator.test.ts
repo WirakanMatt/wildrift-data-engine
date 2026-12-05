@@ -44,6 +44,12 @@ import { getItemKitTooltip } from "./explanations";
 import { getRuneTooltip } from "./runes";
 import { formatItemStatsSummary } from "./format";
 import type { BuildConfig, Champion, ChampionArchetype, Item, Rune, TargetDummy, ThreatProfile } from "./types";
+import observedBuilds from "./__fixtures__/observed_builds_global73.json";
+import { ICE_LATE_CC_MIN_WINDOW, iceTriggers } from "./calc/keystoneWindows";
+import { abilityRawDamage } from "./calc/evaluateBuild";
+import { optimizeBuildMath } from "./optimize/mathBuild";
+import { resolveRuneSeed } from "./optimize/optimizeSingleBuild";
+import type { Ability } from "./types";
 
 const MOCK_JAYCE: Champion = {
   id: "jayce",
@@ -2224,7 +2230,12 @@ describe("Wild Rift Combat Math Engine", () => {
       utilityTags: ["Anti-Shield"],
     };
     const runes: Rune[] = [
-      { id: "conqueror", name: "Conqueror", slot: "keystone", tree: "Precision", maxStacks: 6 },
+      // Real CN 7.3 Conqueror values (a stat-less mock has zero modeled value and would lose
+      // to any keystone once all keystones share the same minor page).
+      {
+        id: "conqueror", name: "Conqueror", slot: "keystone", tree: "Precision", maxStacks: 6,
+        perStackAdaptiveAD: { min: 3, max: 5 }, perStackAdaptiveAP: { min: 5, max: 8 }, atMaxStacksOmnivamp: { melee: 0.09, ranged: 0.05 },
+      },
       { id: "first_strike", name: "First Strike", slot: "keystone", tree: "Domination", maxStacks: 1, bonusTrueDamagePct: 0.07 },
       { id: "none", name: "None", slot: "keystone", maxStacks: 0 },
     ];
@@ -4463,7 +4474,7 @@ describe("Keystone window co-optimization (docs/engine-spec.md)", () => {
     expect(eligibleKeystones(noCC, "ADFighter", runes).some((r) => r.id === "ice_overlord")).toBe(false);
     expect(eligibleKeystones(base, "ADFighter", runes).some((r) => r.id === "aery" || r.id === "guardian")).toBe(false);
     const ice = runes.find((r) => r.id === "ice_overlord")!;
-    const withCC = aggregateStats({ ...base, hardCC: true }, 15, [], ice, 1);
+    const withCC = aggregateStats({ ...base, hardCC: true, hardCCSlots: ["e"] }, 15, [], ice, 1);
     const without = aggregateStats(noCC, 15, [], ice, 1);
     expect(without.armor).toBeLessThan(withCC.armor);
   });
@@ -4522,3 +4533,117 @@ describe("Keystone window co-optimization (docs/engine-spec.md)", () => {
     expect((fighters.ice_overlord ?? 0) / fighterTotal).toBeLessThanOrEqual(0.35);
   }, 120000);
 });
+
+describe("Kit rules, verified kits and observed builds (Global 7.3)", () => {
+  const champions = publishedChampionsRaw as unknown as Champion[];
+  const items = publishedItemsRaw as unknown as Item[];
+  const runes = publishedRunesRaw as unknown as Rune[];
+  const champ = (id: string) => champions.find((c) => c.id === id)!;
+  const target: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 130, mr: 85 };
+  const threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 2800 };
+  const stats = { totalAD: 200, bonusAD: 100, ap: 100, bonusHP: 1000, maxHP: 3000 };
+
+  it("Ice Overlord kit rule: reliable basic CC triggers in trades, ultimate-only or conditional CC only in the 10s fight", () => {
+    const base = champ("darius");
+    const reliable = { ...base, hardCC: true, hardCCSlots: ["q"], conditionalCCSlots: [] };
+    const ultOnly = { ...base, hardCC: true, hardCCSlots: ["r"], conditionalCCSlots: [] };
+    const conditional = { ...base, hardCC: true, hardCCSlots: [], conditionalCCSlots: ["e"] };
+    const none = { ...base, hardCC: false, hardCCSlots: [], conditionalCCSlots: [] };
+    for (const w of FIGHT_WINDOWS) expect(iceTriggers(reliable, w)).toBe(true);
+    for (const c of [ultOnly, conditional]) {
+      expect(iceTriggers(c, 2)).toBe(false);
+      expect(iceTriggers(c, 5)).toBe(false);
+      expect(iceTriggers(c, ICE_LATE_CC_MIN_WINDOW)).toBe(true);
+    }
+    expect(eligibleKeystones(none, "ADFighter", runes).some((r) => r.id === "ice_overlord")).toBe(false);
+    expect(eligibleKeystones(conditional, "ADFighter", runes).some((r) => r.id === "ice_overlord")).toBe(true);
+  });
+
+  it("CN tooltip CC classification: conditions and minion-only CC are not counted as reliable", () => {
+    // Sett E stuns only with enemies on both sides; Camille E only on a wall dash; Aatrox R fears minions only.
+    expect(champ("sett").hardCCSlots).toEqual(["r"]);
+    expect(champ("sett").conditionalCCSlots).toEqual(["e"]);
+    expect(champ("camille").hardCCSlots).toEqual([]);
+    expect(champ("camille").conditionalCCSlots).toEqual(["e"]);
+    expect(champ("aatrox").hardCCSlots).not.toContain("r");
+    expect(champ("volibear").hardCCSlots).toContain("q");
+  });
+
+  it("per-rank scaling and stat-dependent target %HP (Global 7.3 verified kits)", () => {
+    const ab: Ability = {
+      id: "test_q", name: "Test", damageType: "physical", base: [0, 0, 0, 0], scaling: { totalAD: 1 },
+      scalingByRank: { totalAD: [1, 2, 3, 4] }, cooldown: [5], hits: 1, canCrit: false,
+    } as Ability;
+    expect(abilityRawDamage(ab, 0, stats, 0, 0, target)).toBeCloseTo(200);
+    expect(abilityRawDamage(ab, 3, stats, 0, 0, target)).toBeCloseTo(800);
+    expect(abilityRawDamage(ab, 9, stats, 0, 0, target)).toBeCloseTo(800);
+    // Sett Q style: 2% target max HP per 100 total AD -> 4% at 200 AD.
+    const pct: Ability = { ...ab, scaling: { targetMaxHPPer100AD: 0.02 }, scalingByRank: undefined };
+    expect(abilityRawDamage(pct, 0, stats, 0, 0, target)).toBeCloseTo(0.04 * target.maxHP);
+    const pctAp: Ability = { ...ab, scaling: { targetMaxHPPer100AP: 0.01, targetMaxHPPer100BonusAD: 0.01 }, scalingByRank: undefined };
+    expect(abilityRawDamage(pctAp, 0, stats, 0, 0, target)).toBeCloseTo(0.02 * target.maxHP);
+  });
+
+  it("Global 7.3 in-game values replace CN values where they differ (owner screenshots)", () => {
+    const gwenQ = champ("gwen").abilities.find((a) => a.id === "gwen_q")!;
+    expect(gwenQ.cooldown).toEqual([6.5, 5.5, 4.5, 3.5]);
+    expect(gwenQ.source).toBe("global-7.3-ingame");
+    const choR = champ("chogath").abilities.find((a) => a.id === "chogath_r" || a.id === "cho_r")!;
+    expect(choR.cooldown).toEqual([70, 60, 50]);
+  });
+
+  it("item sustain (lifesteal/omnivamp) raises window durability", () => {
+    const c = champ("darius");
+    const build = (itemIds: string[]): BuildConfig => ({ itemIds, keystoneId: "conqueror", keystoneStacks: 6 });
+    const sustain = items.find((it) => (it.stats.vamp ?? 0) > 0)!;
+    const withItem = evaluateKeystoneWindows(c, 13, build([sustain.id]), items, runes, target, threat, "ADFighter");
+    const zeroHeal = { ...sustain, stats: { ...sustain.stats, vamp: 0 } };
+    const without = evaluateKeystoneWindows(c, 13, build([sustain.id]), items.map((it) => (it.id === sustain.id ? zeroHeal : it)), runes, target, threat, "ADFighter");
+    expect(withItem.windows[10].durability).toBeGreaterThan(without.windows[10].durability);
+  });
+
+  it("experimental math engine: legal, deterministic builds with one pair of boots", () => {
+    const c = champ("gnar");
+    const pool = items.filter((it) => it.englishVerified !== false && !it.uniqueGroups.includes("support_quest"));
+    const bootPool = pool.filter((it) => it.category === "Boots");
+    const corePool = pool.filter((it) => it.category !== "Boots");
+    const input = {
+      champion: c, archetype: "ADFighter" as const, focus: "Standard" as const, corePool, bootPool,
+      allItems: items, allRunes: runes, target, threat,
+      seed: resolveRuneSeed(c, "ADFighter", "Standard", true, runes),
+    };
+    const a = optimizeBuildMath(input);
+    const b = optimizeBuildMath(input);
+    expect(a.build).toEqual(b.build);
+    expect(a.build.itemIds).toHaveLength(6);
+    expect(new Set(a.build.itemIds).size).toBe(6);
+    expect(a.build.itemIds.filter((id) => bootPool.some((it) => it.id === id))).toHaveLength(1);
+    const chosen = a.build.itemIds.map((id) => items.find((it) => it.id === id)!);
+    const groups = chosen.flatMap((it) => it.uniqueGroups);
+    expect(new Set(groups).size).toBe(groups.length);
+  });
+
+  it("agreement with observed GM/Challenger builds does not regress (Measured, owner screenshots)", () => {
+    let itemHits = 0;
+    let itemTotal = 0;
+    let keystoneHits = 0;
+    let keystoneTotal = 0;
+    for (const obs of observedBuilds.builds) {
+      const built = generateStarterBuilds(champ(obs.champion), items, runes, target, threat)[0].build;
+      itemHits += obs.items.filter((id) => built.itemIds.includes(id)).length;
+      itemTotal += obs.items.length;
+      if (obs.keystone) {
+        keystoneTotal += 1;
+        if (built.keystoneId === obs.keystone) keystoneHits += 1;
+      }
+    }
+    // Baseline for the rule engine on 2026-12-05. Raise these when the model improves; never lower them silently.
+    expect(itemTotal).toBe(21);
+    expect(keystoneTotal).toBe(3);
+    expect(itemHits).toBeGreaterThanOrEqual(AGREEMENT_FLOOR.items);
+    expect(keystoneHits).toBeGreaterThanOrEqual(AGREEMENT_FLOOR.keystones);
+  }, 120000);
+});
+
+// Rule engine on 2026-12-05: 10 of 21 items, 1 of 3 keystones (experimental math engine: 3 of 21, 0 of 3).
+const AGREEMENT_FLOOR = { items: 10, keystones: 1 };

@@ -16,6 +16,12 @@ export interface AbilityScaling {
   targetMaxHP?: number;
   targetBonusHP?: number;
   targetMissingHP?: number;
+  /** Target max-HP fraction added per 100 total AD (e.g. Sett Q "1% + 0.01% per AD" -> 0.01). */
+  targetMaxHPPer100AD?: number;
+  /** Target max-HP fraction added per 100 bonus AD (e.g. Ambessa Q "4% + 0.04% bonus AD" -> 0.04). */
+  targetMaxHPPer100BonusAD?: number;
+  /** Target max-HP fraction added per 100 AP (e.g. Gwen passive "1% + 0.005% AP" -> 0.005). */
+  targetMaxHPPer100AP?: number;
 }
 
 export interface Ability {
@@ -28,9 +34,14 @@ export interface Ability {
   hits: number;
   canCrit: boolean;
   triggersOnHit?: boolean;
-  /** Provenance: absent for hand-calibrated kits, "cn-7.3-tooltip" when parsed from Tencent CN 7.3 data. */
+  /**
+   * Provenance: absent for hand-calibrated kits, "cn-7.3-tooltip" when parsed from Tencent CN 7.3 data,
+   * "global-7.3-ingame" when verified against Global 7.3 in-game tooltips (Measured).
+   */
   source?: string;
   parseNotes?: string[];
+  /** Per-rank ratios from the in-game table; overrides `scaling[key]` at that rank. */
+  scalingByRank?: Partial<Record<keyof AbilityScaling, number[]>>;
   selfShield?: {
     flat?: number;
     maxHpRatio?: number;
@@ -135,6 +146,10 @@ export interface Champion {
   abilities: Ability[];
   /** Has an immobilizing hard CC in its kit (Heuristic, from CN tooltip keywords). Gates Ice Overlord. */
   hardCC?: boolean;
+  /** Slots ("passive", "q", "w", "e", "r") with an unconditional hard CC on champions (Heuristic, CN tooltip keywords). */
+  hardCCSlots?: string[];
+  /** Slots whose only hard CC needs a condition ("if": wall, both sides, dash hit) (Heuristic, CN tooltip keywords). */
+  conditionalCCSlots?: string[];
   rawSkills?: Array<{
     spellKey: string;
     name: string;

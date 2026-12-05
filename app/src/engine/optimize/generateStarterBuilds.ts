@@ -7,9 +7,10 @@ import { MANA_BURN_ITEM_IDS, hasBonusResistAbilityScaling, isApBurstAssassin, is
 import { isBootItem } from "./itemPredicates";
 import { coOptimizeKeystone } from "./keystoneCoOpt";
 import { isItemAllowedForArchetype } from "./legality";
-import { optimizeSingleBuild } from "./optimizeSingleBuild";
+import { optimizeBuildMath } from "./mathBuild";
+import { optimizeSingleBuild, resolveRuneSeed } from "./optimizeSingleBuild";
 import { defaultRuneTemplate } from "./runeTemplate";
-import type { GeneratedStarterBuild, StrategyFocus } from "./strategyTypes";
+import type { BuildEngine, GeneratedStarterBuild, StrategyFocus } from "./strategyTypes";
 
 function getVariantSpecs(
   champion: Champion,
@@ -132,8 +133,10 @@ export function generateStarterBuilds(
   target: TargetDummy,
   threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 2800 },
   calibration?: CalibrationProfile,
-  role?: DraftRole
+  role?: DraftRole,
+  options: { engine?: BuildEngine } = {}
 ): GeneratedStarterBuild[] {
+  const engine = options.engine ?? "rules";
   const safeThreat = threat ?? { magicShare: 0.5, incomingBurst: 2800 };
   const archetype = inferChampionArchetype(champion);
   const isManaless = isManalessChampion(champion);
@@ -160,7 +163,33 @@ export function generateStarterBuilds(
   );
   const specs = getVariantSpecs(champion, archetype, target, safeThreat);
 
-  const results = specs.map((spec) => {
+  const results = specs.map((spec): GeneratedStarterBuild => {
+    if (engine === "math" && archetype !== "Enchanter") {
+      const decision = optimizeBuildMath({
+        champion,
+        archetype,
+        focus: spec.focus,
+        corePool: nonBootPool,
+        bootPool,
+        allItems: items,
+        allRunes: runes,
+        target: spec.evalTarget,
+        threat: safeThreat,
+        seed: resolveRuneSeed(champion, archetype, spec.focus, isManaless, runes),
+      });
+      return {
+        id: spec.id,
+        label: spec.label,
+        focus: spec.focus,
+        archetype,
+        description: spec.description,
+        build: decision.build,
+        evaluation: evaluateBuild(champion, 15, decision.build, items, runes, target, safeThreat, calibration),
+        flexPivots: [],
+        keystoneRanking: decision.ranking,
+        closeCall: decision.closeCall,
+      };
+    }
     const filteredCore = nonBootPool.filter((it) =>
       isItemAllowedForArchetype(
         it,
@@ -229,13 +258,14 @@ export function generateStarterBuilds(
       evaluation,
       flexPivots: [],
       keystoneRanking: decision.ranking,
+        closeCall: decision.closeCall,
     };
   });
 
   const standardIdx = results.findIndex((r) => r.focus === "Standard");
   const burstIdx = results.findIndex((r) => r.focus === "Burst");
 
-  if (standardIdx !== -1 && burstIdx !== -1) {
+  if (engine === "rules" && standardIdx !== -1 && burstIdx !== -1) {
     const standard = results[standardIdx];
     let pureBurst = results[burstIdx];
 

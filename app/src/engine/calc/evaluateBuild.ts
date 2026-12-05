@@ -1,5 +1,5 @@
 import type { CalibrationProfile } from "../matchLog";
-import type { BuildConfig, Champion, EvaluationResult, Item, Rune, TargetDummy, ThreatProfile } from "../types";
+import type { Ability, AbilityScaling, BuildConfig, Champion, EvaluationResult, Item, Rune, TargetDummy, ThreatProfile } from "../types";
 import { aggregateStats } from "./aggregateStats";
 import { inferChampionArchetype } from "./archetype";
 import { abilityRankIndex } from "./abilityRanks";
@@ -9,6 +9,38 @@ import { computeBurnAffinity } from "./kitAnalysis";
 import { computeEffectiveResist, getActiveMinorRuneIds, postMitigationMultiplier } from "./mitigation";
 import { computeSimulatedWPA } from "./simulatedWpa";
 import { synthesizeArchetypeAbilities } from "./synthesizeAbilities";
+
+/** Pre-mitigation damage per hit from an ability's ratios at `rankIdx` (base excluded). */
+export function abilityRawDamage(
+  ab: Ability,
+  rankIdx: number,
+  stats: { totalAD: number; bonusAD: number; ap: number; bonusHP: number; maxHP: number },
+  bonusArmor: number,
+  bonusMR: number,
+  target: TargetDummy
+): number {
+  const r = (key: keyof AbilityScaling): number => {
+    const byRank = ab.scalingByRank?.[key];
+    return byRank && byRank.length > 0 ? byRank[Math.min(rankIdx, byRank.length - 1)] : ab.scaling[key] ?? 0;
+  };
+  const targetMaxHpPct =
+    r("targetMaxHP") +
+    (r("targetMaxHPPer100AD") * stats.totalAD) / 100 +
+    (r("targetMaxHPPer100BonusAD") * stats.bonusAD) / 100 +
+    (r("targetMaxHPPer100AP") * stats.ap) / 100;
+  return (
+    r("totalAD") * stats.totalAD +
+    r("bonusAD") * stats.bonusAD +
+    r("ap") * stats.ap +
+    r("bonusHP") * stats.bonusHP +
+    r("maxHP") * stats.maxHP +
+    r("bonusArmor") * bonusArmor +
+    r("bonusMR") * bonusMR +
+    targetMaxHpPct * target.maxHP +
+    r("targetBonusHP") * target.bonusHP +
+    r("targetMissingHP") * (target.maxHP * 0.5)
+  );
+}
 
 export function evaluateBuild(
   champion: Champion,
@@ -331,18 +363,7 @@ export function evaluateBuild(
       return { name: ab.name, damage: 0, cooldown: ab.cooldown[0] ?? 1 };
     }
     const base = ab.base[rankIdx] ?? 0;
-    const rawPerHit =
-      base +
-      (ab.scaling.totalAD ?? 0) * stats.totalAD +
-      (ab.scaling.bonusAD ?? 0) * stats.bonusAD +
-      (ab.scaling.ap ?? 0) * stats.ap +
-      (ab.scaling.bonusHP ?? 0) * stats.bonusHP +
-      (ab.scaling.maxHP ?? 0) * stats.maxHP +
-      (ab.scaling.bonusArmor ?? 0) * bonusArmor +
-      (ab.scaling.bonusMR ?? 0) * bonusMR +
-      (ab.scaling.targetMaxHP ?? 0) * target.maxHP +
-      (ab.scaling.targetBonusHP ?? 0) * target.bonusHP +
-      (ab.scaling.targetMissingHP ?? 0) * (target.maxHP * 0.5);
+    const rawPerHit = abilityRawDamage(ab, rankIdx, stats, bonusArmor, bonusMR, target) + base;
 
     const hitMultiplier = ab.canCrit ? critFactor : 1;
     const resistMult =

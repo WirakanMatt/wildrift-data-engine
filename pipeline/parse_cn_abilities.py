@@ -250,6 +250,48 @@ def load_hero(cn_id: str) -> dict[str, Any] | None:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def spell_text(spell: dict[str, Any]) -> str:
+    return " ".join(spell.get("detail") or [spell.get("description", "")])
+
+
+CC_CONDITION_WORDS = ("若", "如果")  # "if ...": CC only when a condition is met (wall, both sides, dash hit)
+CC_NOT_ON_CHAMPION_WORDS = ("小兵", "野怪", "抵御")  # CC on minions/monsters only, or CC that is blocked
+
+
+def cc_kind(text: str) -> str | None:
+    """'reliable', 'conditional' or None for one tooltip (Heuristic keyword match per sentence)."""
+    kinds: set[str] = set()
+    for word in HARD_CC_WORDS:
+        start = 0
+        while (i := text.find(word, start)) >= 0:
+            start = i + len(word)
+            sentence_start = max(text.rfind("。", 0, i), text.rfind("；", 0, i)) + 1
+            before = text[sentence_start:i]
+            if any(w in before for w in CC_NOT_ON_CHAMPION_WORDS):
+                continue
+            kinds.add("conditional" if any(w in before for w in CC_CONDITION_WORDS) else "reliable")
+    if "reliable" in kinds:
+        return "reliable"
+    return "conditional" if kinds else None
+
+
+def cc_slots(hero: dict[str, Any]) -> tuple[list[str], list[str]]:
+    """(reliable, conditional-only) slots among "passive", "q", "w", "e", "r"."""
+    spells = hero.get("spells", [])
+    actives = [s for s in spells if s.get("spellKey") == "active"]
+    named = [("passive", s) for s in spells if s.get("spellKey") != "active"] + list(zip(SLOTS, actives[:4]))
+    reliable: list[str] = []
+    conditional: list[str] = []
+    for slot, spell in named:
+        kind = cc_kind(spell_text(spell))
+        if kind == "reliable" and slot not in reliable:
+            reliable.append(slot)
+    for slot, spell in named:
+        if slot not in reliable and slot not in conditional and cc_kind(spell_text(spell)) == "conditional":
+            conditional.append(slot)
+    return reliable, conditional
+
+
 def parse_hero(champ_id: str, hero: dict[str, Any]) -> tuple[list[dict[str, Any]], bool]:
     actives = [s for s in hero.get("spells", []) if s.get("spellKey") == "active"]
     abilities = []
@@ -257,9 +299,8 @@ def parse_hero(champ_id: str, hero: dict[str, Any]) -> tuple[list[dict[str, Any]
         ab = parse_spell(champ_id, slot, spell)
         if ab:
             abilities.append(ab)
-    all_text = " ".join(" ".join(s.get("detail") or [s.get("description", "")]) for s in hero.get("spells", []))
-    hard_cc = any(word in all_text for word in HARD_CC_WORDS)
-    return abilities, hard_cc
+    reliable, conditional = cc_slots(hero)
+    return abilities, bool(reliable or conditional)
 
 
 def validate(champions: list[dict[str, Any]]) -> None:
@@ -305,6 +346,7 @@ def apply(paths: list[Path]) -> None:
                 continue
             parsed, hard_cc = parse_hero(champ["id"], hero)
             champ["hardCC"] = hard_cc
+            champ["hardCCSlots"], champ["conditionalCCSlots"] = cc_slots(hero)
             existing = champ.get("abilities") or []
             hand = [a for a in existing if a.get("source") != SOURCE_TAG]
             if hand:

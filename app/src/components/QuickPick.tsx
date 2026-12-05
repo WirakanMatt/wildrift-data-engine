@@ -258,6 +258,10 @@ function DecisionCard({ champion, enemy, role, items, runes, draftThreat, matchu
     ...coreSteps.map((step) => ({ label: step.phase, name: step.itemName, icon: step.itemId ? itemMap.get(step.itemId)?.icon : undefined })),
   ];
   const page = starter.build.runePage;
+  const runeName = runes.find((entry) => entry.id === starter.build.keystoneId)?.name ?? starter.build.keystoneId;
+  const closeCall = starter.closeCall && starter.closeCall.runnerUpId !== starter.build.keystoneId ? starter.closeCall : undefined;
+  const closeCallRunner = closeCall ? runes.find((entry) => entry.id === closeCall.runnerUpId) : undefined;
+  const closeCallMargin = closeCall ? Math.max(0.1, closeCall.margin * 100).toFixed(1) : "";
   const runeSlots = page ? [
     { id: starter.build.keystoneId, label: "Keystone" },
     { id: page.primaryRow1, label: `Primary 1 · ${page.primaryTree}` },
@@ -307,6 +311,11 @@ function DecisionCard({ champion, enemy, role, items, runes, draftThreat, matchu
           ))}
         </ul>
       ) : <p>A complete rune page is unavailable in this catalog.</p>}
+      {closeCallRunner && (
+        <p>
+          Close call: {closeCallRunner.name} scores within {closeCallMargin}% of {runeName}. Either keystone works here.
+        </p>
+      )}
       <details>
         <summary>Why this works</summary>
         <p>{reason}</p>
