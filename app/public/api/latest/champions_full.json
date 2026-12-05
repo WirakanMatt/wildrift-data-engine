@@ -4277,6 +4277,14 @@
         "scaling": {
           "totalAD": 0.825
         },
+        "scalingByRank": {
+          "totalAD": [
+            0.75,
+            0.8,
+            0.85,
+            0.9
+          ]
+        },
         "cooldown": [
           12.0,
           10.0,
@@ -4287,7 +4295,7 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean"
+          "ratio varies by rank; per-rank table kept"
         ]
       },
       {
@@ -4469,6 +4477,33 @@
         ]
       },
       {
+        "id": "ahri_q_2",
+        "name": "欺诈宝珠 (part 2)",
+        "damageType": "true",
+        "base": [
+          40.0,
+          75.0,
+          110.0,
+          145.0
+        ],
+        "scaling": {
+          "ap": 0.45
+        },
+        "cooldown": [
+          7.0,
+          7.0,
+          7.0,
+          7.0
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "partOf": "ahri_q",
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "extra damage instance 2 of the same cast"
+        ]
+      },
+      {
         "id": "ahri_w",
         "name": "妖异狐火",
         "damageType": "magic",
@@ -4534,9 +4569,12 @@
           65.0,
           55.0
         ],
-        "hits": 1,
+        "hits": 3,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "+2 recasts assumed to repeat the damage"
+        ]
       }
     ],
     "rawSkills": [
@@ -4714,7 +4752,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "akali_r",
@@ -4736,7 +4777,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -4931,7 +4975,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -5127,7 +5174,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -5523,7 +5573,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "2 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -5900,7 +5953,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "2 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -6052,7 +6108,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "aurora_e",
@@ -6413,6 +6472,14 @@
         "scaling": {
           "totalAD": 2.1
         },
+        "scalingByRank": {
+          "totalAD": [
+            1.8,
+            2.0,
+            2.2,
+            2.4
+          ]
+        },
         "cooldown": [
           8.0,
           7.0,
@@ -6423,7 +6490,7 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean"
+          "ratio varies by rank; per-rank table kept"
         ]
       },
       {
@@ -6445,7 +6512,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -6988,6 +7058,14 @@
         "scaling": {
           "totalAD": 1.55
         },
+        "scalingByRank": {
+          "totalAD": [
+            1.25,
+            1.45,
+            1.65,
+            1.85
+          ]
+        },
         "cooldown": [
           9.0,
           8.0,
@@ -6998,7 +7076,7 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean"
+          "ratio varies by rank; per-rank table kept"
         ]
       },
       {
@@ -7210,6 +7288,14 @@
         "scaling": {
           "totalAD": 1.45
         },
+        "scalingByRank": {
+          "totalAD": [
+            1.3,
+            1.4,
+            1.5,
+            1.6
+          ]
+        },
         "cooldown": [
           9.0,
           8.0,
@@ -7220,7 +7306,7 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean"
+          "ratio varies by rank; per-rank table kept"
         ]
       },
       {
@@ -7468,7 +7554,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -7610,6 +7699,14 @@
         "scaling": {
           "totalAD": 0.425
         },
+        "scalingByRank": {
+          "totalAD": [
+            0.35,
+            0.4,
+            0.45,
+            0.5
+          ]
+        },
         "cooldown": [
           9.0,
           8.0,
@@ -7620,7 +7717,8 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean"
+          "ratio varies by rank; per-rank table kept",
+          "1 conditional/other-target damage instance(s) not counted"
         ]
       },
       {
@@ -7636,6 +7734,14 @@
         "scaling": {
           "totalAD": 0.45
         },
+        "scalingByRank": {
+          "totalAD": [
+            0.3,
+            0.4,
+            0.5,
+            0.6
+          ]
+        },
         "cooldown": [
           5.0
         ],
@@ -7643,7 +7749,7 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean",
+          "ratio varies by rank; per-rank table kept",
           "cooldown rank count differs from tooltip ranks"
         ]
       },
@@ -7892,7 +7998,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -8034,6 +8143,14 @@
         "scaling": {
           "targetMaxHP": 0.245
         },
+        "scalingByRank": {
+          "targetMaxHP": [
+            0.2,
+            0.23,
+            0.26,
+            0.29
+          ]
+        },
         "cooldown": [
           4.0
         ],
@@ -8041,7 +8158,7 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean",
+          "ratio varies by rank; per-rank table kept",
           "current-HP damage approximated as max-HP damage",
           "cooldown rank count differs from tooltip ranks"
         ]
@@ -8236,6 +8353,14 @@
         "scaling": {
           "bonusAD": 1.05
         },
+        "scalingByRank": {
+          "bonusAD": [
+            0.9,
+            1.0,
+            1.1,
+            1.2
+          ]
+        },
         "cooldown": [
           10.0,
           9.0,
@@ -8246,7 +8371,7 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean"
+          "ratio varies by rank; per-rank table kept"
         ]
       },
       {
@@ -8442,6 +8567,33 @@
         "hits": 1,
         "canCrit": false,
         "source": "cn-7.3-tooltip"
+      },
+      {
+        "id": "ekko_q_2",
+        "name": "时间卷曲器 (part 2)",
+        "damageType": "magic",
+        "base": [
+          70.0,
+          105.0,
+          140.0,
+          175.0
+        ],
+        "scaling": {
+          "ap": 0.6
+        },
+        "cooldown": [
+          8.0,
+          7.0,
+          7.0,
+          6.0
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "partOf": "ekko_q",
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "extra damage instance 2 of the same cast"
+        ]
       },
       {
         "id": "ekko_e",
@@ -8851,6 +9003,14 @@
           "ap": 0.825,
           "bonusAD": 0.6
         },
+        "scalingByRank": {
+          "ap": [
+            0.75,
+            0.8,
+            0.85,
+            0.9
+          ]
+        },
         "cooldown": [
           10.0,
           10.0,
@@ -8861,7 +9021,7 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean"
+          "ratio varies by rank; per-rank table kept"
         ]
       },
       {
@@ -9050,6 +9210,14 @@
         "scaling": {
           "targetMaxHP": 0.055
         },
+        "scalingByRank": {
+          "targetMaxHP": [
+            0.04,
+            0.05,
+            0.06,
+            0.07
+          ]
+        },
         "cooldown": [
           13.0,
           13.0,
@@ -9060,7 +9228,7 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean",
+          "ratio varies by rank; per-rank table kept",
           "current-HP damage approximated as max-HP damage"
         ]
       },
@@ -9274,6 +9442,14 @@
         "scaling": {
           "bonusAD": 1.175
         },
+        "scalingByRank": {
+          "bonusAD": [
+            1.1,
+            1.15,
+            1.2,
+            1.25
+          ]
+        },
         "cooldown": [
           12.0,
           10.0,
@@ -9285,7 +9461,7 @@
         "triggersOnHit": true,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean"
+          "ratio varies by rank; per-rank table kept"
         ]
       },
       {
@@ -9486,6 +9662,33 @@
         "source": "cn-7.3-tooltip"
       },
       {
+        "id": "fizz_q_2",
+        "name": "淘气打击 (part 2)",
+        "damageType": "physical",
+        "base": [
+          58.0,
+          58.0,
+          58.0,
+          58.0
+        ],
+        "scaling": {
+          "totalAD": 1.0
+        },
+        "cooldown": [
+          8.0,
+          7.0,
+          7.0,
+          6.0
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "partOf": "fizz_q",
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "extra damage instance 2 of the same cast"
+        ]
+      },
+      {
         "id": "fizz_w",
         "name": "撕裂之潮",
         "damageType": "magic",
@@ -9506,7 +9709,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "fizz_e",
@@ -9681,7 +9887,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "galio_w",
@@ -9917,6 +10126,14 @@
         "scaling": {
           "totalAD": 0.325
         },
+        "scalingByRank": {
+          "totalAD": [
+            0.25,
+            0.3,
+            0.35,
+            0.4
+          ]
+        },
         "cooldown": [
           9.0
         ],
@@ -9924,7 +10141,7 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean",
+          "ratio varies by rank; per-rank table kept",
           "hits=8 from '8次'",
           "cooldown rank count differs from tooltip ranks"
         ]
@@ -9941,6 +10158,13 @@
         "scaling": {
           "targetMissingHP": 0.2
         },
+        "scalingByRank": {
+          "targetMissingHP": [
+            0.15,
+            0.2,
+            0.25
+          ]
+        },
         "cooldown": [
           70.0,
           65.0,
@@ -9950,7 +10174,8 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean"
+          "ratio varies by rank; per-rank table kept",
+          "1 conditional/other-target damage instance(s) not counted"
         ]
       }
     ],
@@ -10323,6 +10548,42 @@
         "source": "cn-7.3-tooltip"
       },
       {
+        "id": "graves_q_2",
+        "name": "穷途末路 (part 2)",
+        "damageType": "physical",
+        "base": [
+          80.0,
+          130.0,
+          180.0,
+          230.0
+        ],
+        "scaling": {
+          "bonusAD": 1.4
+        },
+        "scalingByRank": {
+          "bonusAD": [
+            1.1,
+            1.3,
+            1.5,
+            1.7
+          ]
+        },
+        "cooldown": [
+          10.0,
+          9.0,
+          8.0,
+          7.0
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "partOf": "graves_q",
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "extra damage instance 2 of the same cast",
+          "ratio varies by rank; per-rank table kept"
+        ]
+      },
+      {
         "id": "graves_w",
         "name": "烟幕弹",
         "damageType": "magic",
@@ -10364,7 +10625,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -10938,7 +11202,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "heimerdinger_w",
@@ -11005,7 +11272,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "4 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -11158,7 +11428,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "3 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "hwei_w",
@@ -11204,7 +11477,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "2 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "hwei_r",
@@ -11225,7 +11501,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -11447,7 +11726,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -11966,6 +12248,14 @@
           "ap": 0.6,
           "totalAD": 0.5
         },
+        "scalingByRank": {
+          "totalAD": [
+            0.35,
+            0.45,
+            0.55,
+            0.65
+          ]
+        },
         "cooldown": [
           6.0,
           6.0,
@@ -11976,7 +12266,7 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean"
+          "ratio varies by rank; per-rank table kept"
         ]
       },
       {
@@ -12572,7 +12862,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -12724,7 +13017,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "2 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "karma_w",
@@ -12747,7 +13043,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "2 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "karma_r",
@@ -13549,6 +13848,14 @@
           "ap": 0.3,
           "bonusAD": 0.85
         },
+        "scalingByRank": {
+          "bonusAD": [
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ]
+        },
         "cooldown": [
           12.0,
           10.0,
@@ -13559,8 +13866,9 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean",
-          "hits=5 from '5次'"
+          "ratio varies by rank; per-rank table kept",
+          "hits=5 from '5次'",
+          "1 conditional/other-target damage instance(s) not counted"
         ]
       },
       {
@@ -14150,7 +14458,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -14300,7 +14611,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "lee_sin_w",
@@ -14371,7 +14685,8 @@
         "parseNotes": [
           "unmapped ratio '12%额外'",
           "unmapped ratio '15%额外'",
-          "unmapped ratio '18%额外'"
+          "unmapped ratio '18%额外'",
+          "1 conditional/other-target damage instance(s) not counted"
         ]
       }
     ],
@@ -14757,7 +15072,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "lillia_w",
@@ -14780,7 +15098,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "lillia_e",
@@ -15786,7 +16107,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "malphite_e",
@@ -16356,7 +16680,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "mel_e",
@@ -16379,7 +16706,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "mel_r",
@@ -16400,7 +16730,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "3 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -16721,6 +17054,14 @@
         "scaling": {
           "ap": 0.115
         },
+        "scalingByRank": {
+          "ap": [
+            0.1,
+            0.11,
+            0.12,
+            0.13
+          ]
+        },
         "cooldown": [
           14.0,
           13.0,
@@ -16731,7 +17072,7 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean"
+          "ratio varies by rank; per-rank table kept"
         ]
       },
       {
@@ -16971,7 +17312,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -17371,7 +17715,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -17588,7 +17935,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -17741,7 +18091,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "nidalee_w",
@@ -17909,6 +18262,14 @@
         "scaling": {
           "totalAD": 1.05
         },
+        "scalingByRank": {
+          "totalAD": [
+            0.9,
+            1.0,
+            1.1,
+            1.2
+          ]
+        },
         "cooldown": [
           4.0,
           4.0,
@@ -17919,7 +18280,7 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean"
+          "ratio varies by rank; per-rank table kept"
         ]
       },
       {
@@ -17966,7 +18327,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -18769,7 +19133,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -19136,7 +19503,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "2 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "pantheon_w",
@@ -19159,7 +19529,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "pantheon_e",
@@ -19185,6 +19558,33 @@
         "source": "cn-7.3-tooltip"
       },
       {
+        "id": "pantheon_e_2",
+        "name": "神佑枪阵 (part 2)",
+        "damageType": "physical",
+        "base": [
+          60.0,
+          120.0,
+          180.0,
+          240.0
+        ],
+        "scaling": {
+          "bonusAD": 1.5
+        },
+        "cooldown": [
+          15.0,
+          14.0,
+          13.0,
+          12.0
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "partOf": "pantheon_e",
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "extra damage instance 2 of the same cast"
+        ]
+      },
+      {
         "id": "pantheon_r",
         "name": "大荒星陨",
         "damageType": "physical",
@@ -19203,7 +19603,8 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "unparsed term '贯星长枪伤害'"
+          "unparsed term '贯星长枪伤害'",
+          "1 conditional/other-target damage instance(s) not counted"
         ]
       }
     ],
@@ -19379,7 +19780,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "poppy_r",
@@ -19400,7 +19804,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -19971,7 +20378,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -20312,6 +20722,14 @@
         "scaling": {
           "totalAD": 0.125
         },
+        "scalingByRank": {
+          "totalAD": [
+            0.05,
+            0.1,
+            0.15,
+            0.2
+          ]
+        },
         "cooldown": [
           5.0,
           5.0,
@@ -20322,8 +20740,9 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean",
-          "hits=2 from '2次'"
+          "ratio varies by rank; per-rank table kept",
+          "hits=2 from '2次'",
+          "1 conditional/other-target damage instance(s) not counted"
         ]
       },
       {
@@ -20369,7 +20788,8 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "cooldown rank count differs from tooltip ranks"
+          "cooldown rank count differs from tooltip ranks",
+          "1 conditional/other-target damage instance(s) not counted"
         ]
       }
     ],
@@ -20514,6 +20934,14 @@
         "scaling": {
           "totalAD": 0.625
         },
+        "scalingByRank": {
+          "totalAD": [
+            0.55,
+            0.6,
+            0.65,
+            0.7
+          ]
+        },
         "cooldown": [
           12.0,
           12.0,
@@ -20524,7 +20952,7 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean"
+          "ratio varies by rank; per-rank table kept"
         ]
       },
       {
@@ -21724,7 +22152,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "2 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "shyvana_r",
@@ -22088,6 +22519,14 @@
         "scaling": {
           "totalAD": 0.375
         },
+        "scalingByRank": {
+          "totalAD": [
+            0.3,
+            0.35,
+            0.4,
+            0.45
+          ]
+        },
         "cooldown": [
           12.0
         ],
@@ -22095,7 +22534,7 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean",
+          "ratio varies by rank; per-rank table kept",
           "cooldown rank count differs from tooltip ranks"
         ]
       }
@@ -22472,7 +22911,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "sona_r",
@@ -22668,7 +23110,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -22820,7 +23265,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "swain_w",
@@ -22869,6 +23317,30 @@
         ]
       },
       {
+        "id": "swain_e_2",
+        "name": "永不复行 (part 2)",
+        "damageType": "magic",
+        "base": [
+          35.0,
+          50.0,
+          65.0,
+          80.0
+        ],
+        "scaling": {
+          "ap": 0.4
+        },
+        "cooldown": [
+          10.0
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "partOf": "swain_e",
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "extra damage instance 2 of the same cast"
+        ]
+      },
+      {
         "id": "swain_r",
         "name": "恶魔升华",
         "damageType": "magic",
@@ -22887,7 +23359,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -23086,7 +23561,8 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "cooldown rank count differs from tooltip ranks"
+          "cooldown rank count differs from tooltip ranks",
+          "1 conditional/other-target damage instance(s) not counted"
         ]
       },
       {
@@ -23108,7 +23584,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -23260,7 +23739,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "taliyah_e",
@@ -23283,7 +23765,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -23436,7 +23921,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "talon_w",
@@ -23459,7 +23947,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "talon_r",
@@ -23480,7 +23971,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -24022,7 +24516,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "tristana_r",
@@ -24371,7 +24868,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "2 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "twisted_fate_e",
@@ -24549,7 +25049,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -24714,6 +25217,14 @@
         "scaling": {
           "totalAD": 0.3125
         },
+        "scalingByRank": {
+          "totalAD": [
+            0.2,
+            0.275,
+            0.35,
+            0.425
+          ]
+        },
         "cooldown": [
           12.0,
           8.0,
@@ -24725,7 +25236,7 @@
         "triggersOnHit": true,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean"
+          "ratio varies by rank; per-rank table kept"
         ]
       },
       {
@@ -24915,6 +25426,14 @@
         "scaling": {
           "bonusAD": 3.125
         },
+        "scalingByRank": {
+          "bonusAD": [
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ]
+        },
         "cooldown": [
           15.0,
           14.0,
@@ -24925,7 +25444,7 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean"
+          "ratio varies by rank; per-rank table kept"
         ]
       },
       {
@@ -25138,6 +25657,14 @@
         "scaling": {
           "totalAD": 0.65
         },
+        "scalingByRank": {
+          "totalAD": [
+            0.5,
+            0.6,
+            0.7,
+            0.8
+          ]
+        },
         "cooldown": [
           5.0,
           4.0,
@@ -25148,7 +25675,7 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean"
+          "ratio varies by rank; per-rank table kept"
         ]
       },
       {
@@ -25164,6 +25691,14 @@
         "scaling": {
           "targetMaxHP": 0.075
         },
+        "scalingByRank": {
+          "targetMaxHP": [
+            0.06,
+            0.07,
+            0.08,
+            0.09
+          ]
+        },
         "cooldown": [
           18.0,
           17.0,
@@ -25174,7 +25709,7 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean"
+          "ratio varies by rank; per-rank table kept"
         ]
       },
       {
@@ -25198,7 +25733,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -25342,6 +25880,14 @@
         "scaling": {
           "ap": 0.625
         },
+        "scalingByRank": {
+          "ap": [
+            0.55,
+            0.6,
+            0.65,
+            0.7
+          ]
+        },
         "cooldown": [
           5.0,
           5.0,
@@ -25352,7 +25898,7 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean"
+          "ratio varies by rank; per-rank table kept"
         ]
       },
       {
@@ -25573,6 +26119,33 @@
         "hits": 1,
         "canCrit": false,
         "source": "cn-7.3-tooltip"
+      },
+      {
+        "id": "vel_koz_w_2",
+        "name": "虚空裂隙 (part 2)",
+        "damageType": "magic",
+        "base": [
+          45.0,
+          85.0,
+          125.0,
+          165.0
+        ],
+        "scaling": {
+          "ap": 0.25
+        },
+        "cooldown": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "partOf": "vel_koz_w",
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "extra damage instance 2 of the same cast"
+        ]
       },
       {
         "id": "vel_koz_e",
@@ -25806,6 +26379,14 @@
         "scaling": {
           "ap": 0.475
         },
+        "scalingByRank": {
+          "ap": [
+            0.4,
+            0.45,
+            0.5,
+            0.55
+          ]
+        },
         "cooldown": [
           13.0
         ],
@@ -25813,7 +26394,7 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean",
+          "ratio varies by rank; per-rank table kept",
           "cooldown rank count differs from tooltip ranks"
         ]
       },
@@ -25836,7 +26417,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -26178,6 +26762,14 @@
         "scaling": {
           "targetMaxHP": 0.045
         },
+        "scalingByRank": {
+          "targetMaxHP": [
+            0.03,
+            0.04,
+            0.05,
+            0.06
+          ]
+        },
         "cooldown": [
           4.0,
           4.0,
@@ -26188,8 +26780,9 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean",
-          "current-HP damage approximated as max-HP damage"
+          "ratio varies by rank; per-rank table kept",
+          "current-HP damage approximated as max-HP damage",
+          "2 conditional/other-target damage instance(s) not counted"
         ]
       },
       {
@@ -26389,7 +26982,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "viktor_e",
@@ -26412,7 +27008,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "viktor_r",
@@ -26435,7 +27034,8 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "per-second damage over 5.5s"
+          "per-second damage over 5.5s",
+          "1 conditional/other-target damage instance(s) not counted"
         ]
       }
     ],
@@ -27406,6 +28006,33 @@
         "source": "cn-7.3-tooltip"
       },
       {
+        "id": "xin_zhao_w_2",
+        "name": "风斩电刺 (part 2)",
+        "damageType": "physical",
+        "base": [
+          40.0,
+          85.0,
+          130.0,
+          175.0
+        ],
+        "scaling": {
+          "totalAD": 0.75
+        },
+        "cooldown": [
+          11.0,
+          9.0,
+          8.0,
+          6.0
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "partOf": "xin_zhao_w",
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "extra damage instance 2 of the same cast"
+        ]
+      },
+      {
         "id": "xin_zhao_e",
         "name": "无畏冲锋",
         "damageType": "magic",
@@ -27952,7 +28579,8 @@
         "triggersOnHit": true,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "cooldown rank count differs from tooltip ranks"
+          "cooldown rank count differs from tooltip ranks",
+          "2 conditional/other-target damage instance(s) not counted"
         ]
       },
       {
@@ -27977,7 +28605,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "2 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -28129,7 +28760,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "yuumi_r",
@@ -28150,7 +28784,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -28302,7 +28939,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       },
       {
         "id": "zed_e",
@@ -28468,6 +29108,14 @@
           "ap": 0.375,
           "bonusAD": 0.8
         },
+        "scalingByRank": {
+          "ap": [
+            0.3,
+            0.35,
+            0.4,
+            0.45
+          ]
+        },
         "cooldown": [
           7.0,
           6.0,
@@ -28478,7 +29126,7 @@
         "canCrit": false,
         "source": "cn-7.3-tooltip",
         "parseNotes": [
-          "ratio varies by rank; using mean"
+          "ratio varies by rank; per-rank table kept"
         ]
       },
       {
@@ -28552,7 +29200,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [
@@ -29120,7 +29771,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "cn-7.3-tooltip",
+        "parseNotes": [
+          "1 conditional/other-target damage instance(s) not counted"
+        ]
       }
     ],
     "rawSkills": [

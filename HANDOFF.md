@@ -64,7 +64,15 @@ Living status file. Update at the end of every slice.
    - Agreement test: items stay predictive (floor 10/21; Volibear moved from AP to an AD bruiser build but still overlaps only on boots). Keystones now match 3/3 by construction (checks the wiring, not the model).
    - Golden snapshot: 7 builds changed keystone, 13 changed items (Gnar, Volibear, Jax, Darius).
    - Next: Volibear's GM items (Sundered Sky, Maw, Death's Dance, Serylda's, GA) lose to Divine Sunderer / Black Cleaver in `scoring.ts`; more observed games per champion would let item rules be tuned against data instead of one game.
-7. **Sprint 3 beta backlog:** fake-door Pro tab + waitlist, concierge calibration with `import_match_screenshots.py`, payload diet (minify JSON, drop duplicate `*_full.json`, split `matchups_wr.json` by lane).
+7. **Damage parser and counter audit (done, 2026-12-05).**
+   - Parser (`pipeline/parse_cn_abilities.py`): reads every damage instance per tooltip; keeps an extra instance only when it is a sequential part of the same cast (return trip, final strike, detonation), as an ability with `partOf` and the same cooldown. Excludes conditional, empowered, damage-over-time, other-target and min-max range text. Recast counts ("can be cast again N times") add hits. Ratios that change by rank now go to `scalingByRank` instead of a mean. Result: 8 extra instances (Ahri Q return, Ekko Q return, Graves Q, Pantheon E, Swain E, Fizz Q, Vel'Koz W, Xin Zhao W), 27 per-rank tables, Ahri R x3. Hand-verified kits never receive extras.
+   - Honest size: only 120 of 473 tooltips have more than one damage instance and most are conditional, so this fixes less than the Ahri example suggested. The larger gap is hits the tooltip does not spell out: the verified kits show Renekton E, Ambessa E and Ornn R at exactly 2x the parsed value (two dashes/hits). `parse_cn_abilities.py --validate` lists all 73 comparisons; 25 match.
+   - Duel model: `engine/calc/duel.ts` (Modeled; no CC, range, mobility or peel). Audit in `docs/counter-audit.md`.
+   - **Finding:** `matchups_wr.json` is heuristic (subclass rules), not observed. No observed matchup data exists in the repo. Duel math agrees with the hand counter rules 54% (58% for damage classes, 49.9% Solo), and modeled lane strength has about zero correlation with observed Diamond+ win rate. Neither the rules nor the math is validated.
+   - wrchina.gg is not used (license and robots.txt prohibit scraping; its stats come from Tencent). Ultimate levels 5/9/13 confirmed by the owner.
+   - Golden: 14 builds changed keystone, 21 changed items (17 champions, from the new damage instances and per-rank ratios).
+   - Next: (a) a permitted source of observed matchups or builds; (b) model CC, range and mobility in the duel, then re-run the audit; (c) parse implicit multi-hit abilities, using the verified kits as the answer key; (d) real enemy-team damage split instead of the fixed 2,800.
+8. **Sprint 3 beta backlog:** fake-door Pro tab + waitlist, concierge calibration with `import_match_screenshots.py`, payload diet (minify JSON, drop duplicate `*_full.json`, split `matchups_wr.json` by lane).
 
 ## AI roles (provisional)
 - **Brains:** decided by the Flaw 1 bake-off; challenger model attacks every spec.

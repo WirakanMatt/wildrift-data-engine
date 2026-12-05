@@ -34,6 +34,8 @@ export interface Ability {
   hits: number;
   canCrit: boolean;
   triggersOnHit?: boolean;
+  /** Id of the ability this is an extra damage instance of (same cast, same cooldown), parsed from the tooltip. */
+  partOf?: string;
   /**
    * Provenance: absent for hand-calibrated kits, "cn-7.3-tooltip" when parsed from Tencent CN 7.3 data,
    * "global-7.3-ingame" when verified against Global 7.3 in-game tooltips (Measured).

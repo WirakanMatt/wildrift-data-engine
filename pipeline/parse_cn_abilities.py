@@ -117,44 +117,77 @@ def parse_formula(formula: str, damage_type: str = "magic") -> tuple[float | Non
     return base, scaling, notes
 
 
-def first_damage(text: str) -> tuple[float, dict[str, float], str, list[str], int] | None:
-    """Return (base, scaling, damageType, notes, matchStart) for the first damage instance."""
-    candidates = []
+Instance = tuple[float, dict[str, float], str, list[str], int, int]  # base, scaling, dtype, notes, start, end
+
+
+def damage_instances(text: str) -> list[Instance]:
+    """Every damage instance in a tooltip, ordered by position, overlaps removed."""
+    found: list[Instance] = []
 
     # "200（200+100%额外攻击力）加上相当于…额外生命值35%的物理伤害" (base formula plus %HP rider)
-    m = PAT_F.search(text)
-    if m:
+    for m in PAT_F.finditer(text):
         dtype = DAMAGE_TYPES[m.group(6)]
         base, scaling, notes = parse_formula(m.group(2), dtype)
         on_target = "目标" in m.group(3) or "其" in m.group(3)
         key = ({"额外生命值": "targetBonusHP", "最大生命值": "targetMaxHP"} if on_target else HP_RIDER_KEYS)[m.group(4)]
         scaling[key] = scaling.get(key, 0.0) + float(m.group(5)) / 100
-        candidates.append((base if base is not None else float(m.group(1)), scaling, dtype, notes, m.start()))
-    m = PAT_A.search(text)
-    if m:
+        found.append((base if base is not None else float(m.group(1)), scaling, dtype, notes, m.start(), m.end()))
+    for m in PAT_A.finditer(text):
         dtype = DAMAGE_TYPES[m.group(3)]
         base, scaling, notes = parse_formula(m.group(2), dtype)
-        candidates.append((base if base is not None else float(m.group(1)), scaling, dtype, notes, m.start()))
+        found.append((base if base is not None else float(m.group(1)), scaling, dtype, notes, m.start(), m.end()))
     for pat in (PAT_B, PAT_C):
-        m = pat.search(text)
-        if m:
+        for m in pat.finditer(text):
             dtype = DAMAGE_TYPES[m.group(2)]
             base, scaling, notes = parse_formula(m.group(3), dtype)
-            candidates.append((base if base is not None else float(m.group(1)), scaling, dtype, notes, m.start()))
+            found.append((base if base is not None else float(m.group(1)), scaling, dtype, notes, m.start(), m.end()))
     # "相当于150加上目标已损失生命值15%…的真实伤害"
-    m = PAT_D.search(text)
-    if m:
-        candidates.append((float(m.group(1)), {TARGET_HP_KEYS[m.group(2)]: float(m.group(3)) / 100},
-                           DAMAGE_TYPES[m.group(4)], target_hp_notes(m.group(2)), m.start()))
+    for m in PAT_D.finditer(text):
+        found.append((float(m.group(1)), {TARGET_HP_KEYS[m.group(2)]: float(m.group(3)) / 100},
+                      DAMAGE_TYPES[m.group(4)], target_hp_notes(m.group(2)), m.start(), m.end()))
     # "相当于其6%最大生命值的真实伤害" (percent target HP only)
-    m = PAT_E.search(text)
-    if m:
-        candidates.append((0.0, {TARGET_HP_KEYS[m.group(2)]: float(m.group(1)) / 100},
-                           DAMAGE_TYPES[m.group(3)], target_hp_notes(m.group(2)), m.start()))
-    if not candidates:
+    for m in PAT_E.finditer(text):
+        found.append((0.0, {TARGET_HP_KEYS[m.group(2)]: float(m.group(1)) / 100},
+                      DAMAGE_TYPES[m.group(3)], target_hp_notes(m.group(2)), m.start(), m.end()))
+    # Earliest first; PAT_F wins ties because it includes the rider (stable sort keeps insertion order).
+    found.sort(key=lambda c: c[4])
+    out: list[Instance] = []
+    for inst in found:
+        if out and inst[4] < out[-1][5]:
+            continue  # overlaps the previous instance
+        out.append(inst)
+    return out
+
+
+def first_damage(text: str) -> tuple[float, dict[str, float], str, list[str], int] | None:
+    """Return (base, scaling, damageType, notes, matchStart) for the first damage instance."""
+    instances = damage_instances(text)
+    if not instances:
         return None
-    # Earliest damage instance in the tooltip; PAT_F wins ties because it includes the rider.
-    return min(candidates, key=lambda c: c[4])
+    base, scaling, dtype, notes, start, _ = instances[0]
+    return base, scaling, dtype, notes, start
+
+
+# Phrases before an extra instance that make it conditional, empowered, repeated, damage over time or about other targets.
+EXTRA_REJECT = re.compile(
+    "若|如果|当.{0,10}时|进化|强化|每秒|每层|每次|每个|每发|叠加|处决|重新|周围|附近|其他|撞到|范围内|小兵|野怪|"
+    "主目标|所有敌人|最多|最少|至少|被动|形态|额外效果|首次|第一|·|持续.{0,4}秒|目标范围|~|～|最高|总计|蓄满|外围"
+)
+# Words that open a sequential part of the same cast ("then", "afterwards", "return trip", "final strike").
+EXTRA_ACCEPT_WORDS = ("随后", "随即", "之后", "然后", "接着", "返程", "返回", "回收", "同时", "再对", "再次造成", "最后", "外加")
+
+
+def sequential_extra(text: str, first: Instance, extra: Instance) -> bool:
+    """Is `extra` an unconditional follow-up of the same cast as `first` (Heuristic, keyword rules)?"""
+    sentence_start = max(text.rfind("。", 0, extra[4]), text.rfind("；", 0, extra[4]), text.rfind("  ", 0, extra[4])) + 1
+    clause = text[sentence_start:extra[4]]
+    between = text[first[5]:extra[4]]
+    same_sentence = first[4] >= sentence_start
+    if EXTRA_REJECT.search(between if same_sentence else clause):
+        return False
+    if same_sentence:
+        return True
+    return any(clause.lstrip().startswith(w) or w in clause[:8] for w in EXTRA_ACCEPT_WORDS)
 
 
 HP_RIDER_KEYS = {"额外生命值": "bonusHP", "最大生命值": "maxHP"}
@@ -191,28 +224,56 @@ def split_values(raw: str) -> list[float]:
     return out
 
 
-def parse_spell(champ_id: str, slot: str, spell: dict[str, Any]) -> dict[str, Any] | None:
+RECAST = re.compile(r"(?:可在?[^。]{0,8}再次施放(?:最多)?|可再施放|可再次施放)(\d+)次")
+
+
+def recast_hits(text: str) -> tuple[int, list[str]]:
+    """Extra casts the same ability allows ("can be cast again up to N times"); assumes each recast repeats the damage."""
+    m = RECAST.search(text)
+    if not m or int(m.group(1)) > 4 or "额外" in text[m.end():m.end() + 14]:
+        return 0, []  # an escalating recast ("each deals X% more") is not modeled
+    return int(m.group(1)), [f"+{m.group(1)} recasts assumed to repeat the damage"]
+
+
+def rank_scaling(ranks: list[Instance]) -> tuple[dict[str, float], dict[str, list[float]], list[str]]:
+    """Mean ratio per stat plus per-rank tables where the ratio really changes across ranks."""
+    keys = sorted({k for r in ranks for k in r[1]})
+    scaling = {k: round(statistics.mean(r[1].get(k, 0.0) for r in ranks), 4) for k in keys}
+    by_rank: dict[str, list[float]] = {}
+    for k in keys:
+        values = [round(r[1].get(k, 0.0), 4) for r in ranks]
+        if len(set(values)) > 1:
+            by_rank[k] = values
+    notes = ["ratio varies by rank; per-rank table kept"] if by_rank else []
+    return scaling, by_rank, notes
+
+
+def parse_spell(champ_id: str, slot: str, spell: dict[str, Any]) -> list[dict[str, Any]]:
+    """Primary ability plus any unconditional extra damage instances of the same cast."""
     details: list[str] = spell.get("detail") or []
     if not details:
-        return None
-    ranks = [first_damage(text) for text in details]
-    if not ranks or any(r is None for r in ranks):
-        return None
+        return []
+    all_instances = [damage_instances(text) for text in details]
+    if any(not inst for inst in all_instances):
+        return []
+    ranks = [inst[0] for inst in all_instances]
     damage_types = {r[2] for r in ranks}
     notes: list[str] = []
     if len(damage_types) > 1:
         notes.append("damage type differs across ranks")
     bases = [r[0] for r in ranks]
-    keys = sorted({k for r in ranks for k in r[1]})
-    scaling = {k: round(statistics.mean(r[1].get(k, 0.0) for r in ranks), 4) for k in keys}
-    if any(len({round(r[1].get(k, 0.0), 4) for r in ranks}) > 1 for k in keys):
-        notes.append("ratio varies by rank; using mean")
+    scaling, by_rank, rank_notes = rank_scaling(ranks)
+    notes += rank_notes
     for r in ranks:
         for n in r[3]:
             if n not in notes:
                 notes.append(n)
     hits, hit_notes = hits_from_text(details[-1], ranks[-1][4])
     notes += hit_notes
+    recasts, recast_notes = recast_hits(details[-1])
+    if recasts and hits == 1:
+        hits += recasts
+        notes += recast_notes
 
     cooldown: list[float] = []
     for i in range(1, 16):
@@ -228,12 +289,15 @@ def parse_spell(champ_id: str, slot: str, spell: dict[str, Any]) -> dict[str, An
         notes.append("cooldown rank count differs from tooltip ranks")
 
     text = " ".join(details)
-    return {
-        "id": f"{champ_id}_{slot}",
-        "name": spell.get("name", slot.upper()),
+    ability_id = f"{champ_id}_{slot}"
+    name = spell.get("name", slot.upper())
+    primary: dict[str, Any] = {
+        "id": ability_id,
+        "name": name,
         "damageType": ranks[0][2],
         "base": [round(b, 2) for b in bases],
         "scaling": scaling,
+        **({"scalingByRank": by_rank} if by_rank else {}),
         "cooldown": cooldown,
         "hits": hits,
         "canCrit": False,
@@ -241,6 +305,39 @@ def parse_spell(champ_id: str, slot: str, spell: dict[str, Any]) -> dict[str, An
         "source": SOURCE_TAG,
         **({"parseNotes": notes} if notes else {}),
     }
+    out = [primary]
+
+    # Extra instances: same index in every rank, same count, and sequential in the final rank text.
+    counts = {len(inst) for inst in all_instances}
+    skipped = 0
+    if len(counts) == 1:
+        for k in range(1, len(all_instances[0])):
+            last = all_instances[-1]
+            if not sequential_extra(details[-1], last[0], last[k]):
+                skipped += 1
+                continue
+            extra_ranks = [inst[k] for inst in all_instances]
+            ex_scaling, ex_by_rank, ex_notes = rank_scaling(extra_ranks)
+            ex_hits, ex_hit_notes = hits_from_text(details[-1], last[k][4])
+            out.append({
+                "id": f"{ability_id}_{k + 1}",
+                "name": f"{name} (part {k + 1})",
+                "damageType": extra_ranks[0][2],
+                "base": [round(r[0], 2) for r in extra_ranks],
+                "scaling": ex_scaling,
+                **({"scalingByRank": ex_by_rank} if ex_by_rank else {}),
+                "cooldown": cooldown,
+                "hits": ex_hits,
+                "canCrit": False,
+                "partOf": ability_id,
+                "source": SOURCE_TAG,
+                "parseNotes": [f"extra damage instance {k + 1} of the same cast"] + ex_notes + ex_hit_notes,
+            })
+    elif len(all_instances[0]) > 1:
+        primary.setdefault("parseNotes", []).append("instance count differs across ranks; extra instances skipped")
+    if skipped:
+        primary.setdefault("parseNotes", []).append(f"{skipped} conditional/other-target damage instance(s) not counted")
+    return out
 
 
 def load_hero(cn_id: str) -> dict[str, Any] | None:
@@ -318,9 +415,7 @@ def parse_hero(champ_id: str, hero: dict[str, Any]) -> tuple[list[dict[str, Any]
     actives = [s for s in hero.get("spells", []) if s.get("spellKey") == "active"]
     abilities = []
     for slot, spell in zip(SLOTS, actives[:4]):
-        ab = parse_spell(champ_id, slot, spell)
-        if ab:
-            abilities.append(ab)
+        abilities.extend(parse_spell(champ_id, slot, spell))
     reliable, conditional = cc_slots(hero)
     return abilities, bool(reliable or conditional)
 
@@ -335,7 +430,7 @@ def validate(champions: list[dict[str, Any]]) -> None:
         if not hero:
             continue
         parsed, _ = parse_hero(champ["id"], hero)
-        by_slot = {a["id"].rsplit("_", 1)[-1]: a for a in parsed}
+        by_slot = {a["id"].rsplit("_", 1)[-1]: a for a in parsed if "partOf" not in a}
         for h in hand:
             slot = h["id"].split("_")[1] if "_" in h["id"] else ""
             p = by_slot.get(slot)

@@ -90,6 +90,8 @@ All are in one file each, so a Practice Tool check is a one-line change.
 
 - Follow-up the same day: observed keystones are now used directly for the Standard build (Measured beats Modeled), AP items are blocked for kits whose verified AP share is under 15%, Juggernauts may buy Serylda's Grudge, and form-only CC (Mega Gnar) is conditional for Ice Overlord. Item agreement stays 10 of 21; keystones match 3 of 3 by construction.
 
+- Counter and matchup reliability is audited separately in `docs/counter-audit.md` (the matchup file is heuristic; duel math and rules agree only 54-58%).
+
 ## 6. Recommended next slices (in order)
 
 1. **Validate against observed builds.**

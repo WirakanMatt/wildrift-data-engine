@@ -4598,6 +4598,35 @@ describe("Kit rules, verified kits and observed builds (Global 7.3)", () => {
     expect(choR.cooldown).toEqual([70, 60, 50]);
   });
 
+  it("CN tooltip parser: sequential extra damage instances, recasts and per-rank ratios", () => {
+    const ahri = champ("ahri");
+    const q = ahri.abilities.find((a) => a.id === "ahri_q")!;
+    const q2 = ahri.abilities.find((a) => a.id === "ahri_q_2")!;
+    // Orb out (magic) and back (true damage) are one cast with one cooldown.
+    expect(q2.partOf).toBe("ahri_q");
+    expect(q2.damageType).toBe("true");
+    expect(q2.cooldown).toEqual(q.cooldown);
+    expect(q2.base).toEqual(q.base);
+    // Spirit Rush: first cast plus two recasts.
+    expect(ahri.abilities.find((a) => a.id === "ahri_r")!.hits).toBe(3);
+    // Extras never come from conditional, empowered or other-target text: the whole roster has few.
+    const extras = champions.flatMap((c) => c.abilities.filter((a) => a.partOf));
+    expect(extras.length).toBeGreaterThan(0);
+    expect(extras.length).toBeLessThan(25);
+    for (const e of extras) {
+      expect(e.source).toBe("cn-7.3-tooltip");
+      expect(e.id).toMatch(new RegExp(`^${e.partOf}_\\d+$`));
+    }
+    // Hand-verified kits never get parsed extras.
+    for (const c of champions) {
+      if (c.abilities.some((a) => a.source === "global-7.3-ingame")) expect(c.abilities.some((a) => a.partOf)).toBe(false);
+    }
+    // The extra instance adds damage to the combo at the same cooldown.
+    const withExtra = evaluateBuild(ahri, 11, { itemIds: [], keystoneId: "none", keystoneStacks: 0 }, items, runes, target, threat);
+    const without = evaluateBuild({ ...ahri, abilities: ahri.abilities.filter((a) => !a.partOf) }, 11, { itemIds: [], keystoneId: "none", keystoneStacks: 0 }, items, runes, target, threat);
+    expect(withExtra.comboBurst).toBeGreaterThan(without.comboBurst);
+  });
+
   it("item sustain (lifesteal/omnivamp) raises window durability", () => {
     const c = champ("darius");
     const build = (itemIds: string[]): BuildConfig => ({ itemIds, keystoneId: "conqueror", keystoneStacks: 6 });
