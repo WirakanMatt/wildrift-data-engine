@@ -1,4 +1,5 @@
-import { evaluateBuild, inferChampionArchetype, isHybridChampion } from "../calculator";
+import { evaluateBuild, inferChampionArchetype } from "../calculator";
+import { hasHybridComparison } from "../calc/hybrid";
 import type { Champion, Item, Rune, RunePage, TargetDummy, ThreatProfile } from "../types";
 import { explainBuild } from "./explainBuild";
 import { CRIT_DUELIST_ITEM_IDS, CRIT_SKIRMISHER_IDS, ENCHANTER_SUPPORT_IDS, JUGGERNAUT_FORBIDDEN_BOOT_IDS, JUGGERNAUT_FORBIDDEN_ITEM_IDS, MANA_BURN_ITEM_IDS, PURE_LETHALITY_IDS, isManalessChampion } from "./idSets";
@@ -54,7 +55,7 @@ export function generateHybridComparison(
   target: TargetDummy,
   threat: ThreatProfile
 ): HybridThreeWayComparison | null {
-  if (!isHybridChampion(champion)) return null;
+  if (!hasHybridComparison(champion)) return null;
 
   const archetype = inferChampionArchetype(champion);
   const isManaless = isManalessChampion(champion);

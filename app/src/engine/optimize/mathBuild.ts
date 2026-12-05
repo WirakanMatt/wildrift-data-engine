@@ -76,7 +76,7 @@ export function optimizeBuildMath(input: MathBuildInput): MathBuildDecision {
 /**
  * Experimental rule-free engine (opt-in, `engine: "math"`). Not the default:
  * on the owner's observed Global 7.3 builds it agrees less than the rule engine
- * (see __fixtures__/observed_builds_global73.json and docs/reliability-audit.md).
+ * (see data/observed_builds_global73.json and docs/reliability-audit.md).
  * Enchanters always use the rule engine until ally heal/shield value is modeled.
  * `customScorer`, `bootFilterArchetype` and `enforceBruiserFloors` are ignored here.
  */

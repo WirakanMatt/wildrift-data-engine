@@ -258,8 +258,26 @@ CC_CONDITION_WORDS = ("若", "如果")  # "if ...": CC only when a condition is 
 CC_NOT_ON_CHAMPION_WORDS = ("小兵", "野怪", "抵御")  # CC on minions/monsters only, or CC that is blocked
 
 
-def cc_kind(text: str) -> str | None:
-    """'reliable', 'conditional' or None for one tooltip (Heuristic keyword match per sentence)."""
+def form_names(hero: dict[str, Any]) -> list[str]:
+    """Form names from a transforming passive ("...形态"), default form first, e.g. Gnar: 迷你纳尔, 大大纳尔."""
+    passive = " ".join(spell_text(s) for s in hero.get("spells", []) if s.get("spellKey") != "active")
+    if "形态" not in passive:
+        return []
+    names: list[str] = []
+    for m in re.finditer(r"(?:^|\s)([^\s：:，。；]{2,8})：", passive):
+        name = m.group(1)
+        if name not in names and name not in ("被动", "主动"):
+            names.append(name)
+    return names if len(names) >= 2 else []
+
+
+def cc_kind(text: str, forms: list[str] | None = None) -> str | None:
+    """'reliable', 'conditional' or None for one tooltip (Heuristic keyword match per sentence).
+
+    Conditional: an "if" clause before the CC, or CC that only exists in a non-default
+    form of a transforming champion (e.g. Mega Gnar W).
+    """
+    forms = forms or []
     kinds: set[str] = set()
     for word in HARD_CC_WORDS:
         start = 0
@@ -269,7 +287,10 @@ def cc_kind(text: str) -> str | None:
             before = text[sentence_start:i]
             if any(w in before for w in CC_NOT_ON_CHAMPION_WORDS):
                 continue
-            kinds.add("conditional" if any(w in before for w in CC_CONDITION_WORDS) else "reliable")
+            form = max(forms, key=lambda f: text.rfind(f, 0, i), default=None)
+            alt_form = form is not None and text.rfind(form, 0, i) >= 0 and form != forms[0]
+            conditional = alt_form or any(w in before for w in CC_CONDITION_WORDS)
+            kinds.add("conditional" if conditional else "reliable")
     if "reliable" in kinds:
         return "reliable"
     return "conditional" if kinds else None
@@ -280,14 +301,15 @@ def cc_slots(hero: dict[str, Any]) -> tuple[list[str], list[str]]:
     spells = hero.get("spells", [])
     actives = [s for s in spells if s.get("spellKey") == "active"]
     named = [("passive", s) for s in spells if s.get("spellKey") != "active"] + list(zip(SLOTS, actives[:4]))
+    forms = form_names(hero)
     reliable: list[str] = []
     conditional: list[str] = []
     for slot, spell in named:
-        kind = cc_kind(spell_text(spell))
+        kind = cc_kind(spell_text(spell), forms)
         if kind == "reliable" and slot not in reliable:
             reliable.append(slot)
     for slot, spell in named:
-        if slot not in reliable and slot not in conditional and cc_kind(spell_text(spell)) == "conditional":
+        if slot not in reliable and slot not in conditional and cc_kind(spell_text(spell), forms) == "conditional":
             conditional.append(slot)
     return reliable, conditional
 

@@ -52,10 +52,19 @@ Living status file. Update at the end of every slice.
    - Kit rule (Heuristic): `hardCCSlots` / `conditionalCCSlots` parsed from CN tooltips ("if" clauses and minion-only CC excluded). Ice Overlord counts in 2s/5s trades only with a reliable basic-ability CC; ultimate-only or conditional CC counts only in the 10s fight. Effect: fighters on Ice 13 -> 10 of 35 (Sett, Camille, Ambessa off).
    - Item sustain (vamp) now adds healing to window durability.
    - Quick Pick shows a "Close call" line when the runner-up keystone is within 2%.
-   - Agreement test: `__fixtures__/observed_builds_global73.json` (aggregated, no player data) with a floor of 10/21 items and 1/3 keystones. Raise the floor when the model improves.
+   - Agreement test: `data/observed_builds_global73.json` (aggregated, no player data) with a floor of 10/21 items and 1/3 keystones. Raise the floor when the model improves.
    - Golden snapshot updated: 245 of 1,221 builds changed keystone, 25 changed items (same-minor-page keystone ranking, CC rule, verified kits).
    - Next: per-champion rule fixes where observed builds disagree (Volibear builds AP in the engine but AD bruiser in the GM game; Gnar picks Ice over Fleet; Jax picks Lethal Tempo over Grasp); parse multi-instance damage; a Practice Tool pass for ult unlock levels and keystone timings (none were in the screenshots).
-6. **Sprint 3 beta backlog:** fake-door Pro tab + waitlist, concierge calibration with `import_match_screenshots.py`, payload diet (minify JSON, drop duplicate `*_full.json`, split `matchups_wr.json` by lane).
+6. **Observed-build fixes: Volibear, Gnar, Jax (done, 2026-12-05).**
+   - Evidence Ladder in code: a keystone seen in observed GM/Challenger games (`engine/data/observed_builds_global73.json`, read by `calc/observedBuilds.ts`) is used for the Standard build (`keystoneEvidence: "Measured"`); the window ranking is still computed and shown. Other variants stay model-driven. Gnar Fleet, Volibear Conqueror, Jax Grasp.
+   - Kit rule (Modeled): `calc/hybrid.ts` `verifiedKitApShare` computes the kit's AP share from verified 7.3 ratios. Below 15%, AP-category items are illegal (Volibear 5%, so no Dusk and Dawn / Riftmaker); hybrid status comes from the kit, not the hand list, when the kit is verified. The AD/AP comparison tool stays available for hand-listed hybrids as a what-if.
+   - Kit rule (Heuristic): Juggernauts may buy percent armor pen (Serylda's Grudge, seen on GM Volibear); flat lethality stays blocked.
+   - Kit rule (Heuristic): CC that exists only in a transformed form (form names read from the passive, e.g. Mega Gnar) is conditional for Ice Overlord.
+   - Quick Pick shows "what high-elo players ran in N observed games" and the model's top keystone when they differ.
+   - Agreement test: items stay predictive (floor 10/21; Volibear moved from AP to an AD bruiser build but still overlaps only on boots). Keystones now match 3/3 by construction (checks the wiring, not the model).
+   - Golden snapshot: 7 builds changed keystone, 13 changed items (Gnar, Volibear, Jax, Darius).
+   - Next: Volibear's GM items (Sundered Sky, Maw, Death's Dance, Serylda's, GA) lose to Divine Sunderer / Black Cleaver in `scoring.ts`; more observed games per champion would let item rules be tuned against data instead of one game.
+7. **Sprint 3 beta backlog:** fake-door Pro tab + waitlist, concierge calibration with `import_match_screenshots.py`, payload diet (minify JSON, drop duplicate `*_full.json`, split `matchups_wr.json` by lane).
 
 ## AI roles (provisional)
 - **Brains:** decided by the Flaw 1 bake-off; challenger model attacks every spec.

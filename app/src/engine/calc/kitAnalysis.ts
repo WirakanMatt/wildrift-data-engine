@@ -197,13 +197,14 @@ export function analyzeChampionKit(champion: Champion): ChampionKitAnalysis {
   }
 
   // 3. AP/On-Hit Juggernauts & Hybrid Skirmishers (Volibear, Jax, etc.)
+  // Volibear: only when his verified 7.3 kit is AP-weighted enough to be hybrid (calc/hybrid.ts);
+  // GM games build him as an AD bruiser (Measured, owner screenshots).
+  const voliHybrid = cid === "volibear" && isHybridChampion(champion);
   if (
-    cid === "volibear" ||
-    hasApToAs ||
-    (hasPassiveOnHit && hasPassiveAs) ||
-    cid === "jax"
+    (cid !== "volibear" || voliHybrid) &&
+    (voliHybrid || hasApToAs || (hasPassiveOnHit && hasPassiveAs) || cid === "jax")
   ) {
-    const isVoli = cid === "volibear" || sub === "Juggernaut";
+    const isVoli = voliHybrid || sub === "Juggernaut";
     if (isVoli) {
       return {
         playstyleTag: "AP/On-Hit Juggernaut",

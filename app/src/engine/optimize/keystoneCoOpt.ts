@@ -1,3 +1,4 @@
+import { measuredKeystone } from "../calc/observedBuilds";
 import {
   type WindowFocus,
   eligibleKeystones,
@@ -137,7 +138,13 @@ export interface KeystoneDecision {
   changed: boolean;
   /** Set when the top keystones are within KEYSTONE_CLOSE_CALL_MARGIN of each other. */
   closeCall?: { runnerUpId: string; margin: number };
+  /** Evidence for the chosen keystone: observed games (Measured), window math (Modeled) or template (Heuristic). */
+  evidence: KeystoneEvidence;
+  /** Number of observed games behind a Measured keystone. */
+  observedGames?: number;
 }
+
+export type KeystoneEvidence = "Measured" | "Modeled" | "Heuristic";
 
 /**
  * Keystone selection on the rule optimizer's items:
@@ -163,7 +170,7 @@ export function coOptimizeKeystone(
 ): KeystoneDecision {
   // Enchanter value (ally shields, heals, peel) is not modeled in the windows yet,
   // so their keystone stays on the template (docs/engine-spec.md open questions).
-  if (archetype === "Enchanter") return { build: ruleBuild, ranking: [], changed: false };
+  if (archetype === "Enchanter") return { build: ruleBuild, ranking: [], changed: false, evidence: "Heuristic" };
   const ranking = rankKeystones(champion, archetype, focus, ruleBuild, allItems, allRunes, target, threat);
   const winner = allRunes.find((r) => r.id === ranking[0]?.keystoneId);
   const templateScore = ranking.find((k) => k.keystoneId === ruleBuild.keystoneId)?.score ?? 0;
@@ -172,14 +179,28 @@ export function coOptimizeKeystone(
   const closeCall = ranking[0] && runnerUp && ranking[0].score / runnerUp.score - 1 < KEYSTONE_CLOSE_CALL_MARGIN
     ? { runnerUpId: runnerUp.keystoneId, margin: ranking[0].score / runnerUp.score - 1 }
     : undefined;
+  // Evidence Ladder: a keystone observed in GM/Challenger games (Measured) wins over the
+  // window model (Modeled) for the Standard build. Other variants stay model-driven.
+  const measured = focus === "Standard" ? measuredKeystone(champion.id) : undefined;
+  const measuredRune = measured ? allRunes.find((r) => r.id === measured.keystoneId) : undefined;
+  if (measured && measuredRune && ranking.some((k) => k.keystoneId === measuredRune.id)) {
+    const build = measuredRune.id === ruleBuild.keystoneId
+      ? ruleBuild
+      : withKeystone(ruleBuild, measuredRune, pageForKeystone(measuredRune, ruleBuild.runePage, allRunes));
+    return { build, ranking, changed: build.keystoneId !== ruleBuild.keystoneId, evidence: "Measured", observedGames: measured.games };
+  }
   let chosen = ruleBuild;
+  let evidence: KeystoneEvidence = "Heuristic";
   if (winner && winner.id !== ruleBuild.keystoneId && margin >= KEYSTONE_CLOSE_CALL_MARGIN) {
     chosen = withKeystone(ruleBuild, winner, pageForKeystone(winner, ruleBuild.runePage, allRunes));
+    evidence = "Modeled";
+  } else if (winner && winner.id === ruleBuild.keystoneId) {
+    evidence = "Modeled";
   }
   // Most minor runes are only partly modeled, so the template's expert minors are
   // kept whenever the primary tree is unchanged. Minors are tuned by window math
   // only for a page the template never built (new primary tree).
   const treeChanged = chosen.runePage?.primaryTree !== ruleBuild.runePage?.primaryTree;
   const tuned = treeChanged ? tuneMinorRunes(champion, archetype, focus, chosen, allItems, allRunes, target, threat) : chosen;
-  return { build: tuned, ranking, changed: tuned.keystoneId !== ruleBuild.keystoneId, closeCall };
+  return { build: tuned, ranking, changed: tuned.keystoneId !== ruleBuild.keystoneId, closeCall, evidence };
 }

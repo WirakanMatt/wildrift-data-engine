@@ -728,10 +728,9 @@
     ],
     "cnVerified": true,
     "hardCC": true,
-    "hardCCSlots": [
-      "w"
-    ],
+    "hardCCSlots": [],
     "conditionalCCSlots": [
+      "w",
       "r"
     ]
   },

@@ -88,6 +88,8 @@ All are in one file each, so a Practice Tool check is a one-line change.
 - Ice Overlord now uses a kit rule from CN tooltips (reliable vs conditional or ultimate-only hard CC).
 - 16 champion kits now use Global 7.3 in-game values (Measured, owner screenshots); they replace both CN values and old hand values.
 
+- Follow-up the same day: observed keystones are now used directly for the Standard build (Measured beats Modeled), AP items are blocked for kits whose verified AP share is under 15%, Juggernauts may buy Serylda's Grudge, and form-only CC (Mega Gnar) is conditional for Ice Overlord. Item agreement stays 10 of 21; keystones match 3 of 3 by construction.
+
 ## 6. Recommended next slices (in order)
 
 1. **Validate against observed builds.**

@@ -746,10 +746,9 @@
       "statDate": "20261130"
     },
     "hardCC": true,
-    "hardCCSlots": [
-      "w"
-    ],
+    "hardCCSlots": [],
     "conditionalCCSlots": [
+      "w",
       "r"
     ]
   },

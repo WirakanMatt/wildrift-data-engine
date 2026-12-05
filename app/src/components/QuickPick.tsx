@@ -261,6 +261,7 @@ function DecisionCard({ champion, enemy, role, items, runes, draftThreat, matchu
   const runeName = runes.find((entry) => entry.id === starter.build.keystoneId)?.name ?? starter.build.keystoneId;
   const closeCall = starter.closeCall && starter.closeCall.runnerUpId !== starter.build.keystoneId ? starter.closeCall : undefined;
   const closeCallRunner = closeCall ? runes.find((entry) => entry.id === closeCall.runnerUpId) : undefined;
+  const modelTopRune = runes.find((entry) => entry.id === starter.keystoneRanking?.[0]?.keystoneId);
   const closeCallMargin = closeCall ? Math.max(0.1, closeCall.margin * 100).toFixed(1) : "";
   const runeSlots = page ? [
     { id: starter.build.keystoneId, label: "Keystone" },
@@ -311,6 +312,12 @@ function DecisionCard({ champion, enemy, role, items, runes, draftThreat, matchu
           ))}
         </ul>
       ) : <p>A complete rune page is unavailable in this catalog.</p>}
+      {starter.keystoneEvidence === "Measured" && (
+        <p>
+          {runeName} is what high-elo players ran in {starter.observedGames} observed GM/Challenger {starter.observedGames === 1 ? "game" : "games"}
+          {modelTopRune && modelTopRune.id !== starter.build.keystoneId ? `; the fight model ranks ${modelTopRune.name} first` : ""}.
+        </p>
+      )}
       {closeCallRunner && (
         <p>
           Close call: {closeCallRunner.name} scores within {closeCallMargin}% of {runeName}. Either keystone works here.

@@ -1,4 +1,5 @@
 import { analyzeChampionKit, isHybridChampion } from "../calculator";
+import { MIN_KIT_AP_SHARE_FOR_AP_ITEMS, verifiedKitApShare } from "../calc/hybrid";
 import type { Champion, ChampionArchetype, ChampionKitAnalysis, Item, TargetDummy } from "../types";
 import { AD_ARTILLERY_FORBIDDEN_ITEM_IDS, AD_ARTILLERY_UNLOCKED_ITEM_IDS, AP_ASSASSIN_COSMIC_BLOCKED_IDS, AP_BATTLEMAGE_ICEBORN_BLOCKED_IDS, AP_ONLY_PEN_IDS, CRIT_DUELIST_ITEM_IDS, CRIT_SKIRMISHER_IDS, DEFENSIVE_BOOT_IDS, EARLY_TRAP_SLOT_1_IDS, ENCHANTER_SUPPORT_IDS, GALIO_MR_AP_TANK_PRIORITY_IDS, JUGGERNAUT_FORBIDDEN_BOOT_IDS, JUGGERNAUT_FORBIDDEN_ITEM_IDS, JUGGERNAUT_PRIORITY_IDS, MANA_BURN_ITEM_IDS, MELEE_AP_ASSASSIN_IDS, MELEE_BRUISER_SNOWBALL_BOOT_IDS, ON_HIT_MARKSMAN_IDS, PHYSICAL_ONLY_PEN_IDS, PURE_AP_GLASS_CANNON_IDS, PURE_CRIT_BLOCKED_ONHIT_IDS, PURE_LETHALITY_IDS, PURE_PCT_PEN_IDS, PURE_TANK_ARMOR_IDS, RESIST_DAMAGE_ITEM_IDS, SMOLDER_FORBIDDEN_ITEM_IDS, SYLAS_PRIORITY_IDS, WAVE4_BURN_ZONE_IDS, WAVE4_BURST_MAGE_IDS, ZERO_RESIST_PURE_HP_IDS, hasBonusResistAbilityScaling, isAdArtilleryCaster, isAdComboCasterDiver, isDoubleCritChampion, isManalessChampion, isMeleeBruiserFighterOrTank, isResistScalingWarden, isSnowballBootMode, isSupportChampion } from "./idSets";
 import type { StrategyFocus } from "./strategyTypes";
@@ -17,6 +18,11 @@ export function isItemAllowedForArchetype(
   if (cat === "Untranslated CN" || item.englishVerified === false) return false;
   if (item.uniqueGroups.includes("support_quest")) {
     return isSupportChampion(champion, archetype);
+  }
+  // Kit rule (Modeled from verified 7.3 kits): AP items need AP ratios to pay off.
+  const apShare = verifiedKitApShare(champion);
+  if (apShare !== undefined && apShare < MIN_KIT_AP_SHARE_FOR_AP_ITEMS && cat === "AP / Mage") {
+    return false;
   }
   if (item.rangedOnly && !champion.isRanged) return false;
   if (item.meleeOnly && champion.isRanged) return false;
@@ -220,7 +226,10 @@ export function isItemAllowedForArchetype(
   // Subclass-aware itemization guardrails
   if (champion.subclass === "Juggernaut") {
     if (JUGGERNAUT_FORBIDDEN_ITEM_IDS.has(item.id)) return false;
-    if (cat === "Crit / Marksman" || cat === "Lethality") return false;
+    if (cat === "Crit / Marksman") return false;
+    // Percent armor pen (Serylda's Grudge) fits ability-based juggernauts; flat lethality does not.
+    // Measured: Serylda's Grudge on Volibear in GM games (owner screenshots, Global 7.3).
+    if (cat === "Lethality" && !((item.stats.percentArmorPen ?? 0) > 0)) return false;
     if (JUGGERNAUT_PRIORITY_IDS.has(item.id)) return true;
     if (
       cat === "Tank / Survival" &&

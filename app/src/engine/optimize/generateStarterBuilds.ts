@@ -258,7 +258,9 @@ export function generateStarterBuilds(
       evaluation,
       flexPivots: [],
       keystoneRanking: decision.ranking,
-        closeCall: decision.closeCall,
+      closeCall: decision.closeCall,
+      keystoneEvidence: decision.evidence,
+      observedGames: decision.observedGames,
     };
   });
 
