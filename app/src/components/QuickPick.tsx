@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { generateLanePurchasePlan, selectLaneBootId } from "../engine/calculator";
 import { evaluateDraft } from "../engine/draft";
 import { lookupRoleMatchup } from "../engine/matchups";
+import { legalPoolsFor, searchItemsVsEnemy } from "../engine/optimize/duelItemSearch";
 import { rankBuildsVsEnemy } from "../engine/optimize/duelRanking";
 import { generateStarterBuilds } from "../engine/optimizer";
 import { DRAFT_ROLES, getSubclassMatchup } from "../engine/taxonomy";
@@ -235,15 +236,25 @@ function DecisionCard({ champion, enemy, role, items, runes, draftThreat, matchu
     [champion, items, runes, baseThreat, role]);
   const starter = starters[0];
   // Modeled 1v1 against the real enemy build (docs/calculation-contract.md). Two checkpoints: 2 items at level 9, 4 items at level 13.
+  // Experimental: items searched by the fight simulator against this enemy (docs/calculation-contract.md, phase B).
+  const simulationPick = useMemo(() => {
+    const enemyStarter = generateStarterBuilds(enemy as unknown as Champion, items, runes, LANE_TARGET, baseThreat)[0];
+    if (!enemyStarter || starters.length === 0) return undefined;
+    const { corePool, bootPool } = legalPoolsFor(champion, items);
+    return searchItemsVsEnemy({ me: champion, enemy: enemy as unknown as Champion, enemyBuild: enemyStarter.build, corePool, bootPool, allItems: items, allRunes: runes, base: starters[0].build }).build;
+  }, [champion, enemy, items, runes, baseThreat, starters]);
   const duelChecks = useMemo(() => {
     const enemyStarter = generateStarterBuilds(enemy as unknown as Champion, items, runes, LANE_TARGET, baseThreat)[0];
     if (!enemyStarter || starters.length === 0) return [];
     return ([[9, 2], [13, 4]] as const).map(([level, itemCount]) =>
       rankBuildsVsEnemy({
         me: champion, enemy: enemy as unknown as Champion, enemyBuild: enemyStarter.build, level, itemCount, items, runes,
-        candidates: starters.map((s) => ({ label: s.label, build: s.build })),
+        candidates: [
+          ...starters.map((s) => ({ label: s.label, build: s.build })),
+          ...(simulationPick ? [{ label: "Simulation pick (experimental)", build: simulationPick }] : []),
+        ],
       }));
-  }, [champion, enemy, items, runes, baseThreat, starters]);
+  }, [champion, enemy, items, runes, baseThreat, starters, simulationPick]);
   const itemMap = useMemo(() => new Map(items.map((item) => [item.id, item])), [items]);
 
   if (!starter) return <p role="status">A starter build is unavailable for {champion.name}.</p>;

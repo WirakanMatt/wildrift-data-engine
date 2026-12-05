@@ -97,6 +97,11 @@ export interface FightResult {
   ledger: LedgerEvent[];
   /** Positive favors A, anti-symmetric: fight(a, b) = -fight(b, a). Winner by kill scores 1 to 2, else HP lost difference. */
   advantage: number;
+  /**
+   * Smooth, anti-symmetric score for search (about -1.5..1.5): HP fraction left on A minus on B at the end,
+   * plus up to 0.5 for killing early. Unlike `advantage` it still separates two losing builds.
+   */
+  score: number;
   horizon: number;
   /** True when the event limit stopped the fight before the horizon; the result is partial. */
   truncated: boolean;
@@ -262,6 +267,10 @@ export function runFight(a: SimActor, b: SimActor, horizon = DEFAULT_HORIZON_SEC
   else if (winner === "draw") advantage = 0;
   else advantage = lostFrac("B") - lostFrac("A");
 
+  const frac = (side: "A" | "B") => (state[side].actor.maxHP > 0 ? state[side].hp / state[side].actor.maxHP : 0);
+  const timeBonus = (t: number | undefined) => (t === undefined ? 0 : 0.5 * Math.max(0, 1 - t / horizon));
+  const score = frac("A") - frac("B") + (winner === "A" ? timeBonus(deathTime.B) : winner === "B" ? -timeBonus(deathTime.A) : 0);
+
   return {
     winner,
     deathTime,
@@ -269,6 +278,7 @@ export function runFight(a: SimActor, b: SimActor, horizon = DEFAULT_HORIZON_SEC
     maxHP: { A: a.maxHP, B: b.maxHP },
     ledger,
     advantage,
+    score,
     horizon,
     truncated,
     unsupported: UNSUPPORTED_MECHANICS,
@@ -302,10 +312,12 @@ export function simulateDuel(a: SimSide, b: SimSide, items: Item[], runes: Rune[
   const offB = evaluateBuild(b.champion, b.level, b.build, items, runes, asTarget(selfA));
   const result = runFight(actorFrom("A", offA, selfA), actorFrom("B", offB, selfB), horizon);
   // Level 1-4: the engine gives every basic ability a rank at level 1, which is not how skill points work.
-  if (Math.min(a.level, b.level) < 5) {
-    return { ...result, unsupported: [...result.unsupported, "skill-point allocation below level 5 (all basic abilities assumed learned)"] };
+  const extra: string[] = [];
+  if (Math.min(a.level, b.level) < 5) extra.push("skill-point allocation below level 5 (all basic abilities assumed learned)");
+  if (a.champion.isRanged !== b.champion.isRanged) {
+    extra.push("range advantage: the ranged side is simulated as standing and trading (kiting and poke are not valued; unreliable for ranged-vs-melee)");
   }
-  return result;
+  return extra.length ? { ...result, unsupported: [...result.unsupported, ...extra] } : result;
 }
 
 function actorFrom(label: string, off: ReturnType<typeof evaluateBuild>, self: ReturnType<typeof evaluateBuild>): SimActor {

@@ -45,6 +45,7 @@ import { getRuneTooltip } from "./runes";
 import { formatItemStatsSummary } from "./format";
 import type { BuildConfig, Champion, ChampionArchetype, Item, Rune, TargetDummy, ThreatProfile } from "./types";
 import observedBuilds from "./data/observed_builds_global73.json";
+import { legalPoolsFor, searchItemsVsEnemy } from "./optimize/duelItemSearch";
 import { rankBuildsVsEnemy } from "./optimize/duelRanking";
 import { runFight, simulateDuel, type SimActor } from "./calc/fightSim";
 import { ICE_LATE_CC_MIN_WINDOW, iceTriggers } from "./calc/keystoneWindows";
@@ -4960,6 +4961,68 @@ describe("Build ranking against a real enemy (duelRanking, Modeled)", () => {
     const r = rankBuildsVsEnemy({ me: jax, enemy: garen, enemyBuild: garenBuild, level: 9, itemCount: 2, items, runes,
       candidates: [{ label: "empty", build: { ...itemBuild, itemIds: [] } }, { label: "two items", build: itemBuild }] });
     expect(r.rows[0].label).toBe("two items");
+  });
+});
+
+describe("Item search by fight simulation (duelItemSearch, Modeled, experimental)", () => {
+  const champions = publishedChampionsRaw as unknown as Champion[];
+  const items = publishedItemsRaw as unknown as Item[];
+  const runes = publishedRunesRaw as unknown as Rune[];
+  const target: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 130, mr: 85 };
+  const threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 3000, enemyComposition: "Balanced" };
+  const jax = champions.find((c) => c.id === "jax")!;
+  const garen = champions.find((c) => c.id === "garen")!;
+  const base = generateStarterBuilds(jax, items, runes, target, threat)[0].build;
+  const enemyBuild = generateStarterBuilds(garen, items, runes, target, threat)[0].build;
+  const { corePool, bootPool } = legalPoolsFor(jax, items);
+  const search = () => searchItemsVsEnemy({ me: jax, enemy: garen, enemyBuild, corePool, bootPool, allItems: items, allRunes: runes, base });
+
+  it("returns 5 distinct legal core items plus boots, deterministically", () => {
+    const a = search();
+    const b = search();
+    expect(a.build.itemIds).toEqual(b.build.itemIds);
+    expect(new Set(a.build.itemIds).size).toBe(a.build.itemIds.length);
+    expect(a.build.itemIds).toHaveLength(6);
+    const core = a.build.itemIds.slice(0, 5).map((id) => items.find((i) => i.id === id)!);
+    for (const it of core) expect(corePool.some((p) => p.id === it.id)).toBe(true);
+  });
+
+  it("keeps the caller's keystone and rune page", () => {
+    const r = search();
+    expect(r.build.keystoneId).toBe(base.keystoneId);
+    expect(r.build.runePage).toEqual(base.runePage);
+  });
+
+  it("does not score worse than the rule build at 3 items (it optimizes the same simulated duel)", () => {
+    const itemMap = new Map(items.map((i) => [i.id, i]));
+    const score = (b: BuildConfig) =>
+      simulateDuel(
+        { champion: jax, level: 11, build: sliceBuildToItemCount(b, itemMap, 3), archetype: "ADFighter" },
+        { champion: garen, level: 11, build: sliceBuildToItemCount(enemyBuild, itemMap, 3), archetype: "ADFighter" },
+        items,
+        runes
+      ).score;
+    expect(score(search().build)).toBeGreaterThanOrEqual(score(base) - 0.05);
+  });
+
+  it("a fight score separates two losing builds and is anti-symmetric", () => {
+    const actor = (maxHP: number, damage: number): SimActor => ({ label: "x", maxHP, shield: 0, vamp: 0, attackSpeed: 0, autoDamage: 0, procBurst: 0, dotDps: 0, abilities: [{ id: "q", damage, cooldown: 100 }] });
+    const strong = actor(1000, 100);
+    const weak = actor(1000, 10);
+    const killer = actor(1000, 5000);
+    const a = runFight(strong, killer);
+    const b = runFight(weak, killer);
+    expect(a.winner).toBe("B");
+    expect(b.winner).toBe("B");
+    expect(a.score).toBeGreaterThan(b.score);
+    expect(runFight(killer, strong).score).toBeCloseTo(-a.score, 9);
+  });
+
+  it("ranged vs melee duels are flagged as unreliable", () => {
+    const jayce = champions.find((c) => c.id === "jayce")!;
+    const side = (c: Champion) => ({ champion: c, level: 11, build: { itemIds: [], keystoneId: "none", keystoneStacks: 0 }, archetype: "ADFighter" as ChampionArchetype });
+    const r = simulateDuel(side(jayce), side(garen), items, runes);
+    expect(r.unsupported.join(" ")).toMatch(/range advantage/);
   });
 });
 
