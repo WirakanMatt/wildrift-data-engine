@@ -1713,11 +1713,11 @@
      "5:crimson_lucidity:0.1"
     ],
     "eval": {
-     "comboBurst": 2207.36,
-     "autoDps": 364.31,
+     "comboBurst": 2223.62,
+     "autoDps": 368.2,
      "weightedEHP": 4241.27,
-     "proj20": 34313.75,
-     "wpa": 5.7
+     "proj20": 34621.06,
+     "wpa": 5.8
     }
    },
    {
@@ -1766,8 +1766,8 @@
      "itemIds": [
       "eclipse",
       "muramana",
-      "lord_dominiks_regards",
-      "infinity_edge",
+      "seryldas_grudge",
+      "youmuus_ghostblade",
       "stormrazor",
       "armorcrusher_boots"
      ],
@@ -1787,15 +1787,15 @@
      "3:statikk_shiv:0.1",
      "4:maw_of_malmortius:0.1",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:0.8",
-     "5:crimson_lucidity:0.4"
+     "5:chainlaced_crushers:1",
+     "5:crimson_lucidity:0.1"
     ],
     "eval": {
-     "comboBurst": 2051.26,
-     "autoDps": 722.12,
+     "comboBurst": 1999.02,
+     "autoDps": 473.1,
      "weightedEHP": 4690.51,
-     "proj20": 49239.88,
-     "wpa": 6.4
+     "proj20": 37552.33,
+     "wpa": 6
     }
    },
    {
@@ -1839,11 +1839,11 @@
    }
   ],
   "reeval": {
-   "comboBurst": 2207.36,
+   "comboBurst": 2223.62,
    "weightedEHP": 4241.27,
    "roleImpactGrade": "B",
    "peelScore": 54.16,
-   "teamImpactScore": 72.88
+   "teamImpactScore": 73.01
   },
   "slot2": [
    "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.5,\"slotWinProb\":3.8,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1373.9,\"verdictTag\":\"Co",
@@ -1852,10 +1852,10 @@
    "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3,\"slotWinProb\":2.9,\"burstDelta\":24,\"dpsDelta\":0,\"ehpDelta\":314.7,\"verdictTag",
    "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":3,\"slotWinProb\":2.9,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":393.4,\"verdict"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"seryldas_grudge\",\"selectedMarginalWpa\":0.8,\"cumulativeWpa\":4.9,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3,\"slotWinProb\":3.3,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1515.4,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"ma",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"seryldas_grudge\",\"selectedMarginalWpa\":0.9,\"cumulativeWpa\":5,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3,\"slotWinProb\":3.3,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1515.4,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marg",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Jayce (Artillery AD Caster / Lethality-Crit, Build Score +5.7)",
-   "coreSynergy": "Eclipse + Muramana establish Jayce's core stat profile (2207 combo burst, 364 auto DPS) aligned with High Bonus AD Ratios.",
+   "headline": "Standard Ranked (Spike & Scale) — Jayce (Artillery AD Caster / Lethality-Crit, Build Score +5.8)",
+   "coreSynergy": "Eclipse + Muramana establish Jayce's core stat profile (2224 combo burst, 368 auto DPS) aligned with High Bonus AD Ratios.",
    "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Armorcrusher Boots in Slot 6 plus 4241 weighted EHP survives 3000 incoming burst with 715 HP left.",
    "powerCurveNote": "Spikes early on Eclipse → Muramana, then scales into Seryldas Grudge, Youmuus Ghostblade, Duskblade Of Draktharr before completing Armorcrusher Boots. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
    "runeSynergy": "Conqueror reinforces Jayce's artillery ad caster / lethality-crit pattern.",
@@ -1865,7 +1865,7 @@
     "Matchup / Boot Call: Armorcrusher Boots and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":5.7,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Armorcrusher Boots (T3)).\",\"Survives 3000 incoming burst with 715 HP remaining.\",\"Near-optimal WPA (+5.7 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"muramana\",\"currentItemName\":\"Muramana (Stacked)\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":3,\"slotWinProb\":3.8,\"reason\":\"+3.0 pp WPA (+1374 EHP)\"},{\"slotIndex\":0,\"currentItemId\":\"eclipse\",\"currentItemN",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":5.8,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Armorcrusher Boots (T3)).\",\"Survives 3000 incoming burst with 715 HP remaining.\",\"Near-optimal WPA (+5.8 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"muramana\",\"currentItemName\":\"Muramana (Stacked)\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":3,\"slotWinProb\":3.8,\"reason\":\"+3.0 pp WPA (+1374 EHP)\"},{\"slotIndex\":0,\"currentItemId\":\"eclipse\",\"currentItemN",
   "dive": [
    {
     "id": "jayce_starter_standard",
@@ -1899,11 +1899,11 @@
      "5:crimson_lucidity:0.1"
     ],
     "eval": {
-     "comboBurst": 2127.83,
-     "autoDps": 345.24,
+     "comboBurst": 2143.54,
+     "autoDps": 348.96,
      "weightedEHP": 4997.22,
-     "proj20": 32808.54,
-     "wpa": 6.6
+     "proj20": 33103.89,
+     "wpa": 6.7
     }
    },
    {
@@ -1952,8 +1952,8 @@
      "itemIds": [
       "eclipse",
       "muramana",
-      "lord_dominiks_regards",
-      "infinity_edge",
+      "seryldas_grudge",
+      "youmuus_ghostblade",
       "stormrazor",
       "armorcrusher_boots"
      ],
@@ -1969,19 +1969,19 @@
      }
     },
     "flex": [
-     "3:chempunk_chainsword:0.2",
+     "3:chempunk_chainsword:0.3",
      "3:statikk_shiv:0.1",
-     "4:maw_of_malmortius:10.9",
+     "4:maw_of_malmortius:11.3",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:12.1",
-     "5:crimson_lucidity:0.4"
+     "5:chainlaced_crushers:12.2",
+     "5:crimson_lucidity:0.1"
     ],
     "eval": {
-     "comboBurst": 2051.26,
-     "autoDps": 722.12,
+     "comboBurst": 1999.02,
+     "autoDps": 473.1,
      "weightedEHP": 5013.3,
-     "proj20": 49239.88,
-     "wpa": 7.9
+     "proj20": 37552.33,
+     "wpa": 7.4
     }
    },
    {
@@ -2850,15 +2850,15 @@
      "3:guinsoos_rageblade:0.1",
      "4:maw_of_malmortius:0.1",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:0.6",
+     "5:chainlaced_crushers:0.5",
      "5:crimson_lucidity:0.1"
     ],
     "eval": {
-     "comboBurst": 3576.49,
-     "autoDps": 410.9,
+     "comboBurst": 3603.3,
+     "autoDps": 415.88,
      "weightedEHP": 4921.05,
-     "proj20": 83487.7,
-     "wpa": 9.9
+     "proj20": 84212.15,
+     "wpa": 10
     }
    },
    {
@@ -2893,11 +2893,11 @@
      "5:crimson_lucidity:0.1"
     ],
     "eval": {
-     "comboBurst": 3577.96,
-     "autoDps": 384.02,
+     "comboBurst": 3603.5,
+     "autoDps": 388.67,
      "weightedEHP": 4921.05,
-     "proj20": 82113.28,
-     "wpa": 9.6
+     "proj20": 82798.79,
+     "wpa": 9.8
     }
    },
    {
@@ -2964,7 +2964,7 @@
     },
     "flex": [
      "3:chempunk_chainsword:0.6",
-     "3:seryldas_grudge:0.5",
+     "3:seryldas_grudge:0.6",
      "4:maw_of_malmortius:0.1",
      "4:randuins_omen:0.2",
      "5:chainlaced_crushers:0.1",
@@ -2980,11 +2980,11 @@
    }
   ],
   "reeval": {
-   "comboBurst": 3576.49,
+   "comboBurst": 3603.3,
    "weightedEHP": 4921.05,
    "roleImpactGrade": "S+",
    "peelScore": 49.03,
-   "teamImpactScore": 84.04
+   "teamImpactScore": 84.27
   },
   "slot2": [
    "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.8,\"slotWinProb\":4.7,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1389.4,\"verdictTag\":\"Co",
@@ -2993,10 +2993,10 @@
    "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.1,\"slotWinProb\":3.3,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1138.4,\"verdictTag\":\"Core Spike\"}",
    "{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":2.9,\"slotWinProb\":3,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1764.3,\"verdictTag\":\"C"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"seryldas_grudge\",\"selectedMarginalWpa\":1.2,\"cumulativeWpa\":8.4,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":3.3,\"slotWinProb\":4.3,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":2535,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"seryldas_grudge\",\"selectedMarginalWpa\":1.3,\"cumulativeWpa\":8.5,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":3.3,\"slotWinProb\":4.3,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":2535,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Kayn (Shadow Assassin) (AD Lethality Assassin, Build Score +9.9)",
-   "coreSynergy": "Youmuus Ghostblade + Edge Of Night establish Kayn (Shadow Assassin)'s core stat profile (3576 combo burst, 411 auto DPS) aligned with Ability Rotation & Haste.",
+   "headline": "Standard Ranked (Spike & Scale) — Kayn (Shadow Assassin) (AD Lethality Assassin, Build Score +10.0)",
+   "coreSynergy": "Youmuus Ghostblade + Edge Of Night establish Kayn (Shadow Assassin)'s core stat profile (3603 combo burst, 416 auto DPS) aligned with Ability Rotation & Haste.",
    "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Armorcrusher Boots in Slot 6 plus 4921 weighted EHP survives 3000 incoming burst with 1043 HP left.",
    "powerCurveNote": "Spikes early on Youmuus Ghostblade → Edge Of Night, then scales into Seryldas Grudge, Duskblade Of Draktharr, Serpents Fang before completing Armorcrusher Boots. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
    "runeSynergy": "First Strike reinforces Kayn (Shadow Assassin)'s ad lethality assassin pattern.",
@@ -3006,7 +3006,7 @@
     "Matchup / Boot Call: Armorcrusher Boots and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":9.9,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Armorcrusher Boots (T3)).\",\"Survives 3000 incoming burst with 1043 HP remaining.\",\"Near-optimal WPA (+9.9 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"edge_of_night\",\"currentItemName\":\"Edge of Night\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":3.3,\"slotWinProb\":4.7,\"reason\":\"+3.3 pp WPA (+1389 EHP)\"},{\"slotIndex\":0,\"currentItemId\":\"youmuus_ghostblade\"",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":10,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Armorcrusher Boots (T3)).\",\"Survives 3000 incoming burst with 1043 HP remaining.\",\"Near-optimal WPA (+10.0 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"edge_of_night\",\"currentItemName\":\"Edge of Night\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":3.3,\"slotWinProb\":4.7,\"reason\":\"+3.3 pp WPA (+1389 EHP)\"},{\"slotIndex\":0,\"currentItemId\":\"youmuus_ghostblade\"",
   "dive": [
    {
     "id": "kayn_shadow_starter_standard",
@@ -3036,15 +3036,15 @@
      "3:guinsoos_rageblade:0.1",
      "4:maw_of_malmortius:0.1",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:1.1",
+     "5:chainlaced_crushers:1",
      "5:crimson_lucidity:0.1"
     ],
     "eval": {
-     "comboBurst": 3545.05,
-     "autoDps": 394.93,
+     "comboBurst": 3572.02,
+     "autoDps": 399.83,
      "weightedEHP": 6047.34,
-     "proj20": 82110.24,
-     "wpa": 12.8
+     "proj20": 82833.56,
+     "wpa": 12.9
     }
    },
    {
@@ -3079,11 +3079,11 @@
      "5:crimson_lucidity:0.1"
     ],
     "eval": {
-     "comboBurst": 3577.96,
-     "autoDps": 384.02,
+     "comboBurst": 3603.5,
+     "autoDps": 388.67,
      "weightedEHP": 5175.69,
-     "proj20": 82113.28,
-     "wpa": 11.2
+     "proj20": 82798.79,
+     "wpa": 11.3
     }
    },
    {
@@ -3150,7 +3150,7 @@
     },
     "flex": [
      "3:chempunk_chainsword:0.9",
-     "3:seryldas_grudge:0.9",
+     "3:seryldas_grudge:1",
      "4:force_of_nature:0.6",
      "4:frozen_heart:1.2",
      "5:chainlaced_crushers:0.5",
@@ -4866,7 +4866,7 @@
     },
     "flex": [
      "3:chempunk_chainsword:1.2",
-     "3:seryldas_grudge:1",
+     "3:seryldas_grudge:1.1",
      "4:maw_of_malmortius:0.6",
      "4:randuins_omen:0.2",
      "5:mercurys_treads:0.1",
@@ -4935,7 +4935,7 @@
     },
     "flex": [
      "3:chempunk_chainsword:0.5",
-     "3:seryldas_grudge:0.5",
+     "3:seryldas_grudge:0.6",
      "4:force_of_nature:0.7",
      "4:randuins_omen:0.2",
      "5:mercurys_treads:0.1",
@@ -5626,7 +5626,7 @@
     },
     "flex": [
      "3:mortal_reminder:1.1",
-     "3:seryldas_grudge:1.7",
+     "3:seryldas_grudge:1.8",
      "4:maw_of_malmortius:0.3",
      "4:frozen_heart:1.5",
      "5:mercurys_treads:0.1",
@@ -5812,7 +5812,7 @@
     },
     "flex": [
      "3:mortal_reminder:0.6",
-     "3:seryldas_grudge:1.2",
+     "3:seryldas_grudge:1.3",
      "4:maw_of_malmortius:0.6",
      "4:frozen_heart:1.8",
      "5:chainlaced_crushers:0.3",
@@ -6386,7 +6386,7 @@
     },
     "flex": [
      "3:chempunk_chainsword:0.7",
-     "3:seryldas_grudge:0.6",
+     "3:seryldas_grudge:0.7",
      "4:maw_of_malmortius:0.2",
      "4:randuins_omen:0.1",
      "5:mercurys_treads:0.1",
@@ -6572,7 +6572,7 @@
     },
     "flex": [
      "3:chempunk_chainsword:1.5",
-     "3:seryldas_grudge:1.5",
+     "3:seryldas_grudge:1.6",
      "4:maw_of_malmortius:0.5",
      "4:randuins_omen:0.1",
      "5:chainlaced_crushers:0.1",
@@ -7910,7 +7910,7 @@
      }
     },
     "flex": [
-     "3:chempunk_chainsword:9.9",
+     "3:chempunk_chainsword:0.1",
      "3:statikk_shiv:0.1",
      "4:maw_of_malmortius:0.3",
      "4:steraks_gage:0.1",
@@ -7918,11 +7918,11 @@
      "5:crimson_lucidity:0.4"
     ],
     "eval": {
-     "comboBurst": 639.62,
-     "autoDps": 880.93,
+     "comboBurst": 644.28,
+     "autoDps": 891.87,
      "weightedEHP": 4621.82,
-     "proj20": 49498.82,
-     "wpa": 2
+     "proj20": 50064.04,
+     "wpa": 2.1
     }
    },
    {
@@ -7957,11 +7957,11 @@
      "5:crimson_lucidity:0.5"
     ],
     "eval": {
-     "comboBurst": 913.46,
-     "autoDps": 727.81,
+     "comboBurst": 922.02,
+     "autoDps": 736.7,
      "weightedEHP": 5313.71,
-     "proj20": 46701.26,
-     "wpa": 3
+     "proj20": 47232.46,
+     "wpa": 3.1
     }
    },
    {
@@ -8044,11 +8044,11 @@
    }
   ],
   "reeval": {
-   "comboBurst": 639.62,
+   "comboBurst": 644.28,
    "weightedEHP": 4621.82,
    "roleImpactGrade": "A",
    "peelScore": 34.14,
-   "teamImpactScore": 48.53
+   "teamImpactScore": 48.57
   },
   "slot2": [
    "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":5.1,\"slotWinProb\":5.6,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1362.2,\"verdictTag\":\"Co",
@@ -8057,10 +8057,10 @@
    "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":4.3,\"slotWinProb\":3.8,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1065.5,\"",
    "{\"itemId\":\"iceborn_gauntlet\",\"itemName\":\"Iceborn Gauntlet\",\"marginalWpa\":3.7,\"slotWinProb\":2.8,\"burstDelta\":57.1,\"dpsDelta\":0,\"ehpDelta\":720.9,\"verdictTag\":\"Cor"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"seryldas_grudge\",\"selectedMarginalWpa\":0.9,\"cumulativeWpa\":0.2,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.7,\"slotWinProb\":5.7,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":2474,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"seryldas_grudge\",\"selectedMarginalWpa\":1,\"cumulativeWpa\":0.3,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.7,\"slotWinProb\":5.7,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":2474,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.3",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Akshan (AD Lethality Assassin, Build Score ~+2.0)",
-   "coreSynergy": "Youmuus Ghostblade + Edge Of Night establish Akshan's core stat profile (640 combo burst, 881 auto DPS) aligned with Ability Rotation & Haste.",
+   "headline": "Standard Ranked (Spike & Scale) — Akshan (AD Lethality Assassin, Build Score ~+2.1)",
+   "coreSynergy": "Youmuus Ghostblade + Edge Of Night establish Akshan's core stat profile (644 combo burst, 892 auto DPS) aligned with Ability Rotation & Haste.",
    "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Armorcrusher Boots in Slot 6 plus 4622 weighted EHP survives 3000 incoming burst with 938 HP left.",
    "powerCurveNote": "Spikes early on Youmuus Ghostblade → Edge Of Night, then scales into Seryldas Grudge, Duskblade Of Draktharr, The Collector before completing Armorcrusher Boots. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
    "runeSynergy": "Lethal Tempo reinforces Akshan's ad lethality assassin pattern.",
@@ -8070,7 +8070,7 @@
     "Matchup / Boot Call: Armorcrusher Boots and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":2,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Armorcrusher Boots (T3)).\",\"Survives 3000 incoming burst with 938 HP remaining.\",\"Near-optimal WPA (+2.0 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"edge_of_night\",\"currentItemName\":\"Edge of Night\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":4.6,\"slotWinProb\":5.6,\"reason\":\"+4.6 pp WPA (+1362 EHP)\"},{\"slotIndex\":0,\"currentItemId\":\"youmuus_ghostblade\",\"c",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":2.1,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Armorcrusher Boots (T3)).\",\"Survives 3000 incoming burst with 938 HP remaining.\",\"Near-optimal WPA (+2.1 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"edge_of_night\",\"currentItemName\":\"Edge of Night\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":4.6,\"slotWinProb\":5.6,\"reason\":\"+4.6 pp WPA (+1362 EHP)\"},{\"slotIndex\":0,\"currentItemId\":\"youmuus_ghostblade\",",
   "dive": [
    {
     "id": "akshan_starter_standard",
@@ -8104,11 +8104,11 @@
      "5:crimson_lucidity:0.4"
     ],
     "eval": {
-     "comboBurst": 639.62,
-     "autoDps": 880.93,
+     "comboBurst": 644.28,
+     "autoDps": 891.87,
      "weightedEHP": 4929.91,
-     "proj20": 49498.82,
-     "wpa": 3.6
+     "proj20": 50064.04,
+     "wpa": 3.7
     }
    },
    {
@@ -8143,11 +8143,11 @@
      "5:crimson_lucidity:0.5"
     ],
     "eval": {
-     "comboBurst": 1106.33,
-     "autoDps": 647.58,
+     "comboBurst": 1118.04,
+     "autoDps": 655.69,
      "weightedEHP": 5852.42,
-     "proj20": 45980.13,
-     "wpa": 6.1
+     "proj20": 46523.47,
+     "wpa": 6.2
     }
    },
    {
@@ -10760,7 +10760,7 @@
    "{\"itemId\":\"iceborn_gauntlet\",\"itemName\":\"Iceborn Gauntlet\",\"marginalWpa\":7.8,\"slotWinProb\":4.5,\"burstDelta\":45.8,\"dpsDelta\":0,\"ehpDelta\":769.8,\"verdictTag\":\"Cor",
    "{\"itemId\":\"hollow_radiance\",\"itemName\":\"Hollow Radiance\",\"marginalWpa\":7.1,\"slotWinProb\":3.2,\"burstDelta\":30.7,\"dpsDelta\":0,\"ehpDelta\":1147.9,\"verdictTag\":\"Core"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"harmonic_echo\",\"selectedMarginalWpa\":1.2,\"cumulativeWpa\":12.2,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.9,\"slotWinProb\":8.6,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":3483.6,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"harmonic_echo\",\"selectedMarginalWpa\":1.2,\"cumulativeWpa\":12.2,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.9,\"slotWinProb\":8.5,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":3483.6,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":",
   "explain": {
    "headline": "Standard Ranked (Spike & Scale) — Bard (Utility Enchanter, Build Score ~+14.3)",
    "coreSynergy": "Talisman Of Ascension + Redemption maximize Bard's Heal & Shield output (679 H&S/s) and team utility (Peel 94, Impact 471).",
@@ -12999,7 +12999,7 @@
     },
     "flex": [
      "3:mortal_reminder:0.3",
-     "3:seryldas_grudge:0.9",
+     "3:seryldas_grudge:1",
      "4:maw_of_malmortius:0.1",
      "4:frozen_heart:1.6",
      "5:mercurys_treads:0.1",
@@ -13185,7 +13185,7 @@
     },
     "flex": [
      "3:mortal_reminder:0.1",
-     "3:seryldas_grudge:0.3",
+     "3:seryldas_grudge:0.4",
      "4:maw_of_malmortius:0.3",
      "4:frozen_heart:1.8",
      "5:chainlaced_crushers:0.3",
@@ -13440,7 +13440,7 @@
     },
     "flex": [
      "3:chempunk_chainsword:0.7",
-     "3:seryldas_grudge:0.2",
+     "3:seryldas_grudge:0.3",
      "4:maw_of_malmortius:0.1",
      "4:randuins_omen:0.1",
      "5:mercurys_treads:0.1",
@@ -13549,17 +13549,17 @@
     "flex": [
      "3:chempunk_chainsword:0.1",
      "3:riftmaker:0.1",
-     "4:force_of_nature:1.2",
+     "4:force_of_nature:1.1",
      "4:randuins_omen:0.4",
      "5:chainlaced_crushers:1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 1664.4,
-     "autoDps": 252.83,
+     "comboBurst": 1677.5,
+     "autoDps": 256.02,
      "weightedEHP": 8497.7,
-     "proj20": 26401.25,
-     "wpa": 8.7
+     "proj20": 26671.66,
+     "wpa": 8.8
     }
    },
    {
@@ -14972,8 +14972,8 @@
   },
   "slot2": [
    "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.6,\"slotWinProb\":5.7,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1380,\"verdictTag\":\"Core",
-   "{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":3.9,\"slotWinProb\":4.1,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1751.5,\"verdictTag\":",
-   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.9,\"slotWinProb\":4.1,\"burstDelta\":78.7,\"dpsDelta\":0,\"ehpDelta\":325.6,\"verdic",
+   "{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":3.9,\"slotWinProb\":4,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1751.5,\"verdictTag\":\"C",
+   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.9,\"slotWinProb\":4,\"burstDelta\":78.7,\"dpsDelta\":0,\"ehpDelta\":325.6,\"verdictT",
    "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.8,\"slotWinProb\":3.9,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1099.8,\"verdictTag\":\"Core Spike\"}",
    "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":3.8,\"slotWinProb\":3.9,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1081.1,\""
   ],
@@ -15896,7 +15896,7 @@
     },
     "flex": [
      "3:mortal_reminder:0.1",
-     "3:seryldas_grudge:0.4",
+     "3:seryldas_grudge:0.5",
      "4:maw_of_malmortius:0.4",
      "4:frozen_heart:1.8",
      "5:chainlaced_crushers:0.3",
@@ -16173,7 +16173,7 @@
    "teamImpactScore": 142.49
   },
   "slot2": [
-   "{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":6.3,\"slotWinProb\":12.6,\"burstDelta\":6.8,\"dpsDelta\":0,\"ehpDelta\":4395.5,\"verdictTa",
+   "{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":6.3,\"slotWinProb\":12.5,\"burstDelta\":6.8,\"dpsDelta\":0,\"ehpDelta\":4395.5,\"verdictTa",
    "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.8,\"slotWinProb\":5.9,\"burstDelta\":11.9,\"dpsDelta\":0,\"ehpDelta\":2499,\"verdictTag\":\"C",
    "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":4.2,\"slotWinProb\":4.4,\"burstDelta\":10.2,\"dpsDelta\":0,\"ehpDelta\":1921.",
    "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.6,\"slotWinProb\":3.3,\"burstDelta\":11.9,\"dpsDelta\":0,\"ehpDelta\":1815,\"verdictTag\":\"Core Spike\"}",
@@ -16192,7 +16192,7 @@
     "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":8.8,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 3883 HP remaining.\",\"Near-optimal WPA (+8.8 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"black_cleaver\",\"currentItemName\":\"Black Cleaver\",\"recommendedItemId\":\"gargoyle_stoneplate\",\"recommendedItemName\":\"Gargoyle Stoneplate\",\"wpaGain\":4.9,\"slotWinProb\":12.6,\"reason\":\"+4.9 pp WPA (+4396 EHP)\"},{\"slotIndex\":2,\"currentItemId\":\"spear_of_shoji",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":8.8,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 3883 HP remaining.\",\"Near-optimal WPA (+8.8 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"black_cleaver\",\"currentItemName\":\"Black Cleaver\",\"recommendedItemId\":\"gargoyle_stoneplate\",\"recommendedItemName\":\"Gargoyle Stoneplate\",\"wpaGain\":4.9,\"slotWinProb\":12.5,\"reason\":\"+4.9 pp WPA (+4396 EHP)\"},{\"slotIndex\":2,\"currentItemId\":\"spear_of_shoji",
   "dive": [
    {
     "id": "fiddlesticks_starter_standard",
@@ -16529,7 +16529,7 @@
     },
     "flex": [
      "3:chempunk_chainsword:0.9",
-     "3:seryldas_grudge:0.5",
+     "3:seryldas_grudge:0.6",
      "4:maw_of_malmortius:0.1",
      "4:randuins_omen:0.1",
      "5:mercurys_treads:0.1",
@@ -17634,7 +17634,7 @@
      "itemIds": [
       "divine_sunderer",
       "spear_of_shojin",
-      "terminus",
+      "seryldas_grudge",
       "blade_of_the_ruined_king",
       "maw_of_malmortius",
       "immortal_treads"
@@ -17653,17 +17653,17 @@
     "flex": [
      "3:chempunk_chainsword:0.1",
      "3:riftmaker:0.1",
-     "4:force_of_nature:0.8",
+     "4:force_of_nature:0.9",
      "4:randuins_omen:0.1",
      "5:chainlaced_crushers:0.6",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 2207.72,
-     "autoDps": 617.4,
-     "weightedEHP": 9229.05,
-     "proj20": 49707.87,
-     "wpa": 12.2
+     "comboBurst": 2249.7,
+     "autoDps": 532.4,
+     "weightedEHP": 8275.87,
+     "proj20": 45615.25,
+     "wpa": 11.6
     }
    },
    {
@@ -21569,7 +21569,7 @@
     },
     "flex": [
      "3:mortal_reminder:0.2",
-     "3:seryldas_grudge:1",
+     "3:seryldas_grudge:1.1",
      "4:maw_of_malmortius:1.8",
      "4:frozen_heart:1.5",
      "5:mercurys_treads:0.1",
@@ -21755,7 +21755,7 @@
     },
     "flex": [
      "3:mortal_reminder:0.1",
-     "3:seryldas_grudge:0.4",
+     "3:seryldas_grudge:0.5",
      "4:maw_of_malmortius:0.1",
      "4:frozen_heart:1.8",
      "5:chainlaced_crushers:0.3",
@@ -22496,7 +22496,7 @@
     },
     "flex": [
      "3:mortal_reminder:0.1",
-     "3:seryldas_grudge:0.6",
+     "3:seryldas_grudge:0.7",
      "4:maw_of_malmortius:0.3",
      "4:frozen_heart:1.6",
      "5:chainlaced_crushers:0.3",
@@ -24763,7 +24763,7 @@
     },
     "flex": [
      "3:chempunk_chainsword:0.6",
-     "3:seryldas_grudge:0.1",
+     "3:seryldas_grudge:3.6",
      "4:maw_of_malmortius:0.1",
      "4:randuins_omen:0.2",
      "5:chainlaced_crushers:0.1",
@@ -25032,11 +25032,11 @@
      "5:crimson_lucidity:0.5"
     ],
     "eval": {
-     "comboBurst": 1512.62,
-     "autoDps": 518.22,
+     "comboBurst": 1527.6,
+     "autoDps": 524.04,
      "weightedEHP": 5629.12,
-     "proj20": 53247.88,
-     "wpa": 3.9
+     "proj20": 53811.33,
+     "wpa": 4
     }
    },
    {
@@ -25063,18 +25063,18 @@
      }
     },
     "flex": [
-     "3:chempunk_chainsword:9.9",
+     "3:chempunk_chainsword:0.1",
      "3:guinsoos_rageblade:0.1",
      "4:maw_of_malmortius:0.1",
      "4:steraks_gage:0.1",
      "5:chainlaced_crushers:1.4",
-     "5:crimson_lucidity:0.6"
+     "5:crimson_lucidity:0.5"
     ],
     "eval": {
-     "comboBurst": 1716.07,
-     "autoDps": 383.74,
+     "comboBurst": 1731.48,
+     "autoDps": 388.55,
      "weightedEHP": 5629.12,
-     "proj20": 49776.22,
+     "proj20": 50294.3,
      "wpa": 3.6
     }
    },
@@ -25158,11 +25158,11 @@
    }
   ],
   "reeval": {
-   "comboBurst": 1512.62,
+   "comboBurst": 1527.6,
    "weightedEHP": 5629.12,
    "roleImpactGrade": "A",
    "peelScore": 46.14,
-   "teamImpactScore": 68.18
+   "teamImpactScore": 68.31
   },
   "slot2": [
    "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.9,\"slotWinProb\":5.8,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1389.7,\"verdictTag\":\"Co",
@@ -25171,10 +25171,10 @@
    "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":4,\"slotWinProb\":3.7,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1120.4,\"verdictTag\":\"Core Spike\"}",
    "{\"itemId\":\"iceborn_gauntlet\",\"itemName\":\"Iceborn Gauntlet\",\"marginalWpa\":3.6,\"slotWinProb\":3,\"burstDelta\":61.2,\"dpsDelta\":0,\"ehpDelta\":775.4,\"verdictTag\":\"Core "
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"seryldas_grudge\",\"selectedMarginalWpa\":0.8,\"cumulativeWpa\":1.4,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.3,\"slotWinProb\":5.1,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":2529.1,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\"",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"seryldas_grudge\",\"selectedMarginalWpa\":0.9,\"cumulativeWpa\":1.5,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.3,\"slotWinProb\":5.1,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":2529.1,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\"",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Kha'Zix (AD Lethality Assassin, Build Score ~+3.9)",
-   "coreSynergy": "Youmuus Ghostblade + Edge Of Night establish Kha'Zix's core stat profile (1513 combo burst, 518 auto DPS) aligned with Ability Rotation & Haste.",
+   "headline": "Standard Ranked (Spike & Scale) — Kha'Zix (AD Lethality Assassin, Build Score ~+4.0)",
+   "coreSynergy": "Youmuus Ghostblade + Edge Of Night establish Kha'Zix's core stat profile (1528 combo burst, 524 auto DPS) aligned with Ability Rotation & Haste.",
    "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Armorcrusher Boots in Slot 6 plus 5629 weighted EHP survives 3000 incoming burst with 1439 HP left.",
    "powerCurveNote": "Spikes early on Youmuus Ghostblade → Edge Of Night, then scales into Seryldas Grudge, Duskblade Of Draktharr, Stridebreaker before completing Armorcrusher Boots. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
    "runeSynergy": "Lethal Tempo reinforces Kha'Zix's ad lethality assassin pattern.",
@@ -25184,7 +25184,7 @@
     "Matchup / Boot Call: Armorcrusher Boots and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":3.9,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Armorcrusher Boots (T3)).\",\"Survives 3000 incoming burst with 1439 HP remaining.\",\"Near-optimal WPA (+3.9 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"edge_of_night\",\"currentItemName\":\"Edge of Night\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":4.6,\"slotWinProb\":5.8,\"reason\":\"+4.6 pp WPA (+1390 EHP)\"},{\"slotIndex\":0,\"currentItemId\":\"youmuus_ghostblade\"",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":4,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Armorcrusher Boots (T3)).\",\"Survives 3000 incoming burst with 1439 HP remaining.\",\"Near-optimal WPA (+4.0 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"edge_of_night\",\"currentItemName\":\"Edge of Night\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":4.6,\"slotWinProb\":5.8,\"reason\":\"+4.6 pp WPA (+1390 EHP)\"},{\"slotIndex\":0,\"currentItemId\":\"youmuus_ghostblade\",\"",
   "dive": [
    {
     "id": "kha_zix_starter_standard",
@@ -25195,7 +25195,7 @@
       "duskblade_of_draktharr",
       "seryldas_grudge",
       "edge_of_night",
-      "serpents_fang",
+      "the_collector",
       "armorcrusher_boots"
      ],
      "keystoneId": "lethal_tempo",
@@ -25212,17 +25212,17 @@
     "flex": [
      "3:chempunk_chainsword:0.7",
      "3:guinsoos_rageblade:0.1",
-     "4:maw_of_malmortius:11.3",
+     "4:maw_of_malmortius:11.7",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:12.6",
+     "5:chainlaced_crushers:12.4",
      "5:crimson_lucidity:0.4"
     ],
     "eval": {
-     "comboBurst": 1349.69,
-     "autoDps": 525.33,
+     "comboBurst": 1281.18,
+     "autoDps": 609.23,
      "weightedEHP": 5103.22,
-     "proj20": 50789.88,
-     "wpa": 4.5
+     "proj20": 53970.15,
+     "wpa": 4
     }
    },
    {
@@ -25257,11 +25257,11 @@
      "5:crimson_lucidity:0.6"
     ],
     "eval": {
-     "comboBurst": 1716.07,
-     "autoDps": 383.74,
+     "comboBurst": 1731.48,
+     "autoDps": 388.55,
      "weightedEHP": 5864.33,
-     "proj20": 49776.22,
-     "wpa": 5.2
+     "proj20": 50294.3,
+     "wpa": 5.3
     }
    },
    {
@@ -25328,7 +25328,7 @@
     },
     "flex": [
      "3:chempunk_chainsword:0.5",
-     "3:seryldas_grudge:0.1",
+     "3:seryldas_grudge:0.2",
      "4:maw_of_malmortius:0.1",
      "4:randuins_omen:0.1",
      "5:chainlaced_crushers:0.2",
@@ -25885,7 +25885,7 @@
     },
     "flex": [
      "3:mortal_reminder:0.1",
-     "3:seryldas_grudge:0.6",
+     "3:seryldas_grudge:0.7",
      "4:maw_of_malmortius:0.1",
      "4:frozen_heart:1.6",
      "5:chainlaced_crushers:0.3",
@@ -26068,7 +26068,7 @@
     },
     "flex": [
      "3:mortal_reminder:0.1",
-     "3:seryldas_grudge:0.4",
+     "3:seryldas_grudge:0.5",
      "4:maw_of_malmortius:1.8",
      "4:frozen_heart:1.7",
      "5:chainlaced_crushers:0.3",
@@ -26284,7 +26284,7 @@
    "teamImpactScore": 112.89
   },
   "slot2": [
-   "{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.2,\"slotWinProb\":6.9,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":2922.1,\"verdictTag\":",
+   "{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.2,\"slotWinProb\":6.8,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":2922.1,\"verdictTag\":",
    "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3,\"slotWinProb\":3.8,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1654.8,\"verdictTag\":\"Core",
    "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":2.7,\"slotWinProb\":3.2,\"burstDelta\":9.5,\"dpsDelta\":0.7,\"ehpDelta\":345.7,\"verdi",
    "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":2.7,\"slotWinProb\":3.2,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":432.1,\"verdi",
@@ -27778,7 +27778,7 @@
     },
     "flex": [
      "3:mortal_reminder:0.1",
-     "3:seryldas_grudge:0.4",
+     "3:seryldas_grudge:0.5",
      "4:maw_of_malmortius:0.1",
      "4:frozen_heart:1.4",
      "5:mercurys_treads:0.1",
@@ -33456,11 +33456,11 @@
      "5:crimson_lucidity:0.6"
     ],
     "eval": {
-     "comboBurst": 1604.65,
-     "autoDps": 517.4,
+     "comboBurst": 1617.7,
+     "autoDps": 523.19,
      "weightedEHP": 5740.86,
-     "proj20": 54802.89,
-     "wpa": 4.4
+     "proj20": 55331,
+     "wpa": 4.5
     }
    },
    {
@@ -33495,11 +33495,11 @@
      "5:crimson_lucidity:0.6"
     ],
     "eval": {
-     "comboBurst": 1808.1,
-     "autoDps": 383.02,
+     "comboBurst": 1821.58,
+     "autoDps": 387.8,
      "weightedEHP": 5740.86,
-     "proj20": 51336.26,
-     "wpa": 4
+     "proj20": 51819,
+     "wpa": 4.1
     }
    },
    {
@@ -33582,11 +33582,11 @@
    }
   ],
   "reeval": {
-   "comboBurst": 1604.65,
+   "comboBurst": 1617.7,
    "weightedEHP": 5740.86,
    "roleImpactGrade": "A",
    "peelScore": 46.14,
-   "teamImpactScore": 69.46
+   "teamImpactScore": 69.57
   },
   "slot2": [
    "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.8,\"slotWinProb\":5.7,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1406.5,\"verdictTag\":\"Co",
@@ -33595,10 +33595,10 @@
    "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.9,\"slotWinProb\":3.6,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1137.5,\"verdictTag\":\"Core Spike\"}",
    "{\"itemId\":\"iceborn_gauntlet\",\"itemName\":\"Iceborn Gauntlet\",\"marginalWpa\":3.5,\"slotWinProb\":3,\"burstDelta\":61,\"dpsDelta\":0,\"ehpDelta\":784.5,\"verdictTag\":\"Core Sp"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"seryldas_grudge\",\"selectedMarginalWpa\":0.5,\"cumulativeWpa\":1.9,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4,\"slotWinProb\":4.6,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":2555.6,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"seryldas_grudge\",\"selectedMarginalWpa\":0.6,\"cumulativeWpa\":2,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4,\"slotWinProb\":4.6,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":2555.6,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4,\"",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Nocturne (AD Lethality Assassin, Build Score ~+4.4)",
-   "coreSynergy": "Youmuus Ghostblade + Edge Of Night establish Nocturne's core stat profile (1605 combo burst, 517 auto DPS) aligned with Ability Rotation & Haste.",
+   "headline": "Standard Ranked (Spike & Scale) — Nocturne (AD Lethality Assassin, Build Score ~+4.5)",
+   "coreSynergy": "Youmuus Ghostblade + Edge Of Night establish Nocturne's core stat profile (1618 combo burst, 523 auto DPS) aligned with Ability Rotation & Haste.",
    "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Armorcrusher Boots in Slot 6 plus 5741 weighted EHP survives 3000 incoming burst with 1481 HP left.",
    "powerCurveNote": "Spikes early on Youmuus Ghostblade → Edge Of Night, then scales into Seryldas Grudge, Duskblade Of Draktharr, Stridebreaker before completing Armorcrusher Boots. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
    "runeSynergy": "Lethal Tempo reinforces Nocturne's ad lethality assassin pattern.",
@@ -33608,7 +33608,7 @@
     "Matchup / Boot Call: Armorcrusher Boots and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":4.4,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Armorcrusher Boots (T3)).\",\"Survives 3000 incoming burst with 1481 HP remaining.\",\"Near-optimal WPA (+4.4 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"edge_of_night\",\"currentItemName\":\"Edge of Night\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":4.7,\"slotWinProb\":5.7,\"reason\":\"+4.7 pp WPA (+1407 EHP)\"},{\"slotIndex\":0,\"currentItemId\":\"youmuus_ghostblade\"",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":4.5,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Armorcrusher Boots (T3)).\",\"Survives 3000 incoming burst with 1481 HP remaining.\",\"Near-optimal WPA (+4.5 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"edge_of_night\",\"currentItemName\":\"Edge of Night\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":4.7,\"slotWinProb\":5.7,\"reason\":\"+4.7 pp WPA (+1407 EHP)\"},{\"slotIndex\":0,\"currentItemId\":\"youmuus_ghostblade\"",
   "dive": [
    {
     "id": "nocturne_starter_standard",
@@ -33636,17 +33636,17 @@
     "flex": [
      "3:chempunk_chainsword:0.7",
      "3:guinsoos_rageblade:0.1",
-     "4:maw_of_malmortius:11.7",
+     "4:maw_of_malmortius:11.8",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:12.5",
+     "5:chainlaced_crushers:12.6",
      "5:crimson_lucidity:0.5"
     ],
     "eval": {
-     "comboBurst": 1354.4,
-     "autoDps": 600.93,
+     "comboBurst": 1363.94,
+     "autoDps": 607.84,
      "weightedEHP": 5212.42,
-     "proj20": 54808.83,
-     "wpa": 4.4
+     "proj20": 55334.44,
+     "wpa": 4.5
     }
    },
    {
@@ -33681,11 +33681,11 @@
      "5:crimson_lucidity:0.6"
     ],
     "eval": {
-     "comboBurst": 1808.1,
-     "autoDps": 383.02,
+     "comboBurst": 1821.58,
+     "autoDps": 387.8,
      "weightedEHP": 5984.06,
-     "proj20": 51336.26,
-     "wpa": 5.7
+     "proj20": 51819,
+     "wpa": 5.8
     }
    },
    {
@@ -33752,7 +33752,7 @@
     },
     "flex": [
      "3:chempunk_chainsword:0.5",
-     "3:seryldas_grudge:0.1",
+     "3:seryldas_grudge:0.2",
      "4:force_of_nature:0.6",
      "4:frozen_heart:1.3",
      "5:chainlaced_crushers:0.5",
@@ -36163,16 +36163,16 @@
     "flex": [
      "3:chempunk_chainsword:0.6",
      "3:guinsoos_rageblade:0.1",
-     "4:maw_of_malmortius:0.5",
+     "4:maw_of_malmortius:0.6",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:1.8",
+     "5:chainlaced_crushers:1.9",
      "5:crimson_lucidity:0.8"
     ],
     "eval": {
-     "comboBurst": 964.84,
-     "autoDps": 413.7,
+     "comboBurst": 971.69,
+     "autoDps": 418.73,
      "weightedEHP": 5710.36,
-     "proj20": 38295.37,
+     "proj20": 38675.86,
      "wpa": 3.8
     }
    },
@@ -36208,11 +36208,11 @@
      "5:crimson_lucidity:0.6"
     ],
     "eval": {
-     "comboBurst": 1337.51,
-     "autoDps": 309.54,
+     "comboBurst": 1348.04,
+     "autoDps": 313.84,
      "weightedEHP": 6011.54,
-     "proj20": 39340.21,
-     "wpa": 4.9
+     "proj20": 39747.06,
+     "wpa": 5
     }
    },
    {
@@ -36295,11 +36295,11 @@
    }
   ],
   "reeval": {
-   "comboBurst": 964.84,
+   "comboBurst": 971.69,
    "weightedEHP": 5710.36,
    "roleImpactGrade": "B",
    "peelScore": 53.25,
-   "teamImpactScore": 88.61
+   "teamImpactScore": 88.67
   },
   "slot2": [
    "{\"itemId\":\"iceborn_gauntlet\",\"itemName\":\"Iceborn Gauntlet\",\"marginalWpa\":6.9,\"slotWinProb\":3.6,\"burstDelta\":54.6,\"dpsDelta\":0,\"ehpDelta\":812.8,\"verdictTag\":\"Cor",
@@ -36308,10 +36308,10 @@
    "{\"itemId\":\"redemption\",\"itemName\":\"Redemption\",\"marginalWpa\":6.5,\"slotWinProb\":2.9,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":530.9,\"verdictTag\":\"Core Spike\"}",
    "{\"itemId\":\"frozen_heart\",\"itemName\":\"Frozen Heart\",\"marginalWpa\":6.3,\"slotWinProb\":2.6,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":484.4,\"verdictTag\":\"Core Spike\"}"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"seryldas_grudge\",\"selectedMarginalWpa\":0,\"cumulativeWpa\":4.2,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.7,\"slotWinProb\":4.5,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1637.8,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"ma",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"seryldas_grudge\",\"selectedMarginalWpa\":0.1,\"cumulativeWpa\":4.3,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.7,\"slotWinProb\":4.5,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1637.8,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"",
   "explain": {
    "headline": "Standard Ranked (Spike & Scale) — Pyke (AD Lethality Assassin, Build Score ~+3.8)",
-   "coreSynergy": "Black Mist Scythe + Duskblade Of Draktharr establish Pyke's core stat profile (965 combo burst, 414 auto DPS) aligned with Ability Rotation & Haste.",
+   "coreSynergy": "Black Mist Scythe + Duskblade Of Draktharr establish Pyke's core stat profile (972 combo burst, 419 auto DPS) aligned with Ability Rotation & Haste.",
    "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Armorcrusher Boots in Slot 6 plus 5710 weighted EHP survives 3000 incoming burst with 1350 HP left.",
    "powerCurveNote": "Spikes early on Black Mist Scythe → Duskblade Of Draktharr, then scales into Seryldas Grudge, Youmuus Ghostblade, Edge Of Night before completing Armorcrusher Boots. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
    "runeSynergy": "Lethal Tempo reinforces Pyke's ad lethality assassin pattern.",
@@ -36347,19 +36347,19 @@
      }
     },
     "flex": [
-     "3:chempunk_chainsword:0.1",
+     "3:chempunk_chainsword:9.9",
      "3:guinsoos_rageblade:0.1",
-     "4:maw_of_malmortius:0.5",
+     "4:maw_of_malmortius:0.6",
      "4:steraks_gage:0.1",
      "5:chainlaced_crushers:2.1",
      "5:crimson_lucidity:0.1"
     ],
     "eval": {
-     "comboBurst": 1071.55,
-     "autoDps": 354.41,
+     "comboBurst": 1077.79,
+     "autoDps": 358.99,
      "weightedEHP": 6355.3,
-     "proj20": 37059.6,
-     "wpa": 7.2
+     "proj20": 37406.63,
+     "wpa": 7.3
     }
    },
    {
@@ -36386,19 +36386,19 @@
      }
     },
     "flex": [
-     "3:chempunk_chainsword:0.8",
+     "3:chempunk_chainsword:0.7",
      "3:guinsoos_rageblade:0.1",
      "4:maw_of_malmortius:0.1",
      "4:steraks_gage:0.1",
      "5:chainlaced_crushers:2",
-     "5:crimson_lucidity:0.7"
+     "5:crimson_lucidity:0.6"
     ],
     "eval": {
-     "comboBurst": 1337.51,
-     "autoDps": 309.54,
+     "comboBurst": 1348.04,
+     "autoDps": 313.84,
      "weightedEHP": 6302.67,
-     "proj20": 39340.21,
-     "wpa": 6.7
+     "proj20": 39747.06,
+     "wpa": 6.8
     }
    },
    {
@@ -36465,7 +36465,7 @@
     },
     "flex": [
      "3:chempunk_chainsword:0.7",
-     "3:seryldas_grudge:0.5",
+     "3:seryldas_grudge:0.6",
      "4:force_of_nature:5.2",
      "4:frozen_heart:1.4",
      "5:chainlaced_crushers:0.4",
@@ -37821,7 +37821,7 @@
    "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.4,\"slotWinProb\":4,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1641.4,\"verdictTag\":\"Core",
    "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":2.9,\"slotWinProb\":3.1,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1279.2,\"",
    "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":2.8,\"slotWinProb\":3,\"burstDelta\":19,\"dpsDelta\":0.8,\"ehpDelta\":339,\"verdictTag",
-   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":2.8,\"slotWinProb\":3,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":423.8,\"verdict"
+   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":2.8,\"slotWinProb\":2.9,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":423.8,\"verdi"
   ],
   "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"spear_of_shojin\",\"selectedMarginalWpa\":1.6,\"cumulativeWpa\":5.3,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":5,\"slotWinProb\":9.6,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":4121,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":2.9",
   "explain": {
@@ -43850,11 +43850,11 @@
      "5:crimson_lucidity:0.4"
     ],
     "eval": {
-     "comboBurst": 1397.67,
-     "autoDps": 574.38,
+     "comboBurst": 1413.08,
+     "autoDps": 580.68,
      "weightedEHP": 5665.65,
-     "proj20": 54177.1,
-     "wpa": 4
+     "proj20": 54773.05,
+     "wpa": 4.1
     }
    },
    {
@@ -43889,11 +43889,11 @@
      "5:crimson_lucidity:0.6"
     ],
     "eval": {
-     "comboBurst": 1601.12,
-     "autoDps": 430.61,
+     "comboBurst": 1616.96,
+     "autoDps": 435.9,
      "weightedEHP": 5665.65,
-     "proj20": 50221.55,
-     "wpa": 3.6
+     "proj20": 50772.14,
+     "wpa": 3.7
     }
    },
    {
@@ -43976,11 +43976,11 @@
    }
   ],
   "reeval": {
-   "comboBurst": 1397.67,
+   "comboBurst": 1413.08,
    "weightedEHP": 5665.65,
    "roleImpactGrade": "A",
    "peelScore": 46.14,
-   "teamImpactScore": 67.39
+   "teamImpactScore": 67.52
   },
   "slot2": [
    "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.9,\"slotWinProb\":5.7,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1397.7,\"verdictTag\":\"Co",
@@ -43989,10 +43989,10 @@
    "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":4.1,\"slotWinProb\":3.8,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1125.7,\"verdictTag\":\"Core Spike\"}",
    "{\"itemId\":\"iceborn_gauntlet\",\"itemName\":\"Iceborn Gauntlet\",\"marginalWpa\":3.7,\"slotWinProb\":3.1,\"burstDelta\":66.4,\"dpsDelta\":0,\"ehpDelta\":779.2,\"verdictTag\":\"Cor"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"seryldas_grudge\",\"selectedMarginalWpa\":0.8,\"cumulativeWpa\":1.1,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.2,\"slotWinProb\":4.8,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":2538.1,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\"",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"seryldas_grudge\",\"selectedMarginalWpa\":0.9,\"cumulativeWpa\":1.2,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.2,\"slotWinProb\":4.8,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":2538.1,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\"",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Talon (AD Lethality Assassin, Build Score ~+4.0)",
-   "coreSynergy": "Youmuus Ghostblade + Edge Of Night establish Talon's core stat profile (1398 combo burst, 574 auto DPS) aligned with Ability Rotation & Haste.",
+   "headline": "Standard Ranked (Spike & Scale) — Talon (AD Lethality Assassin, Build Score ~+4.1)",
+   "coreSynergy": "Youmuus Ghostblade + Edge Of Night establish Talon's core stat profile (1413 combo burst, 581 auto DPS) aligned with Ability Rotation & Haste.",
    "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Armorcrusher Boots in Slot 6 plus 5666 weighted EHP survives 3000 incoming burst with 1459 HP left.",
    "powerCurveNote": "Spikes early on Youmuus Ghostblade → Edge Of Night, then scales into Seryldas Grudge, Duskblade Of Draktharr, Stridebreaker before completing Armorcrusher Boots. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
    "runeSynergy": "Lethal Tempo reinforces Talon's ad lethality assassin pattern.",
@@ -44002,7 +44002,7 @@
     "Matchup / Boot Call: Armorcrusher Boots and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":4,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Armorcrusher Boots (T3)).\",\"Survives 3000 incoming burst with 1459 HP remaining.\",\"Near-optimal WPA (+4.0 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"edge_of_night\",\"currentItemName\":\"Edge of Night\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":4.5,\"slotWinProb\":5.7,\"reason\":\"+4.5 pp WPA (+1398 EHP)\"},{\"slotIndex\":0,\"currentItemId\":\"youmuus_ghostblade\",\"",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":4.1,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Armorcrusher Boots (T3)).\",\"Survives 3000 incoming burst with 1459 HP remaining.\",\"Near-optimal WPA (+4.1 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"edge_of_night\",\"currentItemName\":\"Edge of Night\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":4.5,\"slotWinProb\":5.7,\"reason\":\"+4.5 pp WPA (+1398 EHP)\"},{\"slotIndex\":0,\"currentItemId\":\"youmuus_ghostblade\"",
   "dive": [
    {
     "id": "talon_starter_standard",
@@ -44036,11 +44036,11 @@
      "5:crimson_lucidity:0.4"
     ],
     "eval": {
-     "comboBurst": 1137.11,
-     "autoDps": 674.2,
+     "comboBurst": 1149.2,
+     "autoDps": 681.82,
      "weightedEHP": 5141.28,
-     "proj20": 54852.62,
-     "wpa": 4.1
+     "proj20": 55459.34,
+     "wpa": 4.2
     }
    },
    {
@@ -44075,11 +44075,11 @@
      "5:crimson_lucidity:0.5"
     ],
     "eval": {
-     "comboBurst": 1601.12,
-     "autoDps": 430.61,
+     "comboBurst": 1616.96,
+     "autoDps": 435.9,
      "weightedEHP": 5902.38,
-     "proj20": 50221.55,
-     "wpa": 5.3
+     "proj20": 50772.14,
+     "wpa": 5.4
     }
    },
    {
@@ -46867,7 +46867,7 @@
       "blade_of_the_ruined_king",
       "dead_mans_plate",
       "divine_sunderer",
-      "terminus",
+      "seryldas_grudge",
       "maw_of_malmortius",
       "immortal_treads"
      ],
@@ -46884,18 +46884,18 @@
     },
     "flex": [
      "3:chempunk_chainsword:0.1",
-     "3:seryldas_grudge:0.1",
-     "4:force_of_nature:1.5",
+     "3:black_cleaver:1.1",
+     "4:force_of_nature:1.6",
      "4:randuins_omen:0.2",
-     "5:chainlaced_crushers:1.1",
-     "5:crimson_lucidity:0.7"
+     "5:chainlaced_crushers:1.2",
+     "5:crimson_lucidity:0.6"
     ],
     "eval": {
-     "comboBurst": 1058.02,
-     "autoDps": 452.94,
-     "weightedEHP": 10879.59,
-     "proj20": 27798.8,
-     "wpa": 8.4
+     "comboBurst": 1083.7,
+     "autoDps": 389.55,
+     "weightedEHP": 9912.73,
+     "proj20": 25108.08,
+     "wpa": 7.9
     }
    },
    {
@@ -46962,7 +46962,7 @@
     },
     "flex": [
      "3:chempunk_chainsword:0.1",
-     "3:seryldas_grudge:0.1",
+     "3:seryldas_grudge:0.2",
      "4:force_of_nature:0.1",
      "4:frozen_heart:1.2",
      "5:chainlaced_crushers:0.3",
@@ -47149,7 +47149,7 @@
     },
     "flex": [
      "3:mortal_reminder:0.2",
-     "3:seryldas_grudge:1",
+     "3:seryldas_grudge:1.1",
      "4:maw_of_malmortius:0.1",
      "4:frozen_heart:1.7",
      "5:chainlaced_crushers:0.3",
@@ -47332,7 +47332,7 @@
     },
     "flex": [
      "3:mortal_reminder:0.1",
-     "3:seryldas_grudge:0.4",
+     "3:seryldas_grudge:0.5",
      "4:maw_of_malmortius:0.5",
      "4:frozen_heart:1.9",
      "5:chainlaced_crushers:0.3",
@@ -47765,7 +47765,7 @@
     },
     "flex": [
      "3:mortal_reminder:10.3",
-     "3:seryldas_grudge:0.6",
+     "3:seryldas_grudge:0.7",
      "4:maw_of_malmortius:1.8",
      "4:frozen_heart:1.7",
      "5:chainlaced_crushers:0.3",
@@ -52123,15 +52123,15 @@
      "3:statikk_shiv:0.1",
      "4:maw_of_malmortius:0.1",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:1.6",
+     "5:chainlaced_crushers:1.5",
      "5:berserkers_greaves:0.1"
     ],
     "eval": {
-     "comboBurst": 1048.77,
-     "autoDps": 936.81,
+     "comboBurst": 1056.59,
+     "autoDps": 946.01,
      "weightedEHP": 4573.17,
-     "proj20": 55659.47,
-     "wpa": 3.2
+     "proj20": 56189.76,
+     "wpa": 3.3
     }
    },
    {
@@ -52162,15 +52162,15 @@
      "3:statikk_shiv:0.1",
      "4:maw_of_malmortius:0.1",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:1.6",
+     "5:chainlaced_crushers:1.5",
      "5:gunmetal_greaves:44.7"
     ],
     "eval": {
-     "comboBurst": 1128.08,
-     "autoDps": 853.37,
+     "comboBurst": 1136.29,
+     "autoDps": 861.61,
      "weightedEHP": 4573.17,
-     "proj20": 51833.35,
-     "wpa": 3.2
+     "proj20": 52316.67,
+     "wpa": 3.3
     }
    },
    {
@@ -52237,7 +52237,7 @@
     },
     "flex": [
      "3:mortal_reminder:0.1",
-     "3:seryldas_grudge:0.2",
+     "3:seryldas_grudge:0.3",
      "4:maw_of_malmortius:0.1",
      "4:randuins_omen:0.2",
      "5:chainlaced_crushers:0.2",
@@ -52253,11 +52253,11 @@
    }
   ],
   "reeval": {
-   "comboBurst": 1048.77,
+   "comboBurst": 1056.59,
    "weightedEHP": 4573.17,
    "roleImpactGrade": "S",
    "peelScore": 37.38,
-   "teamImpactScore": 53.83
+   "teamImpactScore": 53.89
   },
   "slot2": [
    "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":5,\"slotWinProb\":5.5,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1356.8,\"verdictTag\":\"Core",
@@ -52268,8 +52268,8 @@
   ],
   "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"deaths_dance\",\"selectedMarginalWpa\":0.9,\"cumulativeWpa\":-1,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.6,\"slotWinProb\":4.5,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1489.5,\"verdictTag\":\"Balanced\"},{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":3.9,\"",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Yasuo (Crit Melee Skirmisher, Build Score ~+3.2)",
-   "coreSynergy": "Bloodthirster into Infinity Edge accelerates Yasuo's crit scaling (50% crit, 207% crit dmg) for 937 sustained DPS.",
+   "headline": "Standard Ranked (Spike & Scale) — Yasuo (Crit Melee Skirmisher, Build Score ~+3.3)",
+   "coreSynergy": "Bloodthirster into Infinity Edge accelerates Yasuo's crit scaling (50% crit, 207% crit dmg) for 946 sustained DPS.",
    "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Gunmetal Greaves in Slot 6 plus 4573 weighted EHP survives 3000 incoming burst with 795 HP left.",
    "powerCurveNote": "Spikes early on Bloodthirster → Infinity Edge, then scales into Deaths Dance, Blade Of The Ruined King, Seryldas Grudge before completing Gunmetal Greaves. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
    "runeSynergy": "Lethal Tempo reinforces Yasuo's crit melee skirmisher pattern.",
@@ -52279,7 +52279,7 @@
     "Matchup / Boot Call: Gunmetal Greaves and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":3.2,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Gunmetal Greaves (T3)).\",\"Survives 3000 incoming burst with 795 HP remaining.\",\"Near-optimal WPA (+3.2 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":0,\"currentItemId\":\"bloodthirster\",\"currentItemName\":\"Bloodthirster\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":6,\"slotWinProb\":5,\"reason\":\"+6.0 pp WPA (+1176 EHP)\"},{\"slotIndex\":1,\"currentItemId\":\"infinity_edge\",\"currentIte",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":3.3,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Gunmetal Greaves (T3)).\",\"Survives 3000 incoming burst with 795 HP remaining.\",\"Near-optimal WPA (+3.3 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":0,\"currentItemId\":\"bloodthirster\",\"currentItemName\":\"Bloodthirster\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":6,\"slotWinProb\":5,\"reason\":\"+6.0 pp WPA (+1176 EHP)\"},{\"slotIndex\":1,\"currentItemId\":\"infinity_edge\",\"currentIte",
   "dive": [
    {
     "id": "yasuo_starter_standard",
@@ -52307,17 +52307,17 @@
     "flex": [
      "3:immortal_shieldbow:0.1",
      "3:statikk_shiv:0.1",
-     "4:maw_of_malmortius:10.6",
+     "4:maw_of_malmortius:10.5",
      "4:steraks_gage:0.1",
      "5:chainlaced_crushers:12.8",
      "5:berserkers_greaves:0.1"
     ],
     "eval": {
-     "comboBurst": 1048.77,
-     "autoDps": 936.81,
+     "comboBurst": 1056.59,
+     "autoDps": 946.01,
      "weightedEHP": 4954.91,
-     "proj20": 55659.47,
-     "wpa": 4.9
+     "proj20": 56189.76,
+     "wpa": 5
     }
    },
    {
@@ -52348,15 +52348,15 @@
      "3:statikk_shiv:0.1",
      "4:maw_of_malmortius:10.7",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:12.8",
+     "5:chainlaced_crushers:12.9",
      "5:gunmetal_greaves:44.7"
     ],
     "eval": {
-     "comboBurst": 1128.08,
-     "autoDps": 853.37,
+     "comboBurst": 1136.29,
+     "autoDps": 861.61,
      "weightedEHP": 4954.91,
-     "proj20": 51833.35,
-     "wpa": 4.9
+     "proj20": 52316.67,
+     "wpa": 5
     }
    },
    {
@@ -52485,7 +52485,7 @@
       "deaths_dance",
       "blade_of_the_ruined_king",
       "seryldas_grudge",
-      "chainlaced_crushers"
+      "gunmetal_greaves"
      ],
      "keystoneId": "lethal_tempo",
      "keystoneStacks": 6,
@@ -52503,15 +52503,15 @@
      "3:statikk_shiv:0.1",
      "4:maw_of_malmortius:0.1",
      "4:steraks_gage:0.1",
-     "5:mercurys_treads:0.1",
-     "5:gunmetal_greaves:0.1"
+     "5:chainlaced_crushers:1.5",
+     "5:berserkers_greaves:0.1"
     ],
     "eval": {
-     "comboBurst": 866.86,
-     "autoDps": 766.74,
-     "weightedEHP": 6218.27,
-     "proj20": 45610.78,
-     "wpa": 4.3
+     "comboBurst": 871.41,
+     "autoDps": 916.36,
+     "weightedEHP": 4826.2,
+     "proj20": 53432.55,
+     "wpa": 2.9
     }
    },
    {
@@ -52543,13 +52543,13 @@
      "4:maw_of_malmortius:0.1",
      "4:steraks_gage:0.1",
      "5:chainlaced_crushers:1.6",
-     "5:gunmetal_greaves:44.7"
+     "5:gunmetal_greaves:0.1"
     ],
     "eval": {
-     "comboBurst": 921.68,
-     "autoDps": 825.25,
+     "comboBurst": 926.46,
+     "autoDps": 833.39,
      "weightedEHP": 4826.2,
-     "proj20": 49016.67,
+     "proj20": 49472.26,
      "wpa": 2.8
     }
    },
@@ -52617,7 +52617,7 @@
     },
     "flex": [
      "3:mortal_reminder:0.1",
-     "3:seryldas_grudge:0.1",
+     "3:seryldas_grudge:0.2",
      "4:maw_of_malmortius:0.1",
      "4:randuins_omen:0.3",
      "5:chainlaced_crushers:0.3",
@@ -52633,11 +52633,11 @@
    }
   ],
   "reeval": {
-   "comboBurst": 866.86,
-   "weightedEHP": 6218.27,
-   "roleImpactGrade": "A",
-   "peelScore": 47.88,
-   "teamImpactScore": 66.61
+   "comboBurst": 871.41,
+   "weightedEHP": 4826.2,
+   "roleImpactGrade": "S",
+   "peelScore": 37.38,
+   "teamImpactScore": 53.5
   },
   "slot2": [
    "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":5,\"slotWinProb\":5.8,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1384,\"verdictTag\":\"Core S",
@@ -52648,18 +52648,18 @@
   ],
   "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"deaths_dance\",\"selectedMarginalWpa\":0.7,\"cumulativeWpa\":-1.4,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.5,\"slotWinProb\":4.7,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1525.6,\"verdictTag\":\"Balanced\"},{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":3.9",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Yone (Crit Melee Skirmisher, Build Score ~+4.3)",
-   "coreSynergy": "Bloodthirster into Infinity Edge accelerates Yone's crit scaling (50% crit, 207% crit dmg) for 767 sustained DPS.",
-   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 6218 weighted EHP survives 3000 incoming burst with 1485 HP left.",
-   "powerCurveNote": "Spikes early on Bloodthirster → Infinity Edge, then scales into Deaths Dance, Blade Of The Ruined King, Seryldas Grudge before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
+   "headline": "Standard Ranked (Spike & Scale) — Yone (Crit Melee Skirmisher, Build Score ~+2.9)",
+   "coreSynergy": "Bloodthirster into Infinity Edge accelerates Yone's crit scaling (50% crit, 207% crit dmg) for 916 sustained DPS.",
+   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Gunmetal Greaves in Slot 6 plus 4826 weighted EHP survives 3000 incoming burst with 927 HP left.",
+   "powerCurveNote": "Spikes early on Bloodthirster → Infinity Edge, then scales into Deaths Dance, Blade Of The Ruined King, Seryldas Grudge before completing Gunmetal Greaves. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
    "runeSynergy": "Lethal Tempo reinforces Yone's crit melee skirmisher pattern.",
    "keyTakeaways": [
     "Core Spike: Bloodthirster + Infinity Edge unlock crit melee skirmisher tempo and 30 ability haste.",
     "Kit Edge: Two crit items are capped deliberately so Infinity Edge damage transitions into Guardian Angel, Death's Dance, or Wit's End rather than wasted crit.",
-    "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
+    "Matchup / Boot Call: Gunmetal Greaves and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":4.3,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 1485 HP remaining.\",\"Near-optimal WPA (+4.3 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":0,\"currentItemId\":\"bloodthirster\",\"currentItemName\":\"Bloodthirster\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":6.2,\"slotWinProb\":5.1,\"reason\":\"+6.2 pp WPA (+1191 EHP)\"},{\"slotIndex\":1,\"currentItemId\":\"infinity_edge\",\"cu",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":2.9,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Gunmetal Greaves (T3)).\",\"Survives 3000 incoming burst with 927 HP remaining.\",\"Near-optimal WPA (+2.9 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":0,\"currentItemId\":\"bloodthirster\",\"currentItemName\":\"Bloodthirster\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":6.2,\"slotWinProb\":5.1,\"reason\":\"+6.2 pp WPA (+1191 EHP)\"},{\"slotIndex\":1,\"currentItemId\":\"infinity_edge\",\"curren",
   "dive": [
    {
     "id": "yone_starter_standard",
@@ -52687,17 +52687,17 @@
     "flex": [
      "3:immortal_shieldbow:0.1",
      "3:statikk_shiv:0.1",
-     "4:maw_of_malmortius:10.7",
+     "4:maw_of_malmortius:10.6",
      "4:steraks_gage:0.1",
      "5:chainlaced_crushers:12.7",
      "5:berserkers_greaves:0.1"
     ],
     "eval": {
-     "comboBurst": 866.86,
-     "autoDps": 907.26,
+     "comboBurst": 871.41,
+     "autoDps": 916.36,
      "weightedEHP": 5215.65,
-     "proj20": 52928.66,
-     "wpa": 4.6
+     "proj20": 53432.55,
+     "wpa": 4.7
     }
    },
    {
@@ -52726,16 +52726,16 @@
     "flex": [
      "3:immortal_shieldbow:0.1",
      "3:statikk_shiv:0.1",
-     "4:maw_of_malmortius:10.7",
+     "4:maw_of_malmortius:10.6",
      "4:steraks_gage:0.1",
      "5:chainlaced_crushers:12.8",
      "5:gunmetal_greaves:0.1"
     ],
     "eval": {
-     "comboBurst": 921.68,
-     "autoDps": 825.25,
+     "comboBurst": 926.46,
+     "autoDps": 833.39,
      "weightedEHP": 5215.65,
-     "proj20": 49016.67,
+     "proj20": 49472.26,
      "wpa": 4.6
     }
    },
@@ -53628,19 +53628,19 @@
      }
     },
     "flex": [
-     "3:chempunk_chainsword:0.2",
+     "3:chempunk_chainsword:0.1",
      "3:guinsoos_rageblade:0.1",
      "4:maw_of_malmortius:0.5",
      "4:steraks_gage:0.1",
      "5:chainlaced_crushers:1.4",
-     "5:crimson_lucidity:0.6"
+     "5:crimson_lucidity:0.5"
     ],
     "eval": {
-     "comboBurst": 907.59,
-     "autoDps": 648.44,
+     "comboBurst": 915.97,
+     "autoDps": 655.81,
      "weightedEHP": 4890.67,
-     "proj20": 49526.53,
-     "wpa": 1.5
+     "proj20": 50055.87,
+     "wpa": 1.6
     }
    },
    {
@@ -53675,10 +53675,10 @@
      "5:crimson_lucidity:0.7"
     ],
     "eval": {
-     "comboBurst": 1388.34,
-     "autoDps": 413.9,
+     "comboBurst": 1400.75,
+     "autoDps": 419.02,
      "weightedEHP": 5637.33,
-     "proj20": 45657.76,
+     "proj20": 46139.53,
      "wpa": 2.7
     }
    },
@@ -53762,11 +53762,11 @@
    }
   ],
   "reeval": {
-   "comboBurst": 907.59,
+   "comboBurst": 915.97,
    "weightedEHP": 4890.67,
    "roleImpactGrade": "A",
    "peelScore": 34.14,
-   "teamImpactScore": 51.98
+   "teamImpactScore": 52.05
   },
   "slot2": [
    "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":5,\"slotWinProb\":5.7,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1394.3,\"verdictTag\":\"Core",
@@ -53775,10 +53775,10 @@
    "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":4.2,\"slotWinProb\":3.8,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1132.9,\"verdictTag\":\"Core Spike\"}",
    "{\"itemId\":\"iceborn_gauntlet\",\"itemName\":\"Iceborn Gauntlet\",\"marginalWpa\":3.8,\"slotWinProb\":3.1,\"burstDelta\":65.1,\"dpsDelta\":0,\"ehpDelta\":777,\"verdictTag\":\"Core "
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"seryldas_grudge\",\"selectedMarginalWpa\":0.7,\"cumulativeWpa\":0.5,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.4,\"slotWinProb\":5.1,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":2539.1,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\"",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"seryldas_grudge\",\"selectedMarginalWpa\":0.8,\"cumulativeWpa\":0.6,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":4.4,\"slotWinProb\":5.1,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":2539.1,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\"",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Zed (AD Lethality Assassin, Build Score ~+1.5)",
-   "coreSynergy": "Youmuus Ghostblade + Edge Of Night establish Zed's core stat profile (908 combo burst, 648 auto DPS) aligned with Ability Rotation & Haste.",
+   "headline": "Standard Ranked (Spike & Scale) — Zed (AD Lethality Assassin, Build Score ~+1.6)",
+   "coreSynergy": "Youmuus Ghostblade + Edge Of Night establish Zed's core stat profile (916 combo burst, 656 auto DPS) aligned with Ability Rotation & Haste.",
    "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Armorcrusher Boots in Slot 6 plus 4891 weighted EHP survives 3000 incoming burst with 1013 HP left.",
    "powerCurveNote": "Spikes early on Youmuus Ghostblade → Edge Of Night, then scales into Seryldas Grudge, Duskblade Of Draktharr, The Collector before completing Armorcrusher Boots. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
    "runeSynergy": "Lethal Tempo reinforces Zed's ad lethality assassin pattern.",
@@ -53788,7 +53788,7 @@
     "Matchup / Boot Call: Armorcrusher Boots and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":1.5,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Armorcrusher Boots (T3)).\",\"Survives 3000 incoming burst with 1013 HP remaining.\",\"Near-optimal WPA (+1.5 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"edge_of_night\",\"currentItemName\":\"Edge of Night\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":4.7,\"slotWinProb\":5.7,\"reason\":\"+4.7 pp WPA (+1394 EHP)\"},{\"slotIndex\":0,\"currentItemId\":\"youmuus_ghostblade\"",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":1.6,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Armorcrusher Boots (T3)).\",\"Survives 3000 incoming burst with 1013 HP remaining.\",\"Near-optimal WPA (+1.6 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"edge_of_night\",\"currentItemName\":\"Edge of Night\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":4.7,\"slotWinProb\":5.7,\"reason\":\"+4.7 pp WPA (+1394 EHP)\"},{\"slotIndex\":0,\"currentItemId\":\"youmuus_ghostblade\"",
   "dive": [
    {
     "id": "zed_starter_standard",
@@ -53816,17 +53816,17 @@
     "flex": [
      "3:chempunk_chainsword:0.8",
      "3:guinsoos_rageblade:0.1",
-     "4:maw_of_malmortius:11.6",
+     "4:maw_of_malmortius:11.5",
      "4:steraks_gage:0.1",
      "5:chainlaced_crushers:12.4",
      "5:crimson_lucidity:0.6"
     ],
     "eval": {
-     "comboBurst": 907.59,
-     "autoDps": 648.44,
+     "comboBurst": 915.97,
+     "autoDps": 655.81,
      "weightedEHP": 5118.14,
-     "proj20": 49526.53,
-     "wpa": 3.1
+     "proj20": 50055.87,
+     "wpa": 3.2
     }
    },
    {
@@ -53838,7 +53838,7 @@
       "duskblade_of_draktharr",
       "seryldas_grudge",
       "stridebreaker",
-      "edge_of_night",
+      "sundered_sky",
       "armorcrusher_boots"
      ],
      "keystoneId": "electrocute",
@@ -53855,17 +53855,17 @@
     "flex": [
      "3:chempunk_chainsword:0.1",
      "3:guinsoos_rageblade:0.1",
-     "4:maw_of_malmortius:0.7",
+     "4:maw_of_malmortius:0.1",
      "4:steraks_gage:0.1",
      "5:chainlaced_crushers:1.7",
-     "5:crimson_lucidity:0.7"
+     "5:crimson_lucidity:0.6"
     ],
     "eval": {
-     "comboBurst": 1388.34,
-     "autoDps": 413.9,
-     "weightedEHP": 5899.53,
-     "proj20": 45657.76,
-     "wpa": 4.4
+     "comboBurst": 1571.15,
+     "autoDps": 372.83,
+     "weightedEHP": 6094.88,
+     "proj20": 46692.29,
+     "wpa": 5.9
     }
    },
    {
@@ -54120,7 +54120,7 @@
     },
     "flex": [
      "3:mortal_reminder:10.3",
-     "3:seryldas_grudge:0.8",
+     "3:seryldas_grudge:0.9",
      "4:maw_of_malmortius:0.1",
      "4:frozen_heart:1.6",
      "5:chainlaced_crushers:0.3",
@@ -54795,7 +54795,7 @@
     },
     "flex": [
      "3:chempunk_chainsword:0.2",
-     "3:seryldas_grudge:0.2",
+     "3:seryldas_grudge:0.3",
      "4:wits_end:0.3",
      "4:steraks_gage:0.1",
      "5:chainlaced_crushers:1.5",

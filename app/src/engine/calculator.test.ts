@@ -5173,6 +5173,21 @@ describe("Practice Tool fixture: Ambessa level 9 vs 10k HP / 100 armor / 100 MR 
       expect(close(raw("ambessa_r", rank) * m, measured)).toBe(true);
     }
   });
+  it("with Serylda's Grudge at level 9: AD 140 (Measured, owner 2026-12-06; the item gives 50 AD, data had 45)", () => {
+    const items = publishedItemsRaw as unknown as Item[];
+    const sg = items.find((i) => i.id === "seryldas_grudge")!;
+    const e = evaluateBuild(amb, 9, { itemIds: ["seryldas_grudge"], keystoneId: "none", keystoneStacks: 0 }, [sg], runes, dummy);
+    expect(sg.stats.ad).toBe(50);
+    expect(close(e.stats.totalAD, 140)).toBe(true);
+  });
+  it.fails("passive 20% + Serylda's 35% armor pen stack ADDITIVELY (55%): empowered attack 123 (engine multiplies: 48%, one reading)", () => {
+    const items = publishedItemsRaw as unknown as Item[];
+    const sg = items.find((i) => i.id === "seryldas_grudge")!;
+    const e = evaluateBuild(amb, 9, { itemIds: ["seryldas_grudge"], keystoneId: "none", keystoneStacks: 0 }, [sg], runes, dummy);
+    const bonusAD = e.stats.bonusAD;
+    const empowered = (e.stats.totalAD + 5 + 2.5 * 8 + 0.25 * bonusAD) * (100 / (100 + 100 * (1 - e.stats.percentArmorPen)));
+    expect(close(empowered, 123)).toBe(true);
+  });
   it("E1 + E2 rank 1 = 45 (44.4 at 20% penetration)", () => expect(close(raw("ambessa_e", 1) * mult, 45)).toBe(true));
   it.fails("R rank 2 on a full-HP dummy = 183 (engine 167; R2 is 1.65x R1 in game, tooltip says 1.5x)", () => expect(close(raw("ambessa_r", 2) * mult, 183)).toBe(true));
 });

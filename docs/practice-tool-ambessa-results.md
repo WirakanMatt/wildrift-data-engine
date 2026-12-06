@@ -92,3 +92,14 @@ No data changed.
 - **R vs the tooltip (200 / 300 / 400 raw, passive pen):** engine 105 / 167 / 235, owner 111 / 183 / 270 (-5%, -9%, -13%). Implied raw at the passive's pen: about 210 / 329 / 459 (+5%, +10%, +15%), or equivalently the tooltip raw through an effective armor of 80 / 64 / 48 (those are exactly the passive pen applied twice: 81 / 64 / 49, which gives 111 / 183 / 269; R3 is 1 off).
 - Two hypotheses, not separable on a 100-armor dummy: (H1) R applies the passive penetration twice; (H2) the Global R base is higher than the CN tooltip. NOT applied to the data. Test to separate them: R at a rank with a large percent-penetration item.
 - Missing-HP test: sequence 456, 64, 478, 64, 23, 23, 64 (Q edge 456 and slam 478 match 20% pen: 820 / 860 raw). The listed numbers add up to 1172, the owner wrote 1169, and the R2 reading after the sequence was not sent yet.
+
+## Round 4b: missing-HP test and Serylda's Grudge (owner, 2026-12-06, level 9, ranks Q4 W2 E1 R2)
+- Combo in order: Q edge 456, auto 64, Q slam 478, auto 64, E 23, E 23, auto 64. Dummy HP after: **8,832**, so missing HP = **1,168** (the numbers sum to 1,172: each is rounded up). **R2 = 297** (full HP: 183).
+- With Serylda's Grudge (owner tooltip: +50 AD, +35% armor pen, 15 haste, slow below 60% HP): AD 140, pen shown as 55% total (20 passive + 35 item). **R2 = 236, empowered auto = 123**, dummy at full HP.
+- Fixed: Serylda's Grudge gave 45 AD in our item data (CN `cnLiveStats` and the CN text say 50; the owner's AD 140 = 89.7 + 50).
+- Pen stacking looks ADDITIVE: empowered raw = AD 140 + 5 + 2.5 x 8 + 25% x bonus AD 50.3 = 177.6; through armor 45 (55% pen) = 122.5 -> 123. The engine multiplies (48%) and would give 117. One reading, not applied (expected-fail test); a plain basic attack with the item would confirm.
+- **R analysis:**
+  - Missing HP: R2 gained 114 (183 -> 297) for 1,168 missing, so 9.8% of missing HP per point through the 20%-pen multiplier (0.5556): raw coefficient about 17.6%, not the tooltip's 10%. 297 / 0.5556 = 534.6 raw; if R's full-HP raw is 329.4, the missing-HP term is 205 raw = 17.6% of 1,168.
+  - Item: R2 raw implied at armor 45 is about 342 (236 / 0.6897) versus 329.4 without the item: +12.8 raw for +50.3 bonus AD = about 25% bonus AD.
+  - Rejected: "passive pen applied twice" (the item run would give 221-232, not 236) and "constant higher Global base" (the item run gives 342, not 329). A constant damage amplifier also fails (1.098 without the item, 1.14 with it).
+  - Best current fit (NOT applied, Estimated): R2 raw = 329 + 25% bonus AD + about 17.6% missing HP, and the ranks 1/2/3 full-HP raw are about 211 / 329 / 459 against the tooltip's 200 / 300 / 400. This looks like extra scaling terms the tooltip text does not show. Needed: the in-game R tooltip text (every number and ratio) at ranks 1-3, with and without the item.
