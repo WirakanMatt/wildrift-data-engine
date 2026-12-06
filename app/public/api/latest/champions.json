@@ -97,7 +97,8 @@
             "ambessa_w": 1,
             "ambessa_e": 1,
             "ambessa_r": 1
-          }
+          },
+          "attackSpeedBonus": 0.5
         }
       }
     },

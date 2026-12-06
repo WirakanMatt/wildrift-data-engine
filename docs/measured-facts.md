@@ -21,8 +21,13 @@ Everything the owner has measured or read from tooltips, and how the engine uses
 ## Owner decisions on what the 1v1 simulator models (2026-12-06)
 - NOT modeled, on purpose: Ambessa R's suppress and damage reduction (almost nobody can hit her while she casts it, so the reduction rarely matters in a 1v1); the 35% R cooldown refund on a miss (the simulator assumes every ability hits).
 - Modeled: Feint empowered attacks as above.
+- Measured (owner, 2026-12-06): the empowered attack's FULL damage heals with ability vamp, and empowered attacks CAN crit (crit multiplies the bonus too). Feint's +50% attack speed applies to the empowered attack (modeled as the next auto coming 1/1.5 as late); owner: it matters for last hits but far less than attack speed on auto-attack champions (Yasuo, Yone, Jinx, Yunara, Twitch), where it is a small term.
 
 ## Still unmeasured or Estimated (do not present as Measured)
-- Simulator timing constants (first cast 0.15s, 0.3s spacing, shield seconds), skill order after level 9, Ambessa vamp before level 5, whether the empowered attack's full damage heals (Estimated: yes), crit on empowered attacks, the 50% attack speed from Feint (not modeled), range, CC, mobility, early levels 1-3.
+- Simulator timing constants (first cast 0.15s, 0.3s spacing, shield seconds), skill order after level 9, Ambessa vamp before level 5, the size of Feint's attack-speed effect (modeled as a shorter next-auto delay), range, CC, mobility, early levels 1-3.
 - Attack speed between levels 1 and 15 for Ambessa is interpolated.
 - Other champions' base stats may differ from CN the same way Ambessa's did (audit: ask for level 1 and level 15 panel readings per champion).
+
+## Simulator behavior now live (2026-12-06)
+- Missing-HP damage (Ambessa R and any ability with a missing-HP term) is computed from the target's HP at the instant of the cast, not from a fixed 50%: `abilityBreakdown[].missing`, `SimAbility.missing`.
+- Feint stacks, crit, heal and attack speed: see Ambessa section.

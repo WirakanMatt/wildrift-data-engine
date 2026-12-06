@@ -396,11 +396,15 @@ export function evaluateBuild(
         : ab.damageType === "magic"
         ? magicMult
         : 1;
+    const missingRate = abilityMissingHpRatio(ab, rankIdx, stats);
+    const assumedMissing = target.maxHP * (target.missingHPPct ?? 0.5);
+    // The part of the hit that does not depend on how hurt the target is (the fight simulator re-adds the live missing-HP term).
+    const fixedRaw = ab.missingHPAfterBase ? rawPerHit : rawPerHit - missingRate * assumedMissing;
+    const fixedDealtPerHit = fixedRaw * resistMult * damageAmp;
     if (ab.missingHPAfterBase) {
       // Measured (Ambessa R, Practice Tool 2026-12-06): the missing-HP term sees the HP this cast's own
       // base damage already removed, and passes through the resists again.
-      const dealt = rawPerHit * resistMult * damageAmp;
-      rawPerHit += abilityMissingHpRatio(ab, rankIdx, stats) * (target.maxHP * (target.missingHPPct ?? 0.5) + dealt);
+      rawPerHit += missingRate * (assumedMissing + fixedDealtPerHit);
     }
 
     const battleZealMult =
@@ -424,12 +428,24 @@ export function evaluateBuild(
     const baseCd = ab.cooldown[Math.min(rankIdx, ab.cooldown.length - 1)] ?? 1;
     const effectiveCd = baseCd / (1 + stats.abilityHaste / 100);
 
+    const perHitFactor = hitMultiplier * resistMult * damageAmp * battleZealMult * firstStrikeMult;
     return {
       id: ab.id,
       name: ab.name,
       damage: totalDamage,
       cooldown: effectiveCd,
       baseCooldown: baseCd,
+      ...(missingRate > 0
+        ? {
+            missing: {
+              fixedDamage: fixedRaw * ab.hits * perHitFactor,
+              rate: missingRate,
+              factor: ab.hits * perHitFactor,
+              afterBase: Boolean(ab.missingHPAfterBase),
+              fixedDealt: fixedDealtPerHit * ab.hits,
+            },
+          }
+        : {}),
     };
   });
 
@@ -781,7 +797,7 @@ export function evaluateBuild(
     teamImpactScore,
     abilityBreakdown,
     feintBonusDamage: feint
-      ? (feint.base + feint.perLevel * (level - 1) + feint.bonusADRatio * stats.bonusAD) * physMult * damageAmp * firstStrikeMult
+      ? (feint.base + feint.perLevel * (level - 1) + feint.bonusADRatio * stats.bonusAD) * critFactor * physMult * damageAmp * firstStrikeMult
       : 0,
   };
 

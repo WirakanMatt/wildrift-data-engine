@@ -96,7 +96,7 @@ export interface ChampionPassiveInfo extends ChampionPassive {
      * `stacksByAbility[id]` stacks (up to maxStacks, each lasting durationSeconds); the next auto attack consumes
      * one and deals bonus physical damage = base + perLevel x (level - 1) + bonusADRatio x bonus AD.
      */
-    feint?: { base: number; perLevel: number; bonusADRatio: number; maxStacks: number; durationSeconds: number; stacksByAbility: Record<string, number> };
+    feint?: { base: number; perLevel: number; bonusADRatio: number; maxStacks: number; durationSeconds: number; attackSpeedBonus: number; stacksByAbility: Record<string, number> };
     innateMagicPenPct?: number;           // e.g. Mordekaiser E
   };
 }
@@ -586,7 +586,7 @@ export interface EvaluationResult {
   roleBenchmarkSummary: string;
   peelScore: number;
   teamImpactScore: number;
-  abilityBreakdown: Array<{ id?: string; name: string; damage: number; cooldown: number; /** Cooldown before ability haste. */ baseCooldown?: number }>;
+  abilityBreakdown: Array<{ id?: string; name: string; damage: number; cooldown: number; /** Cooldown before ability haste. */ baseCooldown?: number; /** Live missing-HP data for the fight simulator (only abilities with a missing-HP term). */ missing?: { fixedDamage: number; rate: number; factor: number; afterBase: boolean; fixedDealt: number } }>;
   wpa?: SimulatedWPASummary;
   calibrationApplied?: { bucket: string; multiplier: number; sampleSize: number };
 }

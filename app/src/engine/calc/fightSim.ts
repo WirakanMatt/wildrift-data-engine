@@ -47,6 +47,11 @@ export interface SimAbility {
   cooldown: number;
   /** Empowered-attack stacks this cast grants (Ambessa Feint: Q 2, W 1, E 1, R 1). */
   feintStacks?: number;
+  /**
+   * Missing-HP damage (Ambessa R, Cho'Gath-style executes): dealt = fixedDamage + factor x rate x (target missing HP now
+   * + fixedDealt when `afterBase`). `damage` is the planning value used for ordering and cooldown checks only.
+   */
+  missing?: { fixedDamage: number; rate: number; factor: number; afterBase: boolean; fixedDealt: number };
 }
 
 export interface SimActor {
@@ -70,9 +75,9 @@ export interface SimActor {
   /**
    * Cast-granted empowered attacks (Measured on Ambessa 2026-12-06): each cast adds `feintStacks` stacks (up to
    * maxStacks, each lasting durationSeconds); the next auto consumes one and adds `bonusDamage` (mitigated). The
-   * empowered attack also heals with ability vamp (Estimated: the whole attack, not only the bonus).
+   * empowered attack also heals with ability vamp (Measured 2026-12-06: the whole attack heals; empowered attacks can crit, already in bonusDamage and autoDamage).
    */
-  feint?: { bonusDamage: number; maxStacks: number; durationSeconds: number };
+  feint?: { bonusDamage: number; maxStacks: number; durationSeconds: number; attackSpeedBonus?: number };
   /** Override for tests and recordings. Default FIRST_CAST_SECONDS. */
   firstCastAt?: number;
   /** Override for tests and recordings. Default 0.5 / attackSpeed. */
@@ -206,7 +211,13 @@ export function runFight(a: SimActor, b: SimActor, horizon = DEFAULT_HORIZON_SEC
       const as = finite(s.actor.attackSpeed);
       s.nextCast.forEach((when, i) => {
         if (Math.abs(when - t) <= EPS) {
-          packets.push({ source: side, kind: "ability", ref: usable[side][i].id, damage: usable[side][i].damage });
+          const ab = usable[side][i];
+          const foe = state[side === "A" ? "B" : "A"];
+          const live = ab.missing
+            ? ab.missing.fixedDamage +
+              ab.missing.factor * ab.missing.rate * (Math.max(0, foe.actor.maxHP - foe.hp) + (ab.missing.afterBase ? ab.missing.fixedDealt : 0))
+            : ab.damage;
+          packets.push({ source: side, kind: "ability", ref: ab.id, damage: live });
           if (s.actor.procBurst > 0) s.procArmed = true;
           s.nextCast[i] = when + usable[side][i].cooldown;
           const stacks = s.actor.feint ? usable[side][i].feintStacks ?? 0 : 0;
@@ -231,7 +242,9 @@ export function runFight(a: SimActor, b: SimActor, horizon = DEFAULT_HORIZON_SEC
           s.procArmed = false;
           s.procReadyAt = t + PROC_COOLDOWN_SECONDS;
         }
-        s.nextAuto = as > 0 ? t + 1 / as : Infinity;
+        // Feint (Measured text, Estimated size): an empowered attack is 50% faster, so the next auto comes sooner.
+        const speed = as * (empowered ? 1 + (s.actor.feint?.attackSpeedBonus ?? 0) : 1);
+        s.nextAuto = speed > 0 ? t + 1 / speed : Infinity;
       }
       if (Math.abs(s.nextTick - t) <= EPS) {
         packets.push({ source: side, kind: "dot", damage: Math.max(0, finite(s.actor.dotDps)) * DOT_TICK_SECONDS });
@@ -360,10 +373,10 @@ function actorFrom(label: string, off: ReturnType<typeof evaluateBuild>, self: R
     autoDamage: off.avgAutoDamage,
     procBurst,
     dotDps: off.dotDps,
-    feint: feint && off.feintBonusDamage > 0 ? { bonusDamage: off.feintBonusDamage, maxStacks: feint.maxStacks, durationSeconds: feint.durationSeconds } : undefined,
+    feint: feint && off.feintBonusDamage > 0 ? { bonusDamage: off.feintBonusDamage, maxStacks: feint.maxStacks, durationSeconds: feint.durationSeconds, attackSpeedBonus: feint.attackSpeedBonus } : undefined,
     abilities: off.abilityBreakdown
       .filter((x) => !x.id?.endsWith("_passive"))
       // Estimated: cooldowns under 2s in the parsed data are charge / resource gated (Shyvana R, Teemo R), not spammable.
-      .map((x) => ({ id: x.id ?? x.name, damage: x.damage, cooldown: (x.baseCooldown ?? x.cooldown) < MIN_REPEAT_COOLDOWN ? Infinity : x.cooldown, feintStacks: feint?.stacksByAbility[x.id ?? ""] })),
+      .map((x) => ({ id: x.id ?? x.name, damage: x.damage, cooldown: (x.baseCooldown ?? x.cooldown) < MIN_REPEAT_COOLDOWN ? Infinity : x.cooldown, feintStacks: feint?.stacksByAbility[x.id ?? ""], missing: x.missing })),
   };
 }

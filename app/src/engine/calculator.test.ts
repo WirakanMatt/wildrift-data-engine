@@ -4840,6 +4840,33 @@ describe("Fight simulator: kill order, shields, healing, cooldowns (Modeled)", (
     expect(r.ledger.find((e) => e.kind === "auto")!.damage).toBe(5);
   });
 
+  it("Feint attack speed: an empowered auto is followed by the next auto 50% sooner", () => {
+    const feint = { bonusDamage: 10, maxStacks: 3, durationSeconds: 4, attackSpeedBonus: 0.5 };
+    const r = runFight(
+      actor({ maxHP: 100000, attackSpeed: 1, autoDamage: 5, feint, abilities: [{ ...spell(0.001, 100, "q"), feintStacks: 1 }], firstAutoAt: 0.5 }),
+      actor({ maxHP: 100000 }),
+      3
+    );
+    const times = r.ledger.filter((e) => e.kind === "auto").map((e) => e.t);
+    expect(times[0]).toBeCloseTo(0.5, 5);
+    expect(times[1]! - times[0]!).toBeCloseTo(1 / 1.5, 5); // empowered
+    expect(times[2]! - times[1]!).toBeCloseTo(1, 5); // plain
+  });
+
+  it("missing-HP damage uses the target's HP at the moment of the cast, and counts its own base hit when afterBase (Ambessa R model)", () => {
+    const ult = { id: "r", damage: 200, cooldown: 100, missing: { fixedDamage: 100, rate: 0.1, factor: 1, afterBase: false, fixedDealt: 100 } };
+    const early = runFight(actor({ maxHP: 1000, abilities: [ult] }), actor({ maxHP: 1000 }), 1);
+    expect(early.ledger[0].damage).toBeCloseTo(100, 5); // full HP: nothing missing
+    const hurt = runFight(
+      actor({ maxHP: 1000, abilities: [{ id: "q", damage: 400, cooldown: 100 }, { ...ult, id: "r" }] }),
+      actor({ maxHP: 1000 }),
+      1
+    );
+    expect(hurt.ledger.find((e) => e.ref === "r")!.damage).toBeCloseTo(100 + 0.1 * 400, 5); // 400 missing after the first spell
+    const after = runFight(actor({ maxHP: 1000, abilities: [{ ...ult, missing: { ...ult.missing, afterBase: true } }] }), actor({ maxHP: 1000 }), 1);
+    expect(after.ledger[0].damage).toBeCloseTo(100 + 0.1 * 100, 5); // its own base hit counts
+  });
+
   it("a 10s-cooldown spell is cast once inside a 10s fight", () => {
     const r = runFight(actor({ maxHP: 100000, abilities: [spell(100)] }), actor({ maxHP: 100000 }), 10);
     expect(r.ledger.filter((e) => e.kind === "ability")).toHaveLength(1);

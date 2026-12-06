@@ -16,3 +16,9 @@ Source: a match summary the owner pasted from a notes tool (19:36, Legendary ran
 - Use: add a lane-specific case (Ambessa vs Garen at a stated level and gold) once the owner confirms the rune page; the preferred alternative build is still the owner's call.
 - Data point added: **Trinity Force gives 36 AD** (owner confirmed in game, Global 7.3). Engine had 30; fixed. HP 333 and haste 15 from live CN data are still unconfirmed for Global.
 - Owner's rune page for this game: Conqueror, Brutal, Last Stand, Legend: Haste, secondary Overgrowth. This is exactly what the app suggests for Ambessa now (Conqueror / Brutal / Last Stand / Legend: Haste / Overgrowth), so the runes were not the cause. The owner says the lane was rough from level 1, so this case is a **lane-start (early game) problem**, not a late-build one: the model has no level 1-3 trade model, and Garen's early power is not captured. Still open: which build or start the owner would have wanted.
+
+## Why the two expected-fail tests stay (2026-12-06)
+Checked with the fight simulator (Ambessa now has real ranks, Feint, R):
+- **Ambessa vs Garen:** at 2, 3 and 4 items and levels 9, 11 and 13 the simulator says Ambessa WINS with the rule build (advantage 1.2 to 1.55) and wins by slightly more with the simulation's own item pick (Terminus, Goredrinker, Death's Dance, Shojin, Twinguard: 1.45 to 1.73). So the owner's lost lane is not reproduced by item choice: the model has no level 1-3 trades, no Garen silence / W / execute, and no gold state (Ambessa was behind 12.6k to 15.9k). Making the test pass by banning the Cleaver/Shojin/Sundered trio would be fitting to one game. Needs: early-game scenario (phase C) and Garen's CC.
+- **Jayce:** ranged versus melee, and the simulator has no range or kiting; it picks Goredrinker/Terminus (advantage negative either way). Needs range and CC.
+Both tests keep `it.fails` until those exist.
