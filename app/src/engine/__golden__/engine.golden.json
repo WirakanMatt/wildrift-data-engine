@@ -72,7 +72,7 @@
      "autoDps": 256.24,
      "weightedEHP": 10367.76,
      "proj20": 46633.05,
-     "wpa": 15.8
+     "wpa": 16
     }
    },
    {
@@ -101,7 +101,7 @@
     "flex": [
      "3:chempunk_chainsword:0.1",
      "3:guinsoos_rageblade:0.1",
-     "4:maw_of_malmortius:1.1",
+     "4:maw_of_malmortius:1.2",
      "4:steraks_gage:0.1",
      "5:chainlaced_crushers:0.1",
      "5:spellslingers_shoes:0.1"
@@ -111,7 +111,7 @@
      "autoDps": 298.1,
      "weightedEHP": 8463.19,
      "proj20": 53731.11,
-     "wpa": 16
+     "wpa": 16.2
     }
    },
    {
@@ -140,7 +140,7 @@
     "flex": [
      "3:chempunk_chainsword:0.1",
      "3:guinsoos_rageblade:0.1",
-     "4:maw_of_malmortius:1.1",
+     "4:maw_of_malmortius:1.2",
      "4:steraks_gage:0.1",
      "5:chainlaced_crushers:0.1",
      "5:spellslingers_shoes:0.1"
@@ -150,7 +150,7 @@
      "autoDps": 298.1,
      "weightedEHP": 8463.19,
      "proj20": 53731.11,
-     "wpa": 16
+     "wpa": 16.2
     }
    },
    {
@@ -177,10 +177,10 @@
      }
     },
     "flex": [
-     "3:chempunk_chainsword:1.3",
-     "3:guinsoos_rageblade:0.7",
-     "4:maw_of_malmortius:0.6",
-     "4:randuins_omen:0.4",
+     "3:chempunk_chainsword:1.2",
+     "3:guinsoos_rageblade:0.1",
+     "4:maw_of_malmortius:0.7",
+     "4:randuins_omen:0.3",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
@@ -189,7 +189,7 @@
      "autoDps": 115.58,
      "weightedEHP": 33255.81,
      "proj20": 23166.57,
-     "wpa": 14.9
+     "wpa": 15
     }
    }
   ],
@@ -207,9 +207,9 @@
    "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":2.5,\"slotWinProb\":3,\"burstDelta\":14.5,\"dpsDelta\":0.7,\"ehpDelta\":361.4,\"verdic",
    "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":2.5,\"slotWinProb\":3,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":441,\"verdictTa"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"sundered_sky\",\"selectedMarginalWpa\":1.2,\"cumulativeWpa\":14.3,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":3.7,\"slotWinProb\":6.2,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":4461.4,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"black_mist_scythe\",\"itemName\":\"Black Mist Scythe\",\"marginalWpa\":2.",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"sundered_sky\",\"selectedMarginalWpa\":1.2,\"cumulativeWpa\":14.4,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":3.7,\"slotWinProb\":6.2,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":4461.4,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"black_mist_scythe\",\"itemName\":\"Black Mist Scythe\",\"marginalWpa\":2.",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Ambessa (AD-Combo Caster Diver, Build Score +15.8)",
+   "headline": "Standard Ranked (Spike & Scale) — Ambessa (AD-Combo Caster Diver, Build Score +16.0)",
    "coreSynergy": "Black Cleaver + Spear Of Shojin establish Ambessa's core stat profile (3164 combo burst, 256 auto DPS) aligned with High Bonus-AD Ability Ratios.",
    "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 10368 weighted EHP survives 3000 incoming burst with 3327 HP left.",
    "powerCurveNote": "Spikes early on Black Cleaver → Spear Of Shojin, then scales into Sundered Sky, Eclipse, Deaths Dance before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
@@ -220,7 +220,7 @@
     "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":15.8,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 3327 HP remaining.\",\"Near-optimal WPA (+15.8 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":4,\"currentItemId\":\"deaths_dance\",\"currentItemName\":\"Death's Dance\",\"recommendedItemId\":\"gargoyle_stoneplate\",\"recommendedItemName\":\"Gargoyle Stoneplate\",\"wpaGain\":3.5,\"slotWinProb\":5.8,\"reason\":\"+3.5 pp WPA (+5865 EHP)\"},{\"slotIndex\":3,\"currentItemId\":\"eclipse\",\"curr",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":16,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 3327 HP remaining.\",\"Near-optimal WPA (+16.0 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":4,\"currentItemId\":\"deaths_dance\",\"currentItemName\":\"Death's Dance\",\"recommendedItemId\":\"gargoyle_stoneplate\",\"recommendedItemName\":\"Gargoyle Stoneplate\",\"wpaGain\":3.5,\"slotWinProb\":5.7,\"reason\":\"+3.5 pp WPA (+5865 EHP)\"},{\"slotIndex\":3,\"currentItemId\":\"eclipse\",\"curren",
   "dive": [
    {
     "id": "ambessa_starter_standard",
@@ -246,11 +246,11 @@
      }
     },
     "flex": [
-     "3:chempunk_chainsword:0.1",
+     "3:chempunk_chainsword:0.2",
      "3:guinsoos_rageblade:0.1",
-     "4:maw_of_malmortius:0.8",
+     "4:maw_of_malmortius:0.9",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:1",
+     "5:chainlaced_crushers:1.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
@@ -258,7 +258,7 @@
      "autoDps": 256.24,
      "weightedEHP": 10970.31,
      "proj20": 46633.05,
-     "wpa": 18.3
+     "wpa": 18.5
     }
    },
    {
@@ -287,7 +287,7 @@
     "flex": [
      "3:chempunk_chainsword:0.1",
      "3:guinsoos_rageblade:0.1",
-     "4:maw_of_malmortius:1.4",
+     "4:maw_of_malmortius:1.3",
      "4:steraks_gage:0.1",
      "5:chainlaced_crushers:1.2",
      "5:spellslingers_shoes:0.1"
@@ -297,7 +297,7 @@
      "autoDps": 298.1,
      "weightedEHP": 9241.46,
      "proj20": 53731.11,
-     "wpa": 18.7
+     "wpa": 19
     }
    },
    {
@@ -326,7 +326,7 @@
     "flex": [
      "3:chempunk_chainsword:0.1",
      "3:guinsoos_rageblade:0.1",
-     "4:maw_of_malmortius:1.4",
+     "4:maw_of_malmortius:1.3",
      "4:steraks_gage:0.1",
      "5:chainlaced_crushers:1.2",
      "5:spellslingers_shoes:0.1"
@@ -336,7 +336,7 @@
      "autoDps": 298.1,
      "weightedEHP": 9241.46,
      "proj20": 53731.11,
-     "wpa": 18.7
+     "wpa": 19
     }
    },
    {
@@ -365,10 +365,10 @@
     "flex": [
      "3:chempunk_chainsword:1.2",
      "3:guinsoos_rageblade:0.7",
-     "4:force_of_nature:0.7",
+     "4:force_of_nature:0.6",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:0.7",
-     "5:mercurys_treads:0.1"
+     "5:chainlaced_crushers:0.6",
+     "5:mercurys_treads:0.2"
     ],
     "eval": {
      "comboBurst": 1629.79,

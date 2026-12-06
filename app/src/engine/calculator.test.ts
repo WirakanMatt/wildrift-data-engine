@@ -5188,6 +5188,13 @@ describe("Practice Tool fixture: Ambessa level 9 vs 10k HP / 100 armor / 100 MR 
     expect(close((e.stats.totalAD + 5 + 2.5 * 8 + 0.25 * e.stats.bonusAD) * m, 123)).toBe(true);
     expect(close(rDamage(9, dummy, ["seryldas_grudge"]), 236)).toBe(true);
   });
+  it("passive ability vamp is 0 / 12.5% / 15% / 17.5% at ultimate ranks 0 / 1 / 2 / 3 (owner tooltip text, 2026-12-06)", () => {
+    const v = (lvl: number) => evaluateBuild(amb, lvl, { itemIds: [], keystoneId: "none", keystoneStacks: 0 }, [], runes, dummy).stats.abilityVamp;
+    expect(v(1)).toBeCloseTo(0, 5);
+    expect(v(5)).toBeCloseTo(0.125, 5);
+    expect(v(9)).toBeCloseTo(0.15, 5);
+    expect(v(13)).toBeCloseTo(0.175, 5);
+  });
   it("E1 + E2 rank 1 = 45 (44.4 at 20% penetration)", () => expect(close(raw("ambessa_e", 1) * mult, 45)).toBe(true));
 });
 

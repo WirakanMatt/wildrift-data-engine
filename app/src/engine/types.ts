@@ -88,7 +88,9 @@ export interface ChampionPassiveInfo extends ChampionPassive {
     targetMaxHpProcPct?: number;          // e.g. K'Sante Dauntless Instinct / Vayne W
     allOutBonusResistMaxHpRatio?: number; // e.g. K'Sante All Out bonus Armor+MR -> % target max HP
     innateArmorPenPct?: number;           // e.g. Darius E / Pantheon R
-    innateArmorPenPctByUltRank?: number[]; // e.g. Ambessa: 10/20/30% by ultimate rank (0 until the ultimate is learned)
+    innateArmorPenPctByUltRank?: number[];
+  /** Ability vamp by ultimate rank (index 0 = rank 1); 0 until the ultimate is learned. Replaces the flat physicalAbilityVamp. */
+  abilityVampByUltRank?: number[]; // e.g. Ambessa: 10/20/30% by ultimate rank (0 until the ultimate is learned)
     innateMagicPenPct?: number;           // e.g. Mordekaiser E
   };
 }

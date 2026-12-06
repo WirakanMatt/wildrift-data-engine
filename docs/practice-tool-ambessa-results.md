@@ -112,3 +112,6 @@ Owner's R2 tooltip: passive 10/20/30% armor pen and 12.5/15/17.5% ability vamp b
 - Serylda's Grudge AD: 50, not 45.
 - Not modeled: passive vamp by rank (12.5/15/17.5%; kit has a flat 12.5%), R's damage reduction and suppress, the 35% refund on a miss.
 - Engine: `Ability.missingHPAfterBase`, `scaling.targetMissingHPPer100BonusAD/AP`, `TargetDummy.missingHPPct` (default 0.5 Heuristic; full-HP Practice Tool dummy = 0). Tests: "Practice Tool fixture: Ambessa".
+
+## Resolution 5 (2026-12-06): rank 1 and 3 tooltip text confirms the R rates
+Owner's tooltip text by rank: armor pen 10/20/30%, damage reduction 10/20/30%, base 200/300/400, ability vamp 12.5/15/17.5%, missing-HP rate 10% / 17.5% / 25% (plus 0.05% per bonus AD and AP). The fitted R1/R3 rates are now tooltip-confirmed (still Measured through the readings 111/183/270). Added: passive ability vamp by ultimate rank (0 before the ultimate; the owner has not hit-tested vamp, and its value before level 5 is unknown). Not modeled: R's damage reduction and suppress, 35% refund on a miss.

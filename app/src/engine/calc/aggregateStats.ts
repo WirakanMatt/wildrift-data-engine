@@ -353,9 +353,13 @@ export function aggregateStats(
     if (champion.passive.attackSpeedPerAp) {
       bonusASPct += ap * champion.passive.attackSpeedPerAp * 100;
     }
-    if (champion.passive.physicalAbilityVamp) {
-      vamp += champion.passive.physicalAbilityVamp;
-      abilityVamp += champion.passive.physicalAbilityVamp;
+    const vampByRank = champion.passive.mechanics?.abilityVampByUltRank;
+    const passiveVamp = vampByRank
+      ? (ultimateRank(level) > 0 ? vampByRank[ultimateRank(level) - 1] ?? 0 : 0)
+      : champion.passive.physicalAbilityVamp ?? 0;
+    if (passiveVamp) {
+      vamp += passiveVamp;
+      abilityVamp += passiveVamp;
     }
   }
 
