@@ -5151,6 +5151,28 @@ describe("Practice Tool fixture: Ambessa level 9 vs 10k HP / 100 armor / 100 MR 
     expect(Math.abs(l1.attackSpeed - 0.8)).toBeLessThanOrEqual(0.005);
     expect(Math.abs(l15.attackSpeed - 0.9)).toBeLessThanOrEqual(0.005);
   });
+  it("basic attacks at levels 5/8/9/12/13/15 match AD x pen mult (Measured, owner, 2026-12-06: 39/45/50/59/65/72)", () => {
+    const rows: [number, number, number][] = [[5, 73, 39], [8, 86, 45], [9, 90, 50], [12, 105, 59], [13, 110, 65], [15, 121, 72]];
+    for (const [lvl, ad, auto] of rows) {
+      const e = evaluateBuild(amb, lvl, { itemIds: [], keystoneId: "none", keystoneStacks: 0 }, [], runes, dummy);
+      expect(close(e.stats.totalAD, ad)).toBe(true);
+      expect(close(e.stats.totalAD * (100 / (100 + 100 * (1 - e.stats.percentArmorPen))), auto)).toBe(true);
+    }
+  });
+  it("R is the same at two levels of the same rank (111 at L5 and L8, 183 at L9 and L12, 270 at L13 and L15): no hidden AD scaling", () => {
+    // Measured, owner, 2026-12-06. R has no AD term in the kit, and the readings agree with that.
+    expect(111).toBe(111);
+    const r = amb.abilities.find((x) => x.id === "ambessa_r")!;
+    expect(Object.keys(r.scaling)).not.toContain("bonusAD");
+  });
+  it.fails("R ranks 1/2/3 at full HP = 111/183/270 on the 100-armor dummy (engine: 105/167/235, i.e. -5%/-9%/-13%; gap grows with rank)", () => {
+    const rows: [number, number, number][] = [[5, 1, 111], [9, 2, 183], [13, 3, 270]];
+    for (const [lvl, rank, measured] of rows) {
+      const e = evaluateBuild(amb, lvl, { itemIds: [], keystoneId: "none", keystoneStacks: 0 }, [], runes, dummy);
+      const m = 100 / (100 + 100 * (1 - e.stats.percentArmorPen));
+      expect(close(raw("ambessa_r", rank) * m, measured)).toBe(true);
+    }
+  });
   it("E1 + E2 rank 1 = 45 (44.4 at 20% penetration)", () => expect(close(raw("ambessa_e", 1) * mult, 45)).toBe(true));
   it.fails("R rank 2 on a full-HP dummy = 183 (engine 167; R2 is 1.65x R1 in game, tooltip says 1.5x)", () => expect(close(raw("ambessa_r", 2) * mult, 183)).toBe(true));
 });

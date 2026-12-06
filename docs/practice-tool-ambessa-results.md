@@ -77,3 +77,18 @@ No data changed.
 - **Deviation table (engine vs owner, 20 readings across Jax and Ambessa):** the 16 readings that match have a mean absolute deviation of **0.41%** and a worst case of **1.3%**, with no consistent direction (Jax averages +0.26%). Whole-number display alone causes up to +/-1% on a 45-damage hit, so this is rounding noise, not a bias. **No global correction factor was applied**: a factor fitted to noise would make the exact cases (Q 933, E 45, W 56) worse and would hide the real errors.
 - **The real outliers are different in kind:** Ambessa R (-5% at R1, -9% at R2), and her armor/MR (-3.0% / -3.7%). These need their own explanation, not a blanket factor.
 - The Practice Tool verifier already allows 1.5% or 2 points as a pass, which is the honest band for everything else. Roster-wide, any champion whose Practice Tool reading is within that band is as good as these.
+
+## Round 4 readings (owner, 2026-12-06; no items, 100 armor / 100 MR / 10k HP dummy, full HP)
+| Level | R rank | AD | Basic attack | R |
+|---|---|---|---|---|
+| 5 | 1 | 73 | 39 | 111 |
+| 8 | 1 | 86 | 45 | 111 |
+| 9 | 2 | 90 | 50 | 183 |
+| 12 | 2 | 105 | 59 | 183 |
+| 13 | 3 | 110 | 65 | 270 |
+| 15 | 3 | 121 | 72 | 270 |
+- Autos match AD x (100 / (100 + 100 x (1 - pen))) with pen 10 / 20 / 30% (all within display rounding; rounding is up for most, not all).
+- **R does not depend on AD:** the same number at two levels of each rank. No hidden AD scaling.
+- **R vs the tooltip (200 / 300 / 400 raw, passive pen):** engine 105 / 167 / 235, owner 111 / 183 / 270 (-5%, -9%, -13%). Implied raw at the passive's pen: about 210 / 329 / 459 (+5%, +10%, +15%), or equivalently the tooltip raw through an effective armor of 80 / 64 / 48 (those are exactly the passive pen applied twice: 81 / 64 / 49, which gives 111 / 183 / 269; R3 is 1 off).
+- Two hypotheses, not separable on a 100-armor dummy: (H1) R applies the passive penetration twice; (H2) the Global R base is higher than the CN tooltip. NOT applied to the data. Test to separate them: R at a rank with a large percent-penetration item.
+- Missing-HP test: sequence 456, 64, 478, 64, 23, 23, 64 (Q edge 456 and slam 478 match 20% pen: 820 / 860 raw). The listed numbers add up to 1172, the owner wrote 1169, and the R2 reading after the sequence was not sent yet.
