@@ -304,7 +304,10 @@
       "ambessa_q",
       "ambessa_w",
       "ambessa_e"
-    ]
+    ],
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "chogath",
@@ -576,7 +579,10 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "gnar",
@@ -835,7 +841,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 500,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "jax",
@@ -1107,7 +1116,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "jayce",
@@ -1385,7 +1397,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 500,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "ksante",
@@ -1657,7 +1672,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "kayn_rhaast",
@@ -1885,7 +1903,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "kayn_shadow",
@@ -2133,7 +2154,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "mordekaiser",
@@ -2416,7 +2440,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "ornn",
@@ -2691,7 +2718,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "renekton",
@@ -2957,7 +2987,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "rumble",
@@ -3217,7 +3250,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "sett",
@@ -3501,7 +3537,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "sion",
@@ -3789,7 +3828,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "smolder",
@@ -4041,7 +4083,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 575,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "sylas",
@@ -4307,7 +4352,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "volibear",
@@ -4581,7 +4629,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "aatrox",
@@ -4788,7 +4839,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "ahri",
@@ -5066,7 +5121,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "akali",
@@ -5290,7 +5348,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "akshan",
@@ -5510,7 +5572,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 500,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "alistar",
@@ -5735,7 +5800,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "amumu",
@@ -5953,7 +6022,11 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "annie",
@@ -6175,7 +6248,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 625,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "ashe",
@@ -6370,7 +6446,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 600,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "aurelion_sol",
@@ -6598,7 +6677,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "aurora",
@@ -6817,7 +6899,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "bard",
@@ -6991,7 +7076,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 500,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "blitzcrank",
@@ -7222,7 +7310,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "brand",
@@ -7466,7 +7558,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "braum",
@@ -7664,7 +7759,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "caitlyn",
@@ -7916,7 +8015,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 650,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "camille",
@@ -8123,7 +8225,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "corki",
@@ -8370,7 +8476,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "darius",
@@ -8604,7 +8713,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "diana",
@@ -8854,7 +8967,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "dr_mundo",
@@ -9085,7 +9202,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "draven",
@@ -9312,7 +9433,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "ekko",
@@ -9556,7 +9680,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "evelynn",
@@ -9773,7 +9901,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "ezreal",
@@ -10028,7 +10160,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "fiddlesticks",
@@ -10282,7 +10417,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 480,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "fiora",
@@ -10511,7 +10649,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "fizz",
@@ -10761,7 +10903,11 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "galio",
@@ -11006,7 +11152,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "garen",
@@ -11242,7 +11392,11 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "gragas",
@@ -11482,7 +11636,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "graves",
@@ -11737,7 +11895,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 425,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "gwen",
@@ -11963,7 +12124,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "hecarim",
@@ -12203,7 +12368,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "heimerdinger",
@@ -12451,7 +12620,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "hwei",
@@ -12460,7 +12632,7 @@
     "cnName": "彗",
     "cnTitle": "异画师",
     "alias": "hui",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.55,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10147.png",
     "roles": [
@@ -12702,7 +12874,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "irelia",
@@ -12946,7 +13122,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "janna",
@@ -13146,7 +13326,10 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "jarvan_iv",
@@ -13363,7 +13546,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "jhin",
@@ -13617,7 +13804,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "jinx",
@@ -13814,7 +14004,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "kai_sa",
@@ -13823,7 +14016,7 @@
     "cnName": "卡莎",
     "cnTitle": "虚空之女",
     "alias": "kasha",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.4,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10026.png",
     "roles": [
@@ -14012,7 +14205,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "kalista",
@@ -14212,7 +14409,10 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "karma",
@@ -14436,7 +14636,10 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "kassadin",
@@ -14677,7 +14880,11 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "katarina",
@@ -14894,7 +15101,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "kayle",
@@ -15113,7 +15324,10 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "kennen",
@@ -15368,7 +15582,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "kha_zix",
@@ -15587,7 +15804,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "kindred",
@@ -15759,7 +15980,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 500,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "kogmaw",
@@ -15979,7 +16203,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 500,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "lee_sin",
@@ -16228,7 +16455,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "leona",
@@ -16482,7 +16713,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "lillia",
@@ -16728,7 +16963,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "lissandra",
@@ -16970,7 +17209,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "lucian",
@@ -17189,7 +17431,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 500,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "lulu",
@@ -17386,7 +17631,10 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "lux",
@@ -17602,7 +17850,10 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "malphite",
@@ -17847,7 +18098,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "maokai",
@@ -18068,7 +18323,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "master_yi",
@@ -18262,7 +18521,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "mel",
@@ -18489,7 +18752,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "milio",
@@ -18663,7 +18929,10 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "miss_fortune",
@@ -18893,7 +19162,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "morgana",
@@ -19138,7 +19410,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 450,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "nami",
@@ -19383,7 +19658,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "nasus",
@@ -19581,7 +19859,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "nautilus",
@@ -19825,7 +20107,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "nidalee",
@@ -20026,7 +20312,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "nilah",
@@ -20252,7 +20541,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "nocturne",
@@ -20469,7 +20762,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "norra",
@@ -20478,7 +20775,7 @@
     "cnName": "诺拉",
     "cnTitle": "奇妙远旅",
     "alias": "nuola",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.55,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10166.png",
     "roles": [
@@ -20707,7 +21004,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 500,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "nunu_willump",
@@ -20950,7 +21251,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "olaf",
@@ -21147,7 +21452,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "orianna",
@@ -21386,7 +21695,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "pantheon",
@@ -21661,7 +21973,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "poppy",
@@ -21886,7 +22202,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "pyke",
@@ -22082,7 +22402,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "rakan",
@@ -22300,7 +22624,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "rammus",
@@ -22521,7 +22849,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "rell",
@@ -22739,7 +23071,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "rengar",
@@ -22972,7 +23308,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "riven",
@@ -23201,7 +23541,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "ryze",
@@ -23433,7 +23777,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "samira",
@@ -23676,7 +24023,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 500,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "senna",
@@ -23896,7 +24246,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 600,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "seraphine",
@@ -24116,7 +24469,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "shen",
@@ -24288,7 +24644,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "shyvana",
@@ -24507,7 +24867,11 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "singed",
@@ -24705,7 +25069,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "sivir",
@@ -24910,7 +25278,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 500,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "skarner",
@@ -25156,7 +25527,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "sona",
@@ -25354,7 +25729,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "soraka",
@@ -25554,7 +25932,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "swain",
@@ -25827,7 +26208,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "syndra",
@@ -26072,7 +26456,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "taliyah",
@@ -26276,7 +26663,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "talon",
@@ -26500,7 +26890,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "teemo",
@@ -26694,7 +27088,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 500,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "thresh",
@@ -26703,7 +27100,7 @@
     "cnName": "锤石",
     "cnTitle": "魂锁典狱长",
     "alias": "chuishi",
-    "isRanged": true,
+    "isRanged": false,
     "moveSpeed": 3.45,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10130.png",
     "roles": [
@@ -26886,7 +27283,7 @@
       "banRate": 18.44,
       "statDate": "20261130"
     },
-    "rangeType": "ranged",
+    "rangeType": "melee",
     "hardCC": true,
     "hardCCSlots": [
       "q"
@@ -26912,7 +27309,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "tristana",
@@ -27133,7 +27533,10 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "tryndamere",
@@ -27307,7 +27710,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "twisted_fate",
@@ -27534,7 +27941,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "twitch",
@@ -27709,7 +28119,10 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "urgot",
@@ -27963,7 +28376,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 350,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "varus",
@@ -28216,7 +28632,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 575,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "vayne",
@@ -28461,7 +28880,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "veigar",
@@ -28690,7 +29112,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "vel_koz",
@@ -28699,7 +29124,7 @@
     "cnName": "维克兹",
     "cnTitle": "虚空之眼",
     "alias": "weikezi",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.6,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10129.png",
     "roles": [
@@ -28957,7 +29382,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "vex",
@@ -29211,7 +29640,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "vi",
@@ -29429,7 +29861,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "viego",
@@ -29662,7 +30098,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "viktor",
@@ -29890,7 +30330,10 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "vladimir",
@@ -30131,7 +30574,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 450,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "warwick",
@@ -30307,7 +30753,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "wukong",
@@ -30550,7 +31000,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "xayah",
@@ -30768,7 +31222,10 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "xin_zhao",
@@ -31014,7 +31471,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "yasuo",
@@ -31234,7 +31695,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "yone",
@@ -31430,7 +31895,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "yunara",
@@ -31439,7 +31908,7 @@
     "cnName": "芸阿娜",
     "cnTitle": "不破之誓",
     "alias": "yunena",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.35,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10148.png",
     "roles": [
@@ -31630,7 +32099,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 575,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "yuumi",
@@ -31833,7 +32306,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 425,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "zed",
@@ -32030,7 +32506,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "zeri",
@@ -32290,7 +32770,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "ziggs",
@@ -32529,7 +33012,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "zilean",
@@ -32703,7 +33189,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "zoe",
@@ -32929,7 +33418,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "zyra",
@@ -33148,6 +33640,9 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 575,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   }
 ]

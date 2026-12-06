@@ -30,6 +30,11 @@ export const MIN_REPEAT_COOLDOWN = 2;
 /** Estimated: Spellblade-style procs need a cast first and then have this internal cooldown. */
 export const PROC_COOLDOWN_SECONDS = 1.5;
 
+/** Estimated: time a melee fighter's gap-closer takes to put it in range. */
+export const GAP_CLOSE_SECONDS = 0.3;
+/** Ranges closer than this are the same class (no free hits). */
+export const RANGE_CLASS_GAP = 100;
+
 export const UNSUPPORTED_MECHANICS = [
   "crowd control",
   "range and kiting",
@@ -84,6 +89,8 @@ export interface SimActor {
    * empowered attack also heals with ability vamp (Measured 2026-12-06: the whole attack heals; empowered attacks can crit, already in bonusDamage and autoDamage).
    */
   feint?: { bonusDamage: number; maxStacks: number; durationSeconds: number; attackSpeedBonus?: number };
+  /** Seconds before this side can act: a melee fighter walking to a ranged one (range model, owner-approved A1). */
+  startDelay?: number;
   /** Override for tests and recordings. Default FIRST_CAST_SECONDS. */
   firstCastAt?: number;
   /** Override for tests and recordings. Default 0.5 / attackSpeed. */
@@ -154,7 +161,8 @@ function finite(n: number, fallback = 0): number {
 }
 
 function start(actor: SimActor): ActorState {
-  const firstCastAt = actor.firstCastAt ?? FIRST_CAST_SECONDS;
+  const delay = Math.max(0, finite(actor.startDelay ?? 0));
+  const firstCastAt = (actor.firstCastAt ?? FIRST_CAST_SECONDS) + delay;
   const as = finite(actor.attackSpeed);
   const usable = actor.abilities.filter((a) => a.damage > 0 && a.cooldown > 0);
   return {
@@ -163,7 +171,7 @@ function start(actor: SimActor): ActorState {
     shield: Math.max(0, finite(actor.shield)),
     shieldUntil: firstCastAt + (actor.shieldSeconds ?? SHIELD_SECONDS),
     alive: actor.maxHP > 0,
-    nextAuto: as > 0 ? actor.firstAutoAt ?? 0.5 / as : Infinity,
+    nextAuto: as > 0 ? (actor.firstAutoAt ?? 0.5 / as) + delay : Infinity,
     nextTick: actor.dotDps > 0 ? firstCastAt + DOT_TICK_SECONDS : Infinity,
     nextCast: usable.map((_, i) => firstCastAt + i * OPENER_CAST_SPACING),
     procArmed: false,
@@ -376,14 +384,31 @@ export function simulateDuel(a: SimSide, b: SimSide, items: Item[], runes: Rune[
   });
   const offA = evaluateBuild(a.champion, a.level, a.build, items, runes, asTarget(selfB));
   const offB = evaluateBuild(b.champion, b.level, b.build, items, runes, asTarget(selfA));
-  const result = runFight(actorFrom("A", offA, selfA, a.champion), actorFrom("B", offB, selfB, b.champion), horizon);
+  const actorA = actorFrom("A", offA, selfA, a.champion);
+  const actorB = actorFrom("B", offB, selfB, b.champion);
+  const closing = closingTime(a.champion, b.champion);
+  if (closing.seconds > 0) (closing.melee === "A" ? actorA : actorB).startDelay = closing.seconds;
+  const result = runFight(actorA, actorB, horizon);
   // Level 1-4: the engine gives every basic ability a rank at level 1, which is not how skill points work.
   const extra: string[] = [];
   if (Math.min(a.level, b.level) < 5) extra.push("skill-point allocation below level 5 (all basic abilities assumed learned)");
-  if (a.champion.isRanged !== b.champion.isRanged) {
-    extra.push("range advantage: the ranged side is simulated as standing and trading (kiting and poke are not valued; unreliable for ranged-vs-melee)");
+  if (closing.seconds > 0) {
+    extra.push(`range: the ranged side gets ${closing.seconds.toFixed(2)}s of free actions while the melee side closes in; kiting after contact is not modeled (Heuristic ranges)`);
   }
   return extra.length ? { ...result, unsupported: [...result.unsupported, ...extra] } : result;
+}
+
+/** Seconds the shorter-ranged fighter needs to reach the other (A1, owner-approved): range gap / move speed, or a short dash. */
+export function closingTime(a: Champion, b: Champion): { melee: "A" | "B"; seconds: number } {
+  const rangeOf = (c: Champion) => c.attackRange ?? (c.isRanged ? 550 : 175);
+  const ra = rangeOf(a);
+  const rb = rangeOf(b);
+  if (Math.abs(ra - rb) < RANGE_CLASS_GAP) return { melee: "A", seconds: 0 };
+  const melee = ra < rb ? "A" : "B";
+  const m = melee === "A" ? a : b;
+  const gap = Math.abs(ra - rb);
+  const speed = Math.max(1, (m.moveSpeed ?? 3.5) * 100);
+  return { melee, seconds: m.gapCloser ? GAP_CLOSE_SECONDS : gap / speed };
 }
 
 function actorFrom(label: string, off: ReturnType<typeof evaluateBuild>, self: ReturnType<typeof evaluateBuild>, champion: Champion): SimActor {

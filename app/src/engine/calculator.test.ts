@@ -47,7 +47,7 @@ import type { BuildConfig, Champion, ChampionArchetype, Item, Rune, TargetDummy,
 import observedBuilds from "./data/observed_builds_global73.json";
 import { legalPoolsFor, searchItemsVsEnemy } from "./optimize/duelItemSearch";
 import { rankBuildsVsEnemy } from "./optimize/duelRanking";
-import { runFight, simulateDuel, type SimActor } from "./calc/fightSim";
+import { closingTime, runFight, simulateDuel, type SimActor } from "./calc/fightSim";
 import { skillOrderRanks } from "./calc/abilityRanks";
 import { ICE_LATE_CC_MIN_WINDOW, iceTriggers } from "./calc/keystoneWindows";
 import { abilityRawDamage } from "./calc/evaluateBuild";
@@ -4902,6 +4902,39 @@ describe("Fight simulator: kill order, shields, healing, cooldowns (Modeled)", (
     expect(r.ledger.find((e) => e.source === "B" && e.kind === "ability")!.t).toBeCloseTo(1.15, 5);
   });
 
+  it("startDelay: a melee fighter walking to a ranged one acts only after the delay", () => {
+    const r = runFight(
+      actor({ maxHP: 100000, attackSpeed: 1, autoDamage: 5, firstAutoAt: 0.5, abilities: [spell(7, 100, "q")] }),
+      actor({ maxHP: 100000, attackSpeed: 1, autoDamage: 5, firstAutoAt: 0.5, abilities: [spell(7, 100, "q")], startDelay: 1 }),
+      3
+    );
+    expect(r.ledger.find((e) => e.source === "A" && e.kind === "ability")!.t).toBeCloseTo(0.15, 5);
+    expect(r.ledger.find((e) => e.source === "B" && e.kind === "ability")!.t).toBeCloseTo(1.15, 5);
+    expect(r.ledger.find((e) => e.source === "B" && e.kind === "auto")!.t).toBeCloseTo(1.5, 5);
+  });
+
+  it("range model (A1): free time = range gap / melee move speed, a gap-closer needs 0.3s, same class needs none", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const base = champions.find((c) => c.id === "garen")!;
+    const jinx = { ...champions.find((c) => c.id === "jinx")!, attackRange: 525 };
+    const noDash = { ...base, attackRange: 175, moveSpeed: 3.5, gapCloser: false };
+    const dash = { ...base, attackRange: 175, moveSpeed: 3.5, gapCloser: true };
+    expect(closingTime(jinx, noDash)).toEqual({ melee: "B", seconds: (525 - 175) / 350 });
+    expect(closingTime(noDash, jinx)).toEqual({ melee: "A", seconds: (525 - 175) / 350 });
+    expect(closingTime(jinx, dash).seconds).toBeCloseTo(0.3, 5);
+    expect(closingTime(noDash, dash).seconds).toBe(0);
+    expect(closingTime(jinx, { ...jinx, attackRange: 550 }).seconds).toBe(0);
+  });
+
+  it("ranged / melee flags: every Marksman except Kayn-like exceptions is ranged, Ambessa and Garen are melee (Heuristic ranges, owner to confirm)", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const flag = (id: string) => champions.find((c) => c.id === id)!;
+    for (const id of ["jinx", "caitlyn", "ashe", "twitch", "yunara", "jhin", "vayne", "lux", "jayce"]) expect(flag(id).isRanged).toBe(true);
+    for (const id of ["ambessa", "garen", "jax", "darius", "yasuo"]) expect(flag(id).isRanged).toBe(false);
+    expect(flag("jinx").attackRange).toBeGreaterThan(450);
+    expect(flag("garen").attackRange).toBe(175);
+  });
+
   it("a 10s-cooldown spell is cast once inside a 10s fight", () => {
     const r = runFight(actor({ maxHP: 100000, abilities: [spell(100)] }), actor({ maxHP: 100000 }), 10);
     expect(r.ledger.filter((e) => e.kind === "ability")).toHaveLength(1);
@@ -5103,11 +5136,13 @@ describe("Item search by fight simulation (duelItemSearch, Modeled, experimental
     expect(runFight(killer, strong).score).toBeCloseTo(-a.score, 9);
   });
 
-  it("ranged vs melee duels are flagged as unreliable", () => {
+  it("ranged vs melee duels report the free time the ranged side gets and that kiting is not modeled", () => {
     const jayce = champions.find((c) => c.id === "jayce")!;
     const side = (c: Champion) => ({ champion: c, level: 11, build: { itemIds: [], keystoneId: "none", keystoneStacks: 0 }, archetype: "ADFighter" as ChampionArchetype });
     const r = simulateDuel(side(jayce), side(garen), items, runes);
-    expect(r.unsupported.join(" ")).toMatch(/range advantage/);
+    expect(r.unsupported.join(" ")).toMatch(/free actions while the melee side closes in/);
+    // Jayce (500) vs Garen (175, no dash): (500 - 175) / 350 = 0.93s
+    expect(r.unsupported.join(" ")).toMatch(/0\.93s/);
   });
 });
 

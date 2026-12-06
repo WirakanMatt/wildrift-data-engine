@@ -131,6 +131,11 @@ export interface ChampionKitPassive {
 export interface Champion {
   /** Basic ability ids in max-first order; ranks follow skillOrderRanks. Absent: even spread (Estimated). */
   skillOrder?: string[];
+  /** Attack range in game units (Heuristic: 175 melee; owner to confirm ranged values). */
+  attackRange?: number;
+  /** True when the kit has a dash, leap, blink, pull or charge that closes distance at once (Heuristic). */
+  gapCloser?: boolean;
+  rangeSource?: string;
   /** Level at which each rank of a basic ability is learned (Heuristic from community guides, or Measured). Takes priority over skillOrder. */
   skillSchedule?: { q?: number[]; w?: number[]; e?: number[]; r?: number[] };
   skillScheduleSource?: string;

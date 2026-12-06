@@ -40,3 +40,8 @@ Everything the owner has measured or read from tooltips, and how the engine uses
 
 ## Skill orders (2026-12-06)
 - Source: WildRiftFire guide pages (owner-authorized, robots.txt checked), Heuristic. `pipeline/skill_orders.json` -> `Champion.skillSchedule` (level at which each rank of Q, W, E is learned); R follows the Measured 5 / 9 / 13. Ambessa uses the owner's Measured order instead (Q4 W2 E1 at level 9).
+
+## Range model (2026-12-06; owner approved A1, ranges Heuristic)
+- Tencent's hero files have NO attack range, and the old `isRanged` flag was wrong for most of the roster (only Gnar and Smolder were flagged: Jinx, Caitlyn, Lux and 66 others read as melee). `pipeline/champion_ranges.json` (Claude's game knowledge, Heuristic, owner to confirm) now sets `isRanged`, `rangeType`, `attackRange` (melee 175) and `gapCloser` for all 144 champions.
+- Fight rule: the shorter-ranged fighter cannot act for (range gap / its move speed) seconds, or 0.3s if its kit has a gap-closer; gaps under 100 units count as the same class. Kiting after contact is NOT modeled. `closingTime`, `SimActor.startDelay`.
+- Fixing the flag also changes anything that reads `isRanged` (Grasp's ranged damage factor, spellblade ranged values, legality rules): golden updated.

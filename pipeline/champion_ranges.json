@@ -1,0 +1,728 @@
+{
+ "source": "Claude's game knowledge of Wild Rift / League attack ranges",
+ "evidence": "Heuristic",
+ "note": "Owner to confirm; Tencent hero files have no attack range. Ranged flag was wrong in the data (only gnar and smolder were flagged). Melee range 175. gapCloser = a dash, leap, blink, pull or charge in the kit (Heuristic).",
+ "meleeRange": 175,
+ "champions": {
+  "ambessa": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "chogath": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "gnar": {
+   "ranged": true,
+   "attackRange": 500,
+   "gapCloser": true
+  },
+  "jax": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "jayce": {
+   "ranged": true,
+   "attackRange": 500,
+   "gapCloser": true
+  },
+  "ksante": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "kayn_rhaast": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "kayn_shadow": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "mordekaiser": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "ornn": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "renekton": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "rumble": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": false
+  },
+  "sett": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "sion": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "smolder": {
+   "ranged": true,
+   "attackRange": 575,
+   "gapCloser": false
+  },
+  "sylas": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "volibear": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "aatrox": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "ahri": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": true
+  },
+  "akali": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "akshan": {
+   "ranged": true,
+   "attackRange": 500,
+   "gapCloser": true
+  },
+  "alistar": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "amumu": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "annie": {
+   "ranged": true,
+   "attackRange": 625,
+   "gapCloser": false
+  },
+  "ashe": {
+   "ranged": true,
+   "attackRange": 600,
+   "gapCloser": false
+  },
+  "aurelion_sol": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "aurora": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "bard": {
+   "ranged": true,
+   "attackRange": 500,
+   "gapCloser": false
+  },
+  "blitzcrank": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "brand": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "braum": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": false
+  },
+  "caitlyn": {
+   "ranged": true,
+   "attackRange": 650,
+   "gapCloser": true
+  },
+  "camille": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "corki": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": true
+  },
+  "darius": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "diana": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "dr_mundo": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": false
+  },
+  "draven": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "ekko": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "evelynn": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "ezreal": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": true
+  },
+  "fiddlesticks": {
+   "ranged": true,
+   "attackRange": 480,
+   "gapCloser": false
+  },
+  "fiora": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "fizz": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "galio": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "garen": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": false
+  },
+  "gragas": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "graves": {
+   "ranged": true,
+   "attackRange": 425,
+   "gapCloser": true
+  },
+  "gwen": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "hecarim": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "heimerdinger": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "hwei": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "irelia": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "janna": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "jarvan_iv": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "jhin": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "jinx": {
+   "ranged": true,
+   "attackRange": 525,
+   "gapCloser": false
+  },
+  "kai_sa": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": true
+  },
+  "kalista": {
+   "ranged": true,
+   "attackRange": 525,
+   "gapCloser": false
+  },
+  "karma": {
+   "ranged": true,
+   "attackRange": 525,
+   "gapCloser": false
+  },
+  "kassadin": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "katarina": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "kayle": {
+   "ranged": true,
+   "attackRange": 525,
+   "gapCloser": false
+  },
+  "kennen": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "kha_zix": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "kindred": {
+   "ranged": true,
+   "attackRange": 500,
+   "gapCloser": false
+  },
+  "kogmaw": {
+   "ranged": true,
+   "attackRange": 500,
+   "gapCloser": false
+  },
+  "lee_sin": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "leona": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "lillia": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "lissandra": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "lucian": {
+   "ranged": true,
+   "attackRange": 500,
+   "gapCloser": true
+  },
+  "lulu": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "lux": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "malphite": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "maokai": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "master_yi": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "mel": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "milio": {
+   "ranged": true,
+   "attackRange": 525,
+   "gapCloser": false
+  },
+  "miss_fortune": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "morgana": {
+   "ranged": true,
+   "attackRange": 450,
+   "gapCloser": false
+  },
+  "nami": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "nasus": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": false
+  },
+  "nautilus": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "nidalee": {
+   "ranged": true,
+   "attackRange": 525,
+   "gapCloser": false
+  },
+  "nilah": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "nocturne": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "norra": {
+   "ranged": true,
+   "attackRange": 500,
+   "gapCloser": false
+  },
+  "nunu_willump": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "olaf": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "orianna": {
+   "ranged": true,
+   "attackRange": 525,
+   "gapCloser": false
+  },
+  "pantheon": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "poppy": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "pyke": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "rakan": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "rammus": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "rell": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "rengar": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "riven": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "ryze": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "samira": {
+   "ranged": true,
+   "attackRange": 500,
+   "gapCloser": true
+  },
+  "senna": {
+   "ranged": true,
+   "attackRange": 600,
+   "gapCloser": false
+  },
+  "seraphine": {
+   "ranged": true,
+   "attackRange": 525,
+   "gapCloser": false
+  },
+  "shen": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "shyvana": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "singed": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": false
+  },
+  "sivir": {
+   "ranged": true,
+   "attackRange": 500,
+   "gapCloser": false
+  },
+  "skarner": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "sona": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "soraka": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "swain": {
+   "ranged": true,
+   "attackRange": 525,
+   "gapCloser": false
+  },
+  "syndra": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "taliyah": {
+   "ranged": true,
+   "attackRange": 525,
+   "gapCloser": false
+  },
+  "talon": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "teemo": {
+   "ranged": true,
+   "attackRange": 500,
+   "gapCloser": false
+  },
+  "thresh": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "tristana": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": true
+  },
+  "tryndamere": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "twisted_fate": {
+   "ranged": true,
+   "attackRange": 525,
+   "gapCloser": false
+  },
+  "twitch": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "urgot": {
+   "ranged": true,
+   "attackRange": 350,
+   "gapCloser": false
+  },
+  "varus": {
+   "ranged": true,
+   "attackRange": 575,
+   "gapCloser": false
+  },
+  "vayne": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": true
+  },
+  "veigar": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "vel_koz": {
+   "ranged": true,
+   "attackRange": 525,
+   "gapCloser": false
+  },
+  "vex": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "vi": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "viego": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "viktor": {
+   "ranged": true,
+   "attackRange": 525,
+   "gapCloser": false
+  },
+  "vladimir": {
+   "ranged": true,
+   "attackRange": 450,
+   "gapCloser": false
+  },
+  "warwick": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "wukong": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "xayah": {
+   "ranged": true,
+   "attackRange": 525,
+   "gapCloser": false
+  },
+  "xin_zhao": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "yasuo": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "yone": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "yunara": {
+   "ranged": true,
+   "attackRange": 575,
+   "gapCloser": false
+  },
+  "yuumi": {
+   "ranged": true,
+   "attackRange": 425,
+   "gapCloser": false
+  },
+  "zed": {
+   "ranged": false,
+   "attackRange": 175,
+   "gapCloser": true
+  },
+  "zeri": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "ziggs": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "zilean": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "zoe": {
+   "ranged": true,
+   "attackRange": 550,
+   "gapCloser": false
+  },
+  "zyra": {
+   "ranged": true,
+   "attackRange": 575,
+   "gapCloser": false
+  }
+ }
+}

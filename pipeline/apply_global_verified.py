@@ -91,6 +91,28 @@ def patch_skill_schedules(champions: list[dict[str, Any]]) -> list[str]:
     return log
 
 
+RANGES = ROOT / "pipeline" / "champion_ranges.json"
+
+
+def patch_ranges(champions: list[dict[str, Any]]) -> list[str]:
+    """Attach attack range, the ranged flag and a gap-closer flag (Heuristic, owner to confirm)."""
+    if not RANGES.exists():
+        return []
+    data = json.loads(RANGES.read_text(encoding="utf-8"))
+    log: list[str] = []
+    for champ in champions:
+        entry = data["champions"].get(champ["id"])
+        if entry is None:
+            log.append(f"no range entry for {champ['id']}")
+            continue
+        champ["isRanged"] = entry["ranged"]
+        champ["rangeType"] = "ranged" if entry["ranged"] else "melee"
+        champ["attackRange"] = entry["attackRange"]
+        champ["gapCloser"] = entry["gapCloser"]
+        champ["rangeSource"] = f"{data['evidence']}: {data['source']}"
+    return log
+
+
 def apply(targets: list[Path] = TARGETS, check: bool = False) -> None:
     kits = json.loads(KITS.read_text(encoding="utf-8"))
     for target in targets:
@@ -99,7 +121,7 @@ def apply(targets: list[Path] = TARGETS, check: bool = False) -> None:
         data = json.loads(target.read_text(encoding="utf-8"))
         champions = data if isinstance(data, list) else data.get("champions", [])
         before = json.dumps(champions, sort_keys=True)
-        log = patch(champions, kits) + patch_skill_schedules(champions)
+        log = patch(champions, kits) + patch_skill_schedules(champions) + patch_ranges(champions)
         changed = json.dumps(champions, sort_keys=True) != before
         print(f"{target.relative_to(ROOT)}: {'changed' if changed else 'unchanged'}", *log, sep="\n  ")
         if check and changed:

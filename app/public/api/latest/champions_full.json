@@ -304,7 +304,10 @@
       "ambessa_q",
       "ambessa_w",
       "ambessa_e"
-    ]
+    ],
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "chogath",
@@ -576,7 +579,10 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "gnar",
@@ -835,7 +841,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 500,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "jax",
@@ -1107,7 +1116,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "jayce",
@@ -1116,7 +1128,7 @@
     "cnName": "杰斯",
     "cnTitle": "未来守护者",
     "alias": "jiesi",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.45,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10101.png",
     "roles": [
@@ -1177,7 +1189,7 @@
       "magic": 0.1,
       "true": 0.05
     },
-    "rangeType": "melee",
+    "rangeType": "ranged",
     "passive": {
       "id": "jayce_passive",
       "name": "Hextech Capacitor",
@@ -1385,7 +1397,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 500,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "ksante",
@@ -1657,7 +1672,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "kayn_rhaast",
@@ -1885,7 +1903,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "kayn_shadow",
@@ -2133,7 +2154,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "mordekaiser",
@@ -2416,7 +2440,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "ornn",
@@ -2691,7 +2718,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "renekton",
@@ -2957,7 +2987,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "rumble",
@@ -3217,7 +3250,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "sett",
@@ -3501,7 +3537,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "sion",
@@ -3789,7 +3828,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "smolder",
@@ -4041,7 +4083,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 575,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "sylas",
@@ -4307,7 +4352,10 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "volibear",
@@ -4581,7 +4629,10 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "aatrox",
@@ -4788,7 +4839,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "ahri",
@@ -4797,7 +4852,7 @@
     "cnName": "阿狸",
     "cnTitle": "九尾妖狐",
     "alias": "eli",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.55,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10038.png",
     "roles": [
@@ -5065,7 +5120,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "akali",
@@ -5289,7 +5348,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "akshan",
@@ -5298,7 +5361,7 @@
     "cnName": "阿克尚",
     "cnTitle": "影哨",
     "alias": "ekeshang",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.5,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10100.png",
     "roles": [
@@ -5508,7 +5571,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 500,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "alistar",
@@ -5733,7 +5800,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "amumu",
@@ -5951,7 +6022,11 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "annie",
@@ -5960,7 +6035,7 @@
     "cnName": "安妮",
     "cnTitle": "黑暗之女",
     "alias": "anni",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.55,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10036.png",
     "roles": [
@@ -6172,7 +6247,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 625,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "ashe",
@@ -6181,7 +6260,7 @@
     "cnName": "艾希",
     "cnTitle": "寒冰射手",
     "alias": "aixi",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.35,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10079.png",
     "roles": [
@@ -6366,7 +6445,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 600,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "aurelion_sol",
@@ -6375,7 +6458,7 @@
     "cnName": "奥瑞利安·索尔",
     "cnTitle": "铸星龙王",
     "alias": "aoruilian·suoer",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.45,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10023.png",
     "roles": [
@@ -6593,7 +6676,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "aurora",
@@ -6602,7 +6689,7 @@
     "cnName": "阿萝拉",
     "cnTitle": "双界灵兔",
     "alias": "eluola",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.5,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10085.png",
     "roles": [
@@ -6811,7 +6898,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "bard",
@@ -6820,7 +6911,7 @@
     "cnName": "巴德",
     "cnTitle": "星界游神",
     "alias": "bade",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.55,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10105.png",
     "roles": [
@@ -6984,7 +7075,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 500,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "blitzcrank",
@@ -7215,7 +7310,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "brand",
@@ -7224,7 +7323,7 @@
     "cnName": "布兰德",
     "cnTitle": "复仇焰魂",
     "alias": "bulande",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.6,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10119.png",
     "roles": [
@@ -7458,7 +7557,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "braum",
@@ -7656,7 +7759,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "caitlyn",
@@ -7665,7 +7772,7 @@
     "cnName": "凯特琳",
     "cnTitle": "皮城女警",
     "alias": "kaitelin",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.35,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10112.png",
     "roles": [
@@ -7907,7 +8014,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 650,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "camille",
@@ -8114,7 +8225,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "corki",
@@ -8123,7 +8238,7 @@
     "cnName": "库奇",
     "cnTitle": "英勇投弹手",
     "alias": "kuqi",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.35,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10060.png",
     "roles": [
@@ -8360,7 +8475,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "darius",
@@ -8596,7 +8715,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "diana",
@@ -8846,7 +8969,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "dr_mundo",
@@ -9077,7 +9204,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "draven",
@@ -9086,7 +9217,7 @@
     "cnName": "德莱文",
     "cnTitle": "荣耀行刑官",
     "alias": "delaiwen",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.4,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10077.png",
     "roles": [
@@ -9303,7 +9434,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "ekko",
@@ -9547,7 +9682,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "evelynn",
@@ -9764,7 +9903,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "ezreal",
@@ -9773,7 +9916,7 @@
     "cnName": "伊泽瑞尔",
     "cnTitle": "探险家",
     "alias": "yizeruier",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.4,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10098.png",
     "roles": [
@@ -10018,7 +10161,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "fiddlesticks",
@@ -10027,7 +10174,7 @@
     "cnName": "费德提克",
     "cnTitle": "远古恐惧",
     "alias": "feidetike",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.45,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10133.png",
     "roles": [
@@ -10271,7 +10418,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 480,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "fiora",
@@ -10500,7 +10651,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "fizz",
@@ -10750,7 +10905,11 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "galio",
@@ -10995,7 +11154,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "garen",
@@ -11231,7 +11394,11 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "gragas",
@@ -11471,7 +11638,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "graves",
@@ -11480,7 +11651,7 @@
     "cnName": "格雷福斯",
     "cnTitle": "枪火狂徒",
     "alias": "geleifusi",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.5,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10072.png",
     "roles": [
@@ -11725,7 +11896,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 425,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "gwen",
@@ -11951,7 +12126,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "hecarim",
@@ -12191,7 +12370,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "heimerdinger",
@@ -12200,7 +12383,7 @@
     "cnName": "黑默丁格",
     "cnTitle": "大发明家",
     "alias": "heimodingge",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.55,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10127.png",
     "roles": [
@@ -12438,7 +12621,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "hwei",
@@ -12447,7 +12634,7 @@
     "cnName": "彗",
     "cnTitle": "异画师",
     "alias": "hui",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.55,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10147.png",
     "roles": [
@@ -12689,7 +12876,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "irelia",
@@ -12933,7 +13124,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "janna",
@@ -12942,7 +13137,7 @@
     "cnName": "迦娜",
     "cnTitle": "风暴之怒",
     "alias": "jiana",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.4,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10075.png",
     "roles": [
@@ -13132,7 +13327,11 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "jarvan_iv",
@@ -13349,7 +13548,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "jhin",
@@ -13358,7 +13561,7 @@
     "cnName": "烬",
     "cnTitle": "戏命师",
     "alias": "jin",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.4,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10022.png",
     "roles": [
@@ -13602,7 +13805,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "jinx",
@@ -13611,7 +13818,7 @@
     "cnName": "金克丝",
     "cnTitle": "暴走萝莉",
     "alias": "jinkesi",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.35,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10018.png",
     "roles": [
@@ -13798,7 +14005,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "kai_sa",
@@ -13807,7 +14018,7 @@
     "cnName": "卡莎",
     "cnTitle": "虚空之女",
     "alias": "kasha",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.4,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10026.png",
     "roles": [
@@ -13996,7 +14207,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "kalista",
@@ -14005,7 +14220,7 @@
     "cnName": "卡莉丝塔",
     "cnTitle": "复仇之矛",
     "alias": "kalisita",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.35,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10134.png",
     "roles": [
@@ -14195,7 +14410,11 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "karma",
@@ -14204,7 +14423,7 @@
     "cnName": "卡尔玛",
     "cnTitle": "天启者",
     "alias": "kaerma",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.6,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10007.png",
     "roles": [
@@ -14418,7 +14637,11 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "kassadin",
@@ -14659,7 +14882,11 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "katarina",
@@ -14876,7 +15103,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "kayle",
@@ -14885,7 +15116,7 @@
     "cnName": "凯尔",
     "cnTitle": "正义天使",
     "alias": "kaier",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.45,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10041.png",
     "roles": [
@@ -15094,7 +15325,11 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "kennen",
@@ -15103,7 +15338,7 @@
     "cnName": "凯南",
     "cnTitle": "狂暴之心",
     "alias": "kainan",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.55,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10061.png",
     "roles": [
@@ -15348,7 +15583,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "kha_zix",
@@ -15567,7 +15806,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "kindred",
@@ -15576,7 +15819,7 @@
     "cnName": "千珏",
     "cnTitle": "永猎双子",
     "alias": "qianjue",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.35,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10073.png",
     "roles": [
@@ -15738,7 +15981,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 500,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "kogmaw",
@@ -15747,7 +15994,7 @@
     "cnName": "克格莫",
     "cnTitle": "深渊巨口",
     "alias": "kegemo",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.35,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10110.png",
     "roles": [
@@ -15957,7 +16204,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 500,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "lee_sin",
@@ -16206,7 +16457,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "leona",
@@ -16460,7 +16715,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "lillia",
@@ -16706,7 +16965,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "lissandra",
@@ -16715,7 +16978,7 @@
     "cnName": "丽桑卓",
     "cnTitle": "冰霜女巫",
     "alias": "lisangzhuo",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.55,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10109.png",
     "roles": [
@@ -16947,7 +17210,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "lucian",
@@ -16956,7 +17223,7 @@
     "cnName": "卢锡安",
     "cnTitle": "圣枪游侠",
     "alias": "luxian",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.45,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10042.png",
     "roles": [
@@ -17165,7 +17432,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 500,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "lulu",
@@ -17174,7 +17445,7 @@
     "cnName": "璐璐",
     "cnTitle": "仙灵女巫",
     "alias": "lulu",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.45,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10048.png",
     "roles": [
@@ -17361,7 +17632,11 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "lux",
@@ -17370,7 +17645,7 @@
     "cnName": "拉克丝",
     "cnTitle": "光辉女郎",
     "alias": "lakesi",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.6,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10003.png",
     "roles": [
@@ -17576,7 +17851,11 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "malphite",
@@ -17821,7 +18100,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "maokai",
@@ -18042,7 +18325,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "master_yi",
@@ -18236,7 +18523,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "mel",
@@ -18245,7 +18536,7 @@
     "cnName": "梅尔",
     "cnTitle": "流光镜影",
     "alias": "meier",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.55,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10139.png",
     "roles": [
@@ -18462,7 +18753,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "milio",
@@ -18471,7 +18766,7 @@
     "cnName": "米利欧",
     "cnTitle": "明烛",
     "alias": "miliou",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.4,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10108.png",
     "roles": [
@@ -18635,7 +18930,11 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "miss_fortune",
@@ -18644,7 +18943,7 @@
     "cnName": "厄运小姐",
     "cnTitle": "赏金猎人",
     "alias": "eyunxiaojie",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.35,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10066.png",
     "roles": [
@@ -18864,7 +19163,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "morgana",
@@ -18873,7 +19176,7 @@
     "cnName": "莫甘娜",
     "cnTitle": "堕落天使",
     "alias": "moganna",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.6,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10028.png",
     "roles": [
@@ -19108,7 +19411,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 450,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "nami",
@@ -19117,7 +19424,7 @@
     "cnName": "娜美",
     "cnTitle": "唤潮鲛姬",
     "alias": "namei",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.5,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10091.png",
     "roles": [
@@ -19352,7 +19659,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "nasus",
@@ -19550,7 +19861,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "nautilus",
@@ -19794,7 +20109,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "nidalee",
@@ -19803,7 +20122,7 @@
     "cnName": "奈德丽",
     "cnTitle": "狂野女猎手",
     "alias": "naideli",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.5,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10084.png",
     "roles": [
@@ -19994,7 +20313,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "nilah",
@@ -20220,7 +20543,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "nocturne",
@@ -20437,7 +20764,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "norra",
@@ -20446,7 +20777,7 @@
     "cnName": "诺拉",
     "cnTitle": "奇妙远旅",
     "alias": "nuola",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.55,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10166.png",
     "roles": [
@@ -20675,7 +21006,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 500,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "nunu_willump",
@@ -20918,7 +21253,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "olaf",
@@ -21115,7 +21454,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "orianna",
@@ -21124,7 +21467,7 @@
     "cnName": "奥莉安娜",
     "cnTitle": "发条魔灵",
     "alias": "aolianna",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.55,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10012.png",
     "roles": [
@@ -21353,7 +21696,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "pantheon",
@@ -21628,7 +21975,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "poppy",
@@ -21853,7 +22204,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "pyke",
@@ -22049,7 +22404,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "rakan",
@@ -22267,7 +22626,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "rammus",
@@ -22488,7 +22851,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "rell",
@@ -22706,7 +23073,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "rengar",
@@ -22939,7 +23310,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "riven",
@@ -23168,7 +23543,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "ryze",
@@ -23177,7 +23556,7 @@
     "cnName": "瑞兹",
     "cnTitle": "符文法师",
     "alias": "ruizi",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.6,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10137.png",
     "roles": [
@@ -23399,7 +23778,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "samira",
@@ -23408,7 +23791,7 @@
     "cnName": "莎弥拉",
     "cnTitle": "沙漠玫瑰",
     "alias": "shamila",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.4,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10104.png",
     "roles": [
@@ -23641,7 +24024,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 500,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "senna",
@@ -23650,7 +24037,7 @@
     "cnName": "赛娜",
     "cnTitle": "涤魂圣枪",
     "alias": "saina",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.4,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10123.png",
     "roles": [
@@ -23860,7 +24247,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 600,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "seraphine",
@@ -23869,7 +24260,7 @@
     "cnName": "萨勒芬妮",
     "cnTitle": "星籁歌姬",
     "alias": "salefenni",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.6,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10034.png",
     "roles": [
@@ -24079,7 +24470,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "shen",
@@ -24251,7 +24646,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "shyvana",
@@ -24470,7 +24869,11 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "singed",
@@ -24668,7 +25071,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "sivir",
@@ -24677,7 +25084,7 @@
     "cnName": "希维尔",
     "cnTitle": "战争女神",
     "alias": "xiweier",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.4,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10107.png",
     "roles": [
@@ -24872,7 +25279,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 500,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "skarner",
@@ -25118,7 +25529,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "sona",
@@ -25127,7 +25542,7 @@
     "cnName": "娑娜",
     "cnTitle": "琴瑟仙女",
     "alias": "suona",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.4,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10047.png",
     "roles": [
@@ -25315,7 +25730,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "soraka",
@@ -25324,7 +25743,7 @@
     "cnName": "索拉卡",
     "cnTitle": "众星之子",
     "alias": "suolaka",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.4,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10097.png",
     "roles": [
@@ -25514,7 +25933,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "swain",
@@ -25523,7 +25946,7 @@
     "cnName": "斯维因",
     "cnTitle": "诺克萨斯统领",
     "alias": "siweiyin",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.55,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10126.png",
     "roles": [
@@ -25786,7 +26209,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "syndra",
@@ -25795,7 +26222,7 @@
     "cnName": "辛德拉",
     "cnTitle": "暗黑元首",
     "alias": "xindela",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.6,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10024.png",
     "roles": [
@@ -26030,7 +26457,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "taliyah",
@@ -26039,7 +26470,7 @@
     "cnName": "塔莉垭",
     "cnTitle": "岩雀",
     "alias": "taliya",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.5,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10146.png",
     "roles": [
@@ -26233,7 +26664,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "talon",
@@ -26457,7 +26892,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "teemo",
@@ -26466,7 +26905,7 @@
     "cnName": "提莫",
     "cnTitle": "迅捷斥候",
     "alias": "timo",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.55,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10046.png",
     "roles": [
@@ -26650,7 +27089,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 500,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "thresh",
@@ -26867,7 +27310,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "tristana",
@@ -26876,7 +27323,7 @@
     "cnName": "崔丝塔娜",
     "cnTitle": "麦林炮手",
     "alias": "cuisitana",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.35,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10045.png",
     "roles": [
@@ -27087,7 +27534,11 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "tryndamere",
@@ -27261,7 +27712,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "twisted_fate",
@@ -27270,7 +27725,7 @@
     "cnName": "崔斯特",
     "cnTitle": "卡牌大师",
     "alias": "cuisite",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.55,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10025.png",
     "roles": [
@@ -27487,7 +27942,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "twitch",
@@ -27496,7 +27955,7 @@
     "cnName": "图奇",
     "cnTitle": "瘟疫之源",
     "alias": "tuqi",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.4,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10053.png",
     "roles": [
@@ -27661,7 +28120,11 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "urgot",
@@ -27670,7 +28133,7 @@
     "cnName": "厄加特",
     "cnTitle": "无畏战车",
     "alias": "ejiate",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.4,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10102.png",
     "roles": [
@@ -27914,7 +28377,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 350,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "varus",
@@ -27923,7 +28390,7 @@
     "cnName": "韦鲁斯",
     "cnTitle": "惩戒之箭",
     "alias": "weilusi",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.4,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10093.png",
     "roles": [
@@ -28166,7 +28633,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 575,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "vayne",
@@ -28175,7 +28646,7 @@
     "cnName": "薇恩",
     "cnTitle": "暗夜猎手",
     "alias": "weien",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.35,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10010.png",
     "roles": [
@@ -28410,7 +28881,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "veigar",
@@ -28419,7 +28894,7 @@
     "cnName": "维迦",
     "cnTitle": "邪恶小法师",
     "alias": "weijia",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.6,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10122.png",
     "roles": [
@@ -28638,7 +29113,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "vel_koz",
@@ -28647,7 +29126,7 @@
     "cnName": "维克兹",
     "cnTitle": "虚空之眼",
     "alias": "weikezi",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.6,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10129.png",
     "roles": [
@@ -28905,7 +29384,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "vex",
@@ -28914,7 +29397,7 @@
     "cnName": "薇古丝",
     "cnTitle": "愁云使者",
     "alias": "weigusi",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.6,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10141.png",
     "roles": [
@@ -29158,7 +29641,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "vi",
@@ -29376,7 +29863,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "viego",
@@ -29609,7 +30100,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "viktor",
@@ -29618,7 +30113,7 @@
     "cnName": "维克托",
     "cnTitle": "奥术先驱",
     "alias": "weiketuo",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.55,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10144.png",
     "roles": [
@@ -29836,7 +30331,11 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "vladimir",
@@ -29845,7 +30344,7 @@
     "cnName": "弗拉基米尔",
     "cnTitle": "猩红收割者",
     "alias": "fulajimier",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.55,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10090.png",
     "roles": [
@@ -30076,7 +30575,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 450,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "warwick",
@@ -30252,7 +30755,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "wukong",
@@ -30495,7 +31002,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "xayah",
@@ -30504,7 +31015,7 @@
     "cnName": "霞",
     "cnTitle": "逆羽",
     "alias": "xia",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.35,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10051.png",
     "roles": [
@@ -30712,7 +31223,11 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 525,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "xin_zhao",
@@ -30958,7 +31473,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "yasuo",
@@ -31178,7 +31697,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "yone",
@@ -31374,7 +31897,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "yunara",
@@ -31383,7 +31910,7 @@
     "cnName": "芸阿娜",
     "cnTitle": "不破之誓",
     "alias": "yunena",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.35,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10148.png",
     "roles": [
@@ -31574,7 +32101,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 575,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "yuumi",
@@ -31583,7 +32114,7 @@
     "cnName": "悠米",
     "cnTitle": "魔法猫咪",
     "alias": "youmi",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.4,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10020.png",
     "roles": [
@@ -31776,7 +32307,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 425,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "zed",
@@ -31973,7 +32508,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "melee",
+    "attackRange": 175,
+    "gapCloser": true,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "zeri",
@@ -31982,7 +32521,7 @@
     "cnName": "泽丽",
     "cnTitle": "祖安花火",
     "alias": "zeli",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.35,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10067.png",
     "roles": [
@@ -32232,7 +32771,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "ziggs",
@@ -32241,7 +32784,7 @@
     "cnName": "吉格斯",
     "cnTitle": "爆破鬼才",
     "alias": "jigesi",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.55,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10087.png",
     "roles": [
@@ -32470,7 +33013,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "zilean",
@@ -32479,7 +33026,7 @@
     "cnName": "基兰",
     "cnTitle": "时光守护者",
     "alias": "jilan",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.6,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10080.png",
     "roles": [
@@ -32643,7 +33190,11 @@
         15
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "zoe",
@@ -32652,7 +33203,7 @@
     "cnName": "佐伊",
     "cnTitle": "暮光星灵",
     "alias": "zuoyi",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.6,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10014.png",
     "roles": [
@@ -32868,7 +33419,11 @@
         11
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 550,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   },
   {
     "id": "zyra",
@@ -32877,7 +33432,7 @@
     "cnName": "婕拉",
     "cnTitle": "荆棘之兴",
     "alias": "jiela",
-    "isRanged": false,
+    "isRanged": true,
     "moveSpeed": 3.6,
     "avatar": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10063.png",
     "roles": [
@@ -33086,6 +33641,10 @@
         7
       ]
     },
-    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)",
+    "rangeType": "ranged",
+    "attackRange": 575,
+    "gapCloser": false,
+    "rangeSource": "Heuristic: Claude's game knowledge of Wild Rift / League attack ranges"
   }
 ]
