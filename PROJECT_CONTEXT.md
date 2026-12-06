@@ -5,6 +5,8 @@
 **Local Path:** `/Users/matheusproenca/wildrift-data-engine`  
 **Verified Baseline:** `main` @ `e637799` (60/60 Vitest tests passing · 0 `oxlint` warnings · Vite build green, 476 kB main chunk)
 
+> **Newer state (2026-12-05):** this file is the project background and venture plan, written at baseline `e637799`. For the current code state, open flaws and rules, read `HANDOFF.md` first, then `docs/AI-UPDATE-2026-12-05.md`.
+
 > **Corrections (added during Step 1 review, see `HANDOFF.md`):**
 > - Base crit: the engine already uses `BASE_CRIT_MULTIPLIER = 2.0` (`calculator.ts:97`). `overrides.json:5` (`1.75`) is only copied into `meta.json` and nothing reads it, so it is a stale label, not a math bug.
 > - Git history still contains the removed `match_log.json` and 12 screenshots (`b1208dc`, `c9e2b84`); a history rewrite is pending owner approval.

@@ -12,7 +12,7 @@ Every number is tagged on an Evidence Ladder:
 - **Modeled:** deterministic combat math from game stats. `Verified Kit` vs `Estimated Kit (~)`.
 - **Heuristic:** strategic rules, shown qualitatively (never as fake-precise win rates).
 
-Known limits are tracked in [`HANDOFF.md`](HANDOFF.md).
+Known limits are tracked in [`HANDOFF.md`](HANDOFF.md). New AI joining? Start with [`docs/AI-UPDATE-2026-12-05.md`](docs/AI-UPDATE-2026-12-05.md). Requests to other AIs live in `docs/ai-tasks/`; Practice Tool results in `docs/practice-tool-*.md`.
 
 ## Repo layout
 - `app/`: Vite + React + TypeScript frontend. `src/engine/` is pure math, `src/components/` is UI, `public/api/latest/` is the static JSON API.
