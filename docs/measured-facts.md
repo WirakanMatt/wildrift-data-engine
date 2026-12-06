@@ -37,3 +37,6 @@ Everything the owner has measured or read from tooltips, and how the engine uses
 - One CC never ADDS its duration on top of a running one: a new CC of the same kind ends at max(current end, now + duration). Two 1.5s roots, the second landing with 0.5s left = 2.5s total; landing after the first ended = 3.0s. Holds for stun, root, slow, knock-up and any other CC.
 - Hard CC on a channeling champion stops the channel.
 - Simulator: `SimAbility.cc` (stun, silence), tested in "CC durations do not add" and "a stun delays...".
+
+## Skill orders (2026-12-06)
+- Source: WildRiftFire guide pages (owner-authorized, robots.txt checked), Heuristic. `pipeline/skill_orders.json` -> `Champion.skillSchedule` (level at which each rank of Q, W, E is learned); R follows the Measured 5 / 9 / 13. Ambessa uses the owner's Measured order instead (Q4 W2 E1 at level 9).

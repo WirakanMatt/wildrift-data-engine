@@ -40,8 +40,26 @@ export function skillOrderRanks(order: readonly string[], level: number): Record
   return ranks;
 }
 
+/** Slot letter (q/w/e/r) of an ability id such as ambessa_q, jayce_q_hammer, voli_w2; undefined when the id has none. */
+export function abilitySlot(id: string): "q" | "w" | "e" | "r" | undefined {
+  const m = id.match(/_(q|w|e|r)\d*(?:_|$)/);
+  return m ? (m[1] as "q" | "w" | "e" | "r") : undefined;
+}
+
 /** Zero-based rank index into `base`/`cooldown`, or -1 if the ability is not yet unlocked. */
-export function abilityRankIndex(ability: Pick<Ability, "id" | "base">, level: number, skillOrder?: readonly string[]): number {
+export function abilityRankIndex(
+  ability: Pick<Ability, "id" | "base">,
+  level: number,
+  skillOrder?: readonly string[],
+  skillSchedule?: Partial<Record<"q" | "w" | "e", readonly number[]>>
+): number {
+  const slot = abilitySlot(ability.id);
+  const scheduled = !isUltimateAbility(ability) && slot && slot !== "r" ? skillSchedule?.[slot] : undefined;
+  if (scheduled && scheduled.length > 0) {
+    const rank = scheduled.filter((lv) => lv <= level).length;
+    if (rank <= 0) return -1;
+    return Math.min(rank, Math.max(1, ability.base.length)) - 1;
+  }
   const ordered = !isUltimateAbility(ability) && skillOrder?.includes(ability.id) ? skillOrderRanks(skillOrder, level)[ability.id] : undefined;
   const rank = isUltimateAbility(ability) ? ultimateRank(level) : ordered ?? basicAbilityRank(level);
   if (rank <= 0) return -1;

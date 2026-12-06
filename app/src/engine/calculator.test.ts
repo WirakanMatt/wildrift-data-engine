@@ -5281,6 +5281,24 @@ describe("Practice Tool fixture: Ambessa level 9 vs 10k HP / 100 armor / 100 MR 
     expect(close(dmg("ambessa_e"), 23 + 23)).toBe(true);
     expect(Math.ceil(e9.stats.totalAD * (100 / 180) + e9.feintBonusDamage)).toBe(64);
   });
+  it("skill schedule: ranks are the number of listed levels reached; Ambessa keeps the owner's measured order", () => {
+    const schedule = { q: [1, 4, 6, 7], w: [2, 12, 14, 15], e: [3, 8, 10, 11] };
+    const mk = (id: string) => ({ id, base: [1, 2, 3, 4] });
+    expect(abilityRankIndex(mk("x_q"), 9, undefined, schedule)).toBe(3); // Q4
+    expect(abilityRankIndex(mk("x_w"), 9, undefined, schedule)).toBe(0); // W1
+    expect(abilityRankIndex(mk("x_e"), 2, undefined, schedule)).toBe(-1); // E not learned before level 3
+    expect(abilityRankIndex(mk("jayce_q_hammer"), 4, undefined, schedule)).toBe(1); // slot read from ids like jayce_q_hammer
+    expect(abilityRankIndex(mk("voli_w2"), 12, undefined, schedule)).toBe(1);
+    expect(amb.skillOrder).toEqual(["ambessa_q", "ambessa_w", "ambessa_e"]);
+  });
+  it("every champion has a skill schedule (community guides, Heuristic) except where the owner's measured order is used", () => {
+    const missing = champions.filter((c) => !c.skillSchedule && !c.skillOrder).map((c) => c.id);
+    expect(missing).toEqual([]);
+    for (const c of champions) {
+      if (!c.skillSchedule) continue;
+      for (const slot of ["q", "w", "e"] as const) expect(c.skillSchedule[slot]!.every((lv) => lv >= 1 && lv <= 15)).toBe(true);
+    }
+  });
   it("Ambessa's simulated actor gets Feint stacks Q 2, W 1, E 1, R 1 and the 64-point empowered auto", () => {
     const feint = amb.passive!.mechanics!.feint!;
     expect(feint.stacksByAbility).toEqual({ ambessa_q: 2, ambessa_w: 1, ambessa_e: 1, ambessa_r: 1 });

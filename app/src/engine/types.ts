@@ -131,6 +131,9 @@ export interface ChampionKitPassive {
 export interface Champion {
   /** Basic ability ids in max-first order; ranks follow skillOrderRanks. Absent: even spread (Estimated). */
   skillOrder?: string[];
+  /** Level at which each rank of a basic ability is learned (Heuristic from community guides, or Measured). Takes priority over skillOrder. */
+  skillSchedule?: { q?: number[]; w?: number[]; e?: number[]; r?: number[] };
+  skillScheduleSource?: string;
   id: string;
   cnHeroId?: string;
   name: string;

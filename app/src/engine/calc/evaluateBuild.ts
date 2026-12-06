@@ -381,7 +381,7 @@ export function evaluateBuild(
   const bonusArmor = stats.bonusArmor ?? 0;
   const bonusMR = stats.bonusMR ?? 0;
   const abilityBreakdown = activeAbilities.map((ab) => {
-    const rankIdx = abilityRankIndex(ab, level, champion.skillOrder);
+    const rankIdx = abilityRankIndex(ab, level, champion.skillOrder, champion.skillSchedule);
     if (rankIdx < 0) {
       // Not unlocked yet at this level (e.g. the ultimate before level 5).
       return { id: ab.id, name: ab.name, damage: 0, cooldown: ab.cooldown[0] ?? 1 };

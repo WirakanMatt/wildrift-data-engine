@@ -555,7 +555,28 @@
     "hardCCSlots": [
       "q"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        1,
+        4,
+        6,
+        7
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "gnar",
@@ -793,7 +814,28 @@
     "conditionalCCSlots": [
       "w",
       "r"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "jax",
@@ -1044,7 +1086,28 @@
     "hardCCSlots": [
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "w": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "e": [
+        1,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "jayce",
@@ -1298,7 +1361,31 @@
     },
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        5,
+        8,
+        9
+      ],
+      "w": [
+        2,
+        6,
+        7,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "ksante",
@@ -1549,7 +1636,28 @@
       "w",
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        2,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "kayn_rhaast",
@@ -1756,7 +1864,28 @@
       "w",
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        4,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "kayn_shadow",
@@ -1983,7 +2112,28 @@
       "w",
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        4,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "mordekaiser",
@@ -2245,7 +2395,28 @@
     },
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "ornn",
@@ -2499,7 +2670,28 @@
     "conditionalCCSlots": [
       "e",
       "r"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        1,
+        8,
+        10,
+        11
+      ],
+      "w": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "renekton",
@@ -2744,7 +2936,28 @@
     "hardCCSlots": [
       "w"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "rumble",
@@ -2983,7 +3196,28 @@
     },
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "sett",
@@ -3246,7 +3480,28 @@
     ],
     "conditionalCCSlots": [
       "e"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        1,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        2,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "sion",
@@ -3513,7 +3768,28 @@
     ],
     "conditionalCCSlots": [
       "q"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        1,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "smolder",
@@ -3744,7 +4020,28 @@
     },
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "sylas",
@@ -3989,7 +4286,28 @@
     "hardCCSlots": [
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        12,
+        14,
+        15
+      ],
+      "w": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "e": [
+        3,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "volibear",
@@ -4242,7 +4560,28 @@
     "hardCCSlots": [
       "q"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "w": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "e": [
+        2,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "aatrox",
@@ -4428,7 +4767,28 @@
     "hardCCSlots": [
       "q"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "ahri",
@@ -4685,7 +5045,28 @@
       "w",
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "akali",
@@ -4888,7 +5269,28 @@
     },
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        3,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "akshan",
@@ -5087,7 +5489,28 @@
     "rangeType": "ranged",
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "w": [
+        4,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "alistar",
@@ -5291,7 +5714,28 @@
     ],
     "conditionalCCSlots": [
       "e"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        1,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "amumu",
@@ -5488,7 +5932,28 @@
       "q",
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "w": [
+        1,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        4,
+        6,
+        7
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "annie",
@@ -5689,7 +6154,28 @@
       "passive",
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "ashe",
@@ -5863,7 +6349,28 @@
     "hardCCSlots": [
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "w": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "aurelion_sol",
@@ -6070,7 +6577,28 @@
     "hardCCSlots": [
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "aurora",
@@ -6268,7 +6796,28 @@
     "rangeType": "ranged",
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "bard",
@@ -6421,7 +6970,28 @@
     "hardCCSlots": [],
     "conditionalCCSlots": [
       "q"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "blitzcrank",
@@ -6631,7 +7201,28 @@
     "hardCCSlots": [
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "brand",
@@ -6854,7 +7445,28 @@
     "hardCCSlots": [],
     "conditionalCCSlots": [
       "q"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "w": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "braum",
@@ -7031,7 +7643,28 @@
       "passive",
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "caitlyn",
@@ -7262,7 +7895,28 @@
     "hardCCSlots": [
       "w"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "camille",
@@ -7448,7 +8102,28 @@
     "hardCCSlots": [],
     "conditionalCCSlots": [
       "e"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "w": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "corki",
@@ -7674,7 +8349,28 @@
     "rangeType": "ranged",
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "darius",
@@ -7887,7 +8583,28 @@
     },
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        1,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        3,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "diana",
@@ -8116,7 +8833,28 @@
     },
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        2,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "dr_mundo",
@@ -8326,7 +9064,28 @@
     "hardCCSlots": [
       "passive"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "draven",
@@ -8532,7 +9291,28 @@
     "rangeType": "ranged",
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "ekko",
@@ -8755,7 +9535,28 @@
     "hardCCSlots": [],
     "conditionalCCSlots": [
       "w"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "evelynn",
@@ -8951,7 +9752,28 @@
     "hardCCSlots": [],
     "conditionalCCSlots": [
       "w"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "ezreal",
@@ -9185,7 +10007,28 @@
     "rangeType": "ranged",
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "fiddlesticks",
@@ -9418,7 +10261,28 @@
       "passive",
       "q"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        4,
+        8,
+        10,
+        11
+      ],
+      "w": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "e": [
+        2,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "fiora",
@@ -9626,7 +10490,28 @@
     "hardCCSlots": [],
     "conditionalCCSlots": [
       "w"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        3,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "fizz",
@@ -9855,7 +10740,28 @@
     "hardCCSlots": [
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        1,
+        4,
+        6,
+        7
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "galio",
@@ -10079,7 +10985,28 @@
       "e",
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "garen",
@@ -10294,7 +11221,28 @@
     },
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        1,
+        4,
+        6,
+        7
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "gragas",
@@ -10513,7 +11461,28 @@
     "hardCCSlots": [
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        4,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "graves",
@@ -10747,7 +11716,28 @@
     "rangeType": "ranged",
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "w": [
+        4,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "gwen",
@@ -10952,7 +11942,28 @@
     },
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "hecarim",
@@ -11171,7 +12182,28 @@
     "hardCCSlots": [
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        4,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "heimerdinger",
@@ -11398,7 +12430,28 @@
       "e",
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        2,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "hwei",
@@ -11628,7 +12681,28 @@
     ],
     "conditionalCCSlots": [
       "q"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "irelia",
@@ -11851,7 +12925,28 @@
     "hardCCSlots": [
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        2,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "janna",
@@ -12030,7 +13125,28 @@
     "hardCCSlots": [
       "q"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        12,
+        14,
+        15
+      ],
+      "w": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        2,
+        4,
+        6,
+        7
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "jarvan_iv",
@@ -12226,7 +13342,28 @@
     "hardCCSlots": [],
     "conditionalCCSlots": [
       "q"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "w": [
+        4,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        1,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "jhin",
@@ -12459,7 +13596,28 @@
     "hardCCSlots": [],
     "conditionalCCSlots": [
       "w"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "jinx",
@@ -12635,7 +13793,28 @@
     "hardCCSlots": [
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "kai_sa",
@@ -12812,7 +13991,28 @@
     "hardCCSlots": [
       "passive"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        3,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "kalista",
@@ -12991,7 +14191,28 @@
     "hardCCSlots": [
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        1,
+        4,
+        6,
+        7
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "karma",
@@ -13194,7 +14415,28 @@
     "hardCCSlots": [
       "w"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        8,
+        10,
+        11
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        4,
+        6,
+        7
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "kassadin",
@@ -13414,7 +14656,28 @@
     },
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "w": [
+        1,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        4,
+        6,
+        7
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "katarina",
@@ -13610,7 +14873,28 @@
     },
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "kayle",
@@ -13808,7 +15092,28 @@
     "rangeType": "ranged",
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        1,
+        4,
+        6,
+        7
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "kennen",
@@ -14042,7 +15347,28 @@
     "hardCCSlots": [
       "passive"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "kha_zix",
@@ -14240,7 +15566,28 @@
     "hardCCSlots": [
       "q"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        4,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "kindred",
@@ -14391,7 +15738,28 @@
     "rangeType": "ranged",
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        1,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "kogmaw",
@@ -14590,7 +15958,28 @@
     "rangeType": "ranged",
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "w": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "lee_sin",
@@ -14818,7 +16207,28 @@
     "hardCCSlots": [
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        2,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "leona",
@@ -15051,7 +16461,28 @@
       "e",
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "w": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "e": [
+        1,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "lillia",
@@ -15276,7 +16707,28 @@
     "hardCCSlots": [
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "lissandra",
@@ -15497,7 +16949,28 @@
       "w",
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "lucian",
@@ -15695,7 +17168,28 @@
     "hardCCSlots": [
       "passive"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "lulu",
@@ -15871,7 +17365,28 @@
     "hardCCSlots": [
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "w": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        1,
+        4,
+        6,
+        7
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "lux",
@@ -16066,7 +17581,28 @@
     "rangeType": "ranged",
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        1,
+        4,
+        6,
+        7
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "malphite",
@@ -16290,7 +17826,28 @@
     "hardCCSlots": [
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "w": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "maokai",
@@ -16490,7 +18047,28 @@
       "w",
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        1,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "master_yi",
@@ -16663,7 +18241,28 @@
     },
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "w": [
+        4,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "mel",
@@ -16869,7 +18468,28 @@
     "hardCCSlots": [
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "milio",
@@ -17022,7 +18642,28 @@
     "hardCCSlots": [
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        1,
+        4,
+        6,
+        7
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "miss_fortune",
@@ -17231,7 +18872,28 @@
     "rangeType": "ranged",
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "morgana",
@@ -17455,7 +19117,28 @@
       "q",
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "nami",
@@ -17679,7 +19362,28 @@
       "q",
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "w": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "nasus",
@@ -17856,7 +19560,28 @@
     },
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "nautilus",
@@ -18079,7 +19804,28 @@
       "passive",
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "nidalee",
@@ -18259,7 +20005,28 @@
     "rangeType": "ranged",
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "nilah",
@@ -18464,7 +20231,28 @@
     "cnRankStats": null,
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "w": [
+        4,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        1,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "nocturne",
@@ -18660,7 +20448,28 @@
     "hardCCSlots": [
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        4,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "norra",
@@ -18877,7 +20686,28 @@
     },
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "nunu_willump",
@@ -19099,7 +20929,28 @@
     "hardCCSlots": [
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "w": [
+        4,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "olaf",
@@ -19275,7 +21126,28 @@
     },
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "w": [
+        4,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "orianna",
@@ -19493,7 +21365,28 @@
     "rangeType": "ranged",
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "pantheon",
@@ -19747,7 +21640,28 @@
     "hardCCSlots": [
       "w"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        4,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "poppy",
@@ -19951,7 +21865,28 @@
     ],
     "conditionalCCSlots": [
       "e"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "pyke",
@@ -20126,7 +22061,28 @@
     "hardCCSlots": [
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "rakan",
@@ -20323,7 +22279,28 @@
       "w",
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "w": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "rammus",
@@ -20523,7 +22500,28 @@
     "hardCCSlots": [
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        1,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "rell",
@@ -20720,7 +22718,28 @@
       "q",
       "w"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "w": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "e": [
+        3,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "rengar",
@@ -20932,7 +22951,28 @@
     "hardCCSlots": [
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        3,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "riven",
@@ -21140,7 +23180,28 @@
       "q",
       "w"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "ryze",
@@ -21351,7 +23412,28 @@
     "conditionalCCSlots": [
       "w",
       "r"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        1,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "samira",
@@ -21573,7 +23655,28 @@
     "hardCCSlots": [],
     "conditionalCCSlots": [
       "passive"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "senna",
@@ -21772,7 +23875,28 @@
     "hardCCSlots": [
       "w"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "seraphine",
@@ -21971,7 +24095,28 @@
     ],
     "conditionalCCSlots": [
       "e"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        2,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "shen",
@@ -22122,7 +24267,28 @@
     },
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "shyvana",
@@ -22320,7 +24486,28 @@
     },
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        1,
+        4,
+        6,
+        7
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "singed",
@@ -22497,7 +24684,28 @@
     "conditionalCCSlots": [
       "w",
       "e"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "sivir",
@@ -22681,7 +24889,28 @@
     "rangeType": "ranged",
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        1,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "skarner",
@@ -22906,7 +25135,28 @@
     ],
     "conditionalCCSlots": [
       "e"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        4,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "sona",
@@ -23083,7 +25333,28 @@
     "hardCCSlots": [
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        8,
+        10,
+        11
+      ],
+      "w": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "soraka",
@@ -23262,7 +25533,28 @@
     "hardCCSlots": [
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        8,
+        10,
+        11
+      ],
+      "w": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "swain",
@@ -23514,7 +25806,28 @@
     ],
     "conditionalCCSlots": [
       "w"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        2,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "syndra",
@@ -23738,7 +26051,28 @@
     "hardCCSlots": [
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        2,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "taliyah",
@@ -23921,7 +26255,28 @@
       "e",
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "talon",
@@ -24124,7 +26479,28 @@
     },
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        8,
+        10,
+        11
+      ],
+      "w": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "e": [
+        4,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "teemo",
@@ -24297,7 +26673,28 @@
     "rangeType": "ranged",
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "thresh",
@@ -24494,7 +26891,28 @@
     "hardCCSlots": [
       "q"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        1,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "tristana",
@@ -24694,7 +27112,28 @@
     "rangeType": "ranged",
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "w": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        1,
+        4,
+        6,
+        7
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "tryndamere",
@@ -24847,7 +27286,28 @@
     "hardCCSlots": [
       "w"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "w": [
+        4,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        1,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "twisted_fate",
@@ -25053,7 +27513,28 @@
     "hardCCSlots": [
       "w"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        1,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "twitch",
@@ -25207,7 +27688,28 @@
     "rangeType": "ranged",
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        8,
+        10,
+        11
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        4,
+        6,
+        7
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "urgot",
@@ -25440,7 +27942,28 @@
       "e",
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "w": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "e": [
+        1,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "varus",
@@ -25672,7 +28195,28 @@
     "hardCCSlots": [
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        8,
+        10,
+        11
+      ],
+      "w": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "vayne",
@@ -25896,7 +28440,28 @@
     "hardCCSlots": [],
     "conditionalCCSlots": [
       "e"
-    ]
+    ],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "veigar",
@@ -26104,7 +28669,28 @@
     "hardCCSlots": [
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "vel_koz",
@@ -26350,7 +28936,28 @@
     "hardCCSlots": [
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        1,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "vex",
@@ -26583,7 +29190,28 @@
       "passive",
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        1,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "vi",
@@ -26780,7 +29408,28 @@
     "hardCCSlots": [
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "viego",
@@ -26992,7 +29641,28 @@
     "hardCCSlots": [
       "w"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        4,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "viktor",
@@ -27199,7 +29869,28 @@
     "hardCCSlots": [
       "w"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        8,
+        10,
+        11
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        4,
+        6,
+        7
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "vladimir",
@@ -27419,7 +30110,28 @@
     "rangeType": "ranged",
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "warwick",
@@ -27574,7 +30286,28 @@
       "e",
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        4,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "wukong",
@@ -27796,7 +30529,28 @@
     "hardCCSlots": [
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "w": [
+        4,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "xayah",
@@ -27993,7 +30747,28 @@
     "hardCCSlots": [
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        12,
+        14,
+        15
+      ],
+      "w": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        2,
+        4,
+        6,
+        7
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "xin_zhao",
@@ -28218,7 +30993,28 @@
     "hardCCSlots": [
       "q"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "w": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "yasuo",
@@ -28417,7 +31213,28 @@
       "q",
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "yone",
@@ -28592,7 +31409,28 @@
       "q",
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        3,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "yunara",
@@ -28771,7 +31609,28 @@
     },
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "yuumi",
@@ -28953,7 +31812,28 @@
     "hardCCSlots": [
       "w"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        3,
+        6,
+        7,
+        8
+      ],
+      "w": [
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        4,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "zed",
@@ -29129,7 +32009,28 @@
     },
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        3,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "zeri",
@@ -29368,7 +32269,28 @@
     "rangeType": "ranged",
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "ziggs",
@@ -29586,7 +32508,28 @@
     "rangeType": "ranged",
     "hardCC": false,
     "hardCCSlots": [],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "zilean",
@@ -29739,7 +32682,28 @@
     "hardCCSlots": [
       "q"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "e": [
+        3,
+        12,
+        14,
+        15
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "zoe",
@@ -29944,7 +32908,28 @@
     "hardCCSlots": [
       "e"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        2,
+        8,
+        10,
+        11
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   },
   {
     "id": "zyra",
@@ -30142,6 +33127,27 @@
       "e",
       "r"
     ],
-    "conditionalCCSlots": []
+    "conditionalCCSlots": [],
+    "skillSchedule": {
+      "q": [
+        2,
+        8,
+        10,
+        11
+      ],
+      "w": [
+        3,
+        12,
+        14,
+        15
+      ],
+      "e": [
+        1,
+        4,
+        6,
+        7
+      ]
+    },
+    "skillScheduleSource": "wildriftfire.com guide pages (Heuristic, fetched 2026-12-06)"
   }
 ]

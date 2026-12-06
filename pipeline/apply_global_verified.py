@@ -62,6 +62,35 @@ def patch(champions: list[dict[str, Any]], kits: dict[str, Any]) -> list[str]:
     return log
 
 
+SKILL_ORDERS = ROOT / "pipeline" / "skill_orders.json"
+
+
+def _norm(text: str) -> str:
+    return "".join(ch for ch in text.lower() if ch.isalnum())
+
+
+def patch_skill_schedules(champions: list[dict[str, Any]]) -> list[str]:
+    """Attach community-guide skill schedules (Heuristic) unless a Measured skill order already exists."""
+    if not SKILL_ORDERS.exists():
+        return []
+    data = json.loads(SKILL_ORDERS.read_text(encoding="utf-8"))
+    by_name = data["champions"]
+    log: list[str] = []
+    for champ in champions:
+        entry = by_name.get(_norm(champ.get("name", ""))) or by_name.get(_norm(champ["id"])) or by_name.get(_norm(champ["id"].split("_")[0]))
+        if entry is None:
+            first = _norm(champ["id"].split("_")[0])
+            entry = next((v for k, v in by_name.items() if k.startswith(first)), None)
+        if entry is None:
+            log.append(f"no skill schedule for {champ['id']}")
+            continue
+        if champ.get("skillOrder"):
+            continue  # owner-measured order wins
+        champ["skillSchedule"] = {k: v for k, v in entry["levels"].items() if k in ("q", "w", "e")}
+        champ["skillScheduleSource"] = f"{data['source']} ({data['evidence']}, fetched {data['fetched']})"
+    return log
+
+
 def apply(targets: list[Path] = TARGETS, check: bool = False) -> None:
     kits = json.loads(KITS.read_text(encoding="utf-8"))
     for target in targets:
@@ -70,7 +99,7 @@ def apply(targets: list[Path] = TARGETS, check: bool = False) -> None:
         data = json.loads(target.read_text(encoding="utf-8"))
         champions = data if isinstance(data, list) else data.get("champions", [])
         before = json.dumps(champions, sort_keys=True)
-        log = patch(champions, kits)
+        log = patch(champions, kits) + patch_skill_schedules(champions)
         changed = json.dumps(champions, sort_keys=True) != before
         print(f"{target.relative_to(ROOT)}: {'changed' if changed else 'unchanged'}", *log, sep="\n  ")
         if check and changed:
