@@ -16,6 +16,10 @@ export interface AbilityScaling {
   targetMaxHP?: number;
   targetBonusHP?: number;
   targetMissingHP?: number;
+  /** Target missing-HP fraction added per 100 bonus AD (Ambessa R: 17.5% + 0.05% per bonus AD -> 0.05). */
+  targetMissingHPPer100BonusAD?: number;
+  /** Target missing-HP fraction added per 100 AP (Ambessa R). */
+  targetMissingHPPer100AP?: number;
   /** Target max-HP fraction added per 100 total AD (e.g. Sett Q "1% + 0.01% per AD" -> 0.01). */
   targetMaxHPPer100AD?: number;
   /** Target max-HP fraction added per 100 bonus AD (e.g. Ambessa Q "4% + 0.04% bonus AD" -> 0.04). */
@@ -34,6 +38,8 @@ export interface Ability {
   hits: number;
   canCrit: boolean;
   triggersOnHit?: boolean;
+  /** The missing-HP term counts HP already lost to this cast's own base damage (Measured on Ambessa R, 2026-12-06). */
+  missingHPAfterBase?: boolean;
   /** Id of the ability this is an extra damage instance of (same cast, same cooldown), parsed from the tooltip. */
   partOf?: string;
   /**
@@ -371,6 +377,8 @@ export interface Rune {
 
 export interface TargetDummy {
   maxHP: number;
+  /** Fraction of max HP already missing when the cast lands. Default 0.5 (Heuristic) when absent; Practice Tool dummy at full HP = 0. */
+  missingHPPct?: number;
   bonusHP: number;
   armor: number;
   mr: number;

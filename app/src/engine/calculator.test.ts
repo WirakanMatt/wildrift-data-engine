@@ -5101,7 +5101,7 @@ describe("Practice Tool fixture: Ambessa level 9 vs 10k HP / 100 armor / 100 MR 
   const champions = publishedChampionsRaw as unknown as Champion[];
   const runes = publishedRunesRaw as unknown as Rune[];
   const amb = champions.find((c) => c.id === "ambessa")!;
-  const dummy: TargetDummy = { maxHP: 10000, bonusHP: 0, armor: 100, mr: 100 };
+  const dummy: TargetDummy = { maxHP: 10000, missingHPPct: 0, bonusHP: 0, armor: 100, mr: 100 };
   const ev = evaluateBuild(amb, 9, { itemIds: [], keystoneId: "none", keystoneStacks: 0 }, [], runes, dummy);
   const close = (predicted: number, measured: number) => Math.abs(predicted - measured) <= 2 || Math.abs(predicted - measured) / measured <= 0.015;
   const mult = 100 / (100 + dummy.armor * (1 - ev.stats.percentArmorPen));
@@ -5165,31 +5165,30 @@ describe("Practice Tool fixture: Ambessa level 9 vs 10k HP / 100 armor / 100 MR 
     const r = amb.abilities.find((x) => x.id === "ambessa_r")!;
     expect(Object.keys(r.scaling)).not.toContain("bonusAD");
   });
-  it.fails("R ranks 1/2/3 at full HP = 111/183/270 on the 100-armor dummy (engine: 105/167/235, i.e. -5%/-9%/-13%; gap grows with rank)", () => {
-    const rows: [number, number, number][] = [[5, 1, 111], [9, 2, 183], [13, 3, 270]];
-    for (const [lvl, rank, measured] of rows) {
-      const e = evaluateBuild(amb, lvl, { itemIds: [], keystoneId: "none", keystoneStacks: 0 }, [], runes, dummy);
-      const m = 100 / (100 + 100 * (1 - e.stats.percentArmorPen));
-      expect(close(raw("ambessa_r", rank) * m, measured)).toBe(true);
-    }
+  const noItems = { itemIds: [] as string[], keystoneId: "none", keystoneStacks: 0 };
+  const rDamage = (lvl: number, target: TargetDummy, itemIds: string[] = []) => {
+    const e = evaluateBuild(amb, lvl, { ...noItems, itemIds }, publishedItemsRaw as unknown as Item[], runes, target);
+    return e.abilityBreakdown.find((x) => x.id === "ambessa_r")!.damage;
+  };
+  it("R ranks 1/2/3 at full HP = 111/183/270 (Measured): base + a missing-HP term that counts the cast's own base damage (rates 10% / 17.5% / 25%)", () => {
+    expect(close(rDamage(5, dummy), 111)).toBe(true);
+    expect(close(rDamage(9, dummy), 183)).toBe(true);
+    expect(close(rDamage(13, dummy), 270)).toBe(true);
   });
-  it("with Serylda's Grudge at level 9: AD 140 (Measured, owner 2026-12-06; the item gives 50 AD, data had 45)", () => {
-    const items = publishedItemsRaw as unknown as Item[];
-    const sg = items.find((i) => i.id === "seryldas_grudge")!;
-    const e = evaluateBuild(amb, 9, { itemIds: ["seryldas_grudge"], keystoneId: "none", keystoneStacks: 0 }, [sg], runes, dummy);
-    expect(sg.stats.ad).toBe(50);
+  it("R2 after 1,168 HP of damage (dummy at 8,832) = 297 (Measured, owner 2026-12-06)", () => {
+    expect(close(rDamage(9, { ...dummy, missingHPPct: 0.1168 }), 297)).toBe(true);
+  });
+  it("with Serylda's Grudge (AD 140, passive 20% + item 35% pen = 55%, additive): R2 = 236, plain auto 97, empowered auto 123", () => {
+    const sg = (publishedItemsRaw as unknown as Item[]).find((i) => i.id === "seryldas_grudge")!;
+    const e = evaluateBuild(amb, 9, { ...noItems, itemIds: ["seryldas_grudge"] }, [sg], runes, dummy);
+    expect(e.stats.percentArmorPen).toBeCloseTo(0.55, 5);
     expect(close(e.stats.totalAD, 140)).toBe(true);
-  });
-  it.fails("passive 20% + Serylda's 35% armor pen stack ADDITIVELY (55%): empowered attack 123 (engine multiplies: 48%, one reading)", () => {
-    const items = publishedItemsRaw as unknown as Item[];
-    const sg = items.find((i) => i.id === "seryldas_grudge")!;
-    const e = evaluateBuild(amb, 9, { itemIds: ["seryldas_grudge"], keystoneId: "none", keystoneStacks: 0 }, [sg], runes, dummy);
-    const bonusAD = e.stats.bonusAD;
-    const empowered = (e.stats.totalAD + 5 + 2.5 * 8 + 0.25 * bonusAD) * (100 / (100 + 100 * (1 - e.stats.percentArmorPen)));
-    expect(close(empowered, 123)).toBe(true);
+    const m = 100 / (100 + 100 * (1 - e.stats.percentArmorPen));
+    expect(close(e.stats.totalAD * m, 97)).toBe(true);
+    expect(close((e.stats.totalAD + 5 + 2.5 * 8 + 0.25 * e.stats.bonusAD) * m, 123)).toBe(true);
+    expect(close(rDamage(9, dummy, ["seryldas_grudge"]), 236)).toBe(true);
   });
   it("E1 + E2 rank 1 = 45 (44.4 at 20% penetration)", () => expect(close(raw("ambessa_e", 1) * mult, 45)).toBe(true));
-  it.fails("R rank 2 on a full-HP dummy = 183 (engine 167; R2 is 1.65x R1 in game, tooltip says 1.5x)", () => expect(close(raw("ambessa_r", 2) * mult, 183)).toBe(true));
 });
 
 // Rule engine on 2026-12-05: 10 of 21 items (experimental math engine: 3 of 21).

@@ -196,7 +196,9 @@
           400
         ],
         "scaling": {
-          "targetMissingHP": 0.1
+          "targetMissingHP": 0.175,
+          "targetMissingHPPer100BonusAD": 0.05,
+          "targetMissingHPPer100AP": 0.05
         },
         "cooldown": [
           80,
@@ -208,8 +210,16 @@
         "source": "global-7.3-ingame",
         "parseNotes": [
           "Pages 56-60",
-          "Passive 10/20/30% armor pen and 12.5/15/17.5% ability vamp are not modeled yet."
-        ]
+          "R2 tooltip (owner text, 2026-12-06): 300 + 17.5% of missing HP, +0.05% per bonus AD and per AP. Ranks 1 and 3 missing-HP rates 10% / 25% are FITTED to Practice Tool readings 111 / 270 (Estimated, tooltip text for those ranks not seen). Measured: the missing-HP term counts the HP this cast's base damage already removed (R2 on a full-HP dummy: 183 = 166.7 + 17.5% x 166.7 x 0.556); 297 after 1,168 missing; 236 with Serylda's (AD 140)."
+        ],
+        "scalingByRank": {
+          "targetMissingHP": [
+            0.1,
+            0.175,
+            0.25
+          ]
+        },
+        "missingHPAfterBase": true
       }
     ],
     "rawSkills": [

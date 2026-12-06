@@ -20,7 +20,7 @@ TARGETS = [
     ROOT / "app" / "public" / "api" / "latest" / "champions.json",
     ROOT / "app" / "public" / "api" / "latest" / "champions_full.json",
 ]
-FIELDS = ("name", "damageType", "base", "scaling", "scalingByRank", "cooldown", "hits", "canCrit", "triggersOnHit")
+FIELDS = ("name", "damageType", "base", "scaling", "scalingByRank", "cooldown", "hits", "canCrit", "triggersOnHit", "missingHPAfterBase")
 
 
 def patch(champions: list[dict[str, Any]], kits: dict[str, Any]) -> list[str]:

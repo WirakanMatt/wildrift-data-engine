@@ -103,3 +103,12 @@ No data changed.
   - Item: R2 raw implied at armor 45 is about 342 (236 / 0.6897) versus 329.4 without the item: +12.8 raw for +50.3 bonus AD = about 25% bonus AD.
   - Rejected: "passive pen applied twice" (the item run would give 221-232, not 236) and "constant higher Global base" (the item run gives 342, not 329). A constant damage amplifier also fails (1.098 without the item, 1.14 with it).
   - Best current fit (NOT applied, Estimated): R2 raw = 329 + 25% bonus AD + about 17.6% missing HP, and the ranks 1/2/3 full-HP raw are about 211 / 329 / 459 against the tooltip's 200 / 300 / 400. This looks like extra scaling terms the tooltip text does not show. Needed: the in-game R tooltip text (every number and ratio) at ranks 1-3, with and without the item.
+
+## Resolution 4 (2026-12-06): R solved from the owner's tooltip text
+Owner's R2 tooltip: passive 10/20/30% armor pen and 12.5/15/17.5% ability vamp by rank; active 300 (ranks: 200 / 300 / 400) + **17.5% of the target's missing HP**, plus 0.05% per bonus AD and per AP (20% with Serylda's 50 bonus AD).
+- My earlier "extra raw damage" fits were wrong: I had treated full-HP R as having no missing-HP term. **The missing-HP term counts the HP the cast's own base damage already took** and goes through armor again. R2 on the 100-armor dummy: base 300 x 0.5556 = 166.7; bonus 17.5% x 166.7 = 29.2 raw x 0.5556 = 16.2; total 182.9 -> 183 (owner 183). After 1,168 missing: (1,168 + 166.7) x 17.5% x 0.5556 + 166.7 = 296.5 -> 297 (owner 297). With Serylda's (55% pen, mult 0.6897, rate 20%): 206.9 + 20% x 206.9 x 0.6897 = 235.4 -> 236 (owner 236).
+- R1 (111) and R3 (270) fit rates of **10% and 25%** (7.5 points per rank around the tooltip's 17.5%). These two rates are Estimated (fitted); only the rank 2 text has been seen.
+- **Armor penetration adds:** passive 20% + Serylda's 35% = 55% (plain auto 97, empowered auto 123). Innate penetration now adds to item penetration instead of multiplying (applies to every champion with innate pen).
+- Serylda's Grudge AD: 50, not 45.
+- Not modeled: passive vamp by rank (12.5/15/17.5%; kit has a flat 12.5%), R's damage reduction and suppress, the 35% refund on a miss.
+- Engine: `Ability.missingHPAfterBase`, `scaling.targetMissingHPPer100BonusAD/AP`, `TargetDummy.missingHPPct` (default 0.5 Heuristic; full-HP Practice Tool dummy = 0). Tests: "Practice Tool fixture: Ambessa".

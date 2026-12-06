@@ -10,6 +10,15 @@ import { computeEffectiveResist, getActiveMinorRuneIds, postMitigationMultiplier
 import { computeSimulatedWPA } from "./simulatedWpa";
 import { synthesizeArchetypeAbilities } from "./synthesizeAbilities";
 
+/** Missing-HP fraction an ability adds (Ambessa R: rank value + per-100 bonus AD / AP). */
+export function abilityMissingHpRatio(ab: Ability, rankIdx: number, stats: { bonusAD: number; ap: number }): number {
+  const r = (key: keyof AbilityScaling): number => {
+    const byRank = ab.scalingByRank?.[key];
+    return byRank && byRank.length > 0 ? byRank[Math.min(rankIdx, byRank.length - 1)] : ab.scaling[key] ?? 0;
+  };
+  return r("targetMissingHP") + (r("targetMissingHPPer100BonusAD") * stats.bonusAD) / 100 + (r("targetMissingHPPer100AP") * stats.ap) / 100;
+}
+
 /** Pre-mitigation damage per hit from an ability's ratios at `rankIdx` (base excluded). */
 export function abilityRawDamage(
   ab: Ability,
@@ -38,7 +47,7 @@ export function abilityRawDamage(
     r("bonusMR") * bonusMR +
     targetMaxHpPct * target.maxHP +
     r("targetBonusHP") * target.bonusHP +
-    r("targetMissingHP") * (target.maxHP * 0.5)
+    (ab.missingHPAfterBase ? 0 : abilityMissingHpRatio(ab, rankIdx, stats) * target.maxHP * (target.missingHPPct ?? 0.5))
   );
 }
 
@@ -377,7 +386,7 @@ export function evaluateBuild(
       return { id: ab.id, name: ab.name, damage: 0, cooldown: ab.cooldown[0] ?? 1 };
     }
     const base = ab.base[rankIdx] ?? 0;
-    const rawPerHit = abilityRawDamage(ab, rankIdx, stats, bonusArmor, bonusMR, target) + base;
+    let rawPerHit = abilityRawDamage(ab, rankIdx, stats, bonusArmor, bonusMR, target) + base;
 
     const hitMultiplier = ab.canCrit ? critFactor : 1;
     const resistMult =
@@ -386,6 +395,12 @@ export function evaluateBuild(
         : ab.damageType === "magic"
         ? magicMult
         : 1;
+    if (ab.missingHPAfterBase) {
+      // Measured (Ambessa R, Practice Tool 2026-12-06): the missing-HP term sees the HP this cast's own
+      // base damage already removed, and passes through the resists again.
+      const dealt = rawPerHit * resistMult * damageAmp;
+      rawPerHit += abilityMissingHpRatio(ab, rankIdx, stats) * (target.maxHP * (target.missingHPPct ?? 0.5) + dealt);
+    }
 
     const battleZealMult =
       minors.has("battle_zeal") &&

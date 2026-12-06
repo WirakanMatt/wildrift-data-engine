@@ -362,13 +362,16 @@ export function aggregateStats(
   if (passiveMech?.doubleCritChance) {
     critChance *= 2;
   }
+  // Measured (Ambessa, Practice Tool 2026-12-06: passive 20% + Serylda's 35% acts as 55%, autos 97 and
+  // empowered 123): innate penetration ADDS to the item penetration instead of multiplying.
+  let innateArmorPen = 0;
   if (passiveMech?.innateArmorPenPct) {
-    armPenRemain *= 1 - passiveMech.innateArmorPenPct;
+    innateArmorPen += passiveMech.innateArmorPenPct;
   }
   if (passiveMech?.innateArmorPenPctByUltRank) {
     const rank = ultimateRank(level);
     const pen = rank > 0 ? (passiveMech.innateArmorPenPctByUltRank[rank - 1] ?? 0) : 0;
-    armPenRemain *= 1 - pen;
+    innateArmorPen += pen;
   }
   const innateMagicPen =
     passiveMech?.innateMagicPenPct ?? champion.passive?.bonusPctMagicPen;
@@ -406,7 +409,7 @@ export function aggregateStats(
       (BASE_CRIT_MULTIPLIER + bonusCritMult) *
       (CRIT_DAMAGE_MODIFIERS[champion.id.toLowerCase()] ?? champion.critDamageModifier ?? 1),
     flatArmorPen,
-    percentArmorPen: 1 - armPenRemain,
+    percentArmorPen: Math.min(1, 1 - armPenRemain + innateArmorPen),
     percentArmorReduction: 1 - armRedRemain,
     flatMagicPen,
     percentMagicPen: 1 - mrPenRemain,
