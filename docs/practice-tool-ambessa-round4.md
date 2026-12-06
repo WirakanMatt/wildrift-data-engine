@@ -17,9 +17,13 @@ Why this exists: the two open Ambessa mismatches cannot be solved from the readi
 ## Protocol (ask the owner; send the numbers together with the setup)
 Record rank of Q/W/E/R, level, items (none), keystone (none), runes page, and the dummy's HP/armor/MR for every reading.
 1. **Stats at level 1 and level 15** with no items: AD, armor, MR, HP. (Level 1 isolates base; the two together give the true per-level growth.) Also say whether any rune page / shard is equipped, and what it gives.
-2. **R on a 0-armor dummy** (set dummy armor to 0 if the Practice Tool allows; otherwise 50) at R1, R2 and R3, dummy at exactly full HP. Without armor the penetration question disappears and we see the raw damage.
+2. **Which armor/MR values can the dummy be set to?** (Owner: 50 is not possible.) List the options. If 0 exists, use it for R1/R2/R3 at full HP. If only 100 exists, read R at R1, R2, R3 on it plus a basic attack at each rank, all at full HP.
 3. **R at 100 armor, R3** (pen 30% expected: 400 x 100/170 = 235).
-4. **R on the same dummy at 50% HP**, R2: tooltip adds 10% of missing HP (500 raw), so the reading should rise by that much through armor.
+4. **R2 with known damage already dealt (replaces the 50% HP idea; the dummy cannot sit at 50% without damage).** The damage numbers on screen are already after armor, so they equal HP actually lost. Missing HP at the cast = the sum of every number shown before R.
+   - Step A: full-HP baseline. Dummy fresh, R2, write the number (expect 183 again).
+   - Step B: reset cooldowns, wait for the dummy to reset. Hit it with Q (edge sweep + slam on one cast, expect 933 total) and, if still inside the reset window, E and a basic attack. Write EVERY number shown, in order, then cast R2 immediately. If the dummy's HP number is visible, write it just before R.
+   - Missing HP D = sum of the numbers (each rounded up, so error is at most 1 per number; use few big hits). Prediction if the tooltip term is right: R = (300 + 0.10 x D) x 100/180. With D = 933 that is 218.5 (tooltip) versus 183 at full HP, a +35 jump. Any other value tells us the missing-HP term is wrong.
+   - Repeat Step B once with a different D (for example only a basic attack and E) to see the same slope.
 5. **Basic attack at R3, 100 armor** (expected 100/170 x 89.7... use the panel AD): confirms 30% pen on autos.
 
 ## Decision rules (set before the data arrives)
