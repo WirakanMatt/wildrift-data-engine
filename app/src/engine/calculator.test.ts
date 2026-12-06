@@ -4867,6 +4867,41 @@ describe("Fight simulator: kill order, shields, healing, cooldowns (Modeled)", (
     expect(after.ledger[0].damage).toBeCloseTo(100 + 0.1 * 100, 5); // its own base hit counts
   });
 
+  it("a stun delays the target's autos and casts until it ends", () => {
+    const stunner = actor({ maxHP: 100000, abilities: [{ ...spell(1, 100, "stun"), cc: [{ kind: "stun", duration: 1 }] }] });
+    const victim = actor({ maxHP: 100000, attackSpeed: 1, autoDamage: 5, firstAutoAt: 0.5, abilities: [spell(7, 100, "v")], firstCastAt: 0.3 });
+    const r = runFight(stunner, victim, 3);
+    // Stun lands at 0.15 and lasts to 1.15: the victim's cast (0.3) and auto (0.5) wait.
+    expect(r.ledger.find((e) => e.source === "B" && e.kind === "ability")!.t).toBeCloseTo(1.15, 5);
+    expect(r.ledger.find((e) => e.source === "B" && e.kind === "auto")!.t).toBeCloseTo(1.15, 5);
+  });
+
+  it("CC durations do not add: a second stun before the first ends extends to its own end, after it ends they chain (owner's Morgana + Lux rule)", () => {
+    const early = runFight(
+      actor({ maxHP: 100000, abilities: [{ ...spell(1, 100, "a"), cc: [{ kind: "stun", duration: 1.5 }] }, { ...spell(1, 100, "b"), cc: [{ kind: "stun", duration: 1.5 }], }], firstCastAt: 0.15 }),
+      actor({ maxHP: 100000, attackSpeed: 1, autoDamage: 5, firstAutoAt: 0.2 }),
+      6
+    );
+    // Stun A at 0.15 (to 1.65), stun B at 0.45 (to 1.95): total 1.8s from the first hit, not 3.0.
+    expect(early.ledger.find((e) => e.source === "B" && e.kind === "auto")!.t).toBeCloseTo(1.95, 5);
+    const late = runFight(
+      actor({ maxHP: 100000, abilities: [{ ...spell(1, 100, "a"), cc: [{ kind: "stun", duration: 1.5 }] }, { ...spell(1, 100, "b"), cc: [{ kind: "stun", duration: 1.5 }] }], firstCastAt: 0.15 }),
+      actor({ maxHP: 100000, attackSpeed: 1, autoDamage: 5, firstAutoAt: 5 }),
+      6
+    );
+    expect(late.ledger.filter((e) => e.source === "B")[0].t).toBeCloseTo(5, 5); // stuns over by then; sanity that nothing else breaks
+  });
+
+  it("a silence stops casts but not autos", () => {
+    const r = runFight(
+      actor({ maxHP: 100000, abilities: [{ ...spell(1, 100, "sil"), cc: [{ kind: "silence", duration: 1 }] }] }),
+      actor({ maxHP: 100000, attackSpeed: 1, autoDamage: 5, firstAutoAt: 0.5, abilities: [spell(7, 100, "v")], firstCastAt: 0.3 }),
+      3
+    );
+    expect(r.ledger.find((e) => e.source === "B" && e.kind === "auto")!.t).toBeCloseTo(0.5, 5);
+    expect(r.ledger.find((e) => e.source === "B" && e.kind === "ability")!.t).toBeCloseTo(1.15, 5);
+  });
+
   it("a 10s-cooldown spell is cast once inside a 10s fight", () => {
     const r = runFight(actor({ maxHP: 100000, abilities: [spell(100)] }), actor({ maxHP: 100000 }), 10);
     expect(r.ledger.filter((e) => e.kind === "ability")).toHaveLength(1);

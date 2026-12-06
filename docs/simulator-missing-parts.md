@@ -56,3 +56,12 @@ Always include: level, ranks (Q/W/E/R), items, runes, dummy state (10,000 HP, 10
 
 ## Order of work after the answers
 A1 + A2 (range and CC) -> A5 + A6 (shields, multi-second) -> A3 + A4 (early game and skill orders) -> B-data checks -> recommender built on the simulator.
+
+## Owner answers (2026-12-06)
+- **A1 agreed.** Range model from attack range and move speed; no kiting after contact.
+- **A2 corrected:** CC from different sources or abilities DOES chain, but one CC never adds its duration on top of an active one. Rule (owner's Morgana + Lux example): a new CC of the same kind ends at max(current end, now + its duration). A second 1.5s root landing when 0.5s remains = 2.5s total; landing after the first ended = 3.0s. Applies to stun, root, slow, knock-up and every other CC. Built in the simulator for stun and silence (2026-12-06); other kinds and the CC source list (autos like Nautilus's passive root) follow with the tooltip parse.
+- **A3 agreed, with a label:** level 1-3 trades with no minions are an ESTIMATE (minion waves change the real result: minions hitting the enemy champion, or a dive that gets punished).
+- **A4:** skill orders: the owner suggests the public sites. Tencent's own data has no skill order (checked the hero files and `hero_rank_list_v2`: no such field), and wrchina.gg is off limits for scraping under our rule (license and robots.txt). Options: the owner reads the order in game (or on a site by hand) for the champions that matter and pastes it, or Claude uses a Heuristic default.
+- **A5 agreed, refined:** a shield is consumed before its duration ends if the damage it absorbs reaches its size; otherwise it lasts to the end of its duration.
+- **A6 agreed:** multi-second damage spreads evenly over the duration; a channel stops if the owner of the channel is hard-CC'd (displaced or stunned).
+- **A7:** explained again in chat, awaiting the answer.

@@ -52,6 +52,12 @@ export interface SimAbility {
    * + fixedDealt when `afterBase`). `damage` is the planning value used for ordering and cooldown checks only.
    */
   missing?: { fixedDamage: number; rate: number; factor: number; afterBase: boolean; fixedDealt: number };
+  /**
+   * Crowd control this cast applies to the opponent (Measured rules, owner 2026-12-06): "stun" stops the target's autos
+   * and casts, "silence" stops casts only. Durations are NOT added: a new CC ends at max(current end, now + duration),
+   * so a second CC landing before the first ends extends the total by less than its full length.
+   */
+  cc?: Array<{ kind: "stun" | "silence"; duration: number }>;
 }
 
 export interface SimActor {
@@ -137,6 +143,8 @@ interface ActorState {
   procReadyAt: number;
   firstCastAt: number;
   feintExpiries: number[];
+  stunUntil: number;
+  silenceUntil: number;
 }
 
 const EPS = 1e-9;
@@ -162,6 +170,8 @@ function start(actor: SimActor): ActorState {
     procReadyAt: 0,
     firstCastAt,
     feintExpiries: [],
+    stunUntil: 0,
+    silenceUntil: 0,
   };
 }
 
@@ -205,6 +215,7 @@ export function runFight(a: SimActor, b: SimActor, horizon = DEFAULT_HORIZON_SEC
 
     // 1. Collect every action that happens at this instant (both sides, alive at its start).
     const packets: Packet[] = [];
+    const ccApplications: Array<{ target: "A" | "B"; kind: "stun" | "silence"; duration: number }> = [];
     for (const side of ["A", "B"] as const) {
       const s = state[side];
       if (!s.alive) continue;
@@ -218,6 +229,7 @@ export function runFight(a: SimActor, b: SimActor, horizon = DEFAULT_HORIZON_SEC
               ab.missing.factor * ab.missing.rate * (Math.max(0, foe.actor.maxHP - foe.hp) + (ab.missing.afterBase ? ab.missing.fixedDealt : 0))
             : ab.damage;
           packets.push({ source: side, kind: "ability", ref: ab.id, damage: live });
+          for (const c of ab.cc ?? []) ccApplications.push({ target: side === "A" ? "B" : "A", kind: c.kind, duration: c.duration });
           if (s.actor.procBurst > 0) s.procArmed = true;
           s.nextCast[i] = when + usable[side][i].cooldown;
           const stacks = s.actor.feint ? usable[side][i].feintStacks ?? 0 : 0;
@@ -269,6 +281,21 @@ export function runFight(a: SimActor, b: SimActor, horizon = DEFAULT_HORIZON_SEC
       const heal = vamp * (dmg - overkill);
       ledger.push({ t, source: p.source, kind: p.kind, ref: p.ref, damage: dmg, absorbedByShield: absorbed, hpLoss, overkill, healed: 0 });
       if (heal > 0) pendingHeals.push({ index: ledger.length - 1, source: p.source, amount: heal });
+    }
+
+    // 2b. Crowd control lands after this instant's damage; the target's pending actions wait until it ends.
+    for (const c of ccApplications) {
+      const victim = state[c.target];
+      if (!victim.alive) continue;
+      if (c.kind === "stun") victim.stunUntil = Math.max(victim.stunUntil, t + c.duration);
+      else victim.silenceUntil = Math.max(victim.silenceUntil, t + c.duration);
+      const castBlock = Math.max(victim.stunUntil, victim.silenceUntil);
+      const blocked = victim.nextCast.filter((w) => w > t + EPS && w < castBlock - EPS);
+      if (blocked.length > 0) {
+        const first = Math.min(...blocked);
+        victim.nextCast = victim.nextCast.map((w) => (w > t + EPS && w < castBlock - EPS ? castBlock + (w - first) : w));
+      }
+      if (victim.nextAuto > t + EPS && victim.nextAuto < victim.stunUntil - EPS) victim.nextAuto = victim.stunUntil;
     }
 
     // 3. Deaths at this instant.

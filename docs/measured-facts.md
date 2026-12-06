@@ -31,3 +31,9 @@ Everything the owner has measured or read from tooltips, and how the engine uses
 ## Simulator behavior now live (2026-12-06)
 - Missing-HP damage (Ambessa R and any ability with a missing-HP term) is computed from the target's HP at the instant of the cast, not from a fixed 50%: `abilityBreakdown[].missing`, `SimAbility.missing`.
 - Feint stacks, crit, heal and attack speed: see Ambessa section.
+
+## Crowd control rules (Measured, owner, 2026-12-06)
+- CC from different champions, different abilities of one champion, or autos (Nautilus passive root + Q stun + R knock-up) CHAIN: when each lands at the right time the target is controlled for the sum of what is left to run.
+- One CC never ADDS its duration on top of a running one: a new CC of the same kind ends at max(current end, now + duration). Two 1.5s roots, the second landing with 0.5s left = 2.5s total; landing after the first ended = 3.0s. Holds for stun, root, slow, knock-up and any other CC.
+- Hard CC on a channeling champion stops the channel.
+- Simulator: `SimAbility.cc` (stun, silence), tested in "CC durations do not add" and "a stun delays...".
