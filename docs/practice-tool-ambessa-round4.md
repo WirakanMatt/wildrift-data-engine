@@ -31,3 +31,8 @@ Record rank of Q/W/E/R, level, items (none), keystone (none), runes page, and th
 - If 0-armor R is about 211/329/~450: base values in the Global kit are wrong; ask for the tooltip text of R at each rank before changing.
 - If level 1 armor is not 43 or MR not 36: Global base differs from CN; ask for the level-15 reading and change base and growth from both, not from level 9.
 - If level 1 and 15 match CN: the gap is a rune/stat bonus; document it, no data change.
+
+## Update 2026-12-06: owner readings, armor/MR resolved
+Level 1: AD 58, HP 660, armor 45, MR 38, AS 0.80. Level 15: AD 121, HP 2340, armor 110, MR 66, AS 0.90. The dummy only offers 100 armor / 100 MR / 10,000 HP (no shards in the game; only runes and items add stats).
+- Level 1 shows Global base armor 45 and MR 38 (CN: 43 and 36). MR growth 2.0 and HP/AD growth already fit. Armor growth must be 4.61 to satisfy both level 9 (77) and level 15 (110) inside display rounding.
+- Applied; test added. R is still open: remaining readings are R1-R3 at 100 armor with a basic attack at each rank, and the damage-already-dealt R2 test (step 4).

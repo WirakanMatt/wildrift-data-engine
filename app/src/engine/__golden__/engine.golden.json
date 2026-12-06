@@ -30,9 +30,9 @@
     "hp": 2340,
     "mana": 0,
     "baseAD": 121,
-    "armor": 106,
-    "mr": 64,
-    "attackSpeed": 0.9527840000000001
+    "armor": 109.54,
+    "mr": 66,
+    "attackSpeed": 0.9000423200000001
    }
   ],
   "balanced": [
@@ -69,9 +69,9 @@
     ],
     "eval": {
      "comboBurst": 2806.88,
-     "autoDps": 271.25,
-     "weightedEHP": 10245.23,
-     "proj20": 43658.75,
+     "autoDps": 256.24,
+     "weightedEHP": 10367.76,
+     "proj20": 42876.75,
      "wpa": 14.5
     }
    },
@@ -103,14 +103,14 @@
      "3:guinsoos_rageblade:0.1",
      "4:maw_of_malmortius:1.1",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:0.2",
+     "5:chainlaced_crushers:0.3",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
      "comboBurst": 3179.35,
-     "autoDps": 312.12,
-     "weightedEHP": 8355,
-     "proj20": 49705.82,
+     "autoDps": 294.84,
+     "weightedEHP": 8463.19,
+     "proj20": 48806.01,
      "wpa": 14.3
     }
    },
@@ -142,14 +142,14 @@
      "3:guinsoos_rageblade:0.1",
      "4:maw_of_malmortius:1.1",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:0.2",
+     "5:chainlaced_crushers:0.3",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
      "comboBurst": 3179.35,
-     "autoDps": 312.12,
-     "weightedEHP": 8355,
-     "proj20": 49705.82,
+     "autoDps": 294.84,
+     "weightedEHP": 8463.19,
+     "proj20": 48806.01,
      "wpa": 14.3
     }
    },
@@ -186,32 +186,32 @@
     ],
     "eval": {
      "comboBurst": 1416.76,
-     "autoDps": 122.35,
-     "weightedEHP": 32990.1,
-     "proj20": 21277.97,
+     "autoDps": 115.58,
+     "weightedEHP": 33255.81,
+     "proj20": 20925.25,
      "wpa": 14.2
     }
    }
   ],
   "reeval": {
    "comboBurst": 2806.88,
-   "weightedEHP": 10245.23,
+   "weightedEHP": 10367.76,
    "roleImpactGrade": "S",
    "peelScore": 78.84,
-   "teamImpactScore": 121.21
+   "teamImpactScore": 121.76
   },
   "slot2": [
-   "{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":3.9,\"slotWinProb\":5.8,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":3063.9,\"verdictTag\":",
-   "{\"itemId\":\"black_mist_scythe\",\"itemName\":\"Black Mist Scythe\",\"marginalWpa\":2.7,\"slotWinProb\":3.2,\"burstDelta\":78,\"dpsDelta\":14.7,\"ehpDelta\":39.5,\"verdictTag\":\"C",
-   "{\"itemId\":\"spear_of_shojin\",\"itemName\":\"Spear of Shojin\",\"marginalWpa\":2.6,\"slotWinProb\":3,\"burstDelta\":316.9,\"dpsDelta\":44.5,\"ehpDelta\":842.5,\"verdictTag\":\"Cor",
-   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":2.6,\"slotWinProb\":3,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1682,\"verdictTag\":\"Core S",
-   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":2.6,\"slotWinProb\":3,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":434.7,\"verdict"
+   "{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":3.9,\"slotWinProb\":5.9,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":3087,\"verdictTag\":\"C",
+   "{\"itemId\":\"black_mist_scythe\",\"itemName\":\"Black Mist Scythe\",\"marginalWpa\":2.7,\"slotWinProb\":3.2,\"burstDelta\":78,\"dpsDelta\":13.9,\"ehpDelta\":40.1,\"verdictTag\":\"C",
+   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":2.6,\"slotWinProb\":3.1,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1690.9,\"verdictTag\":\"Co",
+   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":2.6,\"slotWinProb\":3.1,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":441,\"verdict",
+   "{\"itemId\":\"spear_of_shojin\",\"itemName\":\"Spear of Shojin\",\"marginalWpa\":2.5,\"slotWinProb\":2.9,\"burstDelta\":316.9,\"dpsDelta\":42.2,\"ehpDelta\":854.7,\"verdictTag\":\"C"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"sundered_sky\",\"selectedMarginalWpa\":1.2,\"cumulativeWpa\":13.4,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":3.9,\"slotWinProb\":6.9,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":4426.5,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"blade_of_the_ruined_king\",\"itemName\":\"Blade of the Ruined King\",\"m",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"sundered_sky\",\"selectedMarginalWpa\":1.3,\"cumulativeWpa\":13.4,\"candidates\":[{\"itemId\":\"gargoyle_stoneplate\",\"itemName\":\"Gargoyle Stoneplate\",\"marginalWpa\":3.9,\"slotWinProb\":6.7,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":4461.4,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"black_mist_scythe\",\"itemName\":\"Black Mist Scythe\",\"marginalWpa\":2.",
   "explain": {
    "headline": "Standard Ranked (Spike & Scale) — Ambessa (AD-Combo Caster Diver, Build Score +14.5)",
-   "coreSynergy": "Black Cleaver + Spear Of Shojin establish Ambessa's core stat profile (2807 combo burst, 271 auto DPS) aligned with High Bonus-AD Ability Ratios.",
-   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 10245 weighted EHP survives 3000 incoming burst with 3311 HP left.",
+   "coreSynergy": "Black Cleaver + Spear Of Shojin establish Ambessa's core stat profile (2807 combo burst, 256 auto DPS) aligned with High Bonus-AD Ability Ratios.",
+   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 10368 weighted EHP survives 3000 incoming burst with 3327 HP left.",
    "powerCurveNote": "Spikes early on Black Cleaver → Spear Of Shojin, then scales into Sundered Sky, Eclipse, Deaths Dance before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
    "runeSynergy": "Conqueror reinforces Ambessa's ad-combo caster diver pattern.",
    "keyTakeaways": [
@@ -220,7 +220,7 @@
     "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":14.5,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 3311 HP remaining.\",\"Near-optimal WPA (+14.5 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":4,\"currentItemId\":\"deaths_dance\",\"currentItemName\":\"Death's Dance\",\"recommendedItemId\":\"gargoyle_stoneplate\",\"recommendedItemName\":\"Gargoyle Stoneplate\",\"wpaGain\":3.6,\"slotWinProb\":6.3,\"reason\":\"+3.6 pp WPA (+5818 EHP)\"},{\"slotIndex\":3,\"currentItemId\":\"eclipse\",\"curr",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":14.5,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 3327 HP remaining.\",\"Near-optimal WPA (+14.5 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":4,\"currentItemId\":\"deaths_dance\",\"currentItemName\":\"Death's Dance\",\"recommendedItemId\":\"gargoyle_stoneplate\",\"recommendedItemName\":\"Gargoyle Stoneplate\",\"wpaGain\":3.7,\"slotWinProb\":6.4,\"reason\":\"+3.7 pp WPA (+5865 EHP)\"},{\"slotIndex\":3,\"currentItemId\":\"eclipse\",\"curr",
   "dive": [
    {
     "id": "ambessa_starter_standard",
@@ -246,19 +246,19 @@
      }
     },
     "flex": [
-     "3:chempunk_chainsword:0.1",
+     "3:chempunk_chainsword:0.2",
      "3:guinsoos_rageblade:0.1",
-     "4:maw_of_malmortius:0.9",
+     "4:maw_of_malmortius:0.8",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:1.1",
+     "5:chainlaced_crushers:1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
      "comboBurst": 2806.88,
-     "autoDps": 271.25,
-     "weightedEHP": 10835.65,
-     "proj20": 43658.75,
-     "wpa": 16.9
+     "autoDps": 256.24,
+     "weightedEHP": 10970.31,
+     "proj20": 42876.75,
+     "wpa": 16.8
     }
    },
    {
@@ -285,7 +285,7 @@
      }
     },
     "flex": [
-     "3:chempunk_chainsword:0.2",
+     "3:chempunk_chainsword:0.1",
      "3:guinsoos_rageblade:0.1",
      "4:maw_of_malmortius:1.3",
      "4:steraks_gage:0.1",
@@ -294,9 +294,9 @@
     ],
     "eval": {
      "comboBurst": 3179.35,
-     "autoDps": 312.12,
-     "weightedEHP": 9119.74,
-     "proj20": 49705.82,
+     "autoDps": 294.84,
+     "weightedEHP": 9241.46,
+     "proj20": 48806.01,
      "wpa": 16.9
     }
    },
@@ -333,9 +333,9 @@
     ],
     "eval": {
      "comboBurst": 3179.35,
-     "autoDps": 312.12,
-     "weightedEHP": 9119.74,
-     "proj20": 49705.82,
+     "autoDps": 294.84,
+     "weightedEHP": 9241.46,
+     "proj20": 48806.01,
      "wpa": 16.9
     }
    },
@@ -363,18 +363,18 @@
      }
     },
     "flex": [
-     "3:chempunk_chainsword:1.1",
+     "3:chempunk_chainsword:1",
      "3:guinsoos_rageblade:0.1",
-     "4:force_of_nature:0.7",
+     "4:force_of_nature:0.8",
      "4:steraks_gage:0.1",
-     "5:chainlaced_crushers:0.6",
+     "5:chainlaced_crushers:0.7",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
      "comboBurst": 1416.76,
-     "autoDps": 122.35,
-     "weightedEHP": 32197.45,
-     "proj20": 21277.97,
+     "autoDps": 115.58,
+     "weightedEHP": 32437.91,
+     "proj20": 20925.25,
      "wpa": 17.5
     }
    }

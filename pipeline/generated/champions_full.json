@@ -26,18 +26,18 @@
         "perLevel": 4.5
       },
       "armor": {
-        "base": 43.0,
-        "perLevel": 4.5
+        "base": 45.0,
+        "perLevel": 4.61
       },
       "mr": {
-        "base": 36.0,
+        "base": 38.0,
         "perLevel": 2.0
       },
       "attackSpeed": {
-        "base": 0.658,
+        "base": 0.8,
         "ratio": 0.658,
-        "baseBonusPct": 28.0,
-        "perLevelPct": 1.2
+        "baseBonusPct": 0.0,
+        "perLevelPct": 1.086
       }
     },
     "growthCurve": [

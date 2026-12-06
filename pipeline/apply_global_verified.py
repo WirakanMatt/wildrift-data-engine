@@ -32,6 +32,9 @@ def patch(champions: list[dict[str, Any]], kits: dict[str, Any]) -> list[str]:
         if champ is None:
             log.append(f"missing champion {champ_id}")
             continue
+        for stat, spec in entry.get("stats", {}).items():
+            champ.setdefault("stats", {}).setdefault(stat, {}).update(spec)
+            log.append(f"{champ_id}.stats.{stat}: {spec}")
         abilities = champ.setdefault("abilities", [])
         existing = {a["id"]: a for a in abilities}
         if entry.get("verifyAll"):

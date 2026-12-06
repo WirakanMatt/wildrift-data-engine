@@ -5137,9 +5137,19 @@ describe("Practice Tool fixture: Ambessa level 9 vs 10k HP / 100 armor / 100 MR 
     expect(Math.ceil(820 * m10)).toBe(432);
     expect(Math.ceil(860 * m10)).toBe(453);
   });
-  it.fails("armor 77 and MR 52 (engine is 3-4% low)", () => {
+  it("armor 77 and MR 52 at level 9 (Global base armor 45 / MR 38, not CN 43 / 36)", () => {
     expect(close(ev.stats.armor, 77)).toBe(true);
     expect(close(ev.stats.mr, 52)).toBe(true);
+  });
+  it("stats panel at level 1 and 15 (Measured, owner, 2026-12-06): AD 58/121, HP 660/2340, armor 45/110, MR 38/66, attack speed 0.80/0.90", () => {
+    const at = (lvl: number) => evaluateBuild(amb, lvl, { itemIds: [], keystoneId: "none", keystoneStacks: 0 }, [], runes, dummy).stats;
+    const exact = (v: number, m: number) => Math.abs(v - m) <= 0.5;
+    const l1 = at(1);
+    const l15 = at(15);
+    expect([l1.totalAD, l1.maxHP, l1.armor, l1.mr].every((v, i) => exact(v, [58, 660, 45, 38][i]))).toBe(true);
+    expect([l15.totalAD, l15.maxHP, l15.armor, l15.mr].every((v, i) => exact(v, [121, 2340, 110, 66][i]))).toBe(true);
+    expect(Math.abs(l1.attackSpeed - 0.8)).toBeLessThanOrEqual(0.005);
+    expect(Math.abs(l15.attackSpeed - 0.9)).toBeLessThanOrEqual(0.005);
   });
   it("E1 + E2 rank 1 = 45 (44.4 at 20% penetration)", () => expect(close(raw("ambessa_e", 1) * mult, 45)).toBe(true));
   it.fails("R rank 2 on a full-HP dummy = 183 (engine 167; R2 is 1.65x R1 in game, tooltip says 1.5x)", () => expect(close(raw("ambessa_r", 2) * mult, 183)).toBe(true));
