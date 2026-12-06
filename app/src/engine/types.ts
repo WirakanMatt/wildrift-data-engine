@@ -89,8 +89,14 @@ export interface ChampionPassiveInfo extends ChampionPassive {
     allOutBonusResistMaxHpRatio?: number; // e.g. K'Sante All Out bonus Armor+MR -> % target max HP
     innateArmorPenPct?: number;           // e.g. Darius E / Pantheon R
     innateArmorPenPctByUltRank?: number[];
-  /** Ability vamp by ultimate rank (index 0 = rank 1); 0 until the ultimate is learned. Replaces the flat physicalAbilityVamp. */
-  abilityVampByUltRank?: number[]; // e.g. Ambessa: 10/20/30% by ultimate rank (0 until the ultimate is learned)
+    /** Ability vamp by ultimate rank (index 0 = rank 1); 0 until the ultimate is learned. Replaces the flat physicalAbilityVamp. */
+    abilityVampByUltRank?: number[];
+    /**
+     * Cast-granted empowered attacks (Ambessa Feint, Measured 2026-12-06): every cast of a listed ability adds
+     * `stacksByAbility[id]` stacks (up to maxStacks, each lasting durationSeconds); the next auto attack consumes
+     * one and deals bonus physical damage = base + perLevel x (level - 1) + bonusADRatio x bonus AD.
+     */
+    feint?: { base: number; perLevel: number; bonusADRatio: number; maxStacks: number; durationSeconds: number; stacksByAbility: Record<string, number> };
     innateMagicPenPct?: number;           // e.g. Mordekaiser E
   };
 }
@@ -123,6 +129,8 @@ export interface ChampionKitPassive {
 }
 
 export interface Champion {
+  /** Basic ability ids in max-first order; ranks follow skillOrderRanks. Absent: even spread (Estimated). */
+  skillOrder?: string[];
   id: string;
   cnHeroId?: string;
   name: string;
@@ -555,6 +563,8 @@ export interface EvaluationResult {
   /** On-hit damage already added to comboBurst (the simulator deals it per auto instead). */
   onHitComboContribution: number;
   onHitPerAuto: number;
+  /** Mitigated extra damage of one cast-empowered attack (Ambessa Feint); 0 for champions without one. */
+  feintBonusDamage: number;
   comboBurst: number;
   effectivePhysicalHP: number;
   effectiveMagicHP: number;

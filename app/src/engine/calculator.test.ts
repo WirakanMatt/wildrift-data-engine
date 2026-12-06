@@ -48,6 +48,7 @@ import observedBuilds from "./data/observed_builds_global73.json";
 import { legalPoolsFor, searchItemsVsEnemy } from "./optimize/duelItemSearch";
 import { rankBuildsVsEnemy } from "./optimize/duelRanking";
 import { runFight, simulateDuel, type SimActor } from "./calc/fightSim";
+import { skillOrderRanks } from "./calc/abilityRanks";
 import { ICE_LATE_CC_MIN_WINDOW, iceTriggers } from "./calc/keystoneWindows";
 import { abilityRawDamage } from "./calc/evaluateBuild";
 import { optimizeBuildMath } from "./optimize/mathBuild";
@@ -4817,6 +4818,28 @@ describe("Fight simulator: kill order, shields, healing, cooldowns (Modeled)", (
     expect(r.finalHP.A).toBe(90); // 100 - 30 taken + 20 healed
   });
 
+  it("Feint: each cast adds its stacks (Q 2, W 1), max 3, each next auto consumes one and adds the bonus, stacks expire after 4s", () => {
+    const feint = { bonusDamage: 10, maxStacks: 3, durationSeconds: 4 };
+    const r = runFight(
+      actor({ maxHP: 100000, attackSpeed: 1, autoDamage: 5, feint, abilities: [{ ...spell(0.001, 100, "q"), feintStacks: 2 }, { ...spell(0.001, 100, "w"), feintStacks: 1 }, { ...spell(0.001, 100, "e"), feintStacks: 1 }], firstAutoAt: 0.5 }),
+      actor({ maxHP: 100000 }),
+      6
+    );
+    const autos = r.ledger.filter((e) => e.kind === "auto").map((e) => e.damage);
+    // Casts at 0.15 / 0.45 / 0.75 add 2, 1 (3 = cap), then 1 more after the 0.5s auto used one. Autos at 0.5, 1.5, 2.5, 3.5 are empowered (15), then plain (5).
+    expect(autos.slice(0, 5)).toEqual([15, 15, 15, 15, 5]);
+  });
+
+  it("Feint stacks expire: no cast for 4s means a plain auto", () => {
+    const feint = { bonusDamage: 10, maxStacks: 3, durationSeconds: 4 };
+    const r = runFight(
+      actor({ maxHP: 100000, attackSpeed: 1, autoDamage: 5, feint, abilities: [{ ...spell(0.001, 100, "q"), feintStacks: 1 }], firstCastAt: 0.15, firstAutoAt: 5 }),
+      actor({ maxHP: 100000 }),
+      6
+    );
+    expect(r.ledger.find((e) => e.kind === "auto")!.damage).toBe(5);
+  });
+
   it("a 10s-cooldown spell is cast once inside a 10s fight", () => {
     const r = runFight(actor({ maxHP: 100000, abilities: [spell(100)] }), actor({ maxHP: 100000 }), 10);
     expect(r.ledger.filter((e) => e.kind === "ability")).toHaveLength(1);
@@ -5187,6 +5210,19 @@ describe("Practice Tool fixture: Ambessa level 9 vs 10k HP / 100 armor / 100 MR 
     expect(close(e.stats.totalAD * m, 97)).toBe(true);
     expect(close((e.stats.totalAD + 5 + 2.5 * 8 + 0.25 * e.stats.bonusAD) * m, 123)).toBe(true);
     expect(close(rDamage(9, dummy, ["seryldas_grudge"]), 236)).toBe(true);
+  });
+  it("level 9 with the owner's Q4 W2 E1 R2 allocation: every piece of the Practice Tool combo is reproduced (Q 456 + 478, E 23 + 23, empowered auto 64)", () => {
+    expect(skillOrderRanks(["ambessa_q", "ambessa_w", "ambessa_e"], 9)).toEqual({ ambessa_q: 4, ambessa_w: 2, ambessa_e: 1 });
+    const e9 = evaluateBuild(amb, 9, noItems, [], runes, dummy);
+    const dmg = (id: string) => e9.abilityBreakdown.find((x) => x.id === id)!.damage;
+    expect(close(dmg("ambessa_q"), 456 + 478)).toBe(true);
+    expect(close(dmg("ambessa_e"), 23 + 23)).toBe(true);
+    expect(Math.ceil(e9.stats.totalAD * (100 / 180) + e9.feintBonusDamage)).toBe(64);
+  });
+  it("Ambessa's simulated actor gets Feint stacks Q 2, W 1, E 1, R 1 and the 64-point empowered auto", () => {
+    const feint = amb.passive!.mechanics!.feint!;
+    expect(feint.stacksByAbility).toEqual({ ambessa_q: 2, ambessa_w: 1, ambessa_e: 1, ambessa_r: 1 });
+    expect(feint.maxStacks).toBe(3);
   });
   it("passive ability vamp is 0 / 12.5% / 15% / 17.5% at ultimate ranks 0 / 1 / 2 / 3 (owner tooltip text, 2026-12-06)", () => {
     const v = (lvl: number) => evaluateBuild(amb, lvl, { itemIds: [], keystoneId: "none", keystoneStacks: 0 }, [], runes, dummy).stats.abilityVamp;

@@ -32,6 +32,8 @@ def patch(champions: list[dict[str, Any]], kits: dict[str, Any]) -> list[str]:
         if champ is None:
             log.append(f"missing champion {champ_id}")
             continue
+        if "skillOrder" in entry:
+            champ["skillOrder"] = entry["skillOrder"]
         for stat, spec in entry.get("stats", {}).items():
             champ.setdefault("stats", {}).setdefault(stat, {}).update(spec)
             log.append(f"{champ_id}.stats.{stat}: {spec}")

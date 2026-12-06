@@ -377,10 +377,11 @@ export function evaluateBuild(
       ? champion.abilities
       : synthesizeArchetypeAbilities(champion);
 
+  const feint = champion.passive?.mechanics?.feint;
   const bonusArmor = stats.bonusArmor ?? 0;
   const bonusMR = stats.bonusMR ?? 0;
   const abilityBreakdown = activeAbilities.map((ab) => {
-    const rankIdx = abilityRankIndex(ab, level);
+    const rankIdx = abilityRankIndex(ab, level, champion.skillOrder);
     if (rankIdx < 0) {
       // Not unlocked yet at this level (e.g. the ultimate before level 5).
       return { id: ab.id, name: ab.name, damage: 0, cooldown: ab.cooldown[0] ?? 1 };
@@ -779,6 +780,9 @@ export function evaluateBuild(
     peelScore,
     teamImpactScore,
     abilityBreakdown,
+    feintBonusDamage: feint
+      ? (feint.base + feint.perLevel * (level - 1) + feint.bonusADRatio * stats.bonusAD) * physMult * damageAmp * firstStrikeMult
+      : 0,
   };
 
   return {

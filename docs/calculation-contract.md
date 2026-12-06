@@ -20,6 +20,8 @@ The rules every number in the app must follow so builds for a specific matchup a
 - Not modeled, always listed in `unsupported`: crowd control, range and kiting, mobility, ally peel and shields, passives outside the ability list, wave state.
 - `advantage` is anti-symmetric: a kill scores 1 to 2 (1 plus the winner's HP fraction left); no kill scores the HP-fraction-lost difference.
 
+- Feint (2026-12-06): casts grant empowered-attack stacks; autos consume them (`SimActor.feint`). Skill ranks follow `Champion.skillOrder` when known. See `docs/measured-facts.md` for every measured rule and the owner's list of mechanics left out on purpose.
+
 ## Phases and pass/fail
 - **A (done):** simulator + 12 tests incl. A kills at 1.0s vs B 1.5s, shield then lethal, no heal after death, 10s spell casts once, symmetry. Pass: tests green, reviewers' verified findings fixed.
 - **B:** replace the dummy and `incomingBurst`. Pass: Quick Pick for Ambessa into Garen reads the real Garen at the same level and items, and a threat-source test changes a build.

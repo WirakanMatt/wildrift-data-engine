@@ -816,7 +816,12 @@
           "perLevelPct": 1.086
         }
       },
-      "statsNotes": "Measured 2026-12-06 (owner, stats panel, no items): L1 AD 58 HP 660 armor 45 MR 38 AS 0.80; L9 armor 77 MR 52; L15 AD 121 HP 2340 armor 110 MR 66 AS 0.90. CN says armor 43 and MR 36. Armor growth 4.61 is the only value inside the rounding bounds of both L9 and L15 (4.607-4.616); AS growth interpolates the endpoints (Modeled)."
+      "statsNotes": "Measured 2026-12-06 (owner, stats panel, no items): L1 AD 58 HP 660 armor 45 MR 38 AS 0.80; L9 armor 77 MR 52; L15 AD 121 HP 2340 armor 110 MR 66 AS 0.90. CN says armor 43 and MR 36. Armor growth 4.61 is the only value inside the rounding bounds of both L9 and L15 (4.607-4.616); AS growth interpolates the endpoints (Modeled).",
+      "skillOrder": [
+        "ambessa_q",
+        "ambessa_w",
+        "ambessa_e"
+      ]
     },
     "ksante": {
       "pages": "60-64",

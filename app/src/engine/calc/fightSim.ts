@@ -45,6 +45,8 @@ export interface SimAbility {
   damage: number;
   /** Seconds between casts (already includes ability haste). */
   cooldown: number;
+  /** Empowered-attack stacks this cast grants (Ambessa Feint: Q 2, W 1, E 1, R 1). */
+  feintStacks?: number;
 }
 
 export interface SimActor {
@@ -65,6 +67,12 @@ export interface SimActor {
   /** Sustained damage-over-time per second, ticking from the first cast. */
   dotDps: number;
   abilities: SimAbility[];
+  /**
+   * Cast-granted empowered attacks (Measured on Ambessa 2026-12-06): each cast adds `feintStacks` stacks (up to
+   * maxStacks, each lasting durationSeconds); the next auto consumes one and adds `bonusDamage` (mitigated). The
+   * empowered attack also heals with ability vamp (Estimated: the whole attack, not only the bonus).
+   */
+  feint?: { bonusDamage: number; maxStacks: number; durationSeconds: number };
   /** Override for tests and recordings. Default FIRST_CAST_SECONDS. */
   firstCastAt?: number;
   /** Override for tests and recordings. Default 0.5 / attackSpeed. */
@@ -123,6 +131,7 @@ interface ActorState {
   procArmed: boolean;
   procReadyAt: number;
   firstCastAt: number;
+  feintExpiries: number[];
 }
 
 const EPS = 1e-9;
@@ -147,6 +156,7 @@ function start(actor: SimActor): ActorState {
     procArmed: false,
     procReadyAt: 0,
     firstCastAt,
+    feintExpiries: [],
   };
 }
 
@@ -199,10 +209,23 @@ export function runFight(a: SimActor, b: SimActor, horizon = DEFAULT_HORIZON_SEC
           packets.push({ source: side, kind: "ability", ref: usable[side][i].id, damage: usable[side][i].damage });
           if (s.actor.procBurst > 0) s.procArmed = true;
           s.nextCast[i] = when + usable[side][i].cooldown;
+          const stacks = s.actor.feint ? usable[side][i].feintStacks ?? 0 : 0;
+          for (let k = 0; k < stacks; k++) s.feintExpiries.push(t + s.actor.feint!.durationSeconds);
+          if (s.actor.feint && s.feintExpiries.length > s.actor.feint.maxStacks) {
+            s.feintExpiries.splice(0, s.feintExpiries.length - s.actor.feint.maxStacks);
+          }
         }
       });
       if (Math.abs(s.nextAuto - t) <= EPS) {
-        packets.push({ source: side, kind: "auto", damage: Math.max(0, finite(s.actor.autoDamage)) });
+        s.feintExpiries = s.feintExpiries.filter((e) => e >= t - EPS);
+        const empowered = s.actor.feint && s.feintExpiries.length > 0;
+        if (empowered) s.feintExpiries.shift();
+        packets.push({
+          source: side,
+          kind: "auto",
+          ref: empowered ? "feint" : undefined,
+          damage: Math.max(0, finite(s.actor.autoDamage)) + (empowered ? Math.max(0, finite(s.actor.feint!.bonusDamage)) : 0),
+        });
         if (s.procArmed && t >= s.procReadyAt - EPS) {
           packets.push({ source: side, kind: "proc", damage: s.actor.procBurst });
           s.procArmed = false;
@@ -229,7 +252,7 @@ export function runFight(a: SimActor, b: SimActor, horizon = DEFAULT_HORIZON_SEC
       target.hp -= hpLoss;
       const overkill = afterShield - hpLoss;
       const src = state[p.source].actor;
-      const vamp = Math.max(0, finite(src.vamp)) + (p.kind === "ability" ? Math.max(0, finite(src.abilityVamp ?? 0)) : 0);
+      const vamp = Math.max(0, finite(src.vamp)) + (p.kind === "ability" || p.ref === "feint" ? Math.max(0, finite(src.abilityVamp ?? 0)) : 0);
       const heal = vamp * (dmg - overkill);
       ledger.push({ t, source: p.source, kind: p.kind, ref: p.ref, damage: dmg, absorbedByShield: absorbed, hpLoss, overkill, healed: 0 });
       if (heal > 0) pendingHeals.push({ index: ledger.length - 1, source: p.source, amount: heal });
@@ -313,7 +336,7 @@ export function simulateDuel(a: SimSide, b: SimSide, items: Item[], runes: Rune[
   });
   const offA = evaluateBuild(a.champion, a.level, a.build, items, runes, asTarget(selfB));
   const offB = evaluateBuild(b.champion, b.level, b.build, items, runes, asTarget(selfA));
-  const result = runFight(actorFrom("A", offA, selfA), actorFrom("B", offB, selfB), horizon);
+  const result = runFight(actorFrom("A", offA, selfA, a.champion), actorFrom("B", offB, selfB, b.champion), horizon);
   // Level 1-4: the engine gives every basic ability a rank at level 1, which is not how skill points work.
   const extra: string[] = [];
   if (Math.min(a.level, b.level) < 5) extra.push("skill-point allocation below level 5 (all basic abilities assumed learned)");
@@ -323,7 +346,8 @@ export function simulateDuel(a: SimSide, b: SimSide, items: Item[], runes: Rune[
   return extra.length ? { ...result, unsupported: [...result.unsupported, ...extra] } : result;
 }
 
-function actorFrom(label: string, off: ReturnType<typeof evaluateBuild>, self: ReturnType<typeof evaluateBuild>): SimActor {
+function actorFrom(label: string, off: ReturnType<typeof evaluateBuild>, self: ReturnType<typeof evaluateBuild>, champion: Champion): SimActor {
+  const feint = champion.passive?.mechanics?.feint;
   const abilityTotal = off.abilityBreakdown.reduce((s, x) => s + x.damage, 0);
   const procBurst = Math.max(0, off.comboBurst - abilityTotal - off.dotBurstContribution - off.onHitComboContribution);
   return {
@@ -336,9 +360,10 @@ function actorFrom(label: string, off: ReturnType<typeof evaluateBuild>, self: R
     autoDamage: off.avgAutoDamage,
     procBurst,
     dotDps: off.dotDps,
+    feint: feint && off.feintBonusDamage > 0 ? { bonusDamage: off.feintBonusDamage, maxStacks: feint.maxStacks, durationSeconds: feint.durationSeconds } : undefined,
     abilities: off.abilityBreakdown
       .filter((x) => !x.id?.endsWith("_passive"))
       // Estimated: cooldowns under 2s in the parsed data are charge / resource gated (Shyvana R, Teemo R), not spammable.
-      .map((x) => ({ id: x.id ?? x.name, damage: x.damage, cooldown: (x.baseCooldown ?? x.cooldown) < MIN_REPEAT_COOLDOWN ? Infinity : x.cooldown })),
+      .map((x) => ({ id: x.id ?? x.name, damage: x.damage, cooldown: (x.baseCooldown ?? x.cooldown) < MIN_REPEAT_COOLDOWN ? Infinity : x.cooldown, feintStacks: feint?.stacksByAbility[x.id ?? ""] })),
   };
 }
