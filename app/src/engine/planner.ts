@@ -1,0 +1,170 @@
+import { canBuy, evaluateCombat, statAt, usesAP } from './math'
+import type { Champion, Item, MatchPlan, PlanInput, Rune, RunePage, TargetDummy } from './types'
+
+const profiles = {
+  fighter: ['conqueror', 'grasp_of_the_undying', 'lethal_tempo', 'empowerment'],
+  diver: ['conqueror', 'grasp_of_the_undying', 'lethal_tempo', 'first_strike'],
+  tank: ['grasp_of_the_undying', 'ice_overlord', 'guardian'],
+  mage: ['conqueror', 'arcane_comet', 'electrocute', 'first_strike'],
+  ranged: ['first_strike', 'fleet_footwork', 'lethal_tempo', 'empowerment']
+}
+function profile(c: Champion): keyof typeof profiles {
+  if (['jayce', 'gnar', 'teemo', 'kayle'].includes(c.id) || ['Artillery', 'Marksman'].includes(c.subclass)) return 'ranged'
+  if (['Warden', 'Vanguard'].includes(c.subclass) || c.archetype.includes('Tank')) return 'tank'
+  if (usesAP(c)) return 'mage'
+  if (['Diver', 'Skirmisher', 'Assassin'].includes(c.subclass)) return 'diver'
+  return 'fighter'
+}
+
+function corePool(c: Champion) {
+  if (profile(c) === 'tank') return ['iceborn_gauntlet', 'heartsteel', 'sunfire_aegis', 'hollow_radiance',
+    'amaranths_twinguard', 'force_of_nature', 'unending_despair']
+  if (usesAP(c) || c.id === 'kayle') return ['dusk_and_dawn', 'lich_bane', 'nashors_tooth', 'riftmaker',
+    'cosmic_drive', 'rabadons_deathcap', 'void_staff', 'rylais_crystal_scepter']
+  if (profile(c) === 'ranged') return ['trinity_force', 'youmuus_ghostblade', 'eclipse', 'spear_of_shojin',
+    'blade_of_the_ruined_king', 'infinity_edge', 'bloodthirster', 'seryldas_grudge']
+  return ['trinity_force', 'divine_sunderer', 'sundered_sky', 'spear_of_shojin', 'deaths_dance',
+    'steraks_gage', 'blade_of_the_ruined_king', 'black_cleaver']
+}
+
+function magicShare(c: Champion) {
+  if (c.damageProfile) return c.damageProfile.magic / Math.max(0.01, c.damageProfile.magic + c.damageProfile.physical)
+  if (usesAP(c) || ['akali', 'malphite', 'gragas', 'kayle'].includes(c.id)) return 0.8
+  const spells = (c.abilities ?? []).filter(a => a.base?.some(n => n > 0))
+  return spells.length ? 0.8 * spells.filter(a => a.damageType === 'magic').length / spells.length : 0.15
+}
+function laneTarget(enemy: Champion, level: number): TargetDummy {
+  const tank = profile(enemy) === 'tank'
+  const brawler = ['Juggernaut', 'Diver'].includes(enemy.subclass)
+  const slots = (level - 4) / 3
+  const bonusHP = slots * (tank ? 340 : brawler ? 185 : 75)
+  return { bonusHP, maxHP: statAt(enemy, level, 'hp') + bonusHP,
+    armor: statAt(enemy, level, 'armor') + slots * (tank ? 34 : 6),
+    mr: statAt(enemy, level, 'mr') + slots * (tank ? 14 : 3),
+    incomingBurst: (600 + 130 * level) * (enemy.subclass === 'Assassin' ? 1.3 : 1),
+    physicalShare: 1 - magicShare(enemy) }
+}
+
+export function resolveReactiveRunePage(c: Champion, enemy: Champion, key: string, core: Item[], runes: Rune[]): RunePage {
+  if (!runes.some(r => r.id === key && r.slot === 'keystone')) throw new Error('Unknown keystone: ' + key)
+  const minor = (tree: string, row: number, preferred: string) => {
+    const rowRunes = runes.filter(r => r.slot === 'minor' && r.tree === tree && r.row === row)
+    const pick = rowRunes.find(r => r.id === preferred) ?? rowRunes[0]
+    if (!pick) throw new Error('Missing rune row: ' + tree + ' ' + row)
+    return pick.id
+  }
+  const poke = enemy.isRanged || profile(enemy) === 'ranged'
+  const defense = poke ? 'second_wind' : 'bone_plating'
+  const target = laneTarget(enemy, 13)
+  const finisher = target.maxHP >= 2600 || target.bonusHP >= 700 ? 'cut_down'
+    : ['fighter', 'diver'].includes(profile(c)) && !c.isRanged ? 'last_stand' : 'coup_de_grace'
+  const attackSpeed = core.reduce((sum, i) => sum + (i.stats.attackSpeedPct ?? 0), 0)
+  const caster = usesAP(c) && !['gwen', 'teemo', 'kayle'].includes(c.id) || c.subclass === 'Artillery'
+  const legend = caster ? 'legend_haste' : attackSpeed < 40 ? 'legend_alacrity' : 'legend_bloodline'
+  if (profile(c) === 'tank') return { keystoneId: key, primaryTree: 'Resolve', secondaryTree: 'Precision',
+    primaryIds: [minor('Resolve', 1, 'unshakeable'), minor('Resolve', 2, defense), minor('Resolve', 3, 'overgrowth')],
+    secondaryId: minor('Precision', 2, finisher) }
+  return { keystoneId: key, primaryTree: 'Precision', secondaryTree: 'Resolve',
+    primaryIds: [minor('Precision', 1, 'brutal'), minor('Precision', 2, finisher), minor('Precision', 3, legend)],
+    secondaryId: minor('Resolve', 2, defense) }
+}
+
+// Window weights apply to damage per second so the ten-second window does
+// not automatically dominate a short-trade champion's score.
+const weights = { fighter: [0.15, 0.35, 0.5], diver: [0.3, 0.45, 0.25],
+  tank: [0.2, 0.45, 0.35], mage: [0.35, 0.45, 0.2], ranged: [0.55, 0.3, 0.15] }
+function optimize(c: Champion, enemy: Champion, pool: Item[], runes: Rune[]) {
+  const kind = profile(c)
+  const [short, mid, long] = weights[kind]
+  const stages = [7, 10, 13].map(level => ({ level, target: laneTarget(enemy, level) }))
+  let best: { score: number; key: string; items: Item[] } | undefined
+  for (const key of profiles[kind].filter(id => runes.some(r => r.slot === 'keystone' && r.id === id))) {
+    function search(owned: Item[], score: number) {
+      const slot = owned.length
+      const { level, target } = stages[slot]
+      for (const item of pool) {
+        if (!canBuy(c, owned, item)) continue
+        const next = [...owned, item]
+        const m = evaluateCombat(c, level, next, { keystoneId: key }, target)
+        const sustain = (short * m.shortTrade2s.healing / 2 + mid * m.skirmish5s.healing / 5 + long * m.extended10s.healing / 10)
+        const offense = short * m.shortTrade2s.damage / 2 + mid * m.skirmish5s.damage / 5 + long * m.extended10s.damage / 10
+        const durability = 0.035 * m.weightedEHP + 0.09 * m.hpAfterEnemyBurst
+        let spike = 0
+        if (slot < 2) {
+          if (item.uniqueGroups.includes('spellblade') || (item.stats.hp && item.stats.abilityHaste)) spike += 22 / (slot + 1)
+          if ((item.uniqueGroups.includes('last_whisper') || item.uniqueGroups.includes('void_pen')) &&
+              profile(enemy) !== 'tank') spike -= 45 / (slot + 1)
+        }
+        const total = score + offense + sustain + durability * (kind === 'tank' ? 1.8 : 0.5) + spike
+        if (slot < 2) search(next, total)
+        else if (!best || total > best.score) best = { score: total, key, items: next }
+      }
+    }
+    search([], 0)
+  }
+  if (!best) throw new Error('No legal keystone and three-item core for ' + c.id)
+  return best
+}
+
+export function buildBaronMatchPlan({ championId, enemyLanerId, gameState, threats, data }: PlanInput): MatchPlan {
+  const champion = (id: string) => {
+    const found = data.champions.find(c => c.id === id)
+    if (!found) throw new Error('Unknown champion: ' + id)
+    return found
+  }
+  const c = champion(championId), enemy = champion(enemyLanerId)
+  const byId = new Map(data.items.map(i => [i.id, i]))
+  const choices = (ids: string[]) => ids.flatMap(id => byId.get(id) ?? [])
+  const ap = usesAP(c) || c.id === 'kayle'
+  const tank = profile(c) === 'tank'
+  const behind = gameState === 'behind'
+  const magic = magicShare(enemy) > 0.5
+  const allIn = ['Diver', 'Assassin', 'Burst', 'Skirmisher'].includes(enemy.subclass) ||
+    data.matchupsWr.roles.Solo?.[c.id]?.hardCounters.some(x => x.championId === enemy.id && !enemy.isRanged)
+  const defensive = behind || tank
+  const heavyCC = (enemy.hardCCSlots?.length ?? 0) >= 2
+  const bootId = defensive ? (magic || heavyCC ? 'mercurys_treads' : 'plated_steelcaps')
+    : ap ? 'boots_of_mana' : c.subclass === 'Artillery' ? 'boots_of_dynamism'
+    : profile(c) === 'ranged' ? 'berserkers_greaves' : 'ionian_boots'
+  const boots = byId.get(bootId)
+  if (!boots) throw new Error('Missing boots: ' + bootId)
+  const pool = choices(corePool(c))
+  const best = optimize(c, enemy, pool, data.runes)
+  const runePage = resolveReactiveRunePage(c, enemy, best.key, best.items, data.runes)
+  const owned = [boots, ...best.items]
+  const flexItems: MatchPlan['flexItems'] = []
+  function addFlex(ids: string[], trigger: string) {
+    if (flexItems.length >= 2) return
+    const item = choices(ids).find(i => canBuy(c, owned, i))
+    if (item) {
+      owned.push(item)
+      flexItems.push({ id: item.id, name: item.name, trigger })
+    }
+  }
+  if (threats.heavyHealing) addFlex(ap ? ['morellonomicon'] : tank ? ['thornmail'] :
+    ['mortal_reminder', 'chempunk_chainsword'], 'Reduce enemy healing')
+  if (threats.heavyShields) addFlex([ap ? 'oceanids_trident' : 'serpents_fang'], 'Reduce enemy shields')
+  if (threats.critCarries) addFlex(['randuins_omen'], 'Survive repeated critical strikes')
+  if (threats.heavyTanks) addFlex(ap ? ['liandrys_torment'] :
+    ['black_cleaver', 'seryldas_grudge', 'lord_dominiks_regards', 'blade_of_the_ruined_king', 'divine_sunderer'],
+    'Fight high-health frontliners')
+  for (const id of [magic ? 'force_of_nature' : 'deaths_dance', ...corePool(c), 'amaranths_twinguard']) {
+    if (flexItems.length === 2) break
+    if (!tank && ap && id === 'force_of_nature' && !behind) continue
+    addFlex([id], behind ? 'Stabilize the side lane' : 'Extend the core against ' + enemy.name)
+  }
+  if (flexItems.length !== 2) throw new Error('Insufficient legal flex items')
+  const starter = behind && magic ? 'Null-Magic Mantle' : behind || allIn ? 'Ruby Crystal' :
+    ap ? 'Amplifying Tome' : 'Long Sword'
+  const reason = starter === 'Null-Magic Mantle' ? 'Resist the magic damage in the opening trade.'
+    : starter === 'Ruby Crystal' ? 'Add health before the enemy commits.' : 'Increase lane damage from the first wave.'
+  const firstBack = { name: boots.name, cost: boots.cost, reason: defensive
+    ? 'Complete resistance boots against ' + enemy.name + '.' : 'Buy movement and offensive tempo for the next trade.' }
+  const named = ({ id, name }: Item) => ({ id, name })
+  return { championId, enemyLanerId, gameState, runePage, starterItem: { name: starter, cost: 500, reason },
+    firstBack, boots: named(boots), coreItems: best.items.map(named), flexItems,
+    whyBullets: ['Rush ' + best.items[0].name + ' for the level-seven lane spike.',
+      data.runes.find(r => r.id === best.key)!.name + ' pairs with ' + best.items[0].name +
+        ' for ' + (profile(c) === 'tank' ? 'engage survival.' : profile(c) === 'ranged' ? 'short lane trades.' : 'lane skirmishes.'),
+      'Against ' + enemy.name + ', open with ' + starter + '. ' + reason] }
+}
