@@ -1,4 +1,4 @@
-import { canBuy, evaluateCombat, statAt, usesAP } from './math'
+import { canBuy, isEngageMage, evaluateCombat, statAt, usesAP } from './math'
 import type { Champion, Item, MatchPlan, PlanInput, Rune, RunePage, TargetDummy } from './types'
 
 const profiles = {
@@ -17,6 +17,8 @@ function profile(c: Champion): keyof typeof profiles {
 }
 
 function corePool(c: Champion) {
+  if (c.id === 'urgot') return ['black_cleaver', 'steraks_gage', 'deaths_dance', 'seryldas_grudge', 'amaranths_twinguard', 'heartsteel']
+  if (isEngageMage(c)) return ['infinity_orb', 'riftmaker', 'liandrys_torment', 'rabadons_deathcap', 'cosmic_drive', 'void_staff']
   if (profile(c) === 'tank') return ['iceborn_gauntlet', 'heartsteel', 'sunfire_aegis', 'hollow_radiance',
     'amaranths_twinguard', 'force_of_nature', 'unending_despair']
   if (usesAP(c) || c.id === 'kayle') return ['dusk_and_dawn', 'lich_bane', 'nashors_tooth', 'riftmaker',
@@ -25,6 +27,25 @@ function corePool(c: Champion) {
     'blade_of_the_ruined_king', 'infinity_edge', 'bloodthirster', 'seryldas_grudge']
   return ['trinity_force', 'divine_sunderer', 'sundered_sky', 'spear_of_shojin', 'deaths_dance',
     'steraks_gage', 'blade_of_the_ruined_king', 'black_cleaver']
+}
+
+// The published item catalog contains completed items only. These are shop prices,
+// before subtracting the cost of any components the player already owns.
+const recallComponent: Record<string, [name: string, cost: number]> = {
+  trinity_force: ['Sheen', 800], divine_sunderer: ['Sheen', 800], iceborn_gauntlet: ['Sheen', 800],
+  lich_bane: ['Sheen', 800], dusk_and_dawn: ['Sheen', 800], black_cleaver: ['Phage', 1000],
+  steraks_gage: ["Jaurim's Fist", 1200], spear_of_shojin: ["Jaurim's Fist", 1200],
+  deaths_dance: ["Caulfield's Warhammer", 1200], sundered_sky: ["Caulfield's Warhammer", 1200],
+  eclipse: ["Caulfield's Warhammer", 1200], seryldas_grudge: ['Last Whisper', 1200],
+  blade_of_the_ruined_king: ['Vampiric Scepter', 1200], bloodthirster: ['Vampiric Scepter', 1200],
+  youmuus_ghostblade: ['Serrated Dirk', 1000], infinity_edge: ['Pickaxe', 800],
+  heartsteel: ["Giant's Belt", 1000], amaranths_twinguard: ['Chain Vest', 900],
+  sunfire_aegis: ["Bami's Cinder", 1200], hollow_radiance: ['Negatron Cloak', 900],
+  force_of_nature: ['Negatron Cloak', 900], unending_despair: ['Chain Vest', 900],
+  nashors_tooth: ['Blasting Wand', 800], rylais_crystal_scepter: ['Blasting Wand', 800],
+  riftmaker: ['Haunting Guise', 1300], liandrys_torment: ['Haunting Guise', 1300],
+  rabadons_deathcap: ['Needlessly Large Rod', 1400], cosmic_drive: ['Fiendish Codex', 900],
+  infinity_orb: ['Hextech Alternator', 1100], void_staff: ['Void Amethyst', 1000],
 }
 
 function magicShare(c: Champion) {
@@ -158,8 +179,14 @@ export function buildBaronMatchPlan({ championId, enemyLanerId, gameState, threa
     ap ? 'Amplifying Tome' : 'Long Sword'
   const reason = starter === 'Null-Magic Mantle' ? 'Resist the magic damage in the opening trade.'
     : starter === 'Ruby Crystal' ? 'Add health before the enemy commits.' : 'Increase lane damage from the first wave.'
-  const firstBack = { name: boots.name, cost: boots.cost, reason: defensive
-    ? 'Complete resistance boots against ' + enemy.name + '.' : 'Buy movement and offensive tempo for the next trade.' }
+  let [name, cost] = recallComponent[best.items[0].id]
+  if (behind) {
+    if (magic) [name, cost] = ['Negatron Cloak', 900]
+    else if (threats.heavyHealing) [name, cost] = ['Bramble Vest', 1000]
+    else [name, cost] = ['Chain Vest', 900]
+  }
+  const firstBack = { name, cost, reason: behind ? 'Buy lane defense against ' + enemy.name + '.'
+    : 'Build toward ' + best.items[0].name + '.' }
   const named = ({ id, name }: Item) => ({ id, name })
   return { championId, enemyLanerId, gameState, runePage, starterItem: { name: starter, cost: 500, reason },
     firstBack, boots: named(boots), coreItems: best.items.map(named), flexItems,

@@ -5,7 +5,13 @@ const { rules } = config
 const critModifier: Record<string, number> = { jhin: 0.8, senna: 0.9, yasuo: 0.9, yone: 0.9 }
 const apOnly = new Set(['rumble', 'gwen', 'mordekaiser', 'kennen', 'vladimir', 'singed', 'teemo'])
 export const usesAP = (c: Champion) => apOnly.has(c.id) || ['akali', 'kayle', 'gragas', 'sylas'].includes(c.id) || c.archetype.startsWith('AP')
+export const isEngageMage = (c: Champion) => ['kennen', 'rumble', 'swain', 'vladimir'].includes(c.id) ||
+  (c.id === 'malphite' && usesAP(c))
+
 export function canBuy(c: Champion, owned: Item[], next: Item) {
+  if (c.id === 'urgot' && ((next.stats.attackSpeedPct ?? 0) > 0 || next.uniqueGroups.includes('spellblade') ||
+      next.passives?.some(p => p.type.startsWith('onHit')))) return false
+  if (isEngageMage(c) && (next.id === 'nashors_tooth' || next.uniqueGroups.includes('spellblade'))) return false
   if (apOnly.has(c.id) && (next.stats.ad ?? 0) > 0) return false
   if (!c.isRanged && next.id === 'runaans_hurricane') return false
   return !owned.some(i => i.id === next.id || i.uniqueGroups.some(group => next.uniqueGroups.includes(group)))

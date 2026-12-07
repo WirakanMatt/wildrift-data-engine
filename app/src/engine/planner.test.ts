@@ -19,20 +19,24 @@ const item = (id: string) => data.items.find(i => i.id === id)!
 const rune = (id: string) => data.runes.find(r => r.id === id)!
 
 describe('Baron counter picks', () => {
-  it.each(['garen', 'ambessa', 'volibear', 'darius'])('returns the three strongest available counters to %s', id => {
+  it.each(Object.keys(data.matchupsWr.roles.Solo))('returns the three strongest available counters to %s', id => {
     const picks = getBaronCounters(id, data.champions, data.matchupsWr)
     expect(picks).toHaveLength(3)
     expect(new Set(picks.map(x => x.championId)).size).toBe(3)
     const solo = data.matchupsWr.roles.Solo
-    const ranked = solo[id].hardCounters.filter(x => solo[x.championId] && x.championId !== id)
+    const ranked = solo[id].hardCounters.filter(x => solo[x.championId] && x.championId !== id &&
+      !['teemo', 'akshan'].includes(x.championId) && champion(x.championId).subclass !== 'Marksman')
       .sort((a, b) => a.winRateDelta - b.winRateDelta)
     for (const p of picks) {
       expect(solo[p.championId]).toBeDefined()
       expect(champion(p.championId)).toBeDefined()
-      expect(p.championId).not.toBe(id)
+      expect([id, 'teemo', 'akshan']).not.toContain(p.championId)
+      expect(champion(p.championId).subclass).not.toBe('Marksman')
       expect(p.reason.length).toBeGreaterThan(0)
     }
-    expect(picks.slice(0, Math.min(3, ranked.length))).toEqual(ranked.slice(0, 3))
+    for (const [index, expected] of ranked.slice(0, 3).entries())
+      expect(picks[index]).toMatchObject({ championId: expected.championId, winRateDelta: expected.winRateDelta })
+    if (id === 'kalista') expect(picks.find(p => p.championId === 'kennen')?.reason).toMatch(/Slicing Maelstrom/)
   })
   it('fills missing Juggernaut matchups with deterministic ranged counters', () => {
     const solo = { ...data.matchupsWr.roles.Solo, darius: { hardCounters: [] } }
@@ -56,6 +60,8 @@ describe('Baron plan behavior', () => {
       expect([1, 2, 3]).toContain(rune(page.secondaryId).row)
       expect(page.primaryTree).not.toBe(page.secondaryTree)
       keys.add(page.keystoneId)
+      expect(p.firstBack.name).not.toBe(p.boots.name)
+      expect(p.firstBack.reason).toContain(p.coreItems[0].name)
       expect(p.coreItems).toHaveLength(3)
       expect(p.flexItems).toHaveLength(2)
       const ids = [p.boots, ...p.coreItems, ...p.flexItems].map(i => i.id)
@@ -77,7 +83,7 @@ describe('Baron plan behavior', () => {
       const p = plan('jayce', enemy, 'behind')
       expect(p.starterItem).toMatchObject({ name: starter, cost: 500 })
       expect(p.boots.id).toBe(boot)
-      expect(p.firstBack.name).toBe(p.boots.name)
+      expect(p.firstBack.name).toBe(enemy === 'garen' ? 'Chain Vest' : 'Negatron Cloak')
     }
   })
   it.each([
@@ -89,6 +95,21 @@ describe('Baron plan behavior', () => {
     const p = plan(id, 'garen', 'ahead_even', { [flag]: true })
     expect(p.flexItems.some(i => candidates.some(k => k === i.id))).toBe(true)
     expect(p.coreItems).toEqual(plan(id).coreItems)
+  })
+  it('buys Bramble Vest into physical healing when behind', () => {
+    expect(plan('urgot', 'garen', 'behind', { heavyHealing: true }).firstBack.name).toBe('Bramble Vest')
+  })
+  it.each([
+    ['urgot', ['trinity_force', 'blade_of_the_ruined_king', 'terminus', 'wits_end']],
+    ['kennen', ['nashors_tooth', 'lich_bane', 'dusk_and_dawn']],
+    ['rumble', ['nashors_tooth', 'lich_bane', 'dusk_and_dawn']]
+  ] as const)('excludes low-value attack items from %s purchases', (id, traps) => {
+    const p = plan(id, 'ornn', 'ahead_even', { heavyTanks: true })
+    const purchases = [p.boots, ...p.coreItems, ...p.flexItems].map(i => i.id)
+    for (const trap of traps) {
+      expect(canBuy(champion(id), [], item(trap))).toBe(false)
+      expect(purchases).not.toContain(trap)
+    }
   })
   it('responds to lane health and trade pattern in the correct rune rows', () => {
     const page = (id: string, enemy: string) => resolveReactiveRunePage(champion(id), champion(enemy),

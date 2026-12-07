@@ -1,3 +1,492 @@
+import { useEffect, useMemo, useState } from 'react'
+import { MatchPlanCard, type UIItem } from './components/MatchPlanCard'
+import { getBaronCounters } from './engine/counters'
+import { buildBaronMatchPlan } from './engine/planner'
+import type {
+  Champion,
+  GameState,
+  Matchups,
+  PlannerData,
+  Rune,
+  ThreatFlags,
+} from './engine/types'
+import './App.css'
+
+interface OverridesMeta {
+  patch?: string
+}
+
+interface LoadedData extends PlannerData {
+  items: UIItem[]
+  patch: string
+}
+
+const QUICK_ENEMY_IDS = [
+  'garen',
+  'darius',
+  'ambessa',
+  'volibear',
+  'ksante',
+  'mordekaiser',
+] as const
+
+const THREAT_OPTIONS: { key: keyof ThreatFlags; label: string }[] = [
+  { key: 'heavyHealing', label: 'Heavy Healing' },
+  { key: 'heavyShields', label: 'Heavy Shields' },
+  { key: 'critCarries', label: 'Crit Carries' },
+  { key: 'heavyTanks', label: 'Heavy Tanks' },
+]
+
+const INITIAL_THREATS: ThreatFlags = {
+  heavyHealing: false,
+  heavyShields: false,
+  critCarries: false,
+  heavyTanks: false,
+}
+
+async function fetchJson<T>(fileName: string): Promise<T> {
+  const url = `${import.meta.env.BASE_URL}data/${fileName}`
+  const response = await fetch(url)
+  if (!response.ok) {
+    throw new Error(`Failed to load ${fileName} (${response.status})`)
+  }
+  return response.json() as Promise<T>
+}
+
+function formatWinRateDelta(winRateDelta: number): {
+  text: string
+  isEstimate: boolean
+} {
+  if (winRateDelta === 0) {
+    return { text: 'Subclass Est.', isEstimate: true }
+  }
+  const counterAdvantage = -winRateDelta
+  const sign = counterAdvantage >= 0 ? '+' : ''
+  return {
+    text: `${sign}${counterAdvantage.toFixed(1)}% WR`,
+    isEstimate: false,
+  }
+}
+
 export default function App() {
-  return <main><h1>Wild Rift Match Planner</h1></main>
+  const [data, setData] = useState<LoadedData | null>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  const [enemySearch, setEnemySearch] = useState('')
+  const [enemyLanerId, setEnemyLanerId] = useState('garen')
+  const [championId, setChampionId] = useState('')
+  const [manualChampionPick, setManualChampionPick] = useState(false)
+  const [gameState, setGameState] = useState<GameState>('ahead_even')
+  const [threats, setThreats] = useState<ThreatFlags>(INITIAL_THREATS)
+
+  useEffect(() => {
+    let cancelled = false
+
+    async function loadAll() {
+      try {
+        const [champions, items, runes, matchupsWr, overrides] =
+          await Promise.all([
+            fetchJson<Champion[]>('champions.json'),
+            fetchJson<UIItem[]>('items.json'),
+            fetchJson<Rune[]>('runes.json'),
+            fetchJson<Matchups>('matchups_wr.json'),
+            fetchJson<OverridesMeta>('overrides.json'),
+          ])
+
+        if (cancelled) return
+
+        const initialEnemy = matchupsWr.roles.Solo?.garen
+          ? 'garen'
+          : Object.keys(matchupsWr.roles.Solo ?? {})[0] ?? champions[0].id
+        const initialCounters = getBaronCounters(
+          initialEnemy,
+          champions,
+          matchupsWr,
+        )
+
+        setData({
+          champions,
+          items,
+          runes,
+          matchupsWr,
+          patch: overrides.patch ?? '7.3g',
+        })
+        setEnemyLanerId(initialEnemy)
+        setChampionId(initialCounters[0]?.championId ?? champions[0].id)
+      } catch (err) {
+        if (!cancelled) {
+          setError(
+            err instanceof Error ? err.message : 'Unable to load planner data.',
+          )
+        }
+      }
+    }
+
+    void loadAll()
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const soloChampions = useMemo(() => {
+    if (!data) return []
+    const soloMap = data.matchupsWr.roles.Solo ?? data.matchupsWr.roles.Top ?? {}
+    return data.champions
+      .filter((c) => Object.hasOwn(soloMap, c.id))
+      .sort((a, b) => a.name.localeCompare(b.name))
+  }, [data])
+
+  const championsById = useMemo(
+    () => new Map((data?.champions ?? []).map((c) => [c.id, c])),
+    [data],
+  )
+
+  const itemsById = useMemo(
+    () => new Map((data?.items ?? []).map((i) => [i.id, i])),
+    [data],
+  )
+
+  const runesById = useMemo(
+    () => new Map((data?.runes ?? []).map((r) => [r.id, r])),
+    [data],
+  )
+
+  const filteredEnemies = useMemo(() => {
+    const q = enemySearch.trim().toLowerCase()
+    if (!q) return soloChampions
+    const matches = soloChampions.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.id.toLowerCase().includes(q) ||
+        c.subclass.toLowerCase().includes(q),
+    )
+    return matches.length > 0 ? matches : soloChampions
+  }, [soloChampions, enemySearch])
+
+  const searchMatches = useMemo(() => {
+    const q = enemySearch.trim().toLowerCase()
+    if (!q) return []
+    return soloChampions
+      .filter(
+        (c) =>
+          c.name.toLowerCase().includes(q) ||
+          c.id.toLowerCase().includes(q) ||
+          c.subclass.toLowerCase().includes(q),
+      )
+      .slice(0, 6)
+  }, [soloChampions, enemySearch])
+
+  const counters = useMemo(() => {
+    if (!data || !enemyLanerId) return []
+    return getBaronCounters(enemyLanerId, data.champions, data.matchupsWr)
+  }, [data, enemyLanerId])
+
+  const activeChampionId = championId || counters[0]?.championId || ''
+
+  const matchPlan = useMemo(() => {
+    if (!data || !activeChampionId || !enemyLanerId) return null
+    return buildBaronMatchPlan({
+      championId: activeChampionId,
+      enemyLanerId,
+      gameState,
+      threats,
+      data,
+    })
+  }, [data, activeChampionId, enemyLanerId, gameState, threats])
+
+  function handleSelectEnemy(nextEnemyId: string) {
+    if (!data || !nextEnemyId) return
+    setEnemyLanerId(nextEnemyId)
+    const nextCounters = getBaronCounters(
+      nextEnemyId,
+      data.champions,
+      data.matchupsWr,
+    )
+    if (!manualChampionPick || activeChampionId === nextEnemyId) {
+      setChampionId(nextCounters[0]?.championId ?? activeChampionId)
+      setManualChampionPick(false)
+    }
+  }
+
+  function handleSelectCounter(nextChampionId: string) {
+    setChampionId(nextChampionId)
+    setManualChampionPick(false)
+  }
+
+  function handleSelectManualChampion(nextChampionId: string) {
+    setChampionId(nextChampionId)
+    setManualChampionPick(true)
+  }
+
+  function toggleThreat(key: keyof ThreatFlags) {
+    setThreats((prev) => ({ ...prev, [key]: !prev[key] }))
+  }
+
+  const activeChampion = championsById.get(activeChampionId)
+  const activeEnemy = championsById.get(enemyLanerId)
+
+  return (
+    <main className="planner-shell">
+      <header className="planner-header">
+        <h1 className="planner-title">Wild Rift Match Planner</h1>
+        <span className="patch-pill">
+          Baron Lane · Patch {data?.patch ?? '7.3g'}
+        </span>
+      </header>
+
+      {error ? (
+        <div className="status-card is-error" role="alert">
+          Unable to load Baron Lane planner data: {error}
+        </div>
+      ) : !data || !matchPlan || !activeChampion || !activeEnemy ? (
+        <div className="status-card" aria-live="polite">
+          Loading Patch 7.3g champions, items, runes, and matchups…
+        </div>
+      ) : (
+        <>
+          {/* Step 1: Enemy Baron Laner */}
+          <section className="step-card" aria-labelledby="step-1-title">
+            <div className="step-header">
+              <div className="step-heading">
+                <span className="step-badge">Step 1</span>
+                <h2 id="step-1-title" className="step-title">
+                  Enemy Baron Laner
+                </h2>
+              </div>
+              <span className="step-meta">
+                {soloChampions.length} Baron opponents
+              </span>
+            </div>
+
+            <div className="enemy-controls">
+              <input
+                type="search"
+                className="field-input"
+                aria-label="Filter enemy Baron laners"
+                placeholder="Search enemy (e.g. Darius, Fiora, Sett)..."
+                value={enemySearch}
+                onChange={(e) => {
+                  const next = e.target.value
+                  setEnemySearch(next)
+                  const q = next.trim().toLowerCase()
+                  if (q) {
+                    const exact = soloChampions.find(
+                      (c) => c.name.toLowerCase() === q,
+                    )
+                    if (exact) handleSelectEnemy(exact.id)
+                  }
+                }}
+              />
+
+              <select
+                className="field-select"
+                aria-label="Select enemy Baron laner"
+                value={
+                  filteredEnemies.some((c) => c.id === enemyLanerId)
+                    ? enemyLanerId
+                    : filteredEnemies[0]?.id ?? enemyLanerId
+                }
+                onChange={(e) => handleSelectEnemy(e.target.value)}
+              >
+                {filteredEnemies.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name} · {c.subclass}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {enemySearch.trim() ? (
+              <div className="chip-group">
+                <span className="chip-label">
+                  {searchMatches.length > 0
+                    ? 'Search Matches'
+                    : 'No Baron Lane matches found'}
+                </span>
+                {searchMatches.map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    className={`pill-btn${
+                      enemyLanerId === c.id ? ' is-active-gold' : ''
+                    }`}
+                    onClick={() => handleSelectEnemy(c.id)}
+                  >
+                    {c.name}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+
+            <div className="chip-group">
+              <span className="chip-label">Quick Select</span>
+              {QUICK_ENEMY_IDS.map((id) => {
+                const champ = championsById.get(id)
+                if (!champ) return null
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    className={`pill-btn${
+                      enemyLanerId === id ? ' is-active-gold' : ''
+                    }`}
+                    aria-pressed={enemyLanerId === id}
+                    onClick={() => handleSelectEnemy(id)}
+                  >
+                    {champ.name}
+                  </button>
+                )
+              })}
+            </div>
+          </section>
+
+          {/* Step 2: Top 3 Counter-Picks */}
+          <section className="step-card" aria-labelledby="step-2-title">
+            <div className="step-header">
+              <div className="step-heading">
+                <span className="step-badge">Step 2</span>
+                <h2 id="step-2-title" className="step-title">
+                  Top 3 Counter-Picks vs {activeEnemy.name}
+                </h2>
+              </div>
+              <span className="step-meta">Tap to lock your pick</span>
+            </div>
+
+            <div className="counters-grid">
+              {counters.map((counter) => {
+                const selected = activeChampionId === counter.championId
+                const delta = formatWinRateDelta(counter.winRateDelta)
+                return (
+                  <button
+                    key={counter.championId}
+                    type="button"
+                    className={`counter-card${selected ? ' is-selected' : ''}`}
+                    aria-pressed={selected}
+                    onClick={() => handleSelectCounter(counter.championId)}
+                  >
+                    <div className="counter-top">
+                      <div className="counter-identity">
+                        <span className="counter-name">{counter.name}</span>
+                        <span className="subclass-badge">
+                          {counter.subclass}
+                        </span>
+                      </div>
+                      <span
+                        className={`wr-delta-pill${
+                          delta.isEstimate ? ' is-estimate' : ''
+                        }`}
+                      >
+                        {delta.text}
+                      </span>
+                    </div>
+                    <p className="counter-reason">{counter.reason}</p>
+                  </button>
+                )
+              })}
+            </div>
+
+            <div className="manual-pick-row">
+              <label
+                htmlFor="manual-champion-select"
+                className="manual-pick-label"
+              >
+                Or pick your champion
+              </label>
+              <select
+                id="manual-champion-select"
+                className="field-select"
+                value={activeChampionId}
+                onChange={(e) => handleSelectManualChampion(e.target.value)}
+              >
+                {soloChampions.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name} · {c.subclass}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </section>
+
+          {/* Step 3: Match State & Enemy Threats */}
+          <section className="step-card" aria-labelledby="step-3-title">
+            <div className="step-header">
+              <div className="step-heading">
+                <span className="step-badge">Step 3</span>
+                <h2 id="step-3-title" className="step-title">
+                  Match State &amp; Enemy Threats
+                </h2>
+              </div>
+              <span className="step-meta">Instant plan updates</span>
+            </div>
+
+            <div className="state-threats-layout">
+              <div
+                className="segmented-toggle"
+                role="group"
+                aria-label="Match state"
+              >
+                <button
+                  type="button"
+                  className={`segment-btn${
+                    gameState === 'ahead_even' ? ' is-active' : ''
+                  }`}
+                  aria-pressed={gameState === 'ahead_even'}
+                  onClick={() => setGameState('ahead_even')}
+                >
+                  Even / Ahead
+                </button>
+                <button
+                  type="button"
+                  className={`segment-btn${
+                    gameState === 'behind' ? ' is-active' : ''
+                  }`}
+                  aria-pressed={gameState === 'behind'}
+                  onClick={() => setGameState('behind')}
+                >
+                  Behind
+                </button>
+              </div>
+
+              <div
+                className="threat-grid"
+                role="group"
+                aria-label="Enemy threats"
+              >
+                {THREAT_OPTIONS.map(({ key, label }) => {
+                  const active = threats[key]
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      className={`threat-pill${active ? ' is-active' : ''}`}
+                      aria-pressed={active}
+                      onClick={() => toggleThreat(key)}
+                    >
+                      {label}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          </section>
+
+          {/* Step 4: Canonical Match Plan Card */}
+          <MatchPlanCard
+            plan={matchPlan}
+            champion={activeChampion}
+            enemy={activeEnemy}
+            runesById={runesById}
+            itemsById={itemsById}
+            threats={threats}
+          />
+        </>
+      )}
+
+      <footer className="planner-footer">
+        Wild Rift Match Planner isn&apos;t endorsed by Riot Games and
+        doesn&apos;t reflect the views or opinions of Riot Games or anyone
+        officially involved in producing or managing Riot Games properties.
+      </footer>
+    </main>
+  )
 }
