@@ -1,3 +1,5 @@
+> **Update 2026-12-06 (owner decision): labels now come from Wild Rift Core (computed 5-item builds, robots.txt allows) instead of WildRiftFire.** Result with the new labels: rule engine 281/720 = 39.0%, math engine 130/720 = 18.1%. wrchina.gg is NOT used: its LICENSE.txt (https://wrchina.gg/LICENSE.txt) forbids scraping and its robots.txt says anti-scraping; if the owner wants it as a label, the owner reads builds by hand and pastes them. `pipeline/fetch_core_builds.py` replaces `fetch_community_builds.py`. The old WildRiftFire numbers below are historical.
+
 # Agreement between our builds and community builds (2026-12-06)
 
 Labels: WildRiftFire guide pages for all 144 champions (`pipeline/community_builds.json`, copy in `app/src/engine/data/`), owner-authorized, **Heuristic opinion, not truth**. Metric: how many of the 5 non-boot items in the community final build our Standard build also contains (boots are skipped: the data uses tier-3 boots, the guides tier-2). Test: `app/src/engine/communityAgreement.test.ts` (floors: rules 40%, math 25%).

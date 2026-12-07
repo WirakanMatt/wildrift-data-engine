@@ -43,10 +43,10 @@ describe("Agreement with community builds (Heuristic labels)", () => {
   it("all 144 champions have a community build to compare with", () => {
     expect(agreement("rules").covered).toBe(144);
   });
-  it("rule engine overlap with community final builds (non-boot items) stays at or above 40% (Rule engine 2026-12-06: 288/720)", () => {
-    expect(agreement("rules").rate).toBeGreaterThanOrEqual(0.4);
+  it("rule engine overlap with community final builds (non-boot items) stays at or above 38% (Wild Rift Core labels 2026-12-06: 281/720 = 39.0%)", () => {
+    expect(agreement("rules").rate).toBeGreaterThanOrEqual(0.38);
   }, 120_000);
-  it("pure-math engine overlap stays at or above 25% (2026-12-06: 26% after class auto-attack uptime, from 19%)", () => {
-    expect(agreement("math").rate).toBeGreaterThanOrEqual(0.25);
+  it("pure-math engine overlap stays at or above 17% (Wild Rift Core labels 2026-12-06: 130/720 = 18.1%)", () => {
+    expect(agreement("math").rate).toBeGreaterThanOrEqual(0.17);
   }, 120_000);
 });
