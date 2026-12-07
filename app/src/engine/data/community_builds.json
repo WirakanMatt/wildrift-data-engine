@@ -1,0 +1,6121 @@
+{
+ "source": "wildriftfire.com guide pages",
+ "evidence": "Heuristic (community opinion)",
+ "fetched": "2026-12-06",
+ "champions": {
+  "aatrox": {
+   "slug": "aatrox",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Eclipse",
+    "Death's Dance",
+    "Serylda's Grudge"
+   ],
+   "boots": [
+    "Plated Steelcaps",
+    "Stridebreaker"
+   ],
+   "final": [
+    "Plated Steelcaps",
+    "Eclipse",
+    "Death's Dance",
+    "Serylda's Grudge",
+    "Spear of Shojin",
+    "Guardian Angel",
+    "Stridebreaker"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Courage of the Colossus",
+    "Second Wind",
+    "Perseverance",
+    "Sudden Impact"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Shielding": [
+     "Guardian Angel",
+     "Serpent's Fang"
+    ],
+    "vs Crowd Control": [
+     "Guardian Angel",
+     "Mercurial Scimitar"
+    ],
+    "vs Ability Power": [
+     "Guardian Angel",
+     "Maw of Malmortius"
+    ]
+   }
+  },
+  "ahri": {
+   "slug": "ahri",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Luden's Echo",
+    "Lich Bane",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Luden's Echo",
+    "Lich Bane",
+    "Rabadon's Deathcap",
+    "Infinity Orb",
+    "Void Staff"
+   ],
+   "keystone": "Electrocute",
+   "runes": [
+    "Electrocute",
+    "Empowered Attack",
+    "Chain Assault",
+    "Eyeball Collector",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Void Staff",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Void Staff",
+     "Banshee's Veil"
+    ],
+    "vs Burst Damage": [
+     "Void Staff",
+     "Zhonya's Hourglass"
+    ]
+   }
+  },
+  "akali": {
+   "slug": "akali",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Stormsurge",
+    "Infinity Orb",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Stormsurge",
+    "Infinity Orb",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Zhonya's Hourglass"
+   ],
+   "keystone": "Electrocute",
+   "runes": [
+    "Electrocute",
+    "Sudden Impact",
+    "Chain Assault",
+    "Eyeball Collector",
+    "Second Wind"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Zhonya's Hourglass",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Zhonya's Hourglass",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "akshan": {
+   "slug": "akshan",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "The Collector",
+    "Stormrazor",
+    "Infinity Edge"
+   ],
+   "boots": [
+    "Boots of Dynamism",
+    "Galeforce"
+   ],
+   "final": [
+    "Boots of Dynamism",
+    "The Collector",
+    "Stormrazor",
+    "Infinity Edge",
+    "Lord Dominik's Regard",
+    "Bloodthirster",
+    "Galeforce"
+   ],
+   "keystone": "Empowerment",
+   "runes": [
+    "Empowerment",
+    "Brutal",
+    "Cut Down",
+    "Legend: Bloodline",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Burst Damage": [
+     "Bloodthirster",
+     "Guardian Angel"
+    ],
+    "vs Crowd Control": [
+     "Bloodthirster",
+     "Mercurial Scimitar"
+    ],
+    "vs Tanks": [
+     "Bloodthirster",
+     "Blade of the Ruined King"
+    ]
+   }
+  },
+  "alistar": {
+   "slug": "alistar",
+   "starting": [
+    "Relic Shield"
+   ],
+   "core": [
+    "Zeke's Convergence",
+    "Radiant Virtue",
+    "Frozen Heart"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Bulwark of the Mountain",
+    "Plated Steelcaps",
+    "Zeke's Convergence",
+    "Radiant Virtue",
+    "Frozen Heart",
+    "Amaranth's Twinguard"
+   ],
+   "keystone": "Ice Overlord",
+   "runes": [
+    "Ice Overlord",
+    "Courage of the Colossus",
+    "Second Wind",
+    "Perseverance",
+    "Hextech Flashtraption"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Healing": [
+     "Amaranth's Twinguard",
+     "Thornmail"
+    ],
+    "vs Critical Strike Damage": [
+     "Amaranth's Twinguard",
+     "Randuin's Omen"
+    ]
+   }
+  },
+  "ambessa": {
+   "slug": "ambessa",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Eclipse",
+    "Death's Dance",
+    "Serylda's Grudge"
+   ],
+   "boots": [
+    "Plated Steelcaps",
+    "Goredrinker"
+   ],
+   "final": [
+    "Plated Steelcaps",
+    "Eclipse",
+    "Death's Dance",
+    "Serylda's Grudge",
+    "Spear of Shojin",
+    "Guardian Angel",
+    "Goredrinker"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Demolish",
+    "Second Wind",
+    "Perseverance",
+    "Sudden Impact"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Shielding": [
+     "Guardian Angel",
+     "Serpent's Fang"
+    ],
+    "vs Ability Power": [
+     "Guardian Angel",
+     "Maw of Malmortius"
+    ]
+   }
+  },
+  "amumu": {
+   "slug": "amumu",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Hollow Radiance",
+    "Thornmail",
+    "Amaranth's Twinguard"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Hollow Radiance",
+    "Plated Steelcaps",
+    "Thornmail",
+    "Amaranth's Twinguard",
+    "Dawnshroud",
+    "Unending Despair"
+   ],
+   "keystone": "Ice Overlord",
+   "runes": [
+    "Ice Overlord",
+    "Unshakeable",
+    "Second Wind",
+    "Perseverance",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Attack Speed": [
+     "Unending Despair",
+     "Frozen Heart"
+    ],
+    "vs Critical Strike Damage": [
+     "Unending Despair",
+     "Randuin's Omen"
+    ]
+   }
+  },
+  "annie": {
+   "slug": "annie",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Malignance",
+    "Hextech Rocketbelt",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Malignance",
+    "Hextech Rocketbelt",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Infinity Orb"
+   ],
+   "keystone": "Electrocute",
+   "runes": [
+    "Electrocute",
+    "Hextech Flashtraption",
+    "Transcendence",
+    "Nimbus Cloak",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Infinity Orb",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Infinity Orb",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "ashe": {
+   "slug": "ashe",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Stormrazor",
+    "Yun Tal Wildarrows",
+    "Lord Dominik's Regard"
+   ],
+   "boots": [
+    "Berserker's Greaves",
+    "Galeforce"
+   ],
+   "final": [
+    "Stormrazor",
+    "Berserker's Greaves",
+    "Yun Tal Wildarrows",
+    "Lord Dominik's Regard",
+    "Infinity Edge",
+    "Bloodthirster",
+    "Galeforce"
+   ],
+   "keystone": "Lethal Tempo",
+   "runes": [
+    "Lethal Tempo",
+    "Brutal",
+    "Cut Down",
+    "Legend: Bloodline",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Burst Damage": [
+     "Bloodthirster",
+     "Guardian Angel"
+    ],
+    "vs Crowd Control": [
+     "Bloodthirster",
+     "Mercurial Scimitar"
+    ],
+    "vs Tanks": [
+     "Bloodthirster",
+     "Blade of the Ruined King"
+    ]
+   }
+  },
+  "aurelionsol": {
+   "slug": "aurelion-sol",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Rylai's Crystal Scepter",
+    "Liandry's Torment",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Rylai's Crystal Scepter",
+    "Liandry's Torment",
+    "Rabadon's Deathcap",
+    "Cryptbloom",
+    "Banshee's Veil"
+   ],
+   "keystone": "Dark Harvest",
+   "runes": [
+    "Dark Harvest",
+    "Manaflow Band",
+    "Transcendence",
+    "Gathering Storm",
+    "Legend: Haste"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Banshee's Veil",
+     "Oceanid's Trident"
+    ],
+    "vs Burst Damage": [
+     "Banshee's Veil",
+     "Zhonya's Hourglass"
+    ],
+    "vs Healing": [
+     "Banshee's Veil",
+     "Morellonomicon"
+    ]
+   }
+  },
+  "aurora": {
+   "slug": "aurora",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Stormsurge",
+    "Infinity Orb",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Stormsurge",
+    "Infinity Orb",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Banshee's Veil"
+   ],
+   "keystone": "Electrocute",
+   "runes": [
+    "Electrocute",
+    "Sudden Impact",
+    "Chain Assault",
+    "Eyeball Collector",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Banshee's Veil",
+     "Oceanid's Trident"
+    ],
+    "vs Burst Damage": [
+     "Banshee's Veil",
+     "Zhonya's Hourglass"
+    ]
+   }
+  },
+  "bard": {
+   "slug": "bard",
+   "starting": [
+    "Spectral Sickle"
+   ],
+   "core": [
+    "Lich Bane",
+    "Rabadon's Deathcap",
+    "Void Staff"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Black Mist Scythe",
+    "Boots of Mana",
+    "Lich Bane",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Infinity Orb"
+   ],
+   "keystone": "Electrocute",
+   "runes": [
+    "Electrocute",
+    "Cheap Shot",
+    "Chain Assault",
+    "Zombie Ward",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Infinity Orb",
+     "Banshee's Veil"
+    ],
+    "vs Shielding": [
+     "Infinity Orb",
+     "Oceanid's Trident"
+    ],
+    "vs Healing": [
+     "Infinity Orb",
+     "Morellonomicon"
+    ]
+   }
+  },
+  "blitzcrank": {
+   "slug": "blitzcrank",
+   "starting": [
+    "Relic Shield"
+   ],
+   "core": [
+    "Yordle Trap",
+    "Zeke's Convergence",
+    "Warmog's Armor"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Bulwark of the Mountain",
+    "Yordle Trap",
+    "Plated Steelcaps",
+    "Zeke's Convergence",
+    "Warmog's Armor",
+    "Frozen Heart"
+   ],
+   "keystone": "Ice Overlord",
+   "runes": [
+    "Ice Overlord",
+    "Courage of the Colossus",
+    "Second Wind",
+    "Perseverance",
+    "Hextech Flashtraption"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Healing": [
+     "Frozen Heart",
+     "Thornmail"
+    ],
+    "vs Critical Strike Damage": [
+     "Frozen Heart",
+     "Randuin's Omen"
+    ]
+   }
+  },
+  "brand": {
+   "slug": "brand",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Blackfire Torch",
+    "Liandry's Torment",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Blackfire Torch",
+    "Liandry's Torment",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Malignance"
+   ],
+   "keystone": "Electrocute",
+   "runes": [
+    "Electrocute",
+    "Manaflow Band",
+    "Transcendence",
+    "Scorch",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Banshee's Veil",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Malignance",
+     "Banshee's Veil"
+    ],
+    "vs Burst Damage": [
+     "Malignance",
+     "Zhonya's Hourglass",
+     "Spectral Sickle",
+     "Liandry's Torment",
+     "Rylai's Crystal Scepter",
+     "Blackfire Torch",
+     "Boots of Mana",
+     "Black Mist Scythe",
+     "Boots of Mana",
+     "Liandry's Torment",
+     "Rylai's Crystal Scepter",
+     "Blackfire Torch",
+     "Banshee's Veil",
+     "Flash",
+     "Heal",
+     "Heal",
+     "Ignite",
+     "Arcane Comet",
+     "Cheap Shot",
+     "Tyrant",
+     "Eyeball Collector",
+     "Bone Plating"
+    ],
+    "vs Healing": [
+     "Banshee's Veil",
+     "Morellonomicon"
+    ]
+   }
+  },
+  "braum": {
+   "slug": "braum",
+   "starting": [
+    "Relic Shield"
+   ],
+   "core": [
+    "Knight's Vow",
+    "Radiant Virtue",
+    "Warmog's Armor"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Bulwark of the Mountain",
+    "Plated Steelcaps",
+    "Knight's Vow",
+    "Radiant Virtue",
+    "Warmog's Armor",
+    "Amaranth's Twinguard"
+   ],
+   "keystone": "Guardian",
+   "runes": [
+    "Guardian",
+    "Font of Life",
+    "Second Wind",
+    "Perseverance",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Attack Speed": [
+     "Amaranth's Twinguard",
+     "Frozen Heart"
+    ],
+    "vs Healing": [
+     "Amaranth's Twinguard",
+     "Thornmail"
+    ],
+    "vs Critical Strike Damage": [
+     "Amaranth's Twinguard",
+     "Randuin's Omen"
+    ]
+   }
+  },
+  "caitlyn": {
+   "slug": "caitlyn",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "The Collector",
+    "Hexoptics C44",
+    "Lord Dominik's Regard"
+   ],
+   "boots": [
+    "Berserker's Greaves",
+    "Galeforce"
+   ],
+   "final": [
+    "The Collector",
+    "Berserker's Greaves",
+    "Hexoptics C44",
+    "Lord Dominik's Regard",
+    "Infinity Edge",
+    "Bloodthirster",
+    "Galeforce"
+   ],
+   "keystone": "Lethal Tempo",
+   "runes": [
+    "Lethal Tempo",
+    "Brutal",
+    "Cut Down",
+    "Legend: Bloodline",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Crowd Control": [
+     "Bloodthirster",
+     "Mercurial Scimitar"
+    ],
+    "vs Burst Damage": [
+     "Bloodthirster",
+     "Guardian Angel"
+    ],
+    "vs Tanks": [
+     "Bloodthirster",
+     "Blade of the Ruined King"
+    ]
+   }
+  },
+  "camille": {
+   "slug": "camille",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Trinity Force",
+    "Hullbreaker",
+    "Sterak's Gage"
+   ],
+   "boots": [
+    "Plated Steelcaps",
+    "Goredrinker"
+   ],
+   "final": [
+    "Plated Steelcaps",
+    "Trinity Force",
+    "Hullbreaker",
+    "Sterak's Gage",
+    "Death's Dance",
+    "Eclipse",
+    "Goredrinker"
+   ],
+   "keystone": "Grasp of the Undying",
+   "runes": [
+    "Grasp of the Undying",
+    "Demolish",
+    "Second Wind",
+    "Perseverance",
+    "Scorch"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Burst Damage": [
+     "Eclipse",
+     "Guardian Angel"
+    ],
+    "vs Tanks": [
+     "Eclipse",
+     "Blade of the Ruined King"
+    ],
+    "vs Shielding": [
+     "Eclipse",
+     "Serpent's Fang",
+     "Long Sword",
+     "Trinity Force",
+     "Eclipse",
+     "Death's Dance",
+     "Gluttonous Greaves",
+     "Trinity Force",
+     "Gluttonous Greaves",
+     "Eclipse",
+     "Death's Dance",
+     "Hullbreaker",
+     "Amaranth's Twinguard",
+     "Flash",
+     "Smite",
+     "Conqueror",
+     "Battle Zeal",
+     "Cut Down",
+     "Legend: Alacrity",
+     "Transcendence"
+    ]
+   }
+  },
+  "chogath": {
+   "slug": "chogath",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Heartsteel",
+    "Unending Despair",
+    "Gargoyle Stoneplate"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Plated Steelcaps",
+    "Heartsteel",
+    "Unending Despair",
+    "Gargoyle Stoneplate",
+    "Thornmail",
+    "Amaranth's Twinguard"
+   ],
+   "keystone": "Grasp of the Undying",
+   "runes": [
+    "Grasp of the Undying",
+    "Unshakeable",
+    "Second Wind",
+    "Overgrowth",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Critial Strike Damage": [
+     "Thornmail",
+     "Randuin's Omen"
+    ]
+   }
+  },
+  "corki": {
+   "slug": "corki",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Essence Reaver",
+    "Stormrazor",
+    "Lord Dominik's Regard"
+   ],
+   "boots": [
+    "Gluttonous Greaves"
+   ],
+   "final": [
+    "Gluttonous Greaves",
+    "Essence Reaver",
+    "Stormrazor",
+    "Lord Dominik's Regard",
+    "Infinity Edge",
+    "Bloodthirster"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Brutal",
+    "Cut Down",
+    "Legend: Alacrity",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Burst Damage": [
+     "Bloodthirster",
+     "Guardian Angel"
+    ],
+    "vs Crowd Control": [
+     "Bloodthirster",
+     "Mercurial Scimitar"
+    ]
+   }
+  },
+  "darius": {
+   "slug": "darius",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Stridebreaker",
+    "Sterak's Gage",
+    "Amaranth's Twinguard"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Plated Steelcaps",
+    "Stridebreaker",
+    "Sterak's Gage",
+    "Amaranth's Twinguard",
+    "Force of Nature",
+    "Randuin's Omen"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Unshakeable",
+    "Second Wind",
+    "Perseverance",
+    "Nimbus Cloak"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Healing": [
+     "Guardian Angel",
+     "Mortal Reminder"
+    ]
+   }
+  },
+  "diana": {
+   "slug": "diana",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Lich Bane",
+    "Infinity Orb",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Lich Bane",
+    "Infinity Orb",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Banshee's Veil"
+   ],
+   "keystone": "Fleet Footwork",
+   "runes": [
+    "Fleet Footwork",
+    "Sudden Impact",
+    "Chain Assault",
+    "Eyeball Collector",
+    "Absolute Focus"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Banshee's Veil",
+     "Oceanid's Trident"
+    ],
+    "vs Burst Damage": [
+     "Banshee's Veil",
+     "Zhonya's Hourglass"
+    ]
+   }
+  },
+  "drmundo": {
+   "slug": "dr-mundo",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Heartsteel",
+    "Unending Despair",
+    "Thornmail"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Plated Steelcaps",
+    "Heartsteel",
+    "Unending Despair",
+    "Thornmail",
+    "Amaranth's Twinguard",
+    "Force of Nature"
+   ],
+   "keystone": "Grasp of the Undying",
+   "runes": [
+    "Grasp of the Undying",
+    "Demolish",
+    "Second Wind",
+    "Overgrowth",
+    "Last Stand"
+   ],
+   "situational": {
+    "vs Ability Power": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Critical Strike Damage": [
+     "Force of Nature",
+     "Randuin's Omen"
+    ]
+   }
+  },
+  "draven": {
+   "slug": "draven",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "The Collector",
+    "Essence Reaver",
+    "Lord Dominik's Regard"
+   ],
+   "boots": [
+    "Gluttonous Greaves"
+   ],
+   "final": [
+    "The Collector",
+    "Gluttonous Greaves",
+    "Essence Reaver",
+    "Lord Dominik's Regard",
+    "Infinity Edge",
+    "Bloodthirster"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Brutal",
+    "Cut Down",
+    "Legend: Alacrity",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Crowd Control": [
+     "Bloodthirster",
+     "Mercurial Scimitar"
+    ],
+    "vs Burst Damage": [
+     "Bloodthirster",
+     "Guardian Angel"
+    ]
+   }
+  },
+  "ekko": {
+   "slug": "ekko",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Dusk and Dawn",
+    "Nashor's Tooth",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Dusk and Dawn",
+    "Nashor's Tooth",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Infinity Orb"
+   ],
+   "keystone": "Fleet Footwork",
+   "runes": [
+    "Fleet Footwork",
+    "Sudden Impact",
+    "Hubris",
+    "Eyeball Collector",
+    "Absolute Focus"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Infinity Orb",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Infinity Orb",
+     "Banshee's Veil"
+    ],
+    "vs Burst Damage": [
+     "Infinity Orb",
+     "Zhonya's Hourglass"
+    ]
+   }
+  },
+  "evelynn": {
+   "slug": "evelynn",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Lich Bane",
+    "Stormsurge",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Lich Bane",
+    "Stormsurge",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Infinity Orb"
+   ],
+   "keystone": "Electrocute",
+   "runes": [
+    "Electrocute",
+    "Sudden Impact",
+    "Chain Assault",
+    "Eyeball Collector",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Infinity Orb",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Infinity Orb",
+     "Banshee's Veil"
+    ],
+    "vs Burst Damage": [
+     "Infinity Orb",
+     "Zhonya's Hourglass"
+    ]
+   }
+  },
+  "ezreal": {
+   "slug": "ezreal",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Manamune",
+    "Trinity Force",
+    "Serylda's Grudge"
+   ],
+   "boots": [
+    "Gluttonous Greaves"
+   ],
+   "final": [
+    "Muramana",
+    "Gluttonous Greaves",
+    "Trinity Force",
+    "Serylda's Grudge",
+    "Blade of the Ruined King",
+    "Guardian Angel"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Brutal",
+    "Cut Down",
+    "Legend: Bloodline",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Ability Power": [
+     "Guardian Angel",
+     "Maw of Malmortius"
+    ],
+    "vs Crowd Control": [
+     "Guardian Angel",
+     "Mercurial Scimitar"
+    ]
+   }
+  },
+  "fiddlesticks": {
+   "slug": "fiddlesticks",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Hextech Rocketbelt",
+    "Malignance",
+    "Liandry's Torment"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Hextech Rocketbelt",
+    "Malignance",
+    "Liandry's Torment",
+    "Bloodletter's Curse",
+    "Infinity Orb"
+   ],
+   "keystone": "Dark Harvest",
+   "runes": [
+    "Dark Harvest",
+    "Axiom Arcanist",
+    "Absolute Focus",
+    "Gathering Storm",
+    "Legend: Haste"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Infinity Orb",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Infinity Orb",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "fiora": {
+   "slug": "fiora",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Trinity Force",
+    "Eclipse",
+    "Hullbreaker"
+   ],
+   "boots": [
+    "Plated Steelcaps",
+    "Goredrinker"
+   ],
+   "final": [
+    "Plated Steelcaps",
+    "Trinity Force",
+    "Eclipse",
+    "Hullbreaker",
+    "Death's Dance",
+    "Sterak's Gage",
+    "Goredrinker"
+   ],
+   "keystone": "Grasp of the Undying",
+   "runes": [
+    "Grasp of the Undying",
+    "Demolish",
+    "Second Wind",
+    "Perseverance",
+    "Sudden Impact"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Ability Power": [
+     "Sterak's Gage",
+     "Maw of Malmortius"
+    ],
+    "vs Tanks": [
+     "Sterak's Gage",
+     "Blade of the Ruined King"
+    ],
+    "vs Crowd Control": [
+     "Sterak's Gage",
+     "Mercurial Scimitar"
+    ],
+    "vs Shielding": [
+     "Sterak's Gage",
+     "Serpent's Fang"
+    ]
+   }
+  },
+  "fizz": {
+   "slug": "fizz",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Lich Bane",
+    "Rabadon's Deathcap",
+    "Infinity Orb"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Lich Bane",
+    "Rabadon's Deathcap",
+    "Infinity Orb",
+    "Void Staff",
+    "Zhonya's Hourglass"
+   ],
+   "keystone": "Fleet Footwork",
+   "runes": [
+    "Fleet Footwork",
+    "Sudden Impact",
+    "Chain Assault",
+    "Eyeball Collector",
+    "Absolute Focus"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Infinity Orb",
+     "Oceanid's Trident"
+    ]
+   }
+  },
+  "galio": {
+   "slug": "galio",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Hollow Radiance",
+    "Unending Despair",
+    "Riftmaker"
+   ],
+   "boots": [
+    "Mercury's Treads"
+   ],
+   "final": [
+    "Mercury's Treads",
+    "Hollow Radiance",
+    "Unending Despair",
+    "Riftmaker",
+    "Thornmail",
+    "Amaranth's Twinguard"
+   ],
+   "keystone": "Ice Overlord",
+   "runes": [
+    "Ice Overlord",
+    "Courage of the Colossus",
+    "Second Wind",
+    "Overgrowth",
+    "Sudden Impact"
+   ],
+   "situational": {
+    "vs Attack Damage": [
+     "Mercury's Treads",
+     "Plated Steelcaps"
+    ],
+    "vs Attack Speed": [
+     "Amaranth's Twinguard",
+     "Frozen Heart"
+    ],
+    "vs Critical Strike Damage": [
+     "Amaranth's Twinguard",
+     "Randuin's Omen"
+    ]
+   }
+  },
+  "garen": {
+   "slug": "garen",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Black Cleaver",
+    "Hullbreaker",
+    "Dead Man's Plate"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Plated Steelcaps",
+    "Black Cleaver",
+    "Hullbreaker",
+    "Dead Man's Plate",
+    "Force of Nature",
+    "Sterak's Gage"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Demolish",
+    "Second Wind",
+    "Perseverance",
+    "Celerity"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Healing": [
+     "Sterak's Gage",
+     "Thornmail"
+    ]
+   }
+  },
+  "gnar": {
+   "slug": "gnar",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Trinity Force",
+    "Black Cleaver",
+    "Sterak's Gage"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Plated Steelcaps",
+    "Trinity Force",
+    "Black Cleaver",
+    "Sterak's Gage",
+    "Amaranth's Twinguard",
+    "Guardian Angel"
+   ],
+   "keystone": "Fleet Footwork",
+   "runes": [
+    "Fleet Footwork",
+    "Demolish",
+    "Bone Plating",
+    "Perseverance",
+    "Brutal"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Critical Strike Damage": [
+     "Guardian Angel",
+     "Randuin's Omen"
+    ],
+    "For Split Pushing": [
+     "Guardian Angel",
+     "Hullbreaker"
+    ]
+   }
+  },
+  "gragas": {
+   "slug": "gragas",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Lich Bane",
+    "Infinity Orb",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Lich Bane",
+    "Infinity Orb",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Zhonya's Hourglass"
+   ],
+   "keystone": "First Strike",
+   "runes": [
+    "First Strike",
+    "Sudden Impact",
+    "Chain Assault",
+    "Eyeball Collector",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Zhonya's Hourglass",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Zhonya's Hourglass",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "graves": {
+   "slug": "graves",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "The Collector",
+    "Galeforce",
+    "Lord Dominik's Regard"
+   ],
+   "boots": [
+    "Gluttonous Greaves",
+    "Galeforce"
+   ],
+   "final": [
+    "Gluttonous Greaves",
+    "The Collector",
+    "Galeforce",
+    "Lord Dominik's Regard",
+    "Infinity Edge",
+    "Bloodthirster",
+    "Galeforce"
+   ],
+   "keystone": "Fleet Footwork",
+   "runes": [
+    "Fleet Footwork",
+    "Sudden Impact",
+    "Tyrant",
+    "Eyeball Collector",
+    "Absolute Focus"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Burst Damage": [
+     "Bloodthirster",
+     "Guardian Angel"
+    ],
+    "vs Crowd Control": [
+     "Bloodthirster",
+     "Mercurial Scimitar"
+    ],
+    "vs Shielding": [
+     "Bloodthirster",
+     "Serpent's Fang"
+    ],
+    "vs Ability Power": [
+     "Bloodthirster",
+     "Maw of Malmortius"
+    ]
+   }
+  },
+  "gwen": {
+   "slug": "gwen",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Dusk and Dawn",
+    "Riftmaker",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Plated Steelcaps",
+    "Dusk and Dawn",
+    "Riftmaker",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Zhonya's Hourglass"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Battle Zeal",
+    "Last Stand",
+    "Legend: Bloodline",
+    "Second Wind"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Shielding": [
+     "Zhonya's Hourglass",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Zhonya's Hourglass",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "hecarim": {
+   "slug": "hecarim",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Manamune",
+    "Black Cleaver",
+    "Death's Dance"
+   ],
+   "boots": [
+    "Ionian Boots of Lucidity"
+   ],
+   "final": [
+    "Muramana",
+    "Ionian Boots of Lucidity",
+    "Black Cleaver",
+    "Death's Dance",
+    "Spear of Shojin",
+    "Guardian Angel"
+   ],
+   "keystone": "Phase Rush",
+   "runes": [
+    "Phase Rush",
+    "Axiom Arcanist",
+    "Transcendence",
+    "Nimbus Cloak",
+    "Legend: Haste"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Guardian Angel",
+     "Serpent's Fang"
+    ],
+    "vs Crowd Control": [
+     "Guardian Angel",
+     "Mercurial Scimitar"
+    ]
+   }
+  },
+  "heimerdinger": {
+   "slug": "heimerdinger",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Malignance",
+    "Stormsurge",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Malignance",
+    "Stormsurge",
+    "Rabadon's Deathcap",
+    "Infinity Orb",
+    "Zhonya's Hourglass"
+   ],
+   "keystone": "First Strike",
+   "runes": [
+    "First Strike",
+    "Cheap Shot",
+    "Chain Assault",
+    "Eyeball Collector",
+    "Legend: Haste"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Zhonya's Hourglass",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Zhonya's Hourglass",
+     "Banshee's Veil"
+    ],
+    "vs Tanks": [
+     "Zhonya's Hourglass",
+     "Void Staff"
+    ]
+   }
+  },
+  "hwei": {
+   "slug": "hwei",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Blackfire Torch",
+    "Infinity Orb",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Blackfire Torch",
+    "Infinity Orb",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Liandry's Torment"
+   ],
+   "keystone": "Arcane Comet",
+   "runes": [
+    "Arcane Comet",
+    "Manaflow Band",
+    "Transcendence",
+    "Scorch",
+    "Legend: Haste"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Liandry's Torment",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Liandry's Torment",
+     "Banshee's Veil"
+    ],
+    "vs Burst Damage": [
+     "Liandry's Torment",
+     "Zhonya's Hourglass"
+    ]
+   }
+  },
+  "irelia": {
+   "slug": "irelia",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Blade of the Ruined King",
+    "Hullbreaker",
+    "Death's Dance"
+   ],
+   "boots": [
+    "Gluttonous Greaves"
+   ],
+   "final": [
+    "Blade of the Ruined King",
+    "Gluttonous Greaves",
+    "Hullbreaker",
+    "Death's Dance",
+    "Terminus",
+    "Amaranth's Twinguard"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Demolish",
+    "Second Wind",
+    "Perseverance",
+    "Last Stand"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Terminus",
+     "Mercurial Scimitar"
+    ]
+   }
+  },
+  "janna": {
+   "slug": "janna",
+   "starting": [
+    "Spectral Sickle"
+   ],
+   "core": [
+    "Ardent Censer",
+    "Harmonic Echo",
+    "Knight's Vow"
+   ],
+   "boots": [
+    "Ionian Boots of Lucidity"
+   ],
+   "final": [
+    "Black Mist Scythe",
+    "Ardent Censer",
+    "Ionian Boots of Lucidity",
+    "Harmonic Echo",
+    "Knight's Vow",
+    "Staff of Flowing Water"
+   ],
+   "keystone": "Aery",
+   "runes": [
+    "Aery",
+    "Font of Life",
+    "Bone Plating",
+    "Revitalize",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Staff of Flowing Water",
+     "Mikael's Blessing"
+    ]
+   }
+  },
+  "jarvaniv": {
+   "slug": "jarvan-iv",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Trinity Force",
+    "Radiant Virtue",
+    "Force of Nature"
+   ],
+   "boots": [
+    "Plated Steelcaps",
+    "Goredrinker"
+   ],
+   "final": [
+    "Trinity Force",
+    "Plated Steelcaps",
+    "Radiant Virtue",
+    "Force of Nature",
+    "Zeke's Convergence",
+    "Frozen Heart",
+    "Goredrinker"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Unshakeable",
+    "Bone Plating",
+    "Perseverance",
+    "Triumph"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Healing": [
+     "Frozen Heart",
+     "Thornmail"
+    ],
+    "vs Critical Strike Damage": [
+     "Frozen Heart",
+     "Randuin's Omen"
+    ]
+   }
+  },
+  "jax": {
+   "slug": "jax",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Dusk and Dawn",
+    "Blade of the Ruined King",
+    "Hullbreaker"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Plated Steelcaps",
+    "Dusk and Dawn",
+    "Blade of the Ruined King",
+    "Hullbreaker",
+    "Zhonya's Hourglass",
+    "Amaranth's Twinguard"
+   ],
+   "keystone": "Grasp of the Undying",
+   "runes": [
+    "Grasp of the Undying",
+    "Brutal",
+    "Last Stand",
+    "Legend: Haste",
+    "Second Wind"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Attack Speed": [
+     "Amaranth's Twinguard",
+     "Frozen Heart"
+    ],
+    "vs Critical Strike Damage": [
+     "Amaranth's Twinguard",
+     "Randuin's Omen"
+    ],
+    "vs Shielding": [
+     "Zhonya's Hourglass",
+     "Oceanid's Trident"
+    ]
+   }
+  },
+  "jayce": {
+   "slug": "jayce",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Youmuu's Ghostblade",
+    "Serpent's Fang",
+    "Serylda's Grudge"
+   ],
+   "boots": [
+    "Boots of Dynamism"
+   ],
+   "final": [
+    "Youmuu's Ghostblade",
+    "Boots of Dynamism",
+    "Serpent's Fang",
+    "Serylda's Grudge",
+    "Edge of Night",
+    "Guardian Angel"
+   ],
+   "keystone": "First Strike",
+   "runes": [
+    "First Strike",
+    "Sudden Impact",
+    "Chain Assault",
+    "Eyeball Collector",
+    "Bone Plating"
+   ],
+   "situational": {}
+  },
+  "jhin": {
+   "slug": "jhin",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "The Collector",
+    "Infinity Edge",
+    "Lord Dominik's Regard"
+   ],
+   "boots": [
+    "Gluttonous Greaves",
+    "Galeforce"
+   ],
+   "final": [
+    "The Collector",
+    "Gluttonous Greaves",
+    "Infinity Edge",
+    "Lord Dominik's Regard",
+    "Rapid Firecannon",
+    "Bloodthirster",
+    "Galeforce"
+   ],
+   "keystone": "Dark Harvest",
+   "runes": [
+    "Dark Harvest",
+    "Battle Zeal",
+    "Cut Down",
+    "Legend: Bloodline",
+    "Celerity"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "For More Mobility": [
+     "Rapid Firecannon",
+     "Galeforce"
+    ],
+    "vs Burst Damage": [
+     "Bloodthirster",
+     "Guardian Angel"
+    ],
+    "vs Crowd Control": [
+     "Bloodthirster",
+     "Mercurial Scimitar"
+    ]
+   }
+  },
+  "jinx": {
+   "slug": "jinx",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Stormrazor",
+    "Yun Tal Wildarrows",
+    "Lord Dominik's Regard"
+   ],
+   "boots": [
+    "Berserker's Greaves",
+    "Galeforce"
+   ],
+   "final": [
+    "Stormrazor",
+    "Berserker's Greaves",
+    "Yun Tal Wildarrows",
+    "Lord Dominik's Regard",
+    "Runaan's Hurricane",
+    "Bloodthirster",
+    "Galeforce"
+   ],
+   "keystone": "Lethal Tempo",
+   "runes": [
+    "Lethal Tempo",
+    "Brutal",
+    "Cut Down",
+    "Legend: Bloodline",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Crowd Control": [
+     "Bloodthirster",
+     "Mercurial Scimitar"
+    ],
+    "vs Burst Damage": [
+     "Bloodthirster",
+     "Guardian Angel"
+    ],
+    "vs Tanks": [
+     "Bloodthirster",
+     "Blade of the Ruined King"
+    ]
+   }
+  },
+  "kaisa": {
+   "slug": "kaisa",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Kraken Slayer",
+    "Guinsoo's Rageblade",
+    "Terminus"
+   ],
+   "boots": [
+    "Berserker's Greaves"
+   ],
+   "final": [
+    "Kraken Slayer",
+    "Berserker's Greaves",
+    "Guinsoo's Rageblade",
+    "Terminus",
+    "Runaan's Hurricane",
+    "Blade of the Ruined King"
+   ],
+   "keystone": "Lethal Tempo",
+   "runes": [
+    "Lethal Tempo",
+    "Brutal",
+    "Cut Down",
+    "Legend: Bloodline",
+    "Bone Plating"
+   ],
+   "situational": {}
+  },
+  "kalista": {
+   "slug": "kalista",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Blade of the Ruined King",
+    "Guinsoo's Rageblade",
+    "Runaan's Hurricane"
+   ],
+   "boots": [
+    "Berserker's Greaves"
+   ],
+   "final": [
+    "Berserker's Greaves",
+    "Blade of the Ruined King",
+    "Guinsoo's Rageblade",
+    "Runaan's Hurricane",
+    "Terminus",
+    "Amaranth's Twinguard"
+   ],
+   "keystone": "Lethal Tempo",
+   "runes": [
+    "Lethal Tempo",
+    "Brutal",
+    "Cut Down",
+    "Legend: Alacrity",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Amaranth's Twinguard",
+     "Mercurial Scimitar"
+    ]
+   }
+  },
+  "karma": {
+   "slug": "karma",
+   "starting": [
+    "Spectral Sickle"
+   ],
+   "core": [
+    "Ardent Censer",
+    "Harmonic Echo",
+    "Echoes of Helia"
+   ],
+   "boots": [
+    "Ionian Boots of Lucidity"
+   ],
+   "final": [
+    "Black Mist Scythe",
+    "Ionian Boots of Lucidity",
+    "Ardent Censer",
+    "Harmonic Echo",
+    "Echoes of Helia",
+    "Redemption"
+   ],
+   "keystone": "Aery",
+   "runes": [
+    "Aery",
+    "Font of Life",
+    "Bone Plating",
+    "Revitalize",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Redemption",
+     "Mikael's Blessing"
+    ]
+   }
+  },
+  "kassadin": {
+   "slug": "kassadin",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Rod of Ages",
+    "Archangel's Staff",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Rod of Ages",
+    "Seraph's Embrace",
+    "Rabadon's Deathcap",
+    "Malignance",
+    "Infinity Orb"
+   ],
+   "keystone": "First Strike",
+   "runes": [
+    "First Strike",
+    "Manaflow Band",
+    "Transcendence",
+    "Gathering Storm",
+    "Sudden Impact"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Infinity Orb",
+     "Oceanid's Trident"
+    ],
+    "vs Tanks": [
+     "Infinity Orb",
+     "Void Staff"
+    ],
+    "vs Crowd Control": [
+     "Infinity Orb",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "katarina": {
+   "slug": "katarina",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Infinity Orb",
+    "Stormsurge",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Infinity Orb",
+    "Stormsurge",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Zhonya's Hourglass"
+   ],
+   "keystone": "First Strike",
+   "runes": [
+    "First Strike",
+    "Sudden Impact",
+    "Chain Assault",
+    "Eyeball Collector",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Zhonya's Hourglass",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Zhonya's Hourglass",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "kayle": {
+   "slug": "kayle",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Nashor's Tooth",
+    "Dusk and Dawn",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Nashor's Tooth",
+    "Dusk and Dawn",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Infinity Orb"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Botanist",
+    "Absolute Focus",
+    "Gathering Storm",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Infinity Orb",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Infinity Orb",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "kayn": {
+   "slug": "kayn",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Manamune",
+    "Youmuu's Ghostblade",
+    "Serpent's Fang"
+   ],
+   "boots": [
+    "Boots of Dynamism"
+   ],
+   "final": [
+    "Boots of Dynamism",
+    "Muramana",
+    "Youmuu's Ghostblade",
+    "Serpent's Fang",
+    "Serylda's Grudge",
+    "Guardian Angel"
+   ],
+   "keystone": "First Strike",
+   "runes": [
+    "First Strike",
+    "Sudden Impact",
+    "Hubris",
+    "Eyeball Collector",
+    "Celerity"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Guardian Angel",
+     "Edge of Night"
+    ]
+   }
+  },
+  "kennen": {
+   "slug": "kennen",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Stormsurge",
+    "Hextech Rocketbelt",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Stormsurge",
+    "Hextech Rocketbelt",
+    "Rabadon's Deathcap",
+    "Infinity Orb",
+    "Void Staff"
+   ],
+   "keystone": "Electrocute",
+   "runes": [
+    "Electrocute",
+    "Battle Zeal",
+    "Cut Down",
+    "Legend: Bloodline",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Infinity Orb",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Infinity Orb",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "khazix": {
+   "slug": "khazix",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Youmuu's Ghostblade",
+    "Serpent's Fang",
+    "Serylda's Grudge"
+   ],
+   "boots": [
+    "Gluttonous Greaves"
+   ],
+   "final": [
+    "Gluttonous Greaves",
+    "Youmuu's Ghostblade",
+    "Serpent's Fang",
+    "Serylda's Grudge",
+    "Eclipse",
+    "Guardian Angel"
+   ],
+   "keystone": "Dark Harvest",
+   "runes": [
+    "Dark Harvest",
+    "Sudden Impact",
+    "Hubris",
+    "Eyeball Collector",
+    "Absolute Focus"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Guardian Angel",
+     "Edge of Night"
+    ]
+   }
+  },
+  "kindred": {
+   "slug": "kindred",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Kraken Slayer",
+    "The Collector",
+    "Lord Dominik's Regard"
+   ],
+   "boots": [
+    "Berserker's Greaves"
+   ],
+   "final": [
+    "Berserker's Greaves",
+    "Kraken Slayer",
+    "The Collector",
+    "Lord Dominik's Regard",
+    "Stormrazor",
+    "Hexoptics C44"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Brutal",
+    "Cut Down",
+    "Legend: Alacrity",
+    "Absolute Focus"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Burst Damage": [
+     "Hexoptics C44",
+     "Guardian Angel"
+    ],
+    "vs Crowd Control": [
+     "Hexoptics C44",
+     "Mercurial Scimitar"
+    ],
+    "vs Tanks": [
+     "Hexoptics C44",
+     "Blade of the Ruined King"
+    ]
+   }
+  },
+  "kogmaw": {
+   "slug": "kogmaw",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Guinsoo's Rageblade",
+    "Navori Quickblades",
+    "Runaan's Hurricane"
+   ],
+   "boots": [
+    "Berserker's Greaves"
+   ],
+   "final": [
+    "Berserker's Greaves",
+    "Guinsoo's Rageblade",
+    "Navori Quickblades",
+    "Runaan's Hurricane",
+    "Terminus",
+    "Blade of the Ruined King"
+   ],
+   "keystone": "Lethal Tempo",
+   "runes": [
+    "Lethal Tempo",
+    "Brutal",
+    "Cut Down",
+    "Legend: Bloodline",
+    "Bone Plating"
+   ],
+   "situational": {}
+  },
+  "ksante": {
+   "slug": "ksante",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Iceborn Gauntlet",
+    "Unending Despair",
+    "Thornmail"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Plated Steelcaps",
+    "Iceborn Gauntlet",
+    "Unending Despair",
+    "Thornmail",
+    "Amaranth's Twinguard",
+    "Gargoyle Stoneplate"
+   ],
+   "keystone": "Grasp of the Undying",
+   "runes": [
+    "Grasp of the Undying",
+    "Demolish",
+    "Second Wind",
+    "Perseverance",
+    "Last Stand"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Critical Strike Damage": [
+     "Gargoyle Stoneplate",
+     "Randuin's Omen"
+    ],
+    "vs Attack Speed": [
+     "Gargoyle Stoneplate",
+     "Frozen Heart"
+    ]
+   }
+  },
+  "leesin": {
+   "slug": "lee-sin",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Youmuu's Ghostblade",
+    "Trinity Force",
+    "Serylda's Grudge"
+   ],
+   "boots": [
+    "Gluttonous Greaves"
+   ],
+   "final": [
+    "Gluttonous Greaves",
+    "Youmuu's Ghostblade",
+    "Trinity Force",
+    "Serylda's Grudge",
+    "Serpent's Fang",
+    "Guardian Angel"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Battle Zeal",
+    "Cut Down",
+    "Legend: Alacrity",
+    "Absolute Focus"
+   ],
+   "situational": {
+    "vs Ability Power": [
+     "Guardian Angel",
+     "Maw of Malmortius"
+    ]
+   }
+  },
+  "leona": {
+   "slug": "leona",
+   "starting": [
+    "Relic Shield"
+   ],
+   "core": [
+    "Warmog's Armor",
+    "Radiant Virtue",
+    "Dawnshroud"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Bulwark of the Mountain",
+    "Plated Steelcaps",
+    "Warmog's Armor",
+    "Radiant Virtue",
+    "Dawnshroud",
+    "Amaranth's Twinguard"
+   ],
+   "keystone": "Ice Overlord",
+   "runes": [
+    "Ice Overlord",
+    "Unshakeable",
+    "Second Wind",
+    "Perseverance",
+    "Sudden Impact"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Critical Strike Damage": [
+     "Amaranth's Twinguard",
+     "Randuin's Omen"
+    ],
+    "vs Attack Speed": [
+     "Amaranth's Twinguard",
+     "Frozen Heart"
+    ],
+    "vs Healing": [
+     "Amaranth's Twinguard",
+     "Thornmail"
+    ]
+   }
+  },
+  "lillia": {
+   "slug": "lillia",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Liandry's Torment",
+    "Riftmaker",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Liandry's Torment",
+    "Riftmaker",
+    "Rabadon's Deathcap",
+    "Bloodletter's Curse",
+    "Amaranth's Twinguard"
+   ],
+   "keystone": "Phase Rush",
+   "runes": [
+    "Phase Rush",
+    "Battle Zeal",
+    "Cut Down",
+    "Legend: Bloodline",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Amaranth's Twinguard",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Amaranth's Twinguard",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "lissandra": {
+   "slug": "lissandra",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Malignance",
+    "Cryptbloom",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Malignance",
+    "Cryptbloom",
+    "Rabadon's Deathcap",
+    "Infinity Orb",
+    "Zhonya's Hourglass"
+   ],
+   "keystone": "Electrocute",
+   "runes": [
+    "Electrocute",
+    "Cheap Shot",
+    "Chain Assault",
+    "Eyeball Collector",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Zhonya's Hourglass",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Zhonya's Hourglass",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "lucian": {
+   "slug": "lucian",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Essence Reaver",
+    "Stormrazor",
+    "Lord Dominik's Regard"
+   ],
+   "boots": [
+    "Gluttonous Greaves",
+    "Galeforce"
+   ],
+   "final": [
+    "Essence Reaver",
+    "Gluttonous Greaves",
+    "Stormrazor",
+    "Lord Dominik's Regard",
+    "Infinity Edge",
+    "Bloodthirster",
+    "Galeforce"
+   ],
+   "keystone": "Empowerment",
+   "runes": [
+    "Empowerment",
+    "Brutal",
+    "Cut Down",
+    "Legend: Alacrity",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Burst Damage": [
+     "Bloodthirster",
+     "Guardian Angel"
+    ],
+    "vs Crowd Control": [
+     "Bloodthirster",
+     "Mercurial Scimitar"
+    ]
+   }
+  },
+  "lulu": {
+   "slug": "lulu",
+   "starting": [
+    "Spectral Sickle"
+   ],
+   "core": [
+    "Ardent Censer",
+    "Harmonic Echo",
+    "Redemption"
+   ],
+   "boots": [
+    "Ionian Boots of Lucidity"
+   ],
+   "final": [
+    "Black Mist Scythe",
+    "Ardent Censer",
+    "Ionian Boots of Lucidity",
+    "Harmonic Echo",
+    "Redemption",
+    "Knight's Vow"
+   ],
+   "keystone": "Aery",
+   "runes": [
+    "Aery",
+    "Font of Life",
+    "Bone Plating",
+    "Revitalize",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Redemption",
+     "Mikael's Blessing"
+    ]
+   }
+  },
+  "lux": {
+   "slug": "lux",
+   "starting": [
+    "Spectral Sickle"
+   ],
+   "core": [
+    "Luden's Echo",
+    "Infinity Orb",
+    "Void Staff"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Black Mist Scythe",
+    "Boots of Mana",
+    "Luden's Echo",
+    "Infinity Orb",
+    "Void Staff",
+    "Rabadon's Deathcap"
+   ],
+   "keystone": "Arcane Comet",
+   "runes": [
+    "Arcane Comet",
+    "Manaflow Band",
+    "Transcendence",
+    "Scorch",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Zhonya's Hourglass",
+     "Banshee's Veil"
+    ],
+    "vs Shielding": [
+     "Zhonya's Hourglass",
+     "Oceanid's Trident"
+    ],
+    "vs Burst Damage": [
+     "Rabadon's Deathcap",
+     "Zhonya's Hourglass",
+     "Amplifying Tome",
+     "Luden's Echo",
+     "Rabadon's Deathcap",
+     "Infinity Orb",
+     "Boots of Mana",
+     "Boots of Mana",
+     "Luden's Echo",
+     "Rabadon's Deathcap",
+     "Infinity Orb",
+     "Void Staff",
+     "Zhonya's Hourglass",
+     "Flash",
+     "Ignite",
+     "First Strike",
+     "Cheap Shot",
+     "Chain Assault",
+     "Eyeball Collector",
+     "Transcendence"
+    ]
+   }
+  },
+  "malphite": {
+   "slug": "malphite",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Iceborn Gauntlet",
+    "Thornmail",
+    "Frozen Heart"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Plated Steelcaps",
+    "Iceborn Gauntlet",
+    "Thornmail",
+    "Frozen Heart",
+    "Force of Nature",
+    "Amaranth's Twinguard"
+   ],
+   "keystone": "Grasp of the Undying",
+   "runes": [
+    "Grasp of the Undying",
+    "Unshakeable",
+    "Second Wind",
+    "Overgrowth",
+    "Empowered Attack"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Critical Strike Damage": [
+     "Force of Nature",
+     "Randuin's Omen"
+    ]
+   }
+  },
+  "maokai": {
+   "slug": "maokai",
+   "starting": [
+    "Relic Shield"
+   ],
+   "core": [
+    "Radiant Virtue",
+    "Thornmail",
+    "Force of Nature"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Bulwark of the Mountain",
+    "Plated Steelcaps",
+    "Radiant Virtue",
+    "Thornmail",
+    "Force of Nature",
+    "Frozen Heart"
+   ],
+   "keystone": "Ice Overlord",
+   "runes": [
+    "Ice Overlord",
+    "Courage of the Colossus",
+    "Second Wind",
+    "Perseverance",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Critical Strike Damage": [
+     "Frozen Heart",
+     "Randuin's Omen"
+    ]
+   }
+  },
+  "masteryi": {
+   "slug": "master-yi",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Kraken Slayer",
+    "Guinsoo's Rageblade",
+    "Blade of the Ruined King"
+   ],
+   "boots": [
+    "Berserker's Greaves"
+   ],
+   "final": [
+    "Kraken Slayer",
+    "Berserker's Greaves",
+    "Guinsoo's Rageblade",
+    "Blade of the Ruined King",
+    "Terminus",
+    "Death's Dance"
+   ],
+   "keystone": "Lethal Tempo",
+   "runes": [
+    "Lethal Tempo",
+    "Triumph",
+    "Cut Down",
+    "Legend: Alacrity",
+    "Perseverance"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Terminus",
+     "Mercurial Scimitar"
+    ]
+   }
+  },
+  "mel": {
+   "slug": "mel",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Luden's Echo",
+    "Infinity Orb",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Luden's Echo",
+    "Infinity Orb",
+    "Rabadon's Deathcap",
+    "Cryptbloom",
+    "Liandry's Torment"
+   ],
+   "keystone": "Arcane Comet",
+   "runes": [
+    "Arcane Comet",
+    "Manaflow Band",
+    "Transcendence",
+    "Nimbus Cloak",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Liandry's Torment",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Liandry's Torment",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "milio": {
+   "slug": "milio",
+   "starting": [
+    "Relic Shield"
+   ],
+   "core": [
+    "Ardent Censer",
+    "Harmonic Echo",
+    "Redemption"
+   ],
+   "boots": [
+    "Ionian Boots of Lucidity"
+   ],
+   "final": [
+    "Bulwark of the Mountain",
+    "Ardent Censer",
+    "Ionian Boots of Lucidity",
+    "Harmonic Echo",
+    "Redemption",
+    "Knight's Vow"
+   ],
+   "keystone": "Aery",
+   "runes": [
+    "Aery",
+    "Font of Life",
+    "Bone Plating",
+    "Revitalize",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Redemption",
+     "Mikael's Blessing"
+    ]
+   }
+  },
+  "missfortune": {
+   "slug": "miss-fortune",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "The Collector",
+    "Stormrazor",
+    "Lord Dominik's Regard"
+   ],
+   "boots": [
+    "Boots of Dynamism"
+   ],
+   "final": [
+    "The Collector",
+    "Boots of Dynamism",
+    "Stormrazor",
+    "Lord Dominik's Regard",
+    "Infinity Edge",
+    "Bloodthirster"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Brutal",
+    "Cut Down",
+    "Legend: Alacrity",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Burst Damage": [
+     "Bloodthirster",
+     "Guardian Angel"
+    ],
+    "vs Crowd Control": [
+     "Bloodthirster",
+     "Mercurial Scimitar"
+    ]
+   }
+  },
+  "mordekaiser": {
+   "slug": "mordekaiser",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Liandry's Torment",
+    "Riftmaker",
+    "Hextech Rocketbelt"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Liandry's Torment",
+    "Riftmaker",
+    "Hextech Rocketbelt",
+    "Bloodletter's Curse",
+    "Rabadon's Deathcap"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Demolish",
+    "Second Wind",
+    "Overgrowth",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Rabadon's Deathcap",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Rabadon's Deathcap",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "morgana": {
+   "slug": "morgana",
+   "starting": [
+    "Spectral Sickle"
+   ],
+   "core": [
+    "Liandry's Torment",
+    "Rylai's Crystal Scepter",
+    "Blackfire Torch"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Black Mist Scythe",
+    "Boots of Mana",
+    "Liandry's Torment",
+    "Rylai's Crystal Scepter",
+    "Blackfire Torch",
+    "Zhonya's Hourglass"
+   ],
+   "keystone": "Arcane Comet",
+   "runes": [
+    "Arcane Comet",
+    "Manaflow Band",
+    "Transcendence",
+    "Scorch",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Rabadon's Deathcap",
+     "Oceanid's Trident"
+    ],
+    "vs Tanks": [
+     "Rabadon's Deathcap",
+     "Cryptbloom"
+    ]
+   }
+  },
+  "nami": {
+   "slug": "nami",
+   "starting": [
+    "Spectral Sickle"
+   ],
+   "core": [
+    "Tear of the Goddess",
+    "Echoes of Helia",
+    "Whispering Circlet"
+   ],
+   "boots": [
+    "Ionian Boots of Lucidity"
+   ],
+   "final": [
+    "Black Mist Scythe",
+    "Diadem of Songs",
+    "Ionian Boots of Lucidity",
+    "Echoes of Helia",
+    "Ardent Censer",
+    "Harmonic Echo"
+   ],
+   "keystone": "Aery",
+   "runes": [
+    "Aery",
+    "Manaflow Band",
+    "Transcendence",
+    "Scorch",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Harmonic Echo",
+     "Mikael's Blessing"
+    ]
+   }
+  },
+  "nasus": {
+   "slug": "nasus",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Trinity Force",
+    "Sundered Sky",
+    "Serylda's Grudge"
+   ],
+   "boots": [
+    "Ionian Boots of Lucidity"
+   ],
+   "final": [
+    "Ionian Boots of Lucidity",
+    "Trinity Force",
+    "Sundered Sky",
+    "Serylda's Grudge",
+    "Amaranth's Twinguard",
+    "Kaenic Rookern"
+   ],
+   "keystone": "Fleet Footwork",
+   "runes": [
+    "Fleet Footwork",
+    "Unshakeable",
+    "Second Wind",
+    "Perseverance",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs Critical Strike Damage": [
+     "Kaenic Rookern",
+     "Randuin's Omen"
+    ],
+    "vs Healing": [
+     "Kaenic Rookern",
+     "Thornmail"
+    ],
+    "vs Attack Speed": [
+     "Kaenic Rookern",
+     "Frozen Heart"
+    ]
+   }
+  },
+  "nautilus": {
+   "slug": "nautilus",
+   "starting": [
+    "Relic Shield"
+   ],
+   "core": [
+    "Warmog's Armor",
+    "Frozen Heart",
+    "Force of Nature"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Bulwark of the Mountain",
+    "Plated Steelcaps",
+    "Warmog's Armor",
+    "Frozen Heart",
+    "Force of Nature",
+    "Thornmail"
+   ],
+   "keystone": "Ice Overlord",
+   "runes": [
+    "Ice Overlord",
+    "Courage of the Colossus",
+    "Second Wind",
+    "Perseverance",
+    "Hextech Flashtraption"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Critical Strike Damage": [
+     "Thornmail",
+     "Randuin's Omen"
+    ]
+   }
+  },
+  "nidalee": {
+   "slug": "nidalee",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Lich Bane",
+    "Infinity Orb",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Lich Bane",
+    "Infinity Orb",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Zhonya's Hourglass"
+   ],
+   "keystone": "Dark Harvest",
+   "runes": [
+    "Dark Harvest",
+    "Sudden Impact",
+    "Tyrant",
+    "Eyeball Collector",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Zhonya's Hourglass",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Zhonya's Hourglass",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "nilah": {
+   "slug": "nilah",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Essence Reaver",
+    "The Collector",
+    "Infinity Edge"
+   ],
+   "boots": [
+    "Gluttonous Greaves"
+   ],
+   "final": [
+    "Gluttonous Greaves",
+    "Essence Reaver",
+    "The Collector",
+    "Infinity Edge",
+    "Lord Dominik's Regard",
+    "Guardian Angel"
+   ],
+   "keystone": "Fleet Footwork",
+   "runes": [
+    "Fleet Footwork",
+    "Brutal",
+    "Cut Down",
+    "Legend: Alacrity",
+    "Absolute Focus"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Crowd Control": [
+     "Guardian Angel",
+     "Mercurial Scimitar"
+    ]
+   }
+  },
+  "nocturne": {
+   "slug": "nocturne",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Duskblade of Draktharr",
+    "Serpent's Fang",
+    "Serylda's Grudge"
+   ],
+   "boots": [
+    "Boots of Dynamism",
+    "Stridebreaker"
+   ],
+   "final": [
+    "Boots of Dynamism",
+    "Duskblade of Draktharr",
+    "Serpent's Fang",
+    "Serylda's Grudge",
+    "Eclipse",
+    "Guardian Angel",
+    "Stridebreaker"
+   ],
+   "keystone": "Electrocute",
+   "runes": [
+    "Electrocute",
+    "Axiom Arcanist",
+    "Transcendence",
+    "Nimbus Cloak",
+    "Legend: Haste"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Eclipse",
+     "Edge of Night"
+    ]
+   }
+  },
+  "norra": {
+   "slug": "norra",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Luden's Echo",
+    "Stormsurge",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Luden's Echo",
+    "Stormsurge",
+    "Rabadon's Deathcap",
+    "Cryptbloom",
+    "Infinity Orb"
+   ],
+   "keystone": "First Strike",
+   "runes": [
+    "First Strike",
+    "Sudden Impact",
+    "Tyrant",
+    "Eyeball Collector",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Infinity Orb",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Infinity Orb",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "nunuampwillump": {
+   "slug": "nunu-amp-willump",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Thornmail",
+    "Force of Nature",
+    "Warmog's Armor"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Plated Steelcaps",
+    "Thornmail",
+    "Force of Nature",
+    "Warmog's Armor",
+    "Frozen Heart",
+    "Amaranth's Twinguard"
+   ],
+   "keystone": "Ice Overlord",
+   "runes": [
+    "Ice Overlord",
+    "Courage of the Colossus",
+    "Second Wind",
+    "Overgrowth",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Critical Strike Damage": [
+     "Warmog's Armor",
+     "Randuin's Omen"
+    ]
+   }
+  },
+  "olaf": {
+   "slug": "olaf",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Trinity Force",
+    "Death's Dance",
+    "Force of Nature"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Trinity Force",
+    "Plated Steelcaps",
+    "Death's Dance",
+    "Force of Nature",
+    "Sterak's Gage",
+    "Amaranth's Twinguard"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Triumph",
+    "Last Stand",
+    "Legend: Alacrity",
+    "Nimbus Cloak"
+   ],
+   "situational": {
+    "vs Ability Power": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Critical Strike Damage": [
+     "Amaranth's Twinguard",
+     "Randuin's Omen"
+    ],
+    "vs Attack Speed": [
+     "Amaranth's Twinguard",
+     "Frozen Heart"
+    ],
+    "vs Tanks / Healing": [
+     "Amaranth's Twinguard",
+     "Mortal Reminder",
+     "Ruby Crystal",
+     "Trinity Force",
+     "Zeke's Convergence",
+     "Hullbreaker",
+     "Plated Steelcaps",
+     "Plated Steelcaps",
+     "Trinity Force",
+     "Zeke's Convergence",
+     "Hullbreaker",
+     "Sterak's Gage",
+     "Overlord's Bloodmail",
+     "Flash",
+     "Ghost",
+     "Ghost",
+     "Barrier",
+     "Conqueror",
+     "Demolish",
+     "Second Wind",
+     "Overgrowth",
+     "Nimbus Cloak"
+    ]
+   }
+  },
+  "orianna": {
+   "slug": "orianna",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Archangel's Staff",
+    "Blackfire Torch",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Seraph's Embrace",
+    "Blackfire Torch",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Infinity Orb"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Manaflow Band",
+    "Transcendence",
+    "Nimbus Cloak",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Infinity Orb",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Infinity Orb",
+     "Banshee's Veil"
+    ],
+    "vs Burst Damage": [
+     "Infinity Orb",
+     "Zhonya's Hourglass"
+    ],
+    "vs Tanks": [
+     "Infinity Orb",
+     "Liandry's Torment"
+    ]
+   }
+  },
+  "ornn": {
+   "slug": "ornn",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Heartsteel",
+    "Sunfire Aegis",
+    "Thornmail"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Heartsteel",
+    "Plated Steelcaps",
+    "Sunfire Aegis",
+    "Thornmail",
+    "Unending Despair",
+    "Kaenic Rookern"
+   ],
+   "keystone": "Grasp of the Undying",
+   "runes": [
+    "Grasp of the Undying",
+    "Demolish",
+    "Second Wind",
+    "Overgrowth",
+    "Legend: Haste"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Ability Power": [
+     "Sunfire Aegis",
+     "Hollow Radiance"
+    ],
+    "vs Critical Strike Damage": [
+     "Amaranth's Twinguard",
+     "Randuin's Omen"
+    ],
+    "vs Attack Speed": [
+     "Amaranth's Twinguard",
+     "Frozen Heart"
+    ],
+    "vs Healing": [
+     "Amaranth's Twinguard",
+     "Thornmail"
+    ]
+   }
+  },
+  "pantheon": {
+   "slug": "pantheon",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Youmuu's Ghostblade",
+    "Blade of the Ruined King",
+    "Serylda's Grudge"
+   ],
+   "boots": [
+    "Boots of Dynamism",
+    "Galeforce"
+   ],
+   "final": [
+    "Boots of Dynamism",
+    "Youmuu's Ghostblade",
+    "Blade of the Ruined King",
+    "Serylda's Grudge",
+    "Edge of Night",
+    "Guardian Angel",
+    "Galeforce"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Triumph",
+    "Cut Down",
+    "Legend: Alacrity",
+    "Absolute Focus"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Youmuu's Ghostblade",
+     "Serpent's Fang"
+    ],
+    "vs Healing": [
+     "Serylda's Grudge",
+     "Mortal Reminder"
+    ]
+   }
+  },
+  "poppy": {
+   "slug": "poppy",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Heartsteel",
+    "Sunfire Aegis",
+    "Thornmail"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Heartsteel",
+    "Plated Steelcaps",
+    "Sunfire Aegis",
+    "Thornmail",
+    "Force of Nature",
+    "Amaranth's Twinguard"
+   ],
+   "keystone": "Grasp of the Undying",
+   "runes": [
+    "Grasp of the Undying",
+    "Demolish",
+    "Second Wind",
+    "Perseverance",
+    "Scorch"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Ability Power": [
+     "Sunfire Aegis",
+     "Hollow Radiance"
+    ],
+    "vs Critical Strike Damage": [
+     "Amaranth's Twinguard",
+     "Randuin's Omen"
+    ],
+    "vs Attack Speed": [
+     "Amaranth's Twinguard",
+     "Frozen Heart"
+    ]
+   }
+  },
+  "pyke": {
+   "slug": "pyke",
+   "starting": [
+    "Spectral Sickle"
+   ],
+   "core": [
+    "Youmuu's Ghostblade",
+    "Serpent's Fang",
+    "Edge of Night"
+   ],
+   "boots": [
+    "Ionian Boots of Lucidity"
+   ],
+   "final": [
+    "Black Mist Scythe",
+    "Ionian Boots of Lucidity",
+    "Youmuu's Ghostblade",
+    "Serpent's Fang",
+    "Edge of Night",
+    "Guardian Angel"
+   ],
+   "keystone": "Ice Overlord",
+   "runes": [
+    "Ice Overlord",
+    "Unshakeable",
+    "Second Wind",
+    "Perseverance",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Guardian Angel",
+     "Mercurial Scimitar"
+    ]
+   }
+  },
+  "rakan": {
+   "slug": "rakan",
+   "starting": [
+    "Relic Shield"
+   ],
+   "core": [
+    "Imperial Mandate",
+    "Zeke's Convergence",
+    "Warmog's Armor"
+   ],
+   "boots": [
+    "Ionian Boots of Lucidity"
+   ],
+   "final": [
+    "Bulwark of the Mountain",
+    "Ionian Boots of Lucidity",
+    "Imperial Mandate",
+    "Zeke's Convergence",
+    "Warmog's Armor",
+    "Knight's Vow"
+   ],
+   "keystone": "Ice Overlord",
+   "runes": [
+    "Ice Overlord",
+    "Unshakeable",
+    "Bone Plating",
+    "Perseverance",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Knight's Vow",
+     "Thornmail"
+    ],
+    "vs Attack Speed": [
+     "Knight's Vow",
+     "Frozen Heart"
+    ],
+    "vs Critical Strike Damage": [
+     "Knight's Vow",
+     "Randuin's Omen"
+    ]
+   }
+  },
+  "rammus": {
+   "slug": "rammus",
+   "starting": [
+    "Cloth Armor"
+   ],
+   "core": [
+    "Thornmail",
+    "Iceborn Gauntlet",
+    "Amaranth's Twinguard"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Thornmail",
+    "Plated Steelcaps",
+    "Iceborn Gauntlet",
+    "Amaranth's Twinguard",
+    "Dawnshroud",
+    "Randuin's Omen"
+   ],
+   "keystone": "Ice Overlord",
+   "runes": [
+    "Ice Overlord",
+    "Unshakeable",
+    "Second Wind",
+    "Overgrowth",
+    "Celerity"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Ability Power": [
+     "Randuin's Omen",
+     "Force of Nature"
+    ],
+    "vs Attack Speed": [
+     "Randuin's Omen",
+     "Frozen Heart"
+    ]
+   }
+  },
+  "reksai": {
+   "slug": "reksai",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Eclipse",
+    "Spear of Shojin",
+    "Death's Dance"
+   ],
+   "boots": [
+    "Gluttonous Greaves"
+   ],
+   "final": [
+    "Gluttonous Greaves",
+    "Eclipse",
+    "Spear of Shojin",
+    "Death's Dance",
+    "Sterak's Gage",
+    "Overlord's Bloodmail"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Sudden Impact",
+    "Chain Assault",
+    "Eyeball Collector",
+    "Absolute Focus"
+   ],
+   "situational": {}
+  },
+  "rell": {
+   "slug": "rell",
+   "starting": [
+    "Relic Shield"
+   ],
+   "core": [
+    "Warmog's Armor",
+    "Radiant Virtue",
+    "Thornmail"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Bulwark of the Mountain",
+    "Plated Steelcaps",
+    "Warmog's Armor",
+    "Radiant Virtue",
+    "Thornmail",
+    "Amaranth's Twinguard"
+   ],
+   "keystone": "Ice Overlord",
+   "runes": [
+    "Ice Overlord",
+    "Unshakeable",
+    "Second Wind",
+    "Perseverance",
+    "Hextech Flashtraption"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Critical Strike Damage": [
+     "Amaranth's Twinguard",
+     "Randuin's Omen"
+    ],
+    "vs Attack Speed": [
+     "Amaranth's Twinguard",
+     "Frozen Heart"
+    ]
+   }
+  },
+  "renekton": {
+   "slug": "renekton",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Blade of the Ruined King",
+    "Hullbreaker",
+    "Mortal Reminder"
+   ],
+   "boots": [
+    "Plated Steelcaps",
+    "Goredrinker"
+   ],
+   "final": [
+    "Plated Steelcaps",
+    "Blade of the Ruined King",
+    "Hullbreaker",
+    "Mortal Reminder",
+    "Sterak's Gage",
+    "Guardian Angel",
+    "Goredrinker"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Demolish",
+    "Second Wind",
+    "Perseverance",
+    "Scorch"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ]
+   }
+  },
+  "rengar": {
+   "slug": "rengar",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Essence Reaver",
+    "The Collector",
+    "Infinity Edge"
+   ],
+   "boots": [
+    "Gluttonous Greaves"
+   ],
+   "final": [
+    "Gluttonous Greaves",
+    "Essence Reaver",
+    "The Collector",
+    "Infinity Edge",
+    "Lord Dominik's Regard",
+    "Guardian Angel"
+   ],
+   "keystone": "First Strike",
+   "runes": [
+    "First Strike",
+    "Brutal",
+    "Cut Down",
+    "Legend: Haste",
+    "Absolute Focus"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Tanks": [
+     "Guardian Angel",
+     "Blade of the Ruined King"
+    ],
+    "vs Shielding": [
+     "Guardian Angel",
+     "Serpent's Fang"
+    ]
+   }
+  },
+  "riven": {
+   "slug": "riven",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Eclipse",
+    "Sundered Sky",
+    "Death's Dance"
+   ],
+   "boots": [
+    "Plated Steelcaps",
+    "Goredrinker"
+   ],
+   "final": [
+    "Plated Steelcaps",
+    "Eclipse",
+    "Sundered Sky",
+    "Death's Dance",
+    "Serylda's Grudge",
+    "Guardian Angel",
+    "Goredrinker"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Battle Zeal",
+    "Last Stand",
+    "Legend: Haste",
+    "Second Wind"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Ability Power": [
+     "Guardian Angel",
+     "Maw of Malmortius"
+    ],
+    "vs Crowd Control": [
+     "Guardian Angel",
+     "Mercurial Scimitar"
+    ]
+   }
+  },
+  "rumble": {
+   "slug": "rumble",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Liandry's Torment",
+    "Hextech Rocketbelt",
+    "Bloodletter's Curse"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Liandry's Torment",
+    "Hextech Rocketbelt",
+    "Bloodletter's Curse",
+    "Riftmaker",
+    "Infinity Orb"
+   ],
+   "keystone": "Phase Rush",
+   "runes": [
+    "Phase Rush",
+    "Battle Zeal",
+    "Cut Down",
+    "Legend: Haste",
+    "Nimbus Cloak"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Infinity Orb",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Infinity Orb",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "ryze": {
+   "slug": "ryze",
+   "starting": [
+    "Tear of the Goddess"
+   ],
+   "core": [
+    "Archangel's Staff",
+    "Rod of Ages",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Seraph's Embrace",
+    "Rod of Ages",
+    "Rabadon's Deathcap",
+    "Infinity Orb",
+    "Void Staff"
+   ],
+   "keystone": "Phase Rush",
+   "runes": [
+    "Phase Rush",
+    "Manaflow Band",
+    "Transcendence",
+    "Nimbus Cloak",
+    "Legend: Haste"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Void Staff",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Void Staff",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "samira": {
+   "slug": "samira",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "The Collector",
+    "Infinity Edge",
+    "Lord Dominik's Regard"
+   ],
+   "boots": [
+    "Gluttonous Greaves"
+   ],
+   "final": [
+    "The Collector",
+    "Gluttonous Greaves",
+    "Infinity Edge",
+    "Lord Dominik's Regard",
+    "Bloodthirster",
+    "Immortal Shieldbow"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Sudden Impact",
+    "Hubris",
+    "Eyeball Collector",
+    "Legend: Bloodline"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Crowd Control": [
+     "Bloodthirster",
+     "Mercurial Scimitar"
+    ],
+    "vs Burst Damage": [
+     "Bloodthirster",
+     "Guardian Angel"
+    ]
+   }
+  },
+  "senna": {
+   "slug": "senna",
+   "starting": [
+    "Spectral Sickle"
+   ],
+   "core": [
+    "Statikk Shiv",
+    "Hexoptics C44",
+    "Mortal Reminder"
+   ],
+   "boots": [
+    "Boots of Dynamism",
+    "Galeforce"
+   ],
+   "final": [
+    "Black Mist Scythe",
+    "Statikk Shiv",
+    "Boots of Dynamism",
+    "Hexoptics C44",
+    "Mortal Reminder",
+    "Infinity Edge",
+    "Galeforce"
+   ],
+   "keystone": "Fleet Footwork",
+   "runes": [
+    "Fleet Footwork",
+    "Brutal",
+    "Cut Down",
+    "Legend: Alacrity",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Tanks": [
+     "Mortal Reminder",
+     "Lord Dominik's Regard"
+    ]
+   }
+  },
+  "seraphine": {
+   "slug": "seraphine",
+   "starting": [
+    "Spectral Sickle"
+   ],
+   "core": [
+    "Whispering Circlet",
+    "Echoes of Helia",
+    "Harmonic Echo"
+   ],
+   "boots": [
+    "Ionian Boots of Lucidity"
+   ],
+   "final": [
+    "Black Mist Scythe",
+    "Ionian Boots of Lucidity",
+    "Diadem of Songs",
+    "Echoes of Helia",
+    "Harmonic Echo",
+    "Ardent Censer"
+   ],
+   "keystone": "Aery",
+   "runes": [
+    "Aery",
+    "Font of Life",
+    "Bone Plating",
+    "Revitalize",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Ardent Censer",
+     "Mikael's Blessing"
+    ]
+   }
+  },
+  "sett": {
+   "slug": "sett",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Heartsteel",
+    "Overlord's Bloodmail",
+    "Stridebreaker"
+   ],
+   "boots": [
+    "Plated Steelcaps",
+    "Galeforce"
+   ],
+   "final": [
+    "Heartsteel",
+    "Plated Steelcaps",
+    "Overlord's Bloodmail",
+    "Stridebreaker",
+    "Black Cleaver",
+    "Spear of Shojin",
+    "Galeforce"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Brutal",
+    "Last Stand",
+    "Legend: Alacrity",
+    "Second Wind"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ]
+   }
+  },
+  "shen": {
+   "slug": "shen",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Heartsteel",
+    "Sunfire Aegis",
+    "Thornmail"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Heartsteel",
+    "Plated Steelcaps",
+    "Sunfire Aegis",
+    "Thornmail",
+    "Unending Despair",
+    "Dawnshroud"
+   ],
+   "keystone": "Grasp of the Undying",
+   "runes": [
+    "Grasp of the Undying",
+    "Courage of the Colossus",
+    "Second Wind",
+    "Overgrowth",
+    "Sudden Impact"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Ability Power": [
+     "Sunfire Aegis",
+     "Hollow Radiance"
+    ],
+    "vs Critical Strike Damage": [
+     "Dawnshroud",
+     "Randuin's Omen"
+    ]
+   }
+  },
+  "shyvana": {
+   "slug": "shyvana",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Trinity Force",
+    "Blade of the Ruined King",
+    "Death's Dance"
+   ],
+   "boots": [
+    "Berserker's Greaves"
+   ],
+   "final": [
+    "Berserker's Greaves",
+    "Trinity Force",
+    "Blade of the Ruined King",
+    "Death's Dance",
+    "Force of Nature",
+    "Amaranth's Twinguard"
+   ],
+   "keystone": "Fleet Footwork",
+   "runes": [
+    "Fleet Footwork",
+    "Unshakeable",
+    "Second Wind",
+    "Overgrowth",
+    "Legend: Haste"
+   ],
+   "situational": {
+    "vs Critical Strike Damage": [
+     "Force of Nature",
+     "Randuin's Omen"
+    ],
+    "vs Healing": [
+     "Force of Nature",
+     "Thornmail"
+    ]
+   }
+  },
+  "singed": {
+   "slug": "singed",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Liandry's Torment",
+    "Dead Man's Plate",
+    "Rylai's Crystal Scepter"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Liandry's Torment",
+    "Dead Man's Plate",
+    "Rylai's Crystal Scepter",
+    "Bloodletter's Curse",
+    "Riftmaker"
+   ],
+   "keystone": "Phase Rush",
+   "runes": [
+    "Phase Rush",
+    "Botanist",
+    "Celerity",
+    "Nimbus Cloak",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Riftmaker",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Riftmaker",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "sion": {
+   "slug": "sion",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Sunfire Aegis",
+    "Thornmail",
+    "Unending Despair"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Plated Steelcaps",
+    "Sunfire Aegis",
+    "Thornmail",
+    "Unending Despair",
+    "Mantle of the Twelfth Hour",
+    "Amaranth's Twinguard"
+   ],
+   "keystone": "Grasp of the Undying",
+   "runes": [
+    "Grasp of the Undying",
+    "Demolish",
+    "Second Wind",
+    "Overgrowth",
+    "Manaflow Band"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Ability Power": [
+     "Sunfire Aegis",
+     "Hollow Radiance"
+    ],
+    "vs Critical Strike Damage": [
+     "Mantle of the Twelfth Hour",
+     "Randuin's Omen"
+    ]
+   }
+  },
+  "sivir": {
+   "slug": "sivir",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Yun Tal Wildarrows",
+    "Navori Quickblades",
+    "Lord Dominik's Regard"
+   ],
+   "boots": [
+    "Gluttonous Greaves"
+   ],
+   "final": [
+    "Yun Tal Wildarrows",
+    "Gluttonous Greaves",
+    "Navori Quickblades",
+    "Lord Dominik's Regard",
+    "Infinity Edge",
+    "Bloodthirster"
+   ],
+   "keystone": "Lethal Tempo",
+   "runes": [
+    "Lethal Tempo",
+    "Brutal",
+    "Cut Down",
+    "Legend: Bloodline",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Burst Damage": [
+     "Bloodthirster",
+     "Guardian Angel"
+    ],
+    "vs Crowd Control": [
+     "Bloodthirster",
+     "Mercurial Scimitar"
+    ]
+   }
+  },
+  "skarner": {
+   "slug": "skarner",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Unending Despair",
+    "Warmog's Armor",
+    "Amaranth's Twinguard"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Unending Despair",
+    "Plated Steelcaps",
+    "Warmog's Armor",
+    "Amaranth's Twinguard",
+    "Thornmail",
+    "Frozen Heart"
+   ],
+   "keystone": "Ice Overlord",
+   "runes": [
+    "Ice Overlord",
+    "Unshakeable",
+    "Bone Plating",
+    "Overgrowth",
+    "Legend: Haste"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Critical Strike Damage": [
+     "Frozen Heart",
+     "Randuin's Omen"
+    ]
+   }
+  },
+  "smolder": {
+   "slug": "smolder",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Manamune",
+    "Trinity Force",
+    "Serylda's Grudge"
+   ],
+   "boots": [
+    "Gluttonous Greaves"
+   ],
+   "final": [
+    "Muramana",
+    "Gluttonous Greaves",
+    "Trinity Force",
+    "Serylda's Grudge",
+    "Spear of Shojin",
+    "Guardian Angel"
+   ],
+   "keystone": "Fleet Footwork",
+   "runes": [
+    "Fleet Footwork",
+    "Battle Zeal",
+    "Cut Down",
+    "Legend: Bloodline",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Guardian Angel",
+     "Mercurial Scimitar"
+    ],
+    "vs Shielding": [
+     "Guardian Angel",
+     "Serpent's Fang"
+    ]
+   }
+  },
+  "sona": {
+   "slug": "sona",
+   "starting": [
+    "Spectral Sickle"
+   ],
+   "core": [
+    "Whispering Circlet",
+    "Echoes of Helia",
+    "Harmonic Echo"
+   ],
+   "boots": [
+    "Ionian Boots of Lucidity"
+   ],
+   "final": [
+    "Black Mist Scythe",
+    "Ionian Boots of Lucidity",
+    "Diadem of Songs",
+    "Echoes of Helia",
+    "Harmonic Echo",
+    "Ardent Censer"
+   ],
+   "keystone": "Aery",
+   "runes": [
+    "Aery",
+    "Manaflow Band",
+    "Transcendence",
+    "Scorch",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Ardent Censer",
+     "Mikael's Blessing"
+    ]
+   }
+  },
+  "soraka": {
+   "slug": "soraka",
+   "starting": [
+    "Spectral Sickle"
+   ],
+   "core": [
+    "Whispering Circlet",
+    "Ardent Censer",
+    "Harmonic Echo"
+   ],
+   "boots": [
+    "Ionian Boots of Lucidity"
+   ],
+   "final": [
+    "Black Mist Scythe",
+    "Ionian Boots of Lucidity",
+    "Diadem of Songs",
+    "Ardent Censer",
+    "Harmonic Echo",
+    "Redemption"
+   ],
+   "keystone": "Aery",
+   "runes": [
+    "Aery",
+    "Font of Life",
+    "Bone Plating",
+    "Revitalize",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Redemption",
+     "Mikael's Blessing"
+    ]
+   }
+  },
+  "swain": {
+   "slug": "swain",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Malignance",
+    "Rylai's Crystal Scepter",
+    "Abyssal Mask"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Malignance",
+    "Rylai's Crystal Scepter",
+    "Abyssal Mask",
+    "Bloodletter's Curse",
+    "Zhonya's Hourglass"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Axiom Arcanist",
+    "Transcendence",
+    "Nimbus Cloak",
+    "Legend: Haste"
+   ],
+   "situational": {}
+  },
+  "sylas": {
+   "slug": "sylas",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Lich Bane",
+    "Infinity Orb",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Lich Bane",
+    "Infinity Orb",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Zhonya's Hourglass"
+   ],
+   "keystone": "Electrocute",
+   "runes": [
+    "Electrocute",
+    "Sudden Impact",
+    "Chain Assault",
+    "Eyeball Collector",
+    "Legend: Haste"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Zhonya's Hourglass",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Zhonya's Hourglass",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "syndra": {
+   "slug": "syndra",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Stormsurge",
+    "Infinity Orb",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Stormsurge",
+    "Infinity Orb",
+    "Rabadon's Deathcap",
+    "Cryptbloom",
+    "Zhonya's Hourglass"
+   ],
+   "keystone": "Electrocute",
+   "runes": [
+    "Electrocute",
+    "Hextech Flashtraption",
+    "Absolute Focus",
+    "Scorch",
+    "Legend: Haste"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Zhonya's Hourglass",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Zhonya's Hourglass",
+     "Banshee's Veil"
+    ],
+    "vs Tanks": [
+     "Zhonya's Hourglass",
+     "Liandry's Torment"
+    ]
+   }
+  },
+  "taliyah": {
+   "slug": "taliyah",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Luden's Echo",
+    "Infinity Orb",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Luden's Echo",
+    "Infinity Orb",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Zhonya's Hourglass"
+   ],
+   "keystone": "Dark Harvest",
+   "runes": [
+    "Dark Harvest",
+    "Cheap Shot",
+    "Tyrant",
+    "Eyeball Collector",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Zhonya's Hourglass",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Zhonya's Hourglass",
+     "Banshee's Veil"
+    ],
+    "vs Tanks": [
+     "Zhonya's Hourglass",
+     "Liandry's Torment"
+    ]
+   }
+  },
+  "talon": {
+   "slug": "talon",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Youmuu's Ghostblade",
+    "Serpent's Fang",
+    "Serylda's Grudge"
+   ],
+   "boots": [
+    "Gluttonous Greaves"
+   ],
+   "final": [
+    "Gluttonous Greaves",
+    "Youmuu's Ghostblade",
+    "Serpent's Fang",
+    "Serylda's Grudge",
+    "Trinity Force",
+    "Guardian Angel"
+   ],
+   "keystone": "Electrocute",
+   "runes": [
+    "Electrocute",
+    "Sudden Impact",
+    "Hubris",
+    "Eyeball Collector",
+    "Absolute Focus"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Guardian Angel",
+     "Edge of Night"
+    ]
+   }
+  },
+  "teemo": {
+   "slug": "teemo",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Liandry's Torment",
+    "Nashor's Tooth",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Liandry's Torment",
+    "Nashor's Tooth",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Stormsurge"
+   ],
+   "keystone": "Fleet Footwork",
+   "runes": [
+    "Fleet Footwork",
+    "Sudden Impact",
+    "Tyrant",
+    "Eyeball Collector",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Stormsurge",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Stormsurge",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "thresh": {
+   "slug": "thresh",
+   "starting": [
+    "Relic Shield"
+   ],
+   "core": [
+    "Warmog's Armor",
+    "Force of Nature",
+    "Thornmail"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Bulwark of the Mountain",
+    "Plated Steelcaps",
+    "Warmog's Armor",
+    "Force of Nature",
+    "Thornmail",
+    "Frozen Heart"
+   ],
+   "keystone": "Ice Overlord",
+   "runes": [
+    "Ice Overlord",
+    "Courage of the Colossus",
+    "Bone Plating",
+    "Perseverance",
+    "Hextech Flashtraption"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Critical Strike Damage": [
+     "Frozen Heart",
+     "Randuin's Omen"
+    ]
+   }
+  },
+  "tristana": {
+   "slug": "tristana",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Yun Tal Wildarrows",
+    "Infinity Edge",
+    "Lord Dominik's Regard"
+   ],
+   "boots": [
+    "Berserker's Greaves"
+   ],
+   "final": [
+    "Yun Tal Wildarrows",
+    "Berserker's Greaves",
+    "Infinity Edge",
+    "Lord Dominik's Regard",
+    "Navori Quickblades",
+    "Bloodthirster"
+   ],
+   "keystone": "Lethal Tempo",
+   "runes": [
+    "Lethal Tempo",
+    "Brutal",
+    "Cut Down",
+    "Legend: Bloodline",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Burst Damage": [
+     "Bloodthirster",
+     "Guardian Angel"
+    ],
+    "vs Crowd Control": [
+     "Bloodthirster",
+     "Mercurial Scimitar"
+    ],
+    "vs Tanks": [
+     "Bloodthirster",
+     "Blade of the Ruined King"
+    ]
+   }
+  },
+  "tryndamere": {
+   "slug": "tryndamere",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Blade of the Ruined King",
+    "Stormrazor",
+    "Infinity Edge"
+   ],
+   "boots": [
+    "Berserker's Greaves"
+   ],
+   "final": [
+    "Berserker's Greaves",
+    "Blade of the Ruined King",
+    "Stormrazor",
+    "Infinity Edge",
+    "Lord Dominik's Regard",
+    "Guardian Angel"
+   ],
+   "keystone": "Lethal Tempo",
+   "runes": [
+    "Lethal Tempo",
+    "Brutal",
+    "Last Stand",
+    "Legend: Alacrity",
+    "Nimbus Cloak"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Crowd Control": [
+     "Guardian Angel",
+     "Mercurial Scimitar"
+    ],
+    "vs Shielding": [
+     "Guardian Angel",
+     "Serpent's Fang"
+    ]
+   }
+  },
+  "twistedfate": {
+   "slug": "twisted-fate",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Lich Bane",
+    "Nashor's Tooth",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Lich Bane",
+    "Nashor's Tooth",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Zhonya's Hourglass"
+   ],
+   "keystone": "Fleet Footwork",
+   "runes": [
+    "Fleet Footwork",
+    "Manaflow Band",
+    "Absolute Focus",
+    "Nimbus Cloak",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Zhonya's Hourglass",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Zhonya's Hourglass",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "twitch": {
+   "slug": "twitch",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "The Collector",
+    "Fiendhunter Bolts",
+    "Lord Dominik's Regard"
+   ],
+   "boots": [
+    "Berserker's Greaves"
+   ],
+   "final": [
+    "The Collector",
+    "Berserker's Greaves",
+    "Fiendhunter Bolts",
+    "Lord Dominik's Regard",
+    "Infinity Edge",
+    "Runaan's Hurricane"
+   ],
+   "keystone": "Lethal Tempo",
+   "runes": [
+    "Lethal Tempo",
+    "Brutal",
+    "Cut Down",
+    "Legend: Bloodline",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Crowd Control": [
+     "Runaan's Hurricane",
+     "Mercurial Scimitar"
+    ],
+    "vs Burst Damage": [
+     "Runaan's Hurricane",
+     "Guardian Angel"
+    ],
+    "vs Tanks": [
+     "Runaan's Hurricane",
+     "Blade of the Ruined King"
+    ]
+   }
+  },
+  "urgot": {
+   "slug": "urgot",
+   "starting": [
+    "Ruby Crystal"
+   ],
+   "core": [
+    "Black Cleaver",
+    "Thornmail",
+    "Gargoyle Stoneplate"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Plated Steelcaps",
+    "Black Cleaver",
+    "Thornmail",
+    "Gargoyle Stoneplate",
+    "Amaranth's Twinguard",
+    "Guardian Angel"
+   ],
+   "keystone": "Empowerment",
+   "runes": [
+    "Empowerment",
+    "Demolish",
+    "Bone Plating",
+    "Perseverance",
+    "Brutal"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Critical Strike Damage": [
+     "Guardian Angel",
+     "Randuin's Omen"
+    ]
+   }
+  },
+  "varus": {
+   "slug": "varus",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Statikk Shiv",
+    "Guinsoo's Rageblade",
+    "Terminus"
+   ],
+   "boots": [
+    "Berserker's Greaves",
+    "Galeforce"
+   ],
+   "final": [
+    "Statikk Shiv",
+    "Berserker's Greaves",
+    "Guinsoo's Rageblade",
+    "Terminus",
+    "Runaan's Hurricane",
+    "Amaranth's Twinguard",
+    "Galeforce"
+   ],
+   "keystone": "Lethal Tempo",
+   "runes": [
+    "Lethal Tempo",
+    "Brutal",
+    "Cut Down",
+    "Legend: Alacrity",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Tanks": [
+     "Runaan's Hurricane",
+     "Blade of the Ruined King"
+    ],
+    "vs Crowd Control": [
+     "Amaranth's Twinguard",
+     "Mercurial Scimitar"
+    ]
+   }
+  },
+  "vayne": {
+   "slug": "vayne",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Kraken Slayer",
+    "Guinsoo's Rageblade",
+    "Terminus"
+   ],
+   "boots": [
+    "Berserker's Greaves"
+   ],
+   "final": [
+    "Kraken Slayer",
+    "Berserker's Greaves",
+    "Guinsoo's Rageblade",
+    "Terminus",
+    "Blade of the Ruined King",
+    "Amaranth's Twinguard"
+   ],
+   "keystone": "Lethal Tempo",
+   "runes": [
+    "Lethal Tempo",
+    "Brutal",
+    "Cut Down",
+    "Legend: Bloodline",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Amaranth's Twinguard",
+     "Mercurial Scimitar"
+    ]
+   }
+  },
+  "veigar": {
+   "slug": "veigar",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Stormsurge",
+    "Rabadon's Deathcap",
+    "Horizon Focus"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Stormsurge",
+    "Rabadon's Deathcap",
+    "Horizon Focus",
+    "Cryptbloom",
+    "Zhonya's Hourglass"
+   ],
+   "keystone": "Electrocute",
+   "runes": [
+    "Electrocute",
+    "Axiom Arcanist",
+    "Transcendence",
+    "Nimbus Cloak",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Zhonya's Hourglass",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Zhonya's Hourglass",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "velkoz": {
+   "slug": "velkoz",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Luden's Echo",
+    "Infinity Orb",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Luden's Echo",
+    "Infinity Orb",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Zhonya's Hourglass"
+   ],
+   "keystone": "First Strike",
+   "runes": [
+    "First Strike",
+    "Cheap Shot",
+    "Chain Assault",
+    "Eyeball Collector",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Zhonya's Hourglass",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Zhonya's Hourglass",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "vex": {
+   "slug": "vex",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Stormsurge",
+    "Infinity Orb",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Stormsurge",
+    "Infinity Orb",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Zhonya's Hourglass"
+   ],
+   "keystone": "Electrocute",
+   "runes": [
+    "Electrocute",
+    "Cheap Shot",
+    "Chain Assault",
+    "Eyeball Collector",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Zhonya's Hourglass",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Zhonya's Hourglass",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "vi": {
+   "slug": "vi",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Trinity Force",
+    "Sundered Sky",
+    "Death's Dance"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Trinity Force",
+    "Plated Steelcaps",
+    "Sundered Sky",
+    "Death's Dance",
+    "Mortal Reminder",
+    "Guardian Angel"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Triumph",
+    "Cut Down",
+    "Legend: Alacrity",
+    "Absolute Focus"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ]
+   }
+  },
+  "viego": {
+   "slug": "viego",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "The Collector",
+    "Infinity Edge",
+    "Lord Dominik's Regard"
+   ],
+   "boots": [
+    "Berserker's Greaves"
+   ],
+   "final": [
+    "Berserker's Greaves",
+    "The Collector",
+    "Infinity Edge",
+    "Lord Dominik's Regard",
+    "Immortal Shieldbow",
+    "Bloodthirster"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Brutal",
+    "Cut Down",
+    "Legend: Alacrity",
+    "Absolute Focus"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Crowd Control": [
+     "Bloodthirster",
+     "Mercurial Scimitar"
+    ],
+    "vs Burst Damage": [
+     "Bloodthirster",
+     "Guardian Angel"
+    ]
+   }
+  },
+  "viktor": {
+   "slug": "viktor",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Luden's Echo",
+    "Rabadon's Deathcap",
+    "Infinity Orb"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Luden's Echo",
+    "Rabadon's Deathcap",
+    "Infinity Orb",
+    "Void Staff",
+    "Zhonya's Hourglass"
+   ],
+   "keystone": "Arcane Comet",
+   "runes": [
+    "Arcane Comet",
+    "Axiom Arcanist",
+    "Transcendence",
+    "Nimbus Cloak",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Zhonya's Hourglass",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Zhonya's Hourglass",
+     "Banshee's Veil"
+    ],
+    "vs Tanks": [
+     "Zhonya's Hourglass",
+     "Liandry's Torment"
+    ]
+   }
+  },
+  "vladimir": {
+   "slug": "vladimir",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Stormsurge",
+    "Infinity Orb",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Stormsurge",
+    "Infinity Orb",
+    "Rabadon's Deathcap",
+    "Void Staff",
+    "Cosmic Drive"
+   ],
+   "keystone": "Phase Rush",
+   "runes": [
+    "Phase Rush",
+    "Battle Zeal",
+    "Last Stand",
+    "Legend: Haste",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Cosmic Drive",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Cosmic Drive",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "volibear": {
+   "slug": "volibear",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Dusk and Dawn",
+    "Heartsteel",
+    "Riftmaker"
+   ],
+   "boots": [
+    "Plated Steelcaps"
+   ],
+   "final": [
+    "Dusk and Dawn",
+    "Plated Steelcaps",
+    "Heartsteel",
+    "Riftmaker",
+    "Amaranth's Twinguard",
+    "Thornmail"
+   ],
+   "keystone": "Lethal Tempo",
+   "runes": [
+    "Lethal Tempo",
+    "Triumph",
+    "Last Stand",
+    "Legend: Haste",
+    "Overgrowth"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Critical Strike Damage": [
+     "Unending Despair",
+     "Randuin's Omen"
+    ],
+    "vs Attack Speed": [
+     "Unending Despair",
+     "Frozen Heart"
+    ],
+    "vs Healing": [
+     "Unending Despair",
+     "Thornmail"
+    ]
+   }
+  },
+  "warwick": {
+   "slug": "warwick",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Kraken Slayer",
+    "Blade of the Ruined King",
+    "Dusk and Dawn"
+   ],
+   "boots": [
+    "Berserker's Greaves"
+   ],
+   "final": [
+    "Berserker's Greaves",
+    "Kraken Slayer",
+    "Blade of the Ruined King",
+    "Dusk and Dawn",
+    "Terminus",
+    "Guardian Angel"
+   ],
+   "keystone": "Empowerment",
+   "runes": [
+    "Empowerment",
+    "Axiom Arcanist",
+    "Transcendence",
+    "Nimbus Cloak",
+    "Legend: Haste"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Guardian Angel",
+     "Mercurial Scimitar"
+    ],
+    "vs Shielding": [
+     "Guardian Angel",
+     "Serpent's Fang"
+    ]
+   }
+  },
+  "wukong": {
+   "slug": "wukong",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Trinity Force",
+    "Sundered Sky",
+    "Black Cleaver"
+   ],
+   "boots": [
+    "Plated Steelcaps",
+    "Stridebreaker"
+   ],
+   "final": [
+    "Trinity Force",
+    "Plated Steelcaps",
+    "Sundered Sky",
+    "Black Cleaver",
+    "Death's Dance",
+    "Amaranth's Twinguard",
+    "Stridebreaker"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Unshakeable",
+    "Second Wind",
+    "Perseverance",
+    "Sudden Impact"
+   ],
+   "situational": {
+    "vs AP / CC": [
+     "Plated Steelcaps",
+     "Mercury's Treads"
+    ],
+    "vs Healing": [
+     "Death's Dance",
+     "Thornmail",
+     "Ruby Crystal",
+     "Hollow Radiance",
+     "Divine Sunderer",
+     "Thornmail",
+     "Plated Steelcaps",
+     "Goredrinker",
+     "Plated Steelcaps",
+     "Hollow Radiance",
+     "Divine Sunderer",
+     "Thornmail",
+     "Unending Despair",
+     "Amaranth's Twinguard",
+     "Goredrinker",
+     "Flash",
+     "Ignite",
+     "Grasp of the Undying",
+     "Demolish",
+     "Second Wind",
+     "Overgrowth",
+     "Sudden Impact"
+    ],
+    "vs Attack Damage": [
+     "Hollow Radiance",
+     "Sunfire Aegis"
+    ],
+    "vs Critical Strike Damage": [
+     "Unending Despair",
+     "Randuin's Omen"
+    ]
+   }
+  },
+  "xayah": {
+   "slug": "xayah",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Stormrazor",
+    "Yun Tal Wildarrows",
+    "Lord Dominik's Regard"
+   ],
+   "boots": [
+    "Berserker's Greaves",
+    "Galeforce"
+   ],
+   "final": [
+    "Stormrazor",
+    "Berserker's Greaves",
+    "Yun Tal Wildarrows",
+    "Lord Dominik's Regard",
+    "Infinity Edge",
+    "Bloodthirster",
+    "Galeforce"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Brutal",
+    "Cut Down",
+    "Legend: Bloodline",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Burst Damage": [
+     "Bloodthirster",
+     "Guardian Angel"
+    ],
+    "vs Crowd Control": [
+     "Bloodthirster",
+     "Mercurial Scimitar"
+    ]
+   }
+  },
+  "xinzhao": {
+   "slug": "xin-zhao",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Trinity Force",
+    "Serpent's Fang",
+    "Mortal Reminder"
+   ],
+   "boots": [
+    "Gluttonous Greaves",
+    "Goredrinker"
+   ],
+   "final": [
+    "Trinity Force",
+    "Gluttonous Greaves",
+    "Serpent's Fang",
+    "Mortal Reminder",
+    "Death's Dance",
+    "Guardian Angel",
+    "Goredrinker"
+   ],
+   "keystone": "Phase Rush",
+   "runes": [
+    "Phase Rush",
+    "Triumph",
+    "Cut Down",
+    "Legend: Alacrity",
+    "Absolute Focus"
+   ],
+   "situational": {
+    "vs Ability Power": [
+     "Guardian Angel",
+     "Maw of Malmortius"
+    ]
+   }
+  },
+  "yasuo": {
+   "slug": "yasuo",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Blade of the Ruined King",
+    "Immortal Shieldbow",
+    "Lord Dominik's Regard"
+   ],
+   "boots": [
+    "Berserker's Greaves",
+    "Galeforce"
+   ],
+   "final": [
+    "Berserker's Greaves",
+    "Blade of the Ruined King",
+    "Immortal Shieldbow",
+    "Lord Dominik's Regard",
+    "Infinity Edge",
+    "Guardian Angel",
+    "Galeforce"
+   ],
+   "keystone": "Grasp of the Undying",
+   "runes": [
+    "Grasp of the Undying",
+    "Courage of the Colossus",
+    "Second Wind",
+    "Perseverance",
+    "Legend: Alacrity"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Crowd Control": [
+     "Infinity Edge",
+     "Mercurial Scimitar"
+    ],
+    "vs Shielding": [
+     "Infinity Edge",
+     "Serpent's Fang"
+    ]
+   }
+  },
+  "yone": {
+   "slug": "yone",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Blade of the Ruined King",
+    "Immortal Shieldbow",
+    "Lord Dominik's Regard"
+   ],
+   "boots": [
+    "Berserker's Greaves"
+   ],
+   "final": [
+    "Berserker's Greaves",
+    "Blade of the Ruined King",
+    "Immortal Shieldbow",
+    "Lord Dominik's Regard",
+    "Infinity Edge",
+    "Guardian Angel"
+   ],
+   "keystone": "Grasp of the Undying",
+   "runes": [
+    "Grasp of the Undying",
+    "Courage of the Colossus",
+    "Second Wind",
+    "Perseverance",
+    "Legend: Alacrity"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Crowd Control": [
+     "Guardian Angel",
+     "Mercurial Scimitar"
+    ],
+    "vs Shielding": [
+     "Guardian Angel",
+     "Serpent's Fang"
+    ]
+   }
+  },
+  "yunara": {
+   "slug": "yunara",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Stormrazor",
+    "Yun Tal Wildarrows",
+    "Lord Dominik's Regard"
+   ],
+   "boots": [
+    "Berserker's Greaves"
+   ],
+   "final": [
+    "Stormrazor",
+    "Berserker's Greaves",
+    "Yun Tal Wildarrows",
+    "Lord Dominik's Regard",
+    "Infinity Edge",
+    "Bloodthirster"
+   ],
+   "keystone": "Lethal Tempo",
+   "runes": [
+    "Lethal Tempo",
+    "Brutal",
+    "Cut Down",
+    "Legend: Bloodline",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Burst Damage": [
+     "Bloodthirster",
+     "Guardian Angel"
+    ],
+    "vs Crowd Control": [
+     "Bloodthirster",
+     "Mercurial Scimitar"
+    ],
+    "vs Tanks": [
+     "Bloodthirster",
+     "Blade of the Ruined King"
+    ]
+   }
+  },
+  "yuumi": {
+   "slug": "yuumi",
+   "starting": [
+    "Spectral Sickle"
+   ],
+   "core": [
+    "Ardent Censer",
+    "Harmonic Echo",
+    "Redemption"
+   ],
+   "boots": [
+    "Ionian Boots of Lucidity"
+   ],
+   "final": [
+    "Black Mist Scythe",
+    "Ardent Censer",
+    "Harmonic Echo",
+    "Ionian Boots of Lucidity",
+    "Redemption",
+    "Knight's Vow"
+   ],
+   "keystone": "Aery",
+   "runes": [
+    "Aery",
+    "Manaflow Band",
+    "Transcendence",
+    "Scorch",
+    "Revitalize"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Redemption",
+     "Mikael's Blessing"
+    ]
+   }
+  },
+  "zed": {
+   "slug": "zed",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Eclipse",
+    "Trinity Force",
+    "Serylda's Grudge"
+   ],
+   "boots": [
+    "Ionian Boots of Lucidity"
+   ],
+   "final": [
+    "Eclipse",
+    "Ionian Boots of Lucidity",
+    "Trinity Force",
+    "Serylda's Grudge",
+    "Spear of Shojin",
+    "Guardian Angel"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Battle Zeal",
+    "Cut Down",
+    "Legend: Haste",
+    "Second Wind"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Trinity Force",
+     "Serpent's Fang"
+    ],
+    "vs Crowd Control": [
+     "Serpent's Fang",
+     "Edge of Night"
+    ]
+   }
+  },
+  "zeri": {
+   "slug": "zeri",
+   "starting": [
+    "Long Sword"
+   ],
+   "core": [
+    "Essence Reaver",
+    "Yun Tal Wildarrows",
+    "Lord Dominik's Regard"
+   ],
+   "boots": [
+    "Berserker's Greaves"
+   ],
+   "final": [
+    "Essence Reaver",
+    "Berserker's Greaves",
+    "Yun Tal Wildarrows",
+    "Lord Dominik's Regard",
+    "Infinity Edge",
+    "Bloodthirster"
+   ],
+   "keystone": "Conqueror",
+   "runes": [
+    "Conqueror",
+    "Brutal",
+    "Cut Down",
+    "Legend: Bloodline",
+    "Axiom Arcanist"
+   ],
+   "situational": {
+    "vs Healing": [
+     "Lord Dominik's Regard",
+     "Mortal Reminder"
+    ],
+    "vs Burst Damage": [
+     "Bloodthirster",
+     "Guardian Angel"
+    ],
+    "vs Crowd Control": [
+     "Bloodthirster",
+     "Mercurial Scimitar"
+    ]
+   }
+  },
+  "ziggs": {
+   "slug": "ziggs",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Luden's Echo",
+    "Horizon Focus",
+    "Rabadon's Deathcap"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Luden's Echo",
+    "Horizon Focus",
+    "Rabadon's Deathcap",
+    "Cryptbloom",
+    "Liandry's Torment"
+   ],
+   "keystone": "First Strike",
+   "runes": [
+    "First Strike",
+    "Manaflow Band",
+    "Absolute Focus",
+    "Gathering Storm",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Liandry's Torment",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Liandry's Torment",
+     "Banshee's Veil"
+    ]
+   }
+  },
+  "zilean": {
+   "slug": "zilean",
+   "starting": [
+    "Spectral Sickle"
+   ],
+   "core": [
+    "Echoes of Helia",
+    "Ardent Censer",
+    "Harmonic Echo"
+   ],
+   "boots": [
+    "Ionian Boots of Lucidity"
+   ],
+   "final": [
+    "Black Mist Scythe",
+    "Ionian Boots of Lucidity",
+    "Echoes of Helia",
+    "Ardent Censer",
+    "Harmonic Echo",
+    "Knight's Vow"
+   ],
+   "keystone": "Aery",
+   "runes": [
+    "Aery",
+    "Font of Life",
+    "Bone Plating",
+    "Revitalize",
+    "Transcendence"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Knight's Vow",
+     "Mikael's Blessing"
+    ]
+   }
+  },
+  "zoe": {
+   "slug": "zoe",
+   "starting": [
+    "Amplifying Tome"
+   ],
+   "core": [
+    "Lich Bane",
+    "Rabadon's Deathcap",
+    "Infinity Orb"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Boots of Mana",
+    "Lich Bane",
+    "Rabadon's Deathcap",
+    "Infinity Orb",
+    "Cryptbloom",
+    "Zhonya's Hourglass"
+   ],
+   "keystone": "Fleet Footwork",
+   "runes": [
+    "Fleet Footwork",
+    "Botanist",
+    "Transcendence",
+    "Nimbus Cloak",
+    "Legend: Haste"
+   ],
+   "situational": {
+    "vs Crowd Control": [
+     "Zhonya's Hourglass",
+     "Banshee's Veil"
+    ],
+    "vs Shielding": [
+     "Zhonya's Hourglass",
+     "Oceanid's Trident"
+    ]
+   }
+  },
+  "zyra": {
+   "slug": "zyra",
+   "starting": [
+    "Spectral Sickle"
+   ],
+   "core": [
+    "Liandry's Torment",
+    "Rylai's Crystal Scepter",
+    "Cryptbloom"
+   ],
+   "boots": [
+    "Boots of Mana"
+   ],
+   "final": [
+    "Black Mist Scythe",
+    "Boots of Mana",
+    "Liandry's Torment",
+    "Rylai's Crystal Scepter",
+    "Cryptbloom",
+    "Zhonya's Hourglass"
+   ],
+   "keystone": "Aery",
+   "runes": [
+    "Aery",
+    "Manaflow Band",
+    "Transcendence",
+    "Scorch",
+    "Bone Plating"
+   ],
+   "situational": {
+    "vs Shielding": [
+     "Zhonya's Hourglass",
+     "Oceanid's Trident"
+    ],
+    "vs Crowd Control": [
+     "Zhonya's Hourglass",
+     "Banshee's Veil"
+    ]
+   }
+  }
+ },
+ "failed": []
+}

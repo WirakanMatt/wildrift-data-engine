@@ -12,6 +12,8 @@ import { evaluateBuild } from "./evaluateBuild";
 // cnDetailInfo). Timing assumptions marked Heuristic are design choices.
 
 export type FightWindow = 2 | 5 | 10;
+/** Global tuning knobs (Estimated; swept against community-build agreement on half the roster, tested on the other half). */
+export const TUNING = { durabilityScale: 1 };
 export const FIGHT_WINDOWS: readonly FightWindow[] = [2, 5, 10];
 
 /** Seconds for the opening ability combo to land (Heuristic). */
@@ -113,6 +115,21 @@ function expectedRepeats(w: number, cooldown: number): number {
   return total / OPENER_START_SAMPLES.length;
 }
 
+/**
+ * Share of a fight a champion class spends attacking instead of casting or repositioning (Estimated, owner-approved
+ * approach in docs/build-math-options.md: class templates instead of full kits). A mage whose kit data is incomplete
+ * must not be valued as an auto-attacker. Tuned only on global agreement with community builds (docs/build-agreement.md).
+ */
+export const AUTO_UPTIME: Record<ChampionArchetype, number> = {
+  ADAssassin: 0.55,
+  APMage: 0.25,
+  APBruiser: 0.7,
+  ADFighter: 0.9,
+  CritMarksman: 1,
+  VanguardTank: 0.5,
+  Enchanter: 0.3,
+};
+
 function snapshotDamage(ev: EvaluationResult, w: number): number {
   // The opening combo already contains one cast of each ability. A repeat cast only lands once the
   // cooldown has fully elapsed after that first cast, which happens somewhere in the 1.5s opener:
@@ -123,7 +140,8 @@ function snapshotDamage(ev: EvaluationResult, w: number): number {
     (sum, a) => (a.cooldown > 0 && a.cooldown < 60 && (a.baseCooldown ?? a.cooldown) >= MIN_REPEAT_COOLDOWN && !a.id?.endsWith("_passive") ? sum + a.damage * expectedRepeats(w, a.cooldown) : sum),
     0
   );
-  return ev.comboBurst + (ev.autoDps + ev.dotDps) * w + repeatCasts;
+  const uptime = AUTO_UPTIME[ev.archetype] ?? 1;
+  return ev.comboBurst + (ev.autoDps * uptime + ev.dotDps) * w + repeatCasts;
 }
 
 /** Hits on the target by time t: the opening combo plus auto attacks (Modeled). */
@@ -274,7 +292,7 @@ export function windowScore(result: KeystoneWindowResult, reference: KeystoneWin
     const b = reference.windows[w];
     log += weights.omega[i] * (
       weights.damage * Math.log(Math.max(1e-9, r.damage) / Math.max(1e-9, b.damage)) +
-      weights.durability * Math.log(Math.max(1e-9, r.durability) / Math.max(1e-9, b.durability))
+      weights.durability * TUNING.durabilityScale * Math.log(Math.max(1e-9, r.durability) / Math.max(1e-9, b.durability))
     );
   });
   return Math.exp(log);
