@@ -316,6 +316,8 @@ def extract_passives_from_cn_text(
                 "rangedPct": 0.04,
             }
         )
+    if "重手" in combined and "基础攻击力" in combined:  # Sterak's Gage Might: bonus AD = 50% of base AD (CN tooltip)
+        passives.append({"type": "bonusAdPctOfBaseAd", "pct": 0.5})
     if "额外魔法伤害" in combined and "普攻" in combined:
         passives.append({"type": "onHitMagic", "flat": 35, "apRatio": 0.15})
 

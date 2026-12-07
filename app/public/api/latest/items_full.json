@@ -1275,7 +1275,7 @@
     },
     "passives": [
       {
-        "type": "damageAmp",
+        "type": "abilityDamageAmp",
         "pct": 0.12
       }
     ],
@@ -3369,7 +3369,13 @@
     "into": [],
     "tags": "",
     "itemType": "Attack",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "bonusAdPctOfBaseAd",
+        "pct": 0.5
+      }
+    ]
   },
   {
     "id": "winters_approach",

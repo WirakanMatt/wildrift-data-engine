@@ -254,12 +254,14 @@ export type ChampionArchetype =
 export type ItemPassive =
   | { type: "giantSlayer"; maxBonusPct: number; capBonusHP: number }
   | { type: "damageAmp"; pct: number }
+  | { type: "abilityDamageAmp"; pct: number } // Spear of Shojin: raises ability and passive damage only, not auto attacks (CN tooltip)
   | { type: "targetMaxHpPhysicalProc"; pct: number }
   | { type: "spellbladeMaxHp"; meleePct: number; rangedPct: number }
   | { type: "guaranteedFirstAutoCrit" }
   | { type: "apMultiplier"; pct: number }
   | { type: "bonusHpToAp"; pct: number }
   | { type: "bonusHpToAd"; pct: number }
+  | { type: "bonusAdPctOfBaseAd"; pct: number } // Sterak's Gage Might (CN tooltip: 50% of base AD as bonus AD)
   | { type: "critDamage"; bonusMultiplier: number }
   | { type: "resistMultiplier"; pct: number; bonusTenacity?: number }
   | { type: "twinguardBonusResists"; pct: number; tenacity?: number }

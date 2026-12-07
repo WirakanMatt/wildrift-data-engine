@@ -257,6 +257,8 @@ export function aggregateStats(
         ap += bonusHP * passive.pct;
       } else if (passive.type === "bonusHpToAd") {
         bonusAD += bonusHP * passive.pct;
+      } else if (passive.type === "bonusAdPctOfBaseAd") {
+        bonusAD += baseAD * passive.pct;
       } else if (passive.type === "critDamage") {
         bonusCritMult += passive.bonusMultiplier;
       }

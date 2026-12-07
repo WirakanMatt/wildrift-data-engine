@@ -83,6 +83,7 @@ export function evaluateBuild(
   const archetype = inferChampionArchetype(champion);
 
   let damageAmp = 1.0;
+  let abilityAmp = 1.0;
   let bonusPhysicalProcRaw = 0;
   let bonusMagicProcRaw = 0;
   let hasSunderedSkyCrit = false;
@@ -104,6 +105,8 @@ export function evaluateBuild(
         damageAmp *= 1 + passive.maxBonusPct * ratio;
       } else if (passive.type === "damageAmp") {
         damageAmp *= 1 + passive.pct;
+      } else if (passive.type === "abilityDamageAmp") {
+        abilityAmp *= 1 + passive.pct;
       } else if (passive.type === "targetMaxHpPhysicalProc") {
         bonusPhysicalProcRaw += target.maxHP * passive.pct;
       } else if (passive.type === "spellbladeMaxHp") {
@@ -400,7 +403,7 @@ export function evaluateBuild(
     const assumedMissing = target.maxHP * (target.missingHPPct ?? 0.5);
     // The part of the hit that does not depend on how hurt the target is (the fight simulator re-adds the live missing-HP term).
     const fixedRaw = ab.missingHPAfterBase ? rawPerHit : rawPerHit - missingRate * assumedMissing;
-    const fixedDealtPerHit = fixedRaw * resistMult * damageAmp;
+    const fixedDealtPerHit = fixedRaw * resistMult * damageAmp * abilityAmp;
     if (ab.missingHPAfterBase) {
       // Measured (Ambessa R, Practice Tool 2026-12-06): the missing-HP term sees the HP this cast's own
       // base damage already removed, and passes through the resists again.
@@ -420,6 +423,7 @@ export function evaluateBuild(
       hitMultiplier *
       resistMult *
       damageAmp *
+      abilityAmp *
       battleZealMult *
       firstStrikeMult;
 
@@ -428,7 +432,7 @@ export function evaluateBuild(
     const baseCd = ab.cooldown[Math.min(rankIdx, ab.cooldown.length - 1)] ?? 1;
     const effectiveCd = baseCd / (1 + stats.abilityHaste / 100);
 
-    const perHitFactor = hitMultiplier * resistMult * damageAmp * battleZealMult * firstStrikeMult;
+    const perHitFactor = hitMultiplier * resistMult * damageAmp * abilityAmp * battleZealMult * firstStrikeMult;
     return {
       id: ab.id,
       name: ab.name,

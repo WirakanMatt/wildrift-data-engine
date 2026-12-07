@@ -5420,4 +5420,28 @@ describe("Phase 0 correctness fixes (docs/reevaluation-2026-12-05.md)", () => {
     const incoming = 3000 * incomingShare(10, { magicShare: 0.5, incomingBurst: 3000, enemyComposition: "Balanced" });
     expect(r.windows[10].durability).toBeLessThanOrEqual((ev.weightedEHP + 1e-6 + (ev.effectiveCombatHealing ?? 0) * 10) / incoming + 1e-6);
   });
+  it("Sterak's Gage Might gives bonus AD equal to 50% of base AD (CN tooltip, Measured text; item layer 2026-12-06)", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const garen = champions.find((c) => c.id === "garen")!;
+    const sterak = items.find((i) => i.id === "steraks_gage")!;
+    const plain = aggregateStats(garen, 15, [], undefined, 0);
+    const withIt = aggregateStats(garen, 15, [sterak], undefined, 0);
+    expect(withIt.totalAD - plain.totalAD).toBeCloseTo(plain.baseAD * 0.5, 5);
+  });
+  it("Spear of Shojin amplifies ability damage only, not auto attacks (CN tooltip)", () => {
+    const champions = publishedChampionsRaw as unknown as Champion[];
+    const items = publishedItemsRaw as unknown as Item[];
+    const runes = publishedRunesRaw as unknown as Rune[];
+    const garen = champions.find((c) => c.id === "garen")!;
+    const shojin = items.find((i) => i.id === "spear_of_shojin")!;
+    const target: TargetDummy = { maxHP: 2800, bonusHP: 800, armor: 100, mr: 70 };
+    const threat: ThreatProfile = { magicShare: 0.5, incomingBurst: 3000 };
+    const noAmp = { ...shojin, passives: [] } as Item;
+    const build = { itemIds: ["spear_of_shojin"], keystoneId: "conqueror", keystoneStacks: 6 };
+    const a = evaluateBuild(garen, 15, build, [shojin], runes, target, threat);
+    const b = evaluateBuild(garen, 15, build, [noAmp], runes, target, threat);
+    expect(a.autoDps).toBeCloseTo(b.autoDps, 6);
+    expect(a.comboBurst).toBeGreaterThan(b.comboBurst);
+  });
 });

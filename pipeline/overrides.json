@@ -3113,7 +3113,7 @@
       },
       "passives": [
         {
-          "type": "damageAmp",
+          "type": "abilityDamageAmp",
           "pct": 0.12
         }
       ]
