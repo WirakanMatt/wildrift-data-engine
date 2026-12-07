@@ -70,3 +70,13 @@ A1 + A2 (range and CC) -> A5 + A6 (shields, multi-second) -> A3 + A4 (early game
 ## Progress 2026-12-06 (range)
 - Range model built (A1). Needs from the owner (B5 / A1c): the real attack range of each ranged champion you care about, and corrections to the gap-closer list in `pipeline/champion_ranges.json`.
 - First look with range: Jayce vs Garen now shows an early simulated advantage (+0.28 to +0.46 at 1-3 items) but the sim's own item pick is still bruiser items (Goredrinker, Sundered Sky, Terminus). Jinx vs Garen: the simulation picks Trinity Force / Stridebreaker, which is not a marksman build: a sign the marksman math (kit damage, attack-speed and crit items, kiting) is not trustworthy yet. Next diagnosis before any recommender uses the simulator for marksmen.
+
+## Diagnosis: why the simulation picks Trinity / Stridebreaker for Jinx (2026-12-06)
+Probe: Jinx level 13 vs Garen level 13 (4 items each), 10s fight.
+- With the current rule build (Bloodthirster, Infinity Edge, Lord Dominik's, Rapid Firecannon; 2,012 HP) **Jinx dies at 2.2s** and deals 1,706; with the simulation's pick (Trinity, Stridebreaker, BotRK, Lord Dominik's; 2,745 HP) she lasts 5.4s and deals 4,769. Both lose, so the search keeps whichever loses less. Nothing is "wrong" with the numbers inside the fight: **the objective is wrong for a backline carry.** A naked 1v1 against a melee bruiser rewards HP and punishes the build that wins team fights.
+- Cause 1 (objective): a marksman's value is damage over time behind a frontline, not winning a stand-up duel. Needs a decision (A8 below).
+- Cause 2 (kit gaps): Jinx has only W and E in the kit. Her Q (rocket launcher / minigun switch: +80 range and 112% damage, or up to +35% attack speed) and R (25 to 250 physical by distance + 25% missing HP) are not modeled. 70 abilities across the roster have damage text the parser skipped, 14 of them on marksmen: `docs/unmodeled-abilities.md` (29 are damage over time / per second, 11 modify basic attacks or attack speed, 9 conditional, 3 form changes, 2 range-based).
+- Cause 3 (no kiting, as agreed): after contact the ranged side just trades.
+
+**A8 (owner decision needed): how should a backline carry be evaluated?**
+Recommendation: two scenarios, shown and labeled: (1) the duel as today; (2) "protected carry": the carry deals damage for 10 seconds while enemy engage is blocked for the first N seconds (N = 3 by default, Estimated), and the build must survive that enemy's burst once the block ends. Marksmen, mages and enchanters rank builds by scenario 2; fighters and assassins by scenario 1. Needed: agree, or your own rule (for example: carry is attacked only after X seconds, or only 50% of the enemy damage reaches it).
