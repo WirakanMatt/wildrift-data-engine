@@ -1,3 +1,4 @@
+export type Role = 'Solo' | 'Jungle'
 export type GameState = 'ahead_even' | 'behind'
 export interface ThreatFlags {
   heavyHealing: boolean
@@ -22,6 +23,7 @@ export interface RunePage {
 interface Named { id: string; name: string }
 interface Purchase { name: string; cost: number; reason: string }
 export interface MatchPlan {
+  role?: Role
   championId: string
   enemyLanerId: string
   gameState: GameState
@@ -73,6 +75,7 @@ export interface PlannerData {
   matchupsWr: Matchups
 }
 export interface PlanInput {
+  role?: Role
   championId: string
   enemyLanerId: string
   gameState: GameState

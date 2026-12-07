@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { MatchPlanCard, type UIItem } from './components/MatchPlanCard'
-import { getBaronCounters } from './engine/counters'
-import { buildBaronMatchPlan } from './engine/planner'
+import { getCountersForRole } from './engine/counters'
+import { buildMatchPlan } from './engine/planner'
 import type {
   Champion,
   GameState,
   Matchups,
   PlannerData,
+  Role,
   Rune,
   ThreatFlags,
 } from './engine/types'
@@ -21,14 +22,12 @@ interface LoadedData extends PlannerData {
   patch: string
 }
 
-const QUICK_ENEMY_IDS = [
-  'garen',
-  'darius',
-  'ambessa',
-  'volibear',
-  'ksante',
-  'mordekaiser',
-] as const
+const QUICK_ENEMY_IDS: Record<Role, readonly string[]> = {
+  Solo: ['garen', 'darius', 'ambessa', 'volibear', 'ksante', 'mordekaiser'],
+  Jungle: ['lee_sin', 'jarvan_iv', 'vi', 'graves', 'kha_zix', 'nidalee'],
+}
+
+const ROLE_LABEL: Record<Role, string> = { Solo: 'Baron', Jungle: 'Jungle' }
 
 const THREAT_OPTIONS: { key: keyof ThreatFlags; label: string }[] = [
   { key: 'heavyHealing', label: 'Heavy Healing' },
@@ -72,6 +71,7 @@ export default function App() {
   const [data, setData] = useState<LoadedData | null>(null)
   const [error, setError] = useState<string | null>(null)
 
+  const [role, setRole] = useState<Role>('Solo')
   const [enemySearch, setEnemySearch] = useState('')
   const [enemyLanerId, setEnemyLanerId] = useState('garen')
   const [championId, setChampionId] = useState('')
@@ -98,7 +98,8 @@ export default function App() {
         const initialEnemy = matchupsWr.roles.Solo?.garen
           ? 'garen'
           : Object.keys(matchupsWr.roles.Solo ?? {})[0] ?? champions[0].id
-        const initialCounters = getBaronCounters(
+        const initialCounters = getCountersForRole(
+          'Solo',
           initialEnemy,
           champions,
           matchupsWr,
@@ -130,11 +131,14 @@ export default function App() {
 
   const soloChampions = useMemo(() => {
     if (!data) return []
-    const soloMap = data.matchupsWr.roles.Solo ?? data.matchupsWr.roles.Top ?? {}
+    const soloMap =
+      (role === 'Solo'
+        ? data.matchupsWr.roles.Solo ?? data.matchupsWr.roles.Top
+        : data.matchupsWr.roles[role]) ?? {}
     return data.champions
       .filter((c) => Object.hasOwn(soloMap, c.id))
       .sort((a, b) => a.name.localeCompare(b.name))
-  }, [data])
+  }, [data, role])
 
   const championsById = useMemo(
     () => new Map((data?.champions ?? []).map((c) => [c.id, c])),
@@ -178,26 +182,28 @@ export default function App() {
 
   const counters = useMemo(() => {
     if (!data || !enemyLanerId) return []
-    return getBaronCounters(enemyLanerId, data.champions, data.matchupsWr)
-  }, [data, enemyLanerId])
+    return getCountersForRole(role, enemyLanerId, data.champions, data.matchupsWr)
+  }, [data, enemyLanerId, role])
 
   const activeChampionId = championId || counters[0]?.championId || ''
 
   const matchPlan = useMemo(() => {
     if (!data || !activeChampionId || !enemyLanerId) return null
-    return buildBaronMatchPlan({
+    return buildMatchPlan({
+      role,
       championId: activeChampionId,
       enemyLanerId,
       gameState,
       threats,
       data,
     })
-  }, [data, activeChampionId, enemyLanerId, gameState, threats])
+  }, [data, role, activeChampionId, enemyLanerId, gameState, threats])
 
   function handleSelectEnemy(nextEnemyId: string) {
     if (!data || !nextEnemyId) return
     setEnemyLanerId(nextEnemyId)
-    const nextCounters = getBaronCounters(
+    const nextCounters = getCountersForRole(
+      role,
       nextEnemyId,
       data.champions,
       data.matchupsWr,
@@ -206,6 +212,23 @@ export default function App() {
       setChampionId(nextCounters[0]?.championId ?? activeChampionId)
       setManualChampionPick(false)
     }
+  }
+
+  function handleSelectRole(nextRole: Role) {
+    if (!data || nextRole === role) return
+    const map =
+      (nextRole === 'Solo'
+        ? data.matchupsWr.roles.Solo ?? data.matchupsWr.roles.Top
+        : data.matchupsWr.roles[nextRole]) ?? {}
+    const nextEnemy = QUICK_ENEMY_IDS[nextRole].find((id) => Object.hasOwn(map, id)) ??
+      Object.keys(map)[0]
+    if (!nextEnemy) return
+    const nextCounters = getCountersForRole(nextRole, nextEnemy, data.champions, data.matchupsWr)
+    setRole(nextRole)
+    setEnemySearch('')
+    setEnemyLanerId(nextEnemy)
+    setChampionId(nextCounters[0]?.championId ?? '')
+    setManualChampionPick(false)
   }
 
   function handleSelectCounter(nextChampionId: string) {
@@ -229,14 +252,28 @@ export default function App() {
     <main className="planner-shell">
       <header className="planner-header">
         <h1 className="planner-title">Wild Rift Match Planner</h1>
+        <div className="segmented-toggle role-toggle" role="group" aria-label="Role">
+          {(['Solo', 'Jungle'] as const).map((r) => (
+            <button
+              key={r}
+              type="button"
+              className={`segment-btn${role === r ? ' is-active' : ''}`}
+              style={{ minHeight: 44 }}
+              aria-pressed={role === r}
+              onClick={() => handleSelectRole(r)}
+            >
+              {ROLE_LABEL[r]}
+            </button>
+          ))}
+        </div>
         <span className="patch-pill">
-          Baron Lane · Patch {data?.patch ?? '7.3g'}
+          {ROLE_LABEL[role]} · Patch {data?.patch ?? '7.3g'}
         </span>
       </header>
 
       {error ? (
         <div className="status-card is-error" role="alert">
-          Unable to load Baron Lane planner data: {error}
+          Unable to load planner data: {error}
         </div>
       ) : !data || !matchPlan || !activeChampion || !activeEnemy ? (
         <div className="status-card" aria-live="polite">
@@ -250,11 +287,11 @@ export default function App() {
               <div className="step-heading">
                 <span className="step-badge">Step 1</span>
                 <h2 id="step-1-title" className="step-title">
-                  Enemy Baron Laner
+                  Enemy {role === 'Solo' ? 'Baron Laner' : 'Jungler'}
                 </h2>
               </div>
               <span className="step-meta">
-                {soloChampions.length} Baron opponents
+                {soloChampions.length} {ROLE_LABEL[role]} opponents
               </span>
             </div>
 
@@ -262,7 +299,7 @@ export default function App() {
               <input
                 type="search"
                 className="field-input"
-                aria-label="Filter enemy Baron laners"
+                aria-label="Filter enemies"
                 placeholder="Search enemy (e.g. Darius, Fiora, Sett)..."
                 value={enemySearch}
                 onChange={(e) => {
@@ -280,7 +317,7 @@ export default function App() {
 
               <select
                 className="field-select"
-                aria-label="Select enemy Baron laner"
+                aria-label="Select enemy"
                 value={
                   filteredEnemies.some((c) => c.id === enemyLanerId)
                     ? enemyLanerId
@@ -301,7 +338,7 @@ export default function App() {
                 <span className="chip-label">
                   {searchMatches.length > 0
                     ? 'Search Matches'
-                    : 'No Baron Lane matches found'}
+                    : 'No matches found'}
                 </span>
                 {searchMatches.map((c) => (
                   <button
@@ -320,7 +357,7 @@ export default function App() {
 
             <div className="chip-group">
               <span className="chip-label">Quick Select</span>
-              {QUICK_ENEMY_IDS.map((id) => {
+              {QUICK_ENEMY_IDS[role].map((id) => {
                 const champ = championsById.get(id)
                 if (!champ) return null
                 return (
@@ -346,7 +383,7 @@ export default function App() {
               <div className="step-heading">
                 <span className="step-badge">Step 2</span>
                 <h2 id="step-2-title" className="step-title">
-                  Top 3 Counter-Picks vs {activeEnemy.name}
+                  Top 3 {ROLE_LABEL[role]} Counter-Picks vs {activeEnemy.name}
                 </h2>
               </div>
               <span className="step-meta">Tap to lock your pick</span>

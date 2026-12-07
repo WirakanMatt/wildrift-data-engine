@@ -1,5 +1,5 @@
 import { canBuy, isEngageMage, evaluateCombat, statAt, usesAP } from './math'
-import type { Champion, Item, MatchPlan, PlanInput, Rune, RunePage, TargetDummy } from './types'
+import type { Champion, Item, MatchPlan, PlanInput, Role, Rune, RunePage, TargetDummy } from './types'
 
 const profiles = {
   fighter: ['conqueror', 'grasp_of_the_undying', 'lethal_tempo', 'empowerment'],
@@ -16,7 +16,17 @@ function profile(c: Champion): keyof typeof profiles {
   return 'fighter'
 }
 
-function corePool(c: Champion) {
+// Jungle tempo: extra keystones and clear/assassin items layered on the lane pools.
+const jungleKeystones = ['conqueror', 'electrocute', 'first_strike', 'phase_rush', 'ice_overlord', 'fleet_footwork']
+const jungleAssassinItems = ['duskblade_of_draktharr', 'stridebreaker', 'youmuus_ghostblade', 'eclipse']
+
+function corePool(c: Champion, role: Role = 'Solo') {
+  const base = lanePool(c)
+  if (role !== 'Jungle' || profile(c) === 'tank') return base
+  const extra = usesAP(c) ? [] : jungleAssassinItems
+  return [...new Set([...base, ...extra])]
+}
+function lanePool(c: Champion) {
   if (c.id === 'urgot') return ['black_cleaver', 'steraks_gage', 'deaths_dance', 'seryldas_grudge', 'amaranths_twinguard', 'heartsteel']
   if (isEngageMage(c)) return ['infinity_orb', 'riftmaker', 'liandrys_torment', 'rabadons_deathcap', 'cosmic_drive', 'void_staff']
   if (profile(c) === 'tank') return ['iceborn_gauntlet', 'heartsteel', 'sunfire_aegis', 'hollow_radiance',
@@ -34,6 +44,7 @@ function corePool(c: Champion) {
 const recallComponent: Record<string, [name: string, cost: number]> = {
   trinity_force: ['Sheen', 800], divine_sunderer: ['Sheen', 800], iceborn_gauntlet: ['Sheen', 800],
   lich_bane: ['Sheen', 800], dusk_and_dawn: ['Sheen', 800], black_cleaver: ['Phage', 1000],
+  duskblade_of_draktharr: ['Serrated Dirk', 1000], stridebreaker: ['Phage', 1000],
   steraks_gage: ["Jaurim's Fist", 1200], spear_of_shojin: ["Jaurim's Fist", 1200],
   deaths_dance: ["Caulfield's Warhammer", 1200], sundered_sky: ["Caulfield's Warhammer", 1200],
   eclipse: ["Caulfield's Warhammer", 1200], seryldas_grudge: ['Last Whisper', 1200],
@@ -94,12 +105,16 @@ export function resolveReactiveRunePage(c: Champion, enemy: Champion, key: strin
 // not automatically dominate a short-trade champion's score.
 const weights = { fighter: [0.15, 0.35, 0.5], diver: [0.3, 0.45, 0.25],
   tank: [0.2, 0.45, 0.35], mage: [0.35, 0.45, 0.2], ranged: [0.55, 0.3, 0.15] }
-function optimize(c: Champion, enemy: Champion, pool: Item[], runes: Rune[]) {
+function optimize(c: Champion, enemy: Champion, pool: Item[], runes: Rune[], role: Role = 'Solo') {
   const kind = profile(c)
-  const [short, mid, long] = weights[kind]
+  const jungle = role === 'Jungle'
+  // Jungle favors 5s gank/skirmish burst over lane-style sustain.
+  const [short, mid, long] = jungle ? [0.3, 0.5, 0.2] : weights[kind]
+  const sustainWeight = jungle ? 0.25 : 1
+  const keystones = jungle ? [...new Set([...profiles[kind], ...jungleKeystones])] : profiles[kind]
   const stages = [7, 10, 13].map(level => ({ level, target: laneTarget(enemy, level) }))
   let best: { score: number; key: string; items: Item[] } | undefined
-  for (const key of profiles[kind].filter(id => runes.some(r => r.slot === 'keystone' && r.id === id))) {
+  for (const key of keystones.filter(id => runes.some(r => r.slot === 'keystone' && r.id === id))) {
     function search(owned: Item[], score: number) {
       const slot = owned.length
       const { level, target } = stages[slot]
@@ -116,7 +131,7 @@ function optimize(c: Champion, enemy: Champion, pool: Item[], runes: Rune[]) {
           if ((item.uniqueGroups.includes('last_whisper') || item.uniqueGroups.includes('void_pen')) &&
               profile(enemy) !== 'tank') spike -= 45 / (slot + 1)
         }
-        const total = score + offense + sustain + durability * (kind === 'tank' ? 1.8 : 0.5) + spike
+        const total = score + offense + sustain * sustainWeight + durability * (kind === 'tank' ? 1.8 : 0.5) + spike
         if (slot < 2) search(next, total)
         else if (!best || total > best.score) best = { score: total, key, items: next }
       }
@@ -127,7 +142,8 @@ function optimize(c: Champion, enemy: Champion, pool: Item[], runes: Rune[]) {
   return best
 }
 
-export function buildBaronMatchPlan({ championId, enemyLanerId, gameState, threats, data }: PlanInput): MatchPlan {
+export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameState, threats, data }: PlanInput): MatchPlan {
+  const jungle = role === 'Jungle'
   const champion = (id: string) => {
     const found = data.champions.find(c => c.id === id)
     if (!found) throw new Error('Unknown champion: ' + id)
@@ -141,16 +157,17 @@ export function buildBaronMatchPlan({ championId, enemyLanerId, gameState, threa
   const behind = gameState === 'behind'
   const magic = magicShare(enemy) > 0.5
   const allIn = ['Diver', 'Assassin', 'Burst', 'Skirmisher'].includes(enemy.subclass) ||
-    data.matchupsWr.roles.Solo?.[c.id]?.hardCounters.some(x => x.championId === enemy.id && !enemy.isRanged)
+    (data.matchupsWr.roles[role] ?? data.matchupsWr.roles.Solo)?.[c.id]?.hardCounters.some(x => x.championId === enemy.id && !enemy.isRanged)
   const defensive = behind || tank
   const heavyCC = (enemy.hardCCSlots?.length ?? 0) >= 2
-  const bootId = defensive ? (magic || heavyCC ? 'mercurys_treads' : 'plated_steelcaps')
+  const tempoBoot = ap ? 'boots_of_mana' : ['Assassin', 'Diver'].includes(c.subclass) ? 'boots_of_dynamism' : 'ionian_boots'
+  const bootId = jungle && !defensive && profile(c) !== 'ranged' ? tempoBoot : defensive ? (magic || heavyCC ? 'mercurys_treads' : 'plated_steelcaps')
     : ap ? 'boots_of_mana' : c.subclass === 'Artillery' ? 'boots_of_dynamism'
     : profile(c) === 'ranged' ? 'berserkers_greaves' : 'ionian_boots'
   const boots = byId.get(bootId)
   if (!boots) throw new Error('Missing boots: ' + bootId)
-  const pool = choices(corePool(c))
-  const best = optimize(c, enemy, pool, data.runes)
+  const pool = choices(corePool(c, role))
+  const best = optimize(c, enemy, pool, data.runes, role)
   const runePage = resolveReactiveRunePage(c, enemy, best.key, best.items, data.runes)
   const owned = [boots, ...best.items]
   const flexItems: MatchPlan['flexItems'] = []
@@ -169,29 +186,32 @@ export function buildBaronMatchPlan({ championId, enemyLanerId, gameState, threa
   if (threats.heavyTanks) addFlex(ap ? ['liandrys_torment'] :
     ['black_cleaver', 'seryldas_grudge', 'lord_dominiks_regards', 'blade_of_the_ruined_king', 'divine_sunderer'],
     'Fight high-health frontliners')
-  for (const id of [magic ? 'force_of_nature' : 'deaths_dance', ...corePool(c), 'amaranths_twinguard']) {
+  for (const id of [magic ? 'force_of_nature' : 'deaths_dance', ...corePool(c, role), 'amaranths_twinguard']) {
     if (flexItems.length === 2) break
     if (!tank && ap && id === 'force_of_nature' && !behind) continue
     addFlex([id], behind ? 'Stabilize the side lane' : 'Extend the core against ' + enemy.name)
   }
   if (flexItems.length !== 2) throw new Error('Insufficient legal flex items')
-  const starter = behind && magic ? 'Null-Magic Mantle' : behind || allIn ? 'Ruby Crystal' :
+  const invaded = behind && Boolean(allIn)
+  const starter = jungle ? (invaded ? 'Ruby Crystal' : ap ? 'Amplifying Tome' : 'Long Sword') : behind && magic ? 'Null-Magic Mantle' : behind || allIn ? 'Ruby Crystal' :
     ap ? 'Amplifying Tome' : 'Long Sword'
   const reason = starter === 'Null-Magic Mantle' ? 'Resist the magic damage in the opening trade.'
-    : starter === 'Ruby Crystal' ? 'Add health before the enemy commits.' : 'Increase lane damage from the first wave.'
+    : starter === 'Ruby Crystal' ? 'Add health before the enemy commits.' : (jungle ? 'Speed up the first clear and add early gank damage.' : 'Increase lane damage from the first wave.')
   let [name, cost] = recallComponent[best.items[0].id]
-  if (behind) {
+  if (behind && (!jungle || invaded)) {
     if (magic) [name, cost] = ['Negatron Cloak', 900]
     else if (threats.heavyHealing) [name, cost] = ['Bramble Vest', 1000]
     else [name, cost] = ['Chain Vest', 900]
   }
-  const firstBack = { name, cost, reason: behind ? 'Buy lane defense against ' + enemy.name + '.'
+  const firstBack = { name, cost, reason: behind && (!jungle || invaded) ? 'Buy lane defense against ' + enemy.name + '.'
     : 'Build toward ' + best.items[0].name + '.' }
   const named = ({ id, name }: Item) => ({ id, name })
-  return { championId, enemyLanerId, gameState, runePage, starterItem: { name: starter, cost: 500, reason },
+  return { role, championId, enemyLanerId, gameState, runePage, starterItem: { name: starter, cost: 500, reason },
     firstBack, boots: named(boots), coreItems: best.items.map(named), flexItems,
-    whyBullets: ['Rush ' + best.items[0].name + ' for the level-seven lane spike.',
+    whyBullets: ['Rush ' + best.items[0].name + (jungle ? ' for the first-clear and gank spike.' : ' for the level-seven lane spike.'),
       data.runes.find(r => r.id === best.key)!.name + ' pairs with ' + best.items[0].name +
-        ' for ' + (profile(c) === 'tank' ? 'engage survival.' : profile(c) === 'ranged' ? 'short lane trades.' : 'lane skirmishes.'),
+        ' for ' + (profile(c) === 'tank' ? 'engage survival.' : profile(c) === 'ranged' ? 'short lane trades.' : jungle ? 'gank skirmishes.' : 'lane skirmishes.'),
       'Against ' + enemy.name + ', open with ' + starter + '. ' + reason] }
 }
+
+export const buildBaronMatchPlan = (input: PlanInput): MatchPlan => buildMatchPlan({ ...input, role: input.role ?? 'Solo' })

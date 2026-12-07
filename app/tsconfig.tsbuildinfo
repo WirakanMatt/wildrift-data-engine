@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/matchplancard.tsx","./src/engine/counters.ts","./src/engine/jungle.test.ts","./src/engine/math.ts","./src/engine/planner.test.ts","./src/engine/planner.ts","./src/engine/types.ts","./vite.config.ts","./vitest.config.ts"],"version":"5.7.3"}

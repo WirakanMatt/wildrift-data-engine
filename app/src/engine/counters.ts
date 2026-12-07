@@ -1,4 +1,4 @@
-import type { Champion, CounterPickSuggestion, Matchups } from './types'
+import type { Champion, CounterPickSuggestion, Matchups, Role } from './types'
 
 const BANNED_COUNTER_IDS = new Set(['teemo'])
 
@@ -29,12 +29,12 @@ function fallbackReason(counter: Champion, enemy: Champion) {
     return 'Sidestep the tank’s engage and extend the duel while its control is on cooldown.'
 }
 
-export function getBaronCounters(enemyLanerId: string, champions: Champion[], matchupsWr: Matchups): CounterPickSuggestion[] {
-  const solo = matchupsWr.roles.Solo ?? matchupsWr.roles.Top ?? {}
-  const enemy = champions.find(c => c.id === enemyLanerId)
-  if (!enemy) throw new Error('Unknown enemy laner: ' + enemyLanerId)
+export function getCountersForRole(role: Role, enemyId: string, champions: Champion[], matchupsWr: Matchups): CounterPickSuggestion[] {
+  const solo = (role === 'Solo' ? matchupsWr.roles.Solo ?? matchupsWr.roles.Top : matchupsWr.roles[role]) ?? {}
+  const enemy = champions.find(c => c.id === enemyId)
+  if (!enemy) throw new Error('Unknown enemy laner: ' + enemyId)
   const playable = champions.filter(c => c.id !== enemy.id && Object.hasOwn(solo, c.id) &&
-    !BANNED_COUNTER_IDS.has(c.id) && c.subclass !== 'Marksman' && c.id !== 'akshan')
+    !BANNED_COUNTER_IDS.has(c.id) && (role !== 'Solo' || (c.subclass !== 'Marksman' && c.id !== 'akshan')))
   const result = new Map<string, CounterPickSuggestion>()
   // Deltas are reported from the enemy laner's perspective (most negative first).
   for (const entry of [...(solo[enemy.id]?.hardCounters ?? [])].sort((a, b) => a.winRateDelta - b.winRateDelta)) {
@@ -52,4 +52,8 @@ export function getBaronCounters(enemyLanerId: string, champions: Champion[], ma
       reason: reason + ' Subclass estimate, matchup delta unavailable.' })
   }
   return [...result.values()]
+}
+
+export function getBaronCounters(enemyLanerId: string, champions: Champion[], matchupsWr: Matchups): CounterPickSuggestion[] {
+  return getCountersForRole('Solo', enemyLanerId, champions, matchupsWr)
 }
