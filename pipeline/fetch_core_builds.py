@@ -29,7 +29,12 @@ def parse(page: str) -> dict | None:
     cells = re.findall(r'<span class="bt-cell__cat">([^<]+)</span>.*?<span class="bt-cell__n">([^<]+)</span>', page, flags=re.S)
     final = [html.unescape(n).strip() for c, n in cells if c.strip().lower().startswith("core")]
     boots = [html.unescape(n).strip() for c, n in cells if c.strip().lower().startswith("boot")]
-    return {"core": final, "final": final, "boots": boots, "keystone": None, "runes": [], "starting": [], "situational": {}} if final else None
+    kw = re.search(r'"keywords":"([^"]*)"', page)
+    kws = [k.strip() for k in kw.group(1).split(",")] if kw else []
+    dm = re.search(r'"description":"([^"]*)"', page)
+    lm = re.search(r"\b(Baron|Mid|Dragon|Jungle|Support)(?: Lane)?[,)]?(?: Patch|\.| WR|\s*\()", dm.group(1)) if dm else None
+    lanes = [lm.group(1).lower()] if lm else []
+    return {"lanes": lanes, "core": final, "final": final, "boots": boots, "keystone": None, "runes": [], "starting": [], "situational": {}} if final else None
 
 
 def main() -> None:

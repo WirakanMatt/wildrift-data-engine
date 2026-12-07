@@ -831,8 +831,7 @@ export const WAVE4_BURST_CORE_IDS = new Set([
 ]);
 
 export const WAVE5_TANK_CORE_IDS = new Set([
-  "heartsteel", "sunfire_aegis", "iceborn_gauntlet", "amaranths_twinguard",
-  "unending_despair", "thornmail", "randuins_omen", "kaenic_rookern", "force_of_nature",
+  "heartsteel", "sunfire_aegis", "unending_despair", "thornmail", "randuins_omen", "kaenic_rookern", "radiant_virtue",
 ]);
 
 export const WAVE5_SUPPORT_CORE_IDS = new Set([

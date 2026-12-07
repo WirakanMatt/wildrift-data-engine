@@ -421,11 +421,11 @@
     "focus": "Standard",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "heartsteel",
+      "unending_despair",
+      "randuins_omen",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -442,17 +442,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.4",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 1552.01,
+     "comboBurst": 1524.43,
      "autoDps": 46.99,
-     "weightedEHP": 57788.95,
-     "proj20": 10696.48,
-     "wpa": 19.3
+     "weightedEHP": 51471.18,
+     "proj20": 10763.42,
+     "wpa": 18.2
     }
    },
    {
@@ -462,9 +462,9 @@
      "itemIds": [
       "heartsteel",
       "sunfire_aegis",
-      "iceborn_gauntlet",
+      "unending_despair",
       "riftmaker",
-      "force_of_nature",
+      "dusk_and_dawn",
       "spellslingers_shoes"
      ],
      "keystoneId": "ice_overlord",
@@ -481,17 +481,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
+     "4:force_of_nature:1.5",
      "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:1.4",
+     "5:chainlaced_crushers:1.3",
      "5:armorcrusher_boots:0.1"
     ],
     "eval": {
-     "comboBurst": 2353.3,
-     "autoDps": 54.05,
-     "weightedEHP": 21542.99,
-     "proj20": 16625.18,
-     "wpa": 17.1
+     "comboBurst": 2530.87,
+     "autoDps": 61.82,
+     "weightedEHP": 17239.76,
+     "proj20": 18212.04,
+     "wpa": 15.4
     }
    },
    {
@@ -499,11 +499,11 @@
     "focus": "SustainedDPS",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
       "heartsteel",
-      "amaranths_twinguard",
+      "unending_despair",
+      "randuins_omen",
       "gargoyle_stoneplate",
-      "force_of_nature",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -520,17 +520,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.3",
      "5:mercurys_treads:0.1",
-     "5:spellslingers_shoes:0.3"
+     "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 1552.01,
+     "comboBurst": 1524.43,
      "autoDps": 46.99,
-     "weightedEHP": 52481.19,
-     "proj20": 10696.48,
-     "wpa": 19.1
+     "weightedEHP": 51471.18,
+     "proj20": 10763.42,
+     "wpa": 18.4
     }
    },
    {
@@ -538,80 +538,11 @@
     "focus": "Survivability",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "gargoyle_stoneplate",
-      "warmogs_armor",
-      "chainlaced_crushers"
-     ],
-     "keystoneId": "ice_overlord",
-     "keystoneStacks": 1,
-     "runePage": {
-      "primaryTree": "Resolve",
-      "primaryRow1": "unshakeable",
-      "primaryRow2": "bone_plating",
-      "primaryRow3": "overgrowth",
-      "secondaryTree": "Sorcery",
-      "secondaryRune": "transcendence"
-     }
-    },
-    "flex": [
-     "3:thornmail:0.1",
-     "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
-     "5:mercurys_treads:0.1",
-     "5:mercurys_treads:0.1"
-    ],
-    "eval": {
-     "comboBurst": 1552.01,
-     "autoDps": 46.99,
-     "weightedEHP": 57788.95,
-     "proj20": 10696.48,
-     "wpa": 19.3
-    }
-   }
-  ],
-  "reeval": {
-   "comboBurst": 1552.01,
-   "weightedEHP": 57788.95,
-   "roleImpactGrade": "S+",
-   "peelScore": 71.53,
-   "teamImpactScore": 365.82
-  },
-  "slot2": [
-   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.8,\"slotWinProb\":4.2,\"burstDelta\":46.3,\"dpsDelta\":0,\"ehpDelta\":2896,\"verdictTag\":\"C",
-   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":3.7,\"slotWinProb\":4,\"burstDelta\":39.7,\"dpsDelta\":0,\"ehpDelta\":2240.2,",
-   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.6,\"slotWinProb\":3.8,\"burstDelta\":46.3,\"dpsDelta\":0,\"ehpDelta\":2574.6,\"verdictTag\":\"Core Spike",
-   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.5,\"slotWinProb\":3.6,\"burstDelta\":102.7,\"dpsDelta\":0,\"ehpDelta\":508.2,\"verdi",
-   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":3.2,\"slotWinProb\":3.1,\"burstDelta\":33.1,\"dpsDelta\":0,\"ehpDelta\":635.3,\"ve"
-  ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"force_of_nature\",\"selectedMarginalWpa\":2.2,\"cumulativeWpa\":15.4,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.6,\"slotWinProb\":4.4,\"burstDelta\":45.6,\"dpsDelta\":0,\"ehpDelta\":4670.9,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.4,\"slot",
-  "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Cho'Gath (Frontline CC Vanguard, Build Score +19.3)",
-   "coreSynergy": "Iceborn Gauntlet + Amaranths Twinguard anchor a Spellblade/Ability Haste core (67 AH), amplifying Cho'Gath's frontline cc vanguard pattern (Ability Rotation & Haste & Spellblade Weaving).",
-   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 57789 weighted EHP survives 3000 incoming burst with 7562 HP left.",
-   "powerCurveNote": "Spikes early on Iceborn Gauntlet → Amaranths Twinguard, then scales into Force Of Nature, Gargoyle Stoneplate, Warmogs Armor before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
-   "runeSynergy": "Ice Overlord reinforces Cho'Gath's frontline cc vanguard pattern.",
-   "keyTakeaways": [
-    "Core Spike: Iceborn Gauntlet + Amaranths Twinguard unlock frontline cc vanguard tempo and 67 ability haste.",
-    "Kit Edge: Iceborn Gauntlet's Spellblade follows Cho'Gath's ability weave for repeated empowered hits.",
-    "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
-   ]
-  },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":19.3,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 7562 HP remaining.\",\"Near-optimal WPA (+19.3 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":0,\"currentItemId\":\"iceborn_gauntlet\",\"currentItemName\":\"Iceborn Gauntlet\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":1.5,\"slotWinProb\":7.3,\"reason\":\"+1.5 pp WPA (+48 Burst, +2122 EHP)\"},{\"slotIndex\":1,\"currentItemId\":",
-  "dive": [
-   {
-    "id": "chogath_starter_standard",
-    "focus": "Standard",
-    "build": {
-     "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
+      "heartsteel",
       "unending_despair",
+      "kaenic_rookern",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -634,11 +565,80 @@
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 1555.52,
+     "comboBurst": 1517.69,
      "autoDps": 46.99,
-     "weightedEHP": 54706.08,
-     "proj20": 10931.14,
-     "wpa": 23.3
+     "weightedEHP": 51258.81,
+     "proj20": 10718.55,
+     "wpa": 17.6
+    }
+   }
+  ],
+  "reeval": {
+   "comboBurst": 1524.43,
+   "weightedEHP": 51471.18,
+   "roleImpactGrade": "S+",
+   "peelScore": 65.03,
+   "teamImpactScore": 340.95
+  },
+  "slot2": [
+   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.5,\"slotWinProb\":5.6,\"burstDelta\":46.3,\"dpsDelta\":0,\"ehpDelta\":3051.1,\"verdictTag\":",
+   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":3.8,\"slotWinProb\":3.9,\"burstDelta\":39.7,\"dpsDelta\":0,\"ehpDelta\":2341.",
+   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.5,\"slotWinProb\":3.4,\"burstDelta\":46.3,\"dpsDelta\":0,\"ehpDelta\":2197.6,\"verdictTag\":\"Core Spike",
+   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.5,\"slotWinProb\":3.4,\"burstDelta\":102.7,\"dpsDelta\":0,\"ehpDelta\":438.3,\"verdi",
+   "{\"itemId\":\"iceborn_gauntlet\",\"itemName\":\"Iceborn Gauntlet\",\"marginalWpa\":3.2,\"slotWinProb\":2.9,\"burstDelta\":85.5,\"dpsDelta\":0,\"ehpDelta\":1525.6,\"verdictTag\":\"Co"
+  ],
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"randuins_omen\",\"selectedMarginalWpa\":0.9,\"cumulativeWpa\":12.8,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.4,\"slotWinProb\":4.5,\"burstDelta\":48.7,\"dpsDelta\":0,\"ehpDelta\":3933.6,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"margin",
+  "explain": {
+   "headline": "Standard Ranked (Spike & Scale) — Cho'Gath (Frontline CC Vanguard, Build Score +18.2)",
+   "coreSynergy": "Heartsteel + Unending Despair build frontline durability (51471 weighted EHP) and peel (65) while scaling Cho'Gath's resist/HP ratios.",
+   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 51471 weighted EHP survives 3000 incoming burst with 7000 HP left.",
+   "powerCurveNote": "Spikes early on Heartsteel → Unending Despair, then scales into Randuins Omen, Gargoyle Stoneplate, Amaranths Twinguard before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
+   "runeSynergy": "Ice Overlord reinforces Cho'Gath's frontline cc vanguard pattern.",
+   "keyTakeaways": [
+    "Core Spike: Heartsteel + Unending Despair unlock frontline cc vanguard tempo and 52 ability haste.",
+    "Kit Edge: Ice Overlord amplifies Ability Rotation & Haste through this item profile.",
+    "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
+   ]
+  },
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":18.2,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 7000 HP remaining.\",\"Near-optimal WPA (+18.2 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"unending_despair\",\"currentItemName\":\"Unending Despair\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":2.9,\"slotWinProb\":5.6,\"reason\":\"+2.9 pp WPA (+46 Burst, +3051 EHP)\"},{\"slotIndex\":0,\"currentItemId\":",
+  "dive": [
+   {
+    "id": "chogath_starter_standard",
+    "focus": "Standard",
+    "build": {
+     "itemIds": [
+      "heartsteel",
+      "randuins_omen",
+      "unending_despair",
+      "gargoyle_stoneplate",
+      "amaranths_twinguard",
+      "chainlaced_crushers"
+     ],
+     "keystoneId": "ice_overlord",
+     "keystoneStacks": 1,
+     "runePage": {
+      "primaryTree": "Resolve",
+      "primaryRow1": "unshakeable",
+      "primaryRow2": "bone_plating",
+      "primaryRow3": "overgrowth",
+      "secondaryTree": "Sorcery",
+      "secondaryRune": "transcendence"
+     }
+    },
+    "flex": [
+     "3:thornmail:0.1",
+     "3:imperial_mandate:0.1",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:1.1",
+     "5:mercurys_treads:0.1",
+     "5:mercurys_treads:0.1"
+    ],
+    "eval": {
+     "comboBurst": 1524.43,
+     "autoDps": 46.99,
+     "weightedEHP": 53484.36,
+     "proj20": 10763.42,
+     "wpa": 21.5
     }
    },
    {
@@ -685,11 +685,11 @@
     "focus": "SustainedDPS",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
       "heartsteel",
-      "amaranths_twinguard",
+      "randuins_omen",
+      "unending_despair",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -707,16 +707,16 @@
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
      "4:force_of_nature:0.1",
-     "4:randuins_omen:0.1",
+     "4:frozen_heart:1.1",
      "5:mercurys_treads:0.1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 1590.12,
+     "comboBurst": 1524.43,
      "autoDps": 46.99,
-     "weightedEHP": 51625.01,
-     "proj20": 10921.04,
-     "wpa": 24.1
+     "weightedEHP": 53484.36,
+     "proj20": 10763.42,
+     "wpa": 21.7
     }
    },
    {
@@ -724,12 +724,12 @@
     "focus": "Survivability",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "sunfire_aegis",
+      "unending_despair",
+      "randuins_omen",
       "gargoyle_stoneplate",
-      "warmogs_armor",
-      "armored_advance"
+      "amaranths_twinguard",
+      "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
      "keystoneStacks": 1,
@@ -745,26 +745,26 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:0.1",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.8",
+     "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 1552.01,
+     "comboBurst": 1527.34,
      "autoDps": 46.99,
-     "weightedEHP": 57783,
-     "proj20": 10696.48,
-     "wpa": 22.6
+     "weightedEHP": 52354.88,
+     "proj20": 11405.68,
+     "wpa": 21.3
     }
    }
   ],
   "hybrid": [
    {
     "itemIds": [
-     "iceborn_gauntlet",
      "heartsteel",
-     "force_of_nature",
+     "sunfire_aegis",
+     "unending_despair",
      "gargoyle_stoneplate",
      "spear_of_shojin",
      "chainlaced_crushers"
@@ -784,7 +784,7 @@
     "itemIds": [
      "heartsteel",
      "sunfire_aegis",
-     "force_of_nature",
+     "unending_despair",
      "riftmaker",
      "gargoyle_stoneplate",
      "spellslingers_shoes"
@@ -802,9 +802,9 @@
    },
    {
     "itemIds": [
-     "iceborn_gauntlet",
      "heartsteel",
-     "force_of_nature",
+     "sunfire_aegis",
+     "unending_despair",
      "riftmaker",
      "gargoyle_stoneplate",
      "chainlaced_crushers"
@@ -2068,10 +2068,10 @@
     "build": {
      "itemIds": [
       "iceborn_gauntlet",
+      "unending_despair",
+      "kaenic_rookern",
       "amaranths_twinguard",
-      "force_of_nature",
       "gargoyle_stoneplate",
-      "zekes_convergence",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -2088,17 +2088,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
+     "4:force_of_nature:0.1",
      "4:randuins_omen:0.1",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 1135.43,
+     "comboBurst": 1094.98,
      "autoDps": 53.14,
-     "weightedEHP": 60072.72,
-     "proj20": 129063.37,
-     "wpa": 17.9
+     "weightedEHP": 55325.09,
+     "proj20": 117546.55,
+     "wpa": 17.4
     }
    },
    {
@@ -2107,10 +2107,10 @@
     "build": {
      "itemIds": [
       "iceborn_gauntlet",
+      "unending_despair",
+      "kaenic_rookern",
       "amaranths_twinguard",
       "force_of_nature",
-      "unending_despair",
-      "randuins_omen",
       "armorcrusher_boots"
      ],
      "keystoneId": "ice_overlord",
@@ -2126,18 +2126,18 @@
     },
     "flex": [
      "3:thornmail:0.1",
-     "3:imperial_mandate:0.6",
-     "4:kaenic_rookern:0.2",
-     "4:frozen_heart:1.6",
-     "5:chainlaced_crushers:1.4",
+     "3:imperial_mandate:0.1",
+     "4:abyssal_mask:0.6",
+     "4:randuins_omen:0.1",
+     "5:chainlaced_crushers:1.1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 1254.32,
+     "comboBurst": 1268.2,
      "autoDps": 71.73,
-     "weightedEHP": 40454.61,
-     "proj20": 117976.09,
-     "wpa": 14.9
+     "weightedEHP": 38919.97,
+     "proj20": 121489.33,
+     "wpa": 14.2
     }
    },
    {
@@ -2146,10 +2146,10 @@
     "build": {
      "itemIds": [
       "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "gargoyle_stoneplate",
       "unending_despair",
+      "kaenic_rookern",
+      "amaranths_twinguard",
+      "gargoyle_stoneplate",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -2166,17 +2166,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
+     "4:force_of_nature:0.1",
      "4:randuins_omen:0.1",
      "5:mercurys_treads:0.1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 1146.87,
+     "comboBurst": 1094.98,
      "autoDps": 53.14,
-     "weightedEHP": 59788.56,
-     "proj20": 129313.88,
-     "wpa": 17.7
+     "weightedEHP": 55325.09,
+     "proj20": 117546.55,
+     "wpa": 17.5
     }
    },
    {
@@ -2185,10 +2185,10 @@
     "build": {
      "itemIds": [
       "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "kaenic_rookern",
+      "unending_despair",
       "gargoyle_stoneplate",
-      "zekes_convergence",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -2205,48 +2205,48 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
+     "4:force_of_nature:0.1",
      "4:randuins_omen:0.1",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 1135.43,
+     "comboBurst": 1094.98,
      "autoDps": 53.14,
-     "weightedEHP": 60072.72,
-     "proj20": 129063.37,
-     "wpa": 17.9
+     "weightedEHP": 55325.09,
+     "proj20": 117546.55,
+     "wpa": 17.4
     }
    }
   ],
   "reeval": {
-   "comboBurst": 1135.43,
-   "weightedEHP": 60072.72,
+   "comboBurst": 1094.98,
+   "weightedEHP": 55325.09,
    "roleImpactGrade": "S+",
-   "peelScore": 81.5,
-   "teamImpactScore": 402.61
+   "peelScore": 67.34,
+   "teamImpactScore": 340.65
   },
   "slot2": [
-   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":4.7,\"slotWinProb\":6.5,\"burstDelta\":63,\"dpsDelta\":0,\"ehpDelta\":2996.5,\"verdictTag\":\"Core Spike\"}",
-   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":4.7,\"slotWinProb\":6.5,\"burstDelta\":63.8,\"dpsDelta\":0,\"ehpDelta\":2608.",
-   "{\"itemId\":\"amaranths_twinguard\",\"itemName\":\"Amaranth's Twinguard\",\"marginalWpa\":4.1,\"slotWinProb\":4.8,\"burstDelta\":137.8,\"dpsDelta\":0,\"ehpDelta\":5229.2,\"verdict",
-   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":3.7,\"slotWinProb\":3.9,\"burstDelta\":15,\"dpsDelta\":0,\"ehpDelta\":765.1,\"verd",
-   "{\"itemId\":\"hollow_radiance\",\"itemName\":\"Hollow Radiance\",\"marginalWpa\":3.6,\"slotWinProb\":3.7,\"burstDelta\":96.9,\"dpsDelta\":0,\"ehpDelta\":2701.5,\"verdictTag\":\"Core"
+   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.9,\"slotWinProb\":6.8,\"burstDelta\":82.1,\"dpsDelta\":0,\"ehpDelta\":3373.7,\"verdictTag\":",
+   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":4.7,\"slotWinProb\":6.2,\"burstDelta\":63,\"dpsDelta\":0,\"ehpDelta\":2996.5,\"verdictTag\":\"Core Spike\"}",
+   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":4.7,\"slotWinProb\":6.2,\"burstDelta\":63.8,\"dpsDelta\":0,\"ehpDelta\":2608.",
+   "{\"itemId\":\"force_of_nature\",\"itemName\":\"Force of Nature\",\"marginalWpa\":3.8,\"slotWinProb\":3.9,\"burstDelta\":123.2,\"dpsDelta\":0,\"ehpDelta\":5047.2,\"verdictTag\":\"Cor",
+   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":3.7,\"slotWinProb\":3.8,\"burstDelta\":15,\"dpsDelta\":0,\"ehpDelta\":765.1,\"verd"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"force_of_nature\",\"selectedMarginalWpa\":2.1,\"cumulativeWpa\":14.8,\"candidates\":[{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.5,\"slotWinProb\":4.9,\"burstDelta\":73.9,\"dpsDelta\":0,\"ehpDelta\":4719,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalW",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"kaenic_rookern\",\"selectedMarginalWpa\":1.1,\"cumulativeWpa\":12.6,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.4,\"slotWinProb\":5.2,\"burstDelta\":83.5,\"dpsDelta\":0,\"ehpDelta\":4353.9,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.2,\"slotW",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — K'Sante (Resist-Scaling Warden, Build Score +17.9)",
-   "coreSynergy": "Iceborn Gauntlet + Amaranths Twinguard anchor a Spellblade/Ability Haste core (62 AH), amplifying K'Sante's resist-scaling warden pattern (Bonus Armor & MR Ratios & Iceborn Gauntlet + Twinguard Synergy).",
-   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 60073 weighted EHP survives 3000 incoming burst with 6912 HP left.",
-   "powerCurveNote": "Spikes early on Iceborn Gauntlet → Amaranths Twinguard, then scales into Force Of Nature, Gargoyle Stoneplate, Zekes Convergence before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
+   "headline": "Standard Ranked (Spike & Scale) — K'Sante (Resist-Scaling Warden, Build Score +17.4)",
+   "coreSynergy": "Iceborn Gauntlet + Unending Despair anchor a Spellblade/Ability Haste core (57 AH), amplifying K'Sante's resist-scaling warden pattern (Bonus Armor & MR Ratios & Iceborn Gauntlet + Twinguard Synergy).",
+   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 55325 weighted EHP survives 3000 incoming burst with 6745 HP left.",
+   "powerCurveNote": "Spikes early on Iceborn Gauntlet → Unending Despair, then scales into Kaenic Rookern, Amaranths Twinguard, Gargoyle Stoneplate before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
    "runeSynergy": "Ice Overlord reinforces K'Sante's resist-scaling warden pattern.",
    "keyTakeaways": [
-    "Core Spike: Iceborn Gauntlet + Amaranths Twinguard unlock resist-scaling warden tempo and 62 ability haste.",
+    "Core Spike: Iceborn Gauntlet + Unending Despair unlock resist-scaling warden tempo and 57 ability haste.",
     "Kit Edge: Iceborn Gauntlet's Spellblade follows K'Sante's ability weave for repeated empowered hits.",
     "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":17.9,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 6912 HP remaining.\",\"Near-optimal WPA (+17.9 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":2,\"currentItemId\":\"force_of_nature\",\"currentItemName\":\"Force of Nature\",\"recommendedItemId\":\"abyssal_mask\",\"recommendedItemName\":\"Abyssal Mask\",\"wpaGain\":1.4,\"slotWinProb\":4.9,\"reason\":\"+1.4 pp WPA (+74 Burst, +4719 EHP)\"},{\"slotIndex\":5,\"currentItemId\":\"chainlaced_c",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":17.4,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 6745 HP remaining.\",\"Near-optimal WPA (+17.4 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"unending_despair\",\"currentItemName\":\"Unending Despair\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":2.5,\"slotWinProb\":6.8,\"reason\":\"+2.5 pp WPA (+82 Burst, +3374 EHP)\"},{\"slotIndex\":2,\"currentItemId\":",
   "dive": [
    {
     "id": "ksante_starter_standard",
@@ -2254,10 +2254,10 @@
     "build": {
      "itemIds": [
       "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "gargoyle_stoneplate",
+      "unending_despair",
       "randuins_omen",
+      "amaranths_twinguard",
+      "gargoyle_stoneplate",
       "armored_advance"
      ],
      "keystoneId": "ice_overlord",
@@ -2274,17 +2274,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:3.2",
-     "4:frozen_heart:1.4",
-     "5:chainlaced_crushers:0.1",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.1",
+     "5:chainlaced_crushers:1.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 1123.15,
+     "comboBurst": 1083.09,
      "autoDps": 53.14,
-     "weightedEHP": 61801.13,
-     "proj20": 125554.09,
-     "wpa": 20
+     "weightedEHP": 57271.23,
+     "proj20": 114044.7,
+     "wpa": 20.4
     }
    },
    {
@@ -2293,10 +2293,10 @@
     "build": {
      "itemIds": [
       "iceborn_gauntlet",
+      "unending_despair",
+      "randuins_omen",
       "amaranths_twinguard",
       "force_of_nature",
-      "randuins_omen",
-      "unending_despair",
       "armorcrusher_boots"
      ],
      "keystoneId": "ice_overlord",
@@ -2314,7 +2314,7 @@
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
      "4:kaenic_rookern:0.1",
-     "4:frozen_heart:1.7",
+     "4:frozen_heart:1",
      "5:chainlaced_crushers:1.5",
      "5:spellslingers_shoes:0.1"
     ],
@@ -2332,11 +2332,11 @@
     "build": {
      "itemIds": [
       "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "gargoyle_stoneplate",
+      "unending_despair",
       "randuins_omen",
-      "armored_advance"
+      "amaranths_twinguard",
+      "gargoyle_stoneplate",
+      "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
      "keystoneStacks": 1,
@@ -2352,17 +2352,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:3.2",
-     "4:frozen_heart:1.5",
-     "5:chainlaced_crushers:0.2",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.1",
+     "5:mercurys_treads:0.1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 1123.15,
+     "comboBurst": 1083.09,
      "autoDps": 53.14,
-     "weightedEHP": 61801.13,
-     "proj20": 125554.09,
-     "wpa": 20.1
+     "weightedEHP": 57373.5,
+     "proj20": 114044.7,
+     "wpa": 20.7
     }
    },
    {
@@ -2371,10 +2371,10 @@
     "build": {
      "itemIds": [
       "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "gargoyle_stoneplate",
+      "unending_despair",
       "randuins_omen",
+      "gargoyle_stoneplate",
+      "amaranths_twinguard",
       "armored_advance"
      ],
      "keystoneId": "ice_overlord",
@@ -2391,17 +2391,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:3.2",
-     "4:frozen_heart:1.4",
-     "5:chainlaced_crushers:0.1",
+     "4:force_of_nature:3.2",
+     "4:frozen_heart:0.5",
+     "5:chainlaced_crushers:1.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 1123.15,
+     "comboBurst": 1083.09,
      "autoDps": 53.14,
-     "weightedEHP": 61801.13,
-     "proj20": 125554.09,
-     "wpa": 20
+     "weightedEHP": 57271.23,
+     "proj20": 114044.7,
+     "wpa": 20.4
     }
    }
   ]
@@ -3589,11 +3589,11 @@
     "focus": "Standard",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
+      "sunfire_aegis",
+      "unending_despair",
+      "kaenic_rookern",
       "amaranths_twinguard",
-      "force_of_nature",
       "gargoyle_stoneplate",
-      "zekes_convergence",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -3610,17 +3610,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
+     "4:force_of_nature:0.1",
      "4:randuins_omen:0.1",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 1047.95,
+     "comboBurst": 1036.16,
      "autoDps": 45.17,
-     "weightedEHP": 54913.33,
-     "proj20": 7666,
-     "wpa": 17.5
+     "weightedEHP": 51198.6,
+     "proj20": 8459.7,
+     "wpa": 15.9
     }
    },
    {
@@ -3628,11 +3628,11 @@
     "focus": "Burst",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
+      "sunfire_aegis",
       "unending_despair",
+      "kaenic_rookern",
       "amaranths_twinguard",
-      "hollow_radiance",
-      "force_of_nature",
+      "randuins_omen",
       "spellslingers_shoes"
      ],
      "keystoneId": "ice_overlord",
@@ -3649,17 +3649,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:1.2",
+     "4:force_of_nature:0.9",
+     "4:frozen_heart:1.6",
+     "5:chainlaced_crushers:1.3",
      "5:armorcrusher_boots:0.1"
     ],
     "eval": {
-     "comboBurst": 1259.78,
+     "comboBurst": 1191.09,
      "autoDps": 48.1,
-     "weightedEHP": 33310.01,
-     "proj20": 10087.49,
-     "wpa": 14.3
+     "weightedEHP": 32406.76,
+     "proj20": 9687.48,
+     "wpa": 12
     }
    },
    {
@@ -3667,12 +3667,12 @@
     "focus": "SustainedDPS",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
+      "sunfire_aegis",
+      "unending_despair",
+      "randuins_omen",
       "amaranths_twinguard",
-      "force_of_nature",
       "gargoyle_stoneplate",
-      "hollow_radiance",
-      "armored_advance"
+      "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
      "keystoneStacks": 1,
@@ -3688,17 +3688,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:0.1",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.1",
+     "5:mercurys_treads:0.1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 1084.22,
+     "comboBurst": 1032.25,
      "autoDps": 45.17,
-     "weightedEHP": 52757.56,
-     "proj20": 8568.26,
-     "wpa": 17.6
+     "weightedEHP": 49753.38,
+     "proj20": 8452.5,
+     "wpa": 16.8
     }
    },
    {
@@ -3706,11 +3706,11 @@
     "focus": "Survivability",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "sunfire_aegis",
+      "unending_despair",
+      "kaenic_rookern",
       "gargoyle_stoneplate",
-      "zekes_convergence",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -3727,48 +3727,48 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
+     "4:force_of_nature:0.1",
      "4:randuins_omen:0.1",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 1047.95,
+     "comboBurst": 1036.16,
      "autoDps": 45.17,
-     "weightedEHP": 54913.33,
-     "proj20": 7666,
-     "wpa": 17.5
+     "weightedEHP": 51198.6,
+     "proj20": 8459.7,
+     "wpa": 15.9
     }
    }
   ],
   "reeval": {
-   "comboBurst": 1047.95,
-   "weightedEHP": 54913.33,
+   "comboBurst": 1036.16,
+   "weightedEHP": 51198.6,
    "roleImpactGrade": "S+",
-   "peelScore": 81.5,
-   "teamImpactScore": 378.43
+   "peelScore": 50.57,
+   "teamImpactScore": 304.13
   },
   "slot2": [
-   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":4.2,\"slotWinProb\":5.6,\"burstDelta\":34.6,\"dpsDelta\":0,\"ehpDelta\":2621.6,\"verdictTag\":\"Core Spike",
-   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":4.2,\"slotWinProb\":5.6,\"burstDelta\":35.1,\"dpsDelta\":0,\"ehpDelta\":2267.",
-   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":3.5,\"slotWinProb\":4,\"burstDelta\":8.1,\"dpsDelta\":0,\"ehpDelta\":638.5,\"verdi",
-   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.4,\"slotWinProb\":3.8,\"burstDelta\":15.5,\"dpsDelta\":0,\"ehpDelta\":510.8,\"verdic",
-   "{\"itemId\":\"amaranths_twinguard\",\"itemName\":\"Amaranth's Twinguard\",\"marginalWpa\":3.2,\"slotWinProb\":3.4,\"burstDelta\":76.2,\"dpsDelta\":0,\"ehpDelta\":4531,\"verdictTag"
+   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":5,\"slotWinProb\":7.3,\"burstDelta\":51.9,\"dpsDelta\":0,\"ehpDelta\":2972.7,\"verdictTag\":\"C",
+   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":4.3,\"slotWinProb\":5.1,\"burstDelta\":40.9,\"dpsDelta\":0,\"ehpDelta\":2295.",
+   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":4.2,\"slotWinProb\":4.9,\"burstDelta\":41.3,\"dpsDelta\":0,\"ehpDelta\":2579.1,\"verdictTag\":\"Core Spike",
+   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":3.7,\"slotWinProb\":3.8,\"burstDelta\":12.8,\"dpsDelta\":0,\"ehpDelta\":623.9,\"ve",
+   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.6,\"slotWinProb\":3.6,\"burstDelta\":19.3,\"dpsDelta\":0,\"ehpDelta\":499.2,\"verdic"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"force_of_nature\",\"selectedMarginalWpa\":2.2,\"cumulativeWpa\":13.5,\"candidates\":[{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.1,\"slotWinProb\":4.6,\"burstDelta\":37.9,\"dpsDelta\":0,\"ehpDelta\":4137.9,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"margina",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"kaenic_rookern\",\"selectedMarginalWpa\":0.9,\"cumulativeWpa\":9.8,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.8,\"slotWinProb\":5.7,\"burstDelta\":50.6,\"dpsDelta\":0,\"ehpDelta\":3853.3,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3,\"slotWinP",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Ornn (Resist-Scaling Vanguard, Build Score +17.5)",
-   "coreSynergy": "Iceborn Gauntlet + Amaranths Twinguard anchor a Spellblade/Ability Haste core (62 AH), amplifying Ornn's resist-scaling vanguard pattern (Bonus Armor & MR Ratios & Iceborn Gauntlet + Twinguard Synergy).",
-   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 54913 weighted EHP survives 3000 incoming burst with 6250 HP left.",
-   "powerCurveNote": "Spikes early on Iceborn Gauntlet → Amaranths Twinguard, then scales into Force Of Nature, Gargoyle Stoneplate, Zekes Convergence before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
+   "headline": "Standard Ranked (Spike & Scale) — Ornn (Resist-Scaling Vanguard, Build Score +15.9)",
+   "coreSynergy": "Sunfire Aegis + Unending Despair build frontline durability (51199 weighted EHP) and peel (51) while scaling Ornn's resist/HP ratios.",
+   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 51199 weighted EHP survives 3000 incoming burst with 6293 HP left.",
+   "powerCurveNote": "Spikes early on Sunfire Aegis → Unending Despair, then scales into Kaenic Rookern, Amaranths Twinguard, Gargoyle Stoneplate before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
    "runeSynergy": "Ice Overlord reinforces Ornn's resist-scaling vanguard pattern.",
    "keyTakeaways": [
-    "Core Spike: Iceborn Gauntlet + Amaranths Twinguard unlock resist-scaling vanguard tempo and 62 ability haste.",
-    "Kit Edge: Iceborn Gauntlet's Spellblade follows Ornn's ability weave for repeated empowered hits.",
+    "Core Spike: Sunfire Aegis + Unending Despair unlock resist-scaling vanguard tempo and 47 ability haste.",
+    "Kit Edge: Ice Overlord amplifies Bonus Armor & MR Ratios through this item profile.",
     "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":17.5,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 6250 HP remaining.\",\"Near-optimal WPA (+17.5 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":5,\"currentItemId\":\"chainlaced_crushers\",\"currentItemName\":\"Chainlaced Crushers (T3)\",\"recommendedItemId\":\"ionian_boots\",\"recommendedItemName\":\"Ionian Boots of Lucidity\",\"wpaGain\":1.3,\"slotWinProb\":13.1,\"reason\":\"+1.3 pp WPA (Core Spike)\"},{\"slotIndex\":1,\"currentItemI",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":15.9,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 6293 HP remaining.\",\"Near-optimal WPA (+15.9 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":0,\"currentItemId\":\"sunfire_aegis\",\"currentItemName\":\"Sunfire Aegis\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":3.2,\"slotWinProb\":10.3,\"reason\":\"+3.2 pp WPA (+52 Burst, +2143 EHP)\"},{\"slotIndex\":1,\"currentItemId\":\"unen",
   "dive": [
    {
     "id": "ornn_starter_standard",
@@ -3776,10 +3776,10 @@
     "build": {
      "itemIds": [
       "sunfire_aegis",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "gargoyle_stoneplate",
+      "unending_despair",
       "randuins_omen",
+      "gargoyle_stoneplate",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -3796,17 +3796,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:frozen_heart:1.4",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.3",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 1043.05,
+     "comboBurst": 1032.25,
      "autoDps": 45.17,
-     "weightedEHP": 54949.24,
-     "proj20": 8338.34,
-     "wpa": 19.3
+     "weightedEHP": 53119.9,
+     "proj20": 8452.5,
+     "wpa": 19.8
     }
    },
    {
@@ -3816,9 +3816,9 @@
      "itemIds": [
       "sunfire_aegis",
       "unending_despair",
-      "amaranths_twinguard",
-      "iceborn_gauntlet",
       "randuins_omen",
+      "amaranths_twinguard",
+      "kaenic_rookern",
       "spellslingers_shoes"
      ],
      "keystoneId": "ice_overlord",
@@ -3835,17 +3835,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:force_of_nature:3.1",
-     "4:frozen_heart:1.5",
-     "5:chainlaced_crushers:2.7",
+     "4:force_of_nature:1.2",
+     "4:frozen_heart:2",
+     "5:chainlaced_crushers:1.6",
      "5:armorcrusher_boots:0.1"
     ],
     "eval": {
-     "comboBurst": 1225.67,
+     "comboBurst": 1191.09,
      "autoDps": 48.1,
-     "weightedEHP": 30995.34,
-     "proj20": 9852.2,
-     "wpa": 16.7
+     "weightedEHP": 33497.02,
+     "proj20": 9687.48,
+     "wpa": 14.8
     }
    },
    {
@@ -3854,11 +3854,11 @@
     "build": {
      "itemIds": [
       "sunfire_aegis",
-      "amaranths_twinguard",
       "unending_despair",
+      "randuins_omen",
+      "amaranths_twinguard",
       "gargoyle_stoneplate",
-      "force_of_nature",
-      "armored_advance"
+      "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
      "keystoneStacks": 1,
@@ -3874,17 +3874,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.4",
-     "5:chainlaced_crushers:0.4",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.1",
+     "5:mercurys_treads:0.1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 1060.28,
+     "comboBurst": 1032.25,
      "autoDps": 45.17,
-     "weightedEHP": 55038.75,
-     "proj20": 8617.69,
-     "wpa": 19.4
+     "weightedEHP": 53119.9,
+     "proj20": 8452.5,
+     "wpa": 20
     }
    },
    {
@@ -3893,11 +3893,11 @@
     "build": {
      "itemIds": [
       "sunfire_aegis",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "gargoyle_stoneplate",
+      "unending_despair",
       "randuins_omen",
-      "armored_advance"
+      "gargoyle_stoneplate",
+      "amaranths_twinguard",
+      "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
      "keystoneStacks": 1,
@@ -3913,17 +3913,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:frozen_heart:1.4",
-     "5:chainlaced_crushers:0.5",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.3",
+     "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 1043.05,
+     "comboBurst": 1032.25,
      "autoDps": 45.17,
-     "weightedEHP": 57052.47,
-     "proj20": 8338.34,
-     "wpa": 19.1
+     "weightedEHP": 53119.9,
+     "proj20": 8452.5,
+     "wpa": 19.8
     }
    }
   ]
@@ -5108,11 +5108,11 @@
     "focus": "Standard",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "heartsteel",
+      "unending_despair",
+      "randuins_omen",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "grasp_of_the_undying",
@@ -5129,17 +5129,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.5",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 1319.14,
+     "comboBurst": 1282.33,
      "autoDps": 46.18,
-     "weightedEHP": 40050.6,
-     "proj20": 9297.37,
-     "wpa": 18
+     "weightedEHP": 34821.1,
+     "proj20": 9316.44,
+     "wpa": 15.7
     }
    },
    {
@@ -5147,11 +5147,11 @@
     "focus": "Burst",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "unending_despair",
-      "amaranths_twinguard",
-      "hollow_radiance",
       "heartsteel",
+      "unending_despair",
+      "sunfire_aegis",
+      "kaenic_rookern",
+      "randuins_omen",
       "spellslingers_shoes"
      ],
      "keystoneId": "ice_overlord",
@@ -5167,18 +5167,18 @@
     },
     "flex": [
      "3:thornmail:0.1",
-     "3:imperial_mandate:0.1",
-     "4:force_of_nature:5.2",
-     "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:1",
+     "3:imperial_mandate:0.7",
+     "4:force_of_nature:1",
+     "4:frozen_heart:1.6",
+     "5:chainlaced_crushers:1.4",
      "5:armorcrusher_boots:0.1"
     ],
     "eval": {
-     "comboBurst": 1641.34,
+     "comboBurst": 1592.49,
      "autoDps": 49.18,
-     "weightedEHP": 30290.62,
-     "proj20": 12462.57,
-     "wpa": 17
+     "weightedEHP": 26116.81,
+     "proj20": 12244.53,
+     "wpa": 14.1
     }
    },
    {
@@ -5186,9 +5186,9 @@
     "focus": "SustainedDPS",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
+      "heartsteel",
       "unending_despair",
-      "amaranths_twinguard",
+      "randuins_omen",
       "hollow_radiance",
       "gargoyle_stoneplate",
       "chainlaced_crushers"
@@ -5206,18 +5206,18 @@
     },
     "flex": [
      "3:thornmail:0.1",
-     "3:imperial_mandate:0.2",
+     "3:imperial_mandate:0.1",
      "4:force_of_nature:0.1",
-     "4:randuins_omen:0.1",
+     "4:frozen_heart:0.1",
      "5:mercurys_treads:0.1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 1415.41,
+     "comboBurst": 1385.04,
      "autoDps": 46.18,
-     "weightedEHP": 49606.6,
-     "proj20": 10727.5,
-     "wpa": 19.5
+     "weightedEHP": 41763.94,
+     "proj20": 10684.35,
+     "wpa": 18.7
     }
    },
    {
@@ -5226,11 +5226,11 @@
     "build": {
      "itemIds": [
       "heartsteel",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "unending_despair",
+      "kaenic_rookern",
       "gargoyle_stoneplate",
-      "warmogs_armor",
-      "armored_advance"
+      "amaranths_twinguard",
+      "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
      "keystoneStacks": 1,
@@ -5246,48 +5246,48 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
+     "4:force_of_nature:0.1",
      "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:0.2",
+     "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 1317.5,
+     "comboBurst": 1322.81,
      "autoDps": 46.18,
-     "weightedEHP": 63867.11,
-     "proj20": 9287.7,
-     "wpa": 18.6
+     "weightedEHP": 53366.5,
+     "proj20": 9549.71,
+     "wpa": 17.6
     }
    }
   ],
   "reeval": {
-   "comboBurst": 1319.14,
-   "weightedEHP": 40050.6,
+   "comboBurst": 1282.33,
+   "weightedEHP": 34821.1,
    "roleImpactGrade": "S+",
-   "peelScore": 71.53,
-   "teamImpactScore": 283.25
+   "peelScore": 65.03,
+   "teamImpactScore": 263.25
   },
   "slot2": [
-   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.2,\"slotWinProb\":4,\"burstDelta\":25.4,\"dpsDelta\":0,\"ehpDelta\":556.4,\"verdictT",
-   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":3.1,\"slotWinProb\":3.8,\"burstDelta\":5,\"dpsDelta\":0,\"ehpDelta\":614.2,\"verdi",
-   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3,\"slotWinProb\":3.6,\"burstDelta\":7,\"dpsDelta\":0,\"ehpDelta\":1821.1,\"verdictTag\":\"Core Spike\"}",
-   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":3,\"slotWinProb\":3.6,\"burstDelta\":6,\"dpsDelta\":0,\"ehpDelta\":1595.3,\"ve",
-   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":2.9,\"slotWinProb\":3.4,\"burstDelta\":7,\"dpsDelta\":0,\"ehpDelta\":2038.8,\"verdictTag\":\"Co"
+   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.4,\"slotWinProb\":4.2,\"burstDelta\":7,\"dpsDelta\":0,\"ehpDelta\":2154.9,\"verdictTag\":\"Co",
+   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.2,\"slotWinProb\":3.8,\"burstDelta\":25.4,\"dpsDelta\":0,\"ehpDelta\":506.3,\"verdic",
+   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":3.1,\"slotWinProb\":3.6,\"burstDelta\":5,\"dpsDelta\":0,\"ehpDelta\":554,\"verdict",
+   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":2.9,\"slotWinProb\":3.3,\"burstDelta\":6,\"dpsDelta\":0,\"ehpDelta\":1672.6,\"",
+   "{\"itemId\":\"black_mist_scythe\",\"itemName\":\"Black Mist Scythe\",\"marginalWpa\":2.9,\"slotWinProb\":3.3,\"burstDelta\":58.4,\"dpsDelta\":9,\"ehpDelta\":27.1,\"verdictTag\":\"Co"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"force_of_nature\",\"selectedMarginalWpa\":0.6,\"cumulativeWpa\":12.7,\"candidates\":[{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":2.7,\"slotWinProb\":4.1,\"burstDelta\":23.9,\"dpsDelta\":0,\"ehpDelta\":825.4,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mount",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"randuins_omen\",\"selectedMarginalWpa\":0.3,\"cumulativeWpa\":11.1,\"candidates\":[{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":2.7,\"slotWinProb\":3.6,\"burstDelta\":25.7,\"dpsDelta\":0,\"ehpDelta\":703.4,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"margina",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Sion (Frontline CC Vanguard, Build Score +18.0)",
-   "coreSynergy": "Iceborn Gauntlet + Amaranths Twinguard anchor a Spellblade/Ability Haste core (67 AH), amplifying Sion's frontline cc vanguard pattern (Armor / MR Frontline EHP & Bonus HP & Shield Ratios).",
-   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 40051 weighted EHP survives 3000 incoming burst with 8003 HP left.",
-   "powerCurveNote": "Spikes early on Iceborn Gauntlet → Amaranths Twinguard, then scales into Force Of Nature, Gargoyle Stoneplate, Warmogs Armor before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
+   "headline": "Standard Ranked (Spike & Scale) — Sion (Frontline CC Vanguard, Build Score +15.7)",
+   "coreSynergy": "Heartsteel + Unending Despair build frontline durability (34821 weighted EHP) and peel (65) while scaling Sion's resist/HP ratios.",
+   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 34821 weighted EHP survives 3000 incoming burst with 7189 HP left.",
+   "powerCurveNote": "Spikes early on Heartsteel → Unending Despair, then scales into Randuins Omen, Gargoyle Stoneplate, Amaranths Twinguard before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
    "runeSynergy": "Grasp Of The Undying reinforces Sion's frontline cc vanguard pattern.",
    "keyTakeaways": [
-    "Core Spike: Iceborn Gauntlet + Amaranths Twinguard unlock frontline cc vanguard tempo and 67 ability haste.",
-    "Kit Edge: Iceborn Gauntlet's Spellblade follows Sion's ability weave for repeated empowered hits.",
+    "Core Spike: Heartsteel + Unending Despair unlock frontline cc vanguard tempo and 52 ability haste.",
+    "Kit Edge: Grasp Of The Undying amplifies Armor / MR Frontline EHP through this item profile.",
     "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":18,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 8003 HP remaining.\",\"Near-optimal WPA (+18.0 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"amaranths_twinguard\",\"currentItemName\":\"Amaranth's Twinguard\",\"recommendedItemId\":\"talisman_of_ascension\",\"recommendedItemName\":\"Talisman of Ascension\",\"wpaGain\":2.5,\"slotWinProb\":4,\"reason\":\"+2.5 pp WPA (+25 Burst, +556 EHP)\"},{\"slotIndex\":2,\"curren",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":15.7,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 7189 HP remaining.\",\"Near-optimal WPA (+15.7 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"unending_despair\",\"currentItemName\":\"Unending Despair\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":2.8,\"slotWinProb\":4.2,\"reason\":\"+2.8 pp WPA (+2155 EHP)\"},{\"slotIndex\":0,\"currentItemId\":\"heartsteel",
   "dive": [
    {
     "id": "sion_starter_standard",
@@ -5295,10 +5295,10 @@
     "build": {
      "itemIds": [
       "sunfire_aegis",
-      "amaranths_twinguard",
       "unending_despair",
+      "randuins_omen",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "grasp_of_the_undying",
@@ -5315,17 +5315,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:force_of_nature:0.1",
-     "4:randuins_omen:0.1",
+     "4:force_of_nature:3.2",
+     "4:frozen_heart:0.6",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 1337.42,
+     "comboBurst": 1325.2,
      "autoDps": 46.18,
-     "weightedEHP": 38284.91,
-     "proj20": 10379.41,
-     "wpa": 20.6
+     "weightedEHP": 35031.91,
+     "proj20": 10212.12,
+     "wpa": 18.7
     }
    },
    {
@@ -5335,9 +5335,9 @@
      "itemIds": [
       "sunfire_aegis",
       "unending_despair",
-      "iceborn_gauntlet",
       "randuins_omen",
-      "amaranths_twinguard",
+      "heartsteel",
+      "kaenic_rookern",
       "spellslingers_shoes"
      ],
      "keystoneId": "ice_overlord",
@@ -5353,18 +5353,18 @@
     },
     "flex": [
      "3:thornmail:0.1",
-     "3:imperial_mandate:1",
-     "4:force_of_nature:0.9",
-     "4:frozen_heart:0.1",
-     "5:chainlaced_crushers:1.8",
+     "3:imperial_mandate:0.1",
+     "4:force_of_nature:1.4",
+     "4:frozen_heart:1.9",
+     "5:chainlaced_crushers:1.5",
      "5:armorcrusher_boots:0.1"
     ],
     "eval": {
-     "comboBurst": 1620.21,
+     "comboBurst": 1592.49,
      "autoDps": 49.18,
-     "weightedEHP": 32743.11,
-     "proj20": 12212.66,
-     "wpa": 19.3
+     "weightedEHP": 27011.84,
+     "proj20": 12244.53,
+     "wpa": 17.2
     }
    },
    {
@@ -5373,10 +5373,10 @@
     "build": {
      "itemIds": [
       "sunfire_aegis",
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
+      "unending_despair",
+      "randuins_omen",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -5394,16 +5394,16 @@
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
      "4:force_of_nature:0.1",
-     "4:randuins_omen:0.1",
+     "4:frozen_heart:1.1",
      "5:mercurys_treads:0.1",
-     "5:spellslingers_shoes:0.3"
+     "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 1415.04,
+     "comboBurst": 1363.82,
      "autoDps": 46.18,
-     "weightedEHP": 55094.36,
-     "proj20": 10595.48,
-     "wpa": 23.9
+     "weightedEHP": 54587.24,
+     "proj20": 10439.71,
+     "wpa": 21.4
     }
    },
    {
@@ -5412,11 +5412,11 @@
     "build": {
      "itemIds": [
       "sunfire_aegis",
-      "amaranths_twinguard",
       "unending_despair",
+      "randuins_omen",
       "gargoyle_stoneplate",
-      "warmogs_armor",
-      "armored_advance"
+      "amaranths_twinguard",
+      "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
      "keystoneStacks": 1,
@@ -5433,16 +5433,16 @@
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
      "4:force_of_nature:0.1",
-     "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:0.6",
+     "4:frozen_heart:1.1",
+     "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 1379.14,
+     "comboBurst": 1363.82,
      "autoDps": 46.18,
-     "weightedEHP": 60102.13,
-     "proj20": 10625.25,
-     "wpa": 22.6
+     "weightedEHP": 54587.24,
+     "proj20": 10439.71,
+     "wpa": 21.2
     }
    }
   ]
@@ -8767,10 +8767,10 @@
     "build": {
      "itemIds": [
       "hollow_radiance",
-      "amaranths_twinguard",
       "unending_despair",
+      "randuins_omen",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -8788,16 +8788,16 @@
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
      "4:force_of_nature:0.1",
-     "4:randuins_omen:0.1",
+     "4:frozen_heart:0.1",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 631.03,
+     "comboBurst": 612.2,
      "autoDps": 46.46,
-     "weightedEHP": 52622.99,
-     "proj20": 6415.39,
-     "wpa": 16.7
+     "weightedEHP": 49284.14,
+     "proj20": 6215.9,
+     "wpa": 15.4
     }
    }
   ],
@@ -8953,11 +8953,11 @@
     "build": {
      "itemIds": [
       "sunfire_aegis",
-      "amaranths_twinguard",
       "unending_despair",
+      "randuins_omen",
       "gargoyle_stoneplate",
-      "warmogs_armor",
-      "armored_advance"
+      "amaranths_twinguard",
+      "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
      "keystoneStacks": 1,
@@ -8973,17 +8973,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:force_of_nature:0.1",
-     "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:1",
+     "4:force_of_nature:3.2",
+     "4:frozen_heart:0.1",
+     "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 629.73,
+     "comboBurst": 607.83,
      "autoDps": 46.46,
-     "weightedEHP": 54526.27,
-     "proj20": 6408.15,
-     "wpa": 19.7
+     "weightedEHP": 50511.13,
+     "proj20": 6165.32,
+     "wpa": 18.5
     }
    }
   ],
@@ -8991,8 +8991,8 @@
    {
     "itemIds": [
      "hollow_radiance",
-     "iceborn_gauntlet",
      "heartsteel",
+     "unending_despair",
      "blade_of_the_ruined_king",
      "terminus",
      "chainlaced_crushers"
@@ -17154,196 +17154,10 @@
     "build": {
      "itemIds": [
       "riftmaker",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "gargoyle_stoneplate",
-      "zekes_convergence",
-      "chainlaced_crushers"
-     ],
-     "keystoneId": "ice_overlord",
-     "keystoneStacks": 1,
-     "runePage": {
-      "primaryTree": "Resolve",
-      "primaryRow1": "unshakeable",
-      "primaryRow2": "bone_plating",
-      "primaryRow3": "overgrowth",
-      "secondaryTree": "Sorcery",
-      "secondaryRune": "transcendence"
-     }
-    },
-    "flex": [
-     "3:thornmail:0.1",
-     "3:rod_of_ages:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
-     "5:mercurys_treads:0.1",
-     "5:mercurys_treads:0.1"
-    ],
-    "eval": {
-     "comboBurst": 849.74,
-     "autoDps": 46.15,
-     "weightedEHP": 51405.84,
-     "proj20": 6530.47,
-     "wpa": 16.8
-    }
-   },
-   {
-    "id": "galio_starter_burst",
-    "focus": "Burst",
-    "build": {
-     "itemIds": [
-      "riftmaker",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "rod_of_ages",
-      "hollow_radiance",
-      "spellslingers_shoes"
-     ],
-     "keystoneId": "ice_overlord",
-     "keystoneStacks": 1,
-     "runePage": {
-      "primaryTree": "Resolve",
-      "primaryRow1": "unshakeable",
-      "primaryRow2": "bone_plating",
-      "primaryRow3": "overgrowth",
-      "secondaryTree": "Precision",
-      "secondaryRune": "cut_down"
-     }
-    },
-    "flex": [
-     "3:thornmail:0.9",
-     "3:imperial_mandate:1.2",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:0.6",
-     "5:armorcrusher_boots:0.1"
-    ],
-    "eval": {
-     "comboBurst": 1438.21,
-     "autoDps": 49.15,
-     "weightedEHP": 25360.94,
-     "proj20": 11022.81,
-     "wpa": 11.4
-    }
-   },
-   {
-    "id": "galio_starter_dps",
-    "focus": "SustainedDPS",
-    "build": {
-     "itemIds": [
-      "riftmaker",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "gargoyle_stoneplate",
-      "zekes_convergence",
-      "chainlaced_crushers"
-     ],
-     "keystoneId": "ice_overlord",
-     "keystoneStacks": 1,
-     "runePage": {
-      "primaryTree": "Resolve",
-      "primaryRow1": "unshakeable",
-      "primaryRow2": "bone_plating",
-      "primaryRow3": "overgrowth",
-      "secondaryTree": "Precision",
-      "secondaryRune": "legend_haste"
-     }
-    },
-    "flex": [
-     "3:thornmail:0.1",
-     "3:rod_of_ages:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
-     "5:mercurys_treads:0.1",
-     "5:spellslingers_shoes:0.1"
-    ],
-    "eval": {
-     "comboBurst": 849.74,
-     "autoDps": 46.15,
-     "weightedEHP": 51405.84,
-     "proj20": 6530.47,
-     "wpa": 17
-    }
-   },
-   {
-    "id": "galio_starter_survival",
-    "focus": "Survivability",
-    "build": {
-     "itemIds": [
-      "riftmaker",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "gargoyle_stoneplate",
-      "warmogs_armor",
-      "armored_advance"
-     ],
-     "keystoneId": "ice_overlord",
-     "keystoneStacks": 1,
-     "runePage": {
-      "primaryTree": "Resolve",
-      "primaryRow1": "unshakeable",
-      "primaryRow2": "bone_plating",
-      "primaryRow3": "overgrowth",
-      "secondaryTree": "Sorcery",
-      "secondaryRune": "transcendence"
-     }
-    },
-    "flex": [
-     "3:thornmail:0.1",
-     "3:rod_of_ages:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:0.4",
-     "5:mercurys_treads:0.1"
-    ],
-    "eval": {
-     "comboBurst": 871.4,
-     "autoDps": 46.15,
-     "weightedEHP": 55906.13,
-     "proj20": 6658.1,
-     "wpa": 16.6
-    }
-   }
-  ],
-  "reeval": {
-   "comboBurst": 849.74,
-   "weightedEHP": 51405.84,
-   "roleImpactGrade": "S+",
-   "peelScore": 77.03,
-   "teamImpactScore": 334.71
-  },
-  "slot2": [
-   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.5,\"slotWinProb\":3.7,\"burstDelta\":83.1,\"dpsDelta\":0,\"ehpDelta\":437.2,\"verdic",
-   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":3.4,\"slotWinProb\":3.5,\"burstDelta\":22.2,\"dpsDelta\":0,\"ehpDelta\":2189.",
-   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":3,\"slotWinProb\":2.9,\"burstDelta\":18.5,\"dpsDelta\":0,\"ehpDelta\":546.6,\"verd",
-   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":2.9,\"slotWinProb\":2.7,\"burstDelta\":25.9,\"dpsDelta\":0,\"ehpDelta\":2010.7,\"verdictTag\":\"Core Spike",
-   "{\"itemId\":\"iceborn_gauntlet\",\"itemName\":\"Iceborn Gauntlet\",\"marginalWpa\":2.9,\"slotWinProb\":2.7,\"burstDelta\":70.8,\"dpsDelta\":0,\"ehpDelta\":1485.7,\"verdictTag\":\"Co"
-  ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"force_of_nature\",\"selectedMarginalWpa\":1.7,\"cumulativeWpa\":10,\"candidates\":[{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":3.3,\"slotWinProb\":3.6,\"burstDelta\":20.8,\"dpsDelta\":0,\"ehpDelta\":3594.7,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"iceborn_gauntlet\",\"itemName\":\"Iceborn Gauntlet\",\"m",
-  "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Galio (Frontline CC Vanguard, Build Score ~+16.8)",
-   "coreSynergy": "Riftmaker + Amaranths Twinguard build frontline durability (51406 weighted EHP) and peel (77) while scaling Galio's resist/HP ratios.",
-   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 51406 weighted EHP survives 3000 incoming burst with 6579 HP left.",
-   "powerCurveNote": "Spikes early on Riftmaker → Amaranths Twinguard, then scales into Force Of Nature, Gargoyle Stoneplate, Zekes Convergence before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
-   "runeSynergy": "Ice Overlord reinforces Galio's frontline cc vanguard pattern.",
-   "keyTakeaways": [
-    "Core Spike: Riftmaker + Amaranths Twinguard unlock frontline cc vanguard tempo and 52 ability haste.",
-    "Kit Edge: Kaenic, Abyssal Mask, Force of Nature, and Amaranth's convert MR into shield/taunt durability while preserving magic damage.",
-    "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
-   ]
-  },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":16.8,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 6579 HP remaining.\",\"Near-optimal WPA (+16.8 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":0,\"currentItemId\":\"riftmaker\",\"currentItemName\":\"Riftmaker\",\"recommendedItemId\":\"locket_of_the_iron_solari\",\"recommendedItemName\":\"Locket of the Iron Solari\",\"wpaGain\":2,\"slotWinProb\":4.6,\"reason\":\"+2.0 pp WPA (+1661 EHP)\"},{\"slotIndex\":2,\"currentItemId\":\"force_of_na",
-  "dive": [
-   {
-    "id": "galio_starter_standard",
-    "focus": "Standard",
-    "build": {
-     "itemIds": [
-      "riftmaker",
-      "amaranths_twinguard",
       "unending_despair",
+      "kaenic_rookern",
       "gargoyle_stoneplate",
-      "zekes_convergence",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -17368,9 +17182,9 @@
     "eval": {
      "comboBurst": 858.96,
      "autoDps": 46.15,
-     "weightedEHP": 48596.16,
+     "weightedEHP": 47817.3,
      "proj20": 6788.11,
-     "wpa": 20.4
+     "wpa": 14.9
     }
    },
    {
@@ -17379,10 +17193,10 @@
     "build": {
      "itemIds": [
       "riftmaker",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "unending_despair",
+      "sunfire_aegis",
       "rod_of_ages",
-      "gargoyle_stoneplate",
+      "amaranths_twinguard",
       "spellslingers_shoes"
      ],
      "keystoneId": "ice_overlord",
@@ -17397,19 +17211,19 @@
      }
     },
     "flex": [
-     "3:thornmail:1.1",
+     "3:thornmail:0.1",
      "3:imperial_mandate:1",
-     "4:kaenic_rookern:0.1",
+     "4:force_of_nature:0.5",
      "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:0.6",
+     "5:chainlaced_crushers:1.6",
      "5:armorcrusher_boots:0.1"
     ],
     "eval": {
-     "comboBurst": 1352.87,
+     "comboBurst": 1444.22,
      "autoDps": 49.15,
-     "weightedEHP": 36399.82,
-     "proj20": 9594.32,
-     "wpa": 15.8
+     "weightedEHP": 24823.1,
+     "proj20": 11288.25,
+     "wpa": 12
     }
    },
    {
@@ -17418,10 +17232,10 @@
     "build": {
      "itemIds": [
       "riftmaker",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "unending_despair",
+      "kaenic_rookern",
       "gargoyle_stoneplate",
-      "zekes_convergence",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -17438,17 +17252,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:rod_of_ages:0.1",
-     "4:kaenic_rookern:0.1",
+     "4:force_of_nature:0.1",
      "4:randuins_omen:0.1",
      "5:mercurys_treads:0.1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 849.74,
+     "comboBurst": 858.96,
      "autoDps": 46.15,
-     "weightedEHP": 47019.21,
-     "proj20": 6530.47,
-     "wpa": 19.8
+     "weightedEHP": 47817.3,
+     "proj20": 6788.11,
+     "wpa": 15
     }
    },
    {
@@ -17457,11 +17271,11 @@
     "build": {
      "itemIds": [
       "riftmaker",
-      "amaranths_twinguard",
       "unending_despair",
+      "kaenic_rookern",
       "gargoyle_stoneplate",
-      "warmogs_armor",
-      "armored_advance"
+      "amaranths_twinguard",
+      "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
      "keystoneStacks": 1,
@@ -17479,24 +17293,210 @@
      "3:rod_of_ages:0.1",
      "4:force_of_nature:0.1",
      "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:0.9",
+     "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 883.56,
+     "comboBurst": 858.96,
      "autoDps": 46.15,
-     "weightedEHP": 52924.98,
-     "proj20": 6971.99,
-     "wpa": 20
+     "weightedEHP": 47817.3,
+     "proj20": 6788.11,
+     "wpa": 14.9
+    }
+   }
+  ],
+  "reeval": {
+   "comboBurst": 858.96,
+   "weightedEHP": 47817.3,
+   "roleImpactGrade": "S+",
+   "peelScore": 50.57,
+   "teamImpactScore": 270.38
+  },
+  "slot2": [
+   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.1,\"slotWinProb\":4.8,\"burstDelta\":25.9,\"dpsDelta\":0,\"ehpDelta\":2849.5,\"verdictTag\":",
+   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.5,\"slotWinProb\":3.6,\"burstDelta\":83.1,\"dpsDelta\":0,\"ehpDelta\":437.2,\"verdic",
+   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":3.4,\"slotWinProb\":3.4,\"burstDelta\":22.2,\"dpsDelta\":0,\"ehpDelta\":2189.",
+   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":3,\"slotWinProb\":2.8,\"burstDelta\":18.5,\"dpsDelta\":0,\"ehpDelta\":546.6,\"verd",
+   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":2.9,\"slotWinProb\":2.7,\"burstDelta\":25.9,\"dpsDelta\":0,\"ehpDelta\":2010.7,\"verdictTag\":\"Core Spike"
+  ],
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"kaenic_rookern\",\"selectedMarginalWpa\":0.2,\"cumulativeWpa\":7.9,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.6,\"slotWinProb\":4.4,\"burstDelta\":27.6,\"dpsDelta\":0,\"ehpDelta\":3762.4,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\"",
+  "explain": {
+   "headline": "Standard Ranked (Spike & Scale) — Galio (Frontline CC Vanguard, Build Score ~+14.9)",
+   "coreSynergy": "Riftmaker + Unending Despair build frontline durability (47817 weighted EHP) and peel (51) while scaling Galio's resist/HP ratios.",
+   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 47817 weighted EHP survives 3000 incoming burst with 6438 HP left.",
+   "powerCurveNote": "Spikes early on Riftmaker → Unending Despair, then scales into Kaenic Rookern, Gargoyle Stoneplate, Amaranths Twinguard before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
+   "runeSynergy": "Ice Overlord reinforces Galio's frontline cc vanguard pattern.",
+   "keyTakeaways": [
+    "Core Spike: Riftmaker + Unending Despair unlock frontline cc vanguard tempo and 47 ability haste.",
+    "Kit Edge: Kaenic, Abyssal Mask, Force of Nature, and Amaranth's convert MR into shield/taunt durability while preserving magic damage.",
+    "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
+   ]
+  },
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":14.9,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 6438 HP remaining.\",\"Near-optimal WPA (+14.9 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":2,\"currentItemId\":\"kaenic_rookern\",\"currentItemName\":\"Kaenic Rookern\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":3.4,\"slotWinProb\":4.4,\"reason\":\"+3.4 pp WPA (+28 Burst, +3762 EHP)\"},{\"slotIndex\":0,\"currentItemId\":\"rif",
+  "dive": [
+   {
+    "id": "galio_starter_standard",
+    "focus": "Standard",
+    "build": {
+     "itemIds": [
+      "riftmaker",
+      "unending_despair",
+      "randuins_omen",
+      "gargoyle_stoneplate",
+      "amaranths_twinguard",
+      "chainlaced_crushers"
+     ],
+     "keystoneId": "ice_overlord",
+     "keystoneStacks": 1,
+     "runePage": {
+      "primaryTree": "Resolve",
+      "primaryRow1": "unshakeable",
+      "primaryRow2": "bone_plating",
+      "primaryRow3": "overgrowth",
+      "secondaryTree": "Sorcery",
+      "secondaryRune": "transcendence"
+     }
+    },
+    "flex": [
+     "3:thornmail:0.1",
+     "3:rod_of_ages:0.1",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.1",
+     "5:mercurys_treads:0.1",
+     "5:mercurys_treads:0.1"
+    ],
+    "eval": {
+     "comboBurst": 862.47,
+     "autoDps": 46.15,
+     "weightedEHP": 49980.5,
+     "proj20": 6814.38,
+     "wpa": 19
+    }
+   },
+   {
+    "id": "galio_starter_burst",
+    "focus": "Burst",
+    "build": {
+     "itemIds": [
+      "riftmaker",
+      "unending_despair",
+      "sunfire_aegis",
+      "rod_of_ages",
+      "amaranths_twinguard",
+      "spellslingers_shoes"
+     ],
+     "keystoneId": "ice_overlord",
+     "keystoneStacks": 1,
+     "runePage": {
+      "primaryTree": "Resolve",
+      "primaryRow1": "unshakeable",
+      "primaryRow2": "bone_plating",
+      "primaryRow3": "overgrowth",
+      "secondaryTree": "Precision",
+      "secondaryRune": "cut_down"
+     }
+    },
+    "flex": [
+     "3:thornmail:0.3",
+     "3:imperial_mandate:1",
+     "4:force_of_nature:0.6",
+     "4:randuins_omen:0.1",
+     "5:chainlaced_crushers:1.9",
+     "5:armorcrusher_boots:0.1"
+    ],
+    "eval": {
+     "comboBurst": 1444.22,
+     "autoDps": 49.15,
+     "weightedEHP": 26167.3,
+     "proj20": 11288.25,
+     "wpa": 14.8
+    }
+   },
+   {
+    "id": "galio_starter_dps",
+    "focus": "SustainedDPS",
+    "build": {
+     "itemIds": [
+      "riftmaker",
+      "unending_despair",
+      "thornmail",
+      "gargoyle_stoneplate",
+      "amaranths_twinguard",
+      "chainlaced_crushers"
+     ],
+     "keystoneId": "ice_overlord",
+     "keystoneStacks": 1,
+     "runePage": {
+      "primaryTree": "Resolve",
+      "primaryRow1": "unshakeable",
+      "primaryRow2": "bone_plating",
+      "primaryRow3": "overgrowth",
+      "secondaryTree": "Precision",
+      "secondaryRune": "legend_haste"
+     }
+    },
+    "flex": [
+     "3:rod_of_ages:0.1",
+     "3:rod_of_ages:0.1",
+     "4:force_of_nature:3.2",
+     "4:randuins_omen:0.1",
+     "5:mercurys_treads:0.1",
+     "5:spellslingers_shoes:0.1"
+    ],
+    "eval": {
+     "comboBurst": 848.42,
+     "autoDps": 46.15,
+     "weightedEHP": 48085.04,
+     "proj20": 6709.3,
+     "wpa": 18.8
+    }
+   },
+   {
+    "id": "galio_starter_survival",
+    "focus": "Survivability",
+    "build": {
+     "itemIds": [
+      "riftmaker",
+      "unending_despair",
+      "randuins_omen",
+      "gargoyle_stoneplate",
+      "amaranths_twinguard",
+      "chainlaced_crushers"
+     ],
+     "keystoneId": "ice_overlord",
+     "keystoneStacks": 1,
+     "runePage": {
+      "primaryTree": "Resolve",
+      "primaryRow1": "unshakeable",
+      "primaryRow2": "bone_plating",
+      "primaryRow3": "overgrowth",
+      "secondaryTree": "Sorcery",
+      "secondaryRune": "transcendence"
+     }
+    },
+    "flex": [
+     "3:thornmail:0.1",
+     "3:rod_of_ages:0.1",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.1",
+     "5:mercurys_treads:0.1",
+     "5:mercurys_treads:0.1"
+    ],
+    "eval": {
+     "comboBurst": 862.47,
+     "autoDps": 46.15,
+     "weightedEHP": 49980.5,
+     "proj20": 6814.38,
+     "wpa": 19
     }
    }
   ],
   "hybrid": [
    {
     "itemIds": [
-     "iceborn_gauntlet",
-     "heartsteel",
+     "divine_sunderer",
      "sunfire_aegis",
+     "heartsteel",
      "gargoyle_stoneplate",
      "blade_of_the_ruined_king",
      "chainlaced_crushers"
@@ -17973,11 +17973,11 @@
     "focus": "Standard",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "heartsteel",
+      "unending_despair",
+      "randuins_omen",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -17994,17 +17994,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.1",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 724.78,
+     "comboBurst": 691.16,
      "autoDps": 50.36,
-     "weightedEHP": 58657.05,
-     "proj20": 5932.85,
-     "wpa": 17
+     "weightedEHP": 52310.71,
+     "proj20": 5964.18,
+     "wpa": 15.9
     }
    },
    {
@@ -18012,11 +18012,11 @@
     "focus": "Burst",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
       "sunfire_aegis",
-      "force_of_nature",
+      "heartsteel",
+      "unending_despair",
       "riftmaker",
-      "terminus",
+      "dusk_and_dawn",
       "spellslingers_shoes"
      ],
      "keystoneId": "ice_overlord",
@@ -18033,17 +18033,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.7",
-     "4:randuins_omen:0.7",
+     "4:force_of_nature:1.6",
+     "4:randuins_omen:0.1",
      "5:chainlaced_crushers:1.3",
      "5:armorcrusher_boots:0.1"
     ],
     "eval": {
-     "comboBurst": 1509.11,
-     "autoDps": 128.7,
-     "weightedEHP": 19979.88,
-     "proj20": 14056.72,
-     "wpa": 12.2
+     "comboBurst": 1487.64,
+     "autoDps": 65.85,
+     "weightedEHP": 17587.89,
+     "proj20": 12197.47,
+     "wpa": 11.6
     }
    },
    {
@@ -18051,11 +18051,11 @@
     "focus": "SustainedDPS",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "heartsteel",
+      "unending_despair",
+      "randuins_omen",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -18072,17 +18072,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.1",
      "5:mercurys_treads:0.1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 724.78,
+     "comboBurst": 691.16,
      "autoDps": 50.36,
-     "weightedEHP": 58657.05,
-     "proj20": 5932.85,
-     "wpa": 17.1
+     "weightedEHP": 52310.71,
+     "proj20": 5964.18,
+     "wpa": 16
     }
    },
    {
@@ -18090,11 +18090,11 @@
     "focus": "Survivability",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "heartsteel",
+      "unending_despair",
+      "kaenic_rookern",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -18111,48 +18111,48 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
+     "4:force_of_nature:0.1",
      "4:randuins_omen:0.1",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 724.78,
+     "comboBurst": 689.42,
      "autoDps": 50.36,
-     "weightedEHP": 58657.05,
-     "proj20": 5932.85,
-     "wpa": 17
+     "weightedEHP": 52091.04,
+     "proj20": 5948.78,
+     "wpa": 15.2
     }
    }
   ],
   "reeval": {
-   "comboBurst": 724.78,
-   "weightedEHP": 58657.05,
+   "comboBurst": 691.16,
+   "weightedEHP": 52310.71,
    "roleImpactGrade": "S+",
-   "peelScore": 71.53,
-   "teamImpactScore": 362.87
+   "peelScore": 65.03,
+   "teamImpactScore": 337.82
   },
   "slot2": [
-   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.1,\"slotWinProb\":4.6,\"burstDelta\":11.3,\"dpsDelta\":0,\"ehpDelta\":2945,\"verdictTag\":\"C",
-   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":4,\"slotWinProb\":4.3,\"burstDelta\":11.3,\"dpsDelta\":0,\"ehpDelta\":2618.1,\"verdictTag\":\"Core Spike\"}",
-   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":4,\"slotWinProb\":4.3,\"burstDelta\":9.7,\"dpsDelta\":0,\"ehpDelta\":2276.3,\"",
-   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.9,\"slotWinProb\":4.1,\"burstDelta\":69.7,\"dpsDelta\":0,\"ehpDelta\":503.7,\"verdic",
-   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":3.5,\"slotWinProb\":3.4,\"burstDelta\":8.1,\"dpsDelta\":0,\"ehpDelta\":629.6,\"ver"
+   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.7,\"slotWinProb\":5.8,\"burstDelta\":11.3,\"dpsDelta\":0,\"ehpDelta\":3097.2,\"verdictTag\":",
+   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":4,\"slotWinProb\":4.1,\"burstDelta\":9.7,\"dpsDelta\":0,\"ehpDelta\":2375.1,\"",
+   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.9,\"slotWinProb\":3.9,\"burstDelta\":69.7,\"dpsDelta\":0,\"ehpDelta\":434.1,\"verdic",
+   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.5,\"slotWinProb\":3.2,\"burstDelta\":11.3,\"dpsDelta\":0,\"ehpDelta\":2225.2,\"verdictTag\":\"Core Spike",
+   "{\"itemId\":\"iceborn_gauntlet\",\"itemName\":\"Iceborn Gauntlet\",\"marginalWpa\":3.4,\"slotWinProb\":3,\"burstDelta\":63.2,\"dpsDelta\":0,\"ehpDelta\":1538.8,\"verdictTag\":\"Core"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"force_of_nature\",\"selectedMarginalWpa\":2,\"cumulativeWpa\":12.4,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.4,\"slotWinProb\":4.7,\"burstDelta\":10.6,\"dpsDelta\":0,\"ehpDelta\":4762.4,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.1,\"slotWi",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"randuins_omen\",\"selectedMarginalWpa\":1.1,\"cumulativeWpa\":9.3,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.8,\"slotWinProb\":4.9,\"burstDelta\":13.7,\"dpsDelta\":0,\"ehpDelta\":3999.5,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Gragas (Frontline CC Vanguard, Build Score ~+17.0)",
-   "coreSynergy": "Iceborn Gauntlet + Amaranths Twinguard anchor a Spellblade/Ability Haste core (67 AH), amplifying Gragas's frontline cc vanguard pattern (Ability Rotation & Haste & Spellblade Weaving).",
-   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 58657 weighted EHP survives 3000 incoming burst with 7712 HP left.",
-   "powerCurveNote": "Spikes early on Iceborn Gauntlet → Amaranths Twinguard, then scales into Force Of Nature, Gargoyle Stoneplate, Warmogs Armor before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
+   "headline": "Standard Ranked (Spike & Scale) — Gragas (Frontline CC Vanguard, Build Score ~+15.9)",
+   "coreSynergy": "Heartsteel + Unending Despair build frontline durability (52311 weighted EHP) and peel (65) while scaling Gragas's resist/HP ratios.",
+   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 52311 weighted EHP survives 3000 incoming burst with 7148 HP left.",
+   "powerCurveNote": "Spikes early on Heartsteel → Unending Despair, then scales into Randuins Omen, Gargoyle Stoneplate, Amaranths Twinguard before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
    "runeSynergy": "Ice Overlord reinforces Gragas's frontline cc vanguard pattern.",
    "keyTakeaways": [
-    "Core Spike: Iceborn Gauntlet + Amaranths Twinguard unlock frontline cc vanguard tempo and 67 ability haste.",
-    "Kit Edge: Iceborn Gauntlet's Spellblade follows Gragas's ability weave for repeated empowered hits.",
+    "Core Spike: Heartsteel + Unending Despair unlock frontline cc vanguard tempo and 52 ability haste.",
+    "Kit Edge: Ice Overlord amplifies Ability Rotation & Haste through this item profile.",
     "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":17,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 7712 HP remaining.\",\"Near-optimal WPA (+17.0 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":0,\"currentItemId\":\"iceborn_gauntlet\",\"currentItemName\":\"Iceborn Gauntlet\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":1.4,\"slotWinProb\":7.1,\"reason\":\"+1.4 pp WPA (+2141 EHP)\"},{\"slotIndex\":2,\"currentItemId\":\"force_of_nat",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":15.9,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 7148 HP remaining.\",\"Near-optimal WPA (+15.9 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":0,\"currentItemId\":\"heartsteel\",\"currentItemName\":\"Heartsteel\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":3.1,\"slotWinProb\":7.1,\"reason\":\"+3.1 pp WPA (+2141 EHP)\"},{\"slotIndex\":1,\"currentItemId\":\"unending_despair\",\"cur",
   "dive": [
    {
     "id": "gragas_starter_standard",
@@ -18160,10 +18160,10 @@
     "build": {
      "itemIds": [
       "sunfire_aegis",
-      "amaranths_twinguard",
+      "unending_despair",
       "randuins_omen",
       "gargoyle_stoneplate",
-      "force_of_nature",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -18180,17 +18180,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:frozen_heart:1.4",
+     "4:force_of_nature:3.2",
+     "4:frozen_heart:0.3",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 718.67,
+     "comboBurst": 729.07,
      "autoDps": 50.36,
-     "weightedEHP": 55058.27,
-     "proj20": 6578.62,
-     "wpa": 18.3
+     "weightedEHP": 53329.29,
+     "proj20": 6812.7,
+     "wpa": 18.9
     }
    },
    {
@@ -18199,10 +18199,10 @@
     "build": {
      "itemIds": [
       "sunfire_aegis",
-      "iceborn_gauntlet",
+      "heartsteel",
       "randuins_omen",
       "riftmaker",
-      "terminus",
+      "dusk_and_dawn",
       "spellslingers_shoes"
      ],
      "keystoneId": "ice_overlord",
@@ -18219,17 +18219,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:force_of_nature:3.3",
-     "4:frozen_heart:1.3",
-     "5:chainlaced_crushers:1.6",
+     "4:force_of_nature:2.6",
+     "4:frozen_heart:0.8",
+     "5:chainlaced_crushers:1.8",
      "5:armorcrusher_boots:0.1"
     ],
     "eval": {
-     "comboBurst": 1509.11,
-     "autoDps": 128.7,
-     "weightedEHP": 17196.45,
-     "proj20": 14056.72,
-     "wpa": 13.7
+     "comboBurst": 1474.9,
+     "autoDps": 65.85,
+     "weightedEHP": 17600.75,
+     "proj20": 11851.81,
+     "wpa": 14
     }
    },
    {
@@ -18237,11 +18237,11 @@
     "focus": "SustainedDPS",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
+      "heartsteel",
+      "randuins_omen",
       "unending_despair",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -18259,16 +18259,16 @@
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
      "4:force_of_nature:0.1",
-     "4:randuins_omen:0.1",
+     "4:frozen_heart:0.6",
      "5:mercurys_treads:0.1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 738.29,
+     "comboBurst": 691.16,
      "autoDps": 50.36,
-     "weightedEHP": 55539.56,
-     "proj20": 6226.45,
-     "wpa": 20.9
+     "weightedEHP": 54350.56,
+     "proj20": 5964.18,
+     "wpa": 19.1
     }
    },
    {
@@ -18277,11 +18277,11 @@
     "build": {
      "itemIds": [
       "sunfire_aegis",
-      "amaranths_twinguard",
       "unending_despair",
+      "randuins_omen",
       "gargoyle_stoneplate",
-      "warmogs_armor",
-      "armored_advance"
+      "amaranths_twinguard",
+      "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
      "keystoneStacks": 1,
@@ -18297,26 +18297,26 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:force_of_nature:0.1",
-     "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:1",
+     "4:force_of_nature:3.2",
+     "4:frozen_heart:0.3",
+     "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 744.19,
+     "comboBurst": 729.07,
      "autoDps": 50.36,
-     "weightedEHP": 57082.77,
-     "proj20": 6994.4,
-     "wpa": 20.1
+     "weightedEHP": 53329.29,
+     "proj20": 6812.7,
+     "wpa": 18.9
     }
    }
   ],
   "hybrid": [
    {
     "itemIds": [
-     "iceborn_gauntlet",
      "heartsteel",
      "sunfire_aegis",
+     "unending_despair",
      "gargoyle_stoneplate",
      "blade_of_the_ruined_king",
      "chainlaced_crushers"
@@ -18354,10 +18354,10 @@
    },
    {
     "itemIds": [
-     "iceborn_gauntlet",
      "heartsteel",
      "sunfire_aegis",
-     "riftmaker",
+     "unending_despair",
+     "bloodletters_curse",
      "gargoyle_stoneplate",
      "chainlaced_crushers"
     ],
@@ -28778,11 +28778,11 @@
     "focus": "Standard",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
+      "sunfire_aegis",
+      "unending_despair",
+      "kaenic_rookern",
       "amaranths_twinguard",
-      "force_of_nature",
       "gargoyle_stoneplate",
-      "zekes_convergence",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -28799,17 +28799,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
+     "4:force_of_nature:0.1",
      "4:randuins_omen:0.1",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 783.33,
+     "comboBurst": 794.61,
      "autoDps": 56.13,
-     "weightedEHP": 54744.45,
-     "proj20": 6468.38,
-     "wpa": 16.8
+     "weightedEHP": 51031.06,
+     "proj20": 7398.02,
+     "wpa": 15.3
     }
    },
    {
@@ -28817,11 +28817,11 @@
     "focus": "Burst",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "unending_despair",
+      "sunfire_aegis",
       "randuins_omen",
-      "force_of_nature",
+      "unending_despair",
+      "amaranths_twinguard",
+      "iceborn_gauntlet",
       "spellslingers_shoes"
      ],
      "keystoneId": "electrocute",
@@ -28837,18 +28837,18 @@
     },
     "flex": [
      "3:thornmail:0.1",
-     "3:imperial_mandate:0.4",
-     "4:kaenic_rookern:0.1",
+     "3:imperial_mandate:0.1",
+     "4:force_of_nature:0.4",
      "4:frozen_heart:0.1",
-     "5:chainlaced_crushers:1.5",
+     "5:chainlaced_crushers:1.4",
      "5:armorcrusher_boots:0.1"
     ],
     "eval": {
-     "comboBurst": 950.02,
+     "comboBurst": 1029.93,
      "autoDps": 59.78,
-     "weightedEHP": 22865.3,
-     "proj20": 7809.23,
-     "wpa": 9.2
+     "weightedEHP": 17771.37,
+     "proj20": 9084.01,
+     "wpa": 8.9
     }
    },
    {
@@ -28856,11 +28856,11 @@
     "focus": "SustainedDPS",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "gargoyle_stoneplate",
+      "sunfire_aegis",
       "unending_despair",
+      "randuins_omen",
+      "amaranths_twinguard",
+      "gargoyle_stoneplate",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -28877,17 +28877,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.1",
      "5:mercurys_treads:0.1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 796.25,
+     "comboBurst": 842.53,
      "autoDps": 56.13,
-     "weightedEHP": 54520.56,
-     "proj20": 6732.87,
-     "wpa": 16.6
+     "weightedEHP": 49510.15,
+     "proj20": 7696.26,
+     "wpa": 16.2
     }
    },
    {
@@ -28895,11 +28895,11 @@
     "focus": "Survivability",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "sunfire_aegis",
+      "unending_despair",
+      "kaenic_rookern",
       "gargoyle_stoneplate",
-      "zekes_convergence",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -28916,48 +28916,48 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
+     "4:force_of_nature:0.1",
      "4:randuins_omen:0.1",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 783.33,
+     "comboBurst": 794.61,
      "autoDps": 56.13,
-     "weightedEHP": 54744.45,
-     "proj20": 6468.38,
-     "wpa": 16.8
+     "weightedEHP": 51031.06,
+     "proj20": 7398.02,
+     "wpa": 15.3
     }
    }
   ],
   "reeval": {
-   "comboBurst": 783.33,
-   "weightedEHP": 54744.45,
+   "comboBurst": 794.61,
+   "weightedEHP": 51031.06,
    "roleImpactGrade": "S+",
-   "peelScore": 81.5,
-   "teamImpactScore": 375.46
+   "peelScore": 50.57,
+   "teamImpactScore": 301.36
   },
   "slot2": [
-   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":4.4,\"slotWinProb\":5.3,\"burstDelta\":29.2,\"dpsDelta\":0,\"ehpDelta\":2261.",
-   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":4.2,\"slotWinProb\":4.8,\"burstDelta\":11.3,\"dpsDelta\":0,\"ehpDelta\":2635.3,\"verdictTag\":\"Core Spike",
-   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.8,\"slotWinProb\":3.9,\"burstDelta\":51,\"dpsDelta\":0,\"ehpDelta\":509.2,\"verdictT",
-   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":3.5,\"slotWinProb\":3.4,\"burstDelta\":8.1,\"dpsDelta\":0,\"ehpDelta\":636.5,\"ver",
-   "{\"itemId\":\"amaranths_twinguard\",\"itemName\":\"Amaranth's Twinguard\",\"marginalWpa\":3.3,\"slotWinProb\":3,\"burstDelta\":65.7,\"dpsDelta\":0,\"ehpDelta\":4510.6,\"verdictTag"
+   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":5.1,\"slotWinProb\":6.5,\"burstDelta\":44,\"dpsDelta\":0,\"ehpDelta\":2964.2,\"verdictTag\":\"C",
+   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":4.4,\"slotWinProb\":4.6,\"burstDelta\":35,\"dpsDelta\":0,\"ehpDelta\":2289.4,",
+   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":4.2,\"slotWinProb\":4.1,\"burstDelta\":18,\"dpsDelta\":0,\"ehpDelta\":2595.4,\"verdictTag\":\"Core Spike\"}",
+   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.9,\"slotWinProb\":3.6,\"burstDelta\":54.8,\"dpsDelta\":0,\"ehpDelta\":497.9,\"verdic",
+   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":3.7,\"slotWinProb\":3.2,\"burstDelta\":12.8,\"dpsDelta\":0,\"ehpDelta\":622.3,\"ve"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"force_of_nature\",\"selectedMarginalWpa\":2.1,\"cumulativeWpa\":12.2,\"candidates\":[{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":3.3,\"slotWinProb\":4.5,\"burstDelta\":32.7,\"dpsDelta\":0,\"ehpDelta\":3652.6,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"margina",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"kaenic_rookern\",\"selectedMarginalWpa\":0.9,\"cumulativeWpa\":8.6,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4,\"slotWinProb\":5.4,\"burstDelta\":44.3,\"dpsDelta\":0,\"ehpDelta\":3840.8,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Malphite (Resist-Scaling Vanguard, Build Score ~+16.8)",
-   "coreSynergy": "Iceborn Gauntlet + Amaranths Twinguard anchor a Spellblade/Ability Haste core (62 AH), amplifying Malphite's resist-scaling vanguard pattern (Bonus Armor & MR Ratios & Iceborn Gauntlet + Twinguard Synergy).",
-   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 54744 weighted EHP survives 3000 incoming burst with 6220 HP left.",
-   "powerCurveNote": "Spikes early on Iceborn Gauntlet → Amaranths Twinguard, then scales into Force Of Nature, Gargoyle Stoneplate, Zekes Convergence before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
+   "headline": "Standard Ranked (Spike & Scale) — Malphite (Resist-Scaling Vanguard, Build Score ~+15.3)",
+   "coreSynergy": "Sunfire Aegis + Unending Despair build frontline durability (51031 weighted EHP) and peel (51) while scaling Malphite's resist/HP ratios.",
+   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 51031 weighted EHP survives 3000 incoming burst with 6264 HP left.",
+   "powerCurveNote": "Spikes early on Sunfire Aegis → Unending Despair, then scales into Kaenic Rookern, Amaranths Twinguard, Gargoyle Stoneplate before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
    "runeSynergy": "Ice Overlord reinforces Malphite's resist-scaling vanguard pattern.",
    "keyTakeaways": [
-    "Core Spike: Iceborn Gauntlet + Amaranths Twinguard unlock resist-scaling vanguard tempo and 62 ability haste.",
-    "Kit Edge: Iceborn Gauntlet's Spellblade follows Malphite's ability weave for repeated empowered hits.",
+    "Core Spike: Sunfire Aegis + Unending Despair unlock resist-scaling vanguard tempo and 47 ability haste.",
+    "Kit Edge: Ice Overlord amplifies Bonus Armor & MR Ratios through this item profile.",
     "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":16.8,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 6220 HP remaining.\",\"Near-optimal WPA (+16.8 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":5,\"currentItemId\":\"chainlaced_crushers\",\"currentItemName\":\"Chainlaced Crushers (T3)\",\"recommendedItemId\":\"ionian_boots\",\"recommendedItemName\":\"Ionian Boots of Lucidity\",\"wpaGain\":1.4,\"slotWinProb\":13.2,\"reason\":\"+1.4 pp WPA (Core Spike)\"},{\"slotIndex\":2,\"currentItemI",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":15.3,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 6264 HP remaining.\",\"Near-optimal WPA (+15.3 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":2,\"currentItemId\":\"kaenic_rookern\",\"currentItemName\":\"Kaenic Rookern\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":3.1,\"slotWinProb\":5.4,\"reason\":\"+3.1 pp WPA (+44 Burst, +3841 EHP)\"},{\"slotIndex\":0,\"currentItemId\":\"sun",
   "dive": [
    {
     "id": "malphite_starter_standard",
@@ -28965,10 +28965,10 @@
     "build": {
      "itemIds": [
       "sunfire_aegis",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "gargoyle_stoneplate",
+      "unending_despair",
       "randuins_omen",
+      "gargoyle_stoneplate",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -28985,17 +28985,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:frozen_heart:1.5",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.2",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 803.85,
+     "comboBurst": 842.53,
      "autoDps": 56.13,
-     "weightedEHP": 54836.17,
-     "proj20": 7290.54,
-     "wpa": 18.6
+     "weightedEHP": 52939.48,
+     "proj20": 7696.26,
+     "wpa": 19.3
     }
    },
    {
@@ -29003,11 +29003,11 @@
     "focus": "Burst",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
+      "sunfire_aegis",
       "randuins_omen",
       "unending_despair",
-      "force_of_nature",
+      "amaranths_twinguard",
+      "iceborn_gauntlet",
       "spellslingers_shoes"
      ],
      "keystoneId": "electrocute",
@@ -29023,18 +29023,18 @@
     },
     "flex": [
      "3:thornmail:0.1",
-     "3:imperial_mandate:0.3",
-     "4:kaenic_rookern:0.1",
-     "4:frozen_heart:1.3",
-     "5:chainlaced_crushers:1.7",
+     "3:imperial_mandate:0.1",
+     "4:force_of_nature:0.6",
+     "4:frozen_heart:0.1",
+     "5:chainlaced_crushers:1.5",
      "5:armorcrusher_boots:0.1"
     ],
     "eval": {
-     "comboBurst": 950.02,
+     "comboBurst": 1029.93,
      "autoDps": 59.78,
-     "weightedEHP": 23202.89,
-     "proj20": 7809.23,
-     "wpa": 11.7
+     "weightedEHP": 20347.79,
+     "proj20": 9084.01,
+     "wpa": 12.4
     }
    },
    {
@@ -29042,12 +29042,12 @@
     "focus": "SustainedDPS",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "gargoyle_stoneplate",
+      "sunfire_aegis",
+      "unending_despair",
       "randuins_omen",
-      "armored_advance"
+      "amaranths_twinguard",
+      "gargoyle_stoneplate",
+      "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
      "keystoneStacks": 1,
@@ -29063,17 +29063,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:frozen_heart:1.5",
-     "5:chainlaced_crushers:0.5",
-     "5:spellslingers_shoes:0.3"
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.1",
+     "5:mercurys_treads:0.1",
+     "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 823.06,
+     "comboBurst": 842.53,
      "autoDps": 56.13,
-     "weightedEHP": 56351.41,
-     "proj20": 6702.53,
-     "wpa": 19.1
+     "weightedEHP": 52939.48,
+     "proj20": 7696.26,
+     "wpa": 19.5
     }
    },
    {
@@ -29082,11 +29082,11 @@
     "build": {
      "itemIds": [
       "sunfire_aegis",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "gargoyle_stoneplate",
+      "unending_despair",
       "randuins_omen",
-      "armored_advance"
+      "gargoyle_stoneplate",
+      "amaranths_twinguard",
+      "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
      "keystoneStacks": 1,
@@ -29102,26 +29102,26 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:frozen_heart:1.4",
-     "5:chainlaced_crushers:0.5",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.2",
+     "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 824.78,
+     "comboBurst": 842.53,
      "autoDps": 56.13,
-     "weightedEHP": 56901.52,
-     "proj20": 7413.91,
-     "wpa": 18.5
+     "weightedEHP": 52939.48,
+     "proj20": 7696.26,
+     "wpa": 19.3
     }
    }
   ],
   "hybrid": [
    {
     "itemIds": [
-     "iceborn_gauntlet",
      "sunfire_aegis",
-     "amaranths_twinguard",
+     "unending_despair",
+     "radiant_virtue",
      "blade_of_the_ruined_king",
      "terminus",
      "chainlaced_crushers"
@@ -29141,7 +29141,7 @@
     "itemIds": [
      "sunfire_aegis",
      "unending_despair",
-     "amaranths_twinguard",
+     "radiant_virtue",
      "gargoyle_stoneplate",
      "riftmaker",
      "chainlaced_crushers"
@@ -29159,9 +29159,9 @@
    },
    {
     "itemIds": [
-     "iceborn_gauntlet",
      "sunfire_aegis",
-     "amaranths_twinguard",
+     "unending_despair",
+     "randuins_omen",
      "bloodletters_curse",
      "gargoyle_stoneplate",
      "chainlaced_crushers"
@@ -29218,11 +29218,11 @@
     "focus": "Standard",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "heartsteel",
+      "unending_despair",
+      "randuins_omen",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -29239,17 +29239,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.1",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 508.92,
+     "comboBurst": 477.65,
      "autoDps": 51.19,
-     "weightedEHP": 57432.91,
-     "proj20": 4688.34,
-     "wpa": 16.4
+     "weightedEHP": 51144.2,
+     "proj20": 4733.5,
+     "wpa": 15.3
     }
    },
    {
@@ -29257,11 +29257,11 @@
     "focus": "Burst",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
       "sunfire_aegis",
-      "force_of_nature",
-      "amaranths_twinguard",
+      "heartsteel",
       "unending_despair",
+      "kaenic_rookern",
+      "randuins_omen",
       "spellslingers_shoes"
      ],
      "keystoneId": "ice_overlord",
@@ -29277,18 +29277,18 @@
     },
     "flex": [
      "3:thornmail:0.1",
-     "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:1.2",
+     "3:imperial_mandate:0.3",
+     "4:force_of_nature:1.5",
+     "4:frozen_heart:1.3",
+     "5:chainlaced_crushers:1.9",
      "5:armorcrusher_boots:0.1"
     ],
     "eval": {
-     "comboBurst": 713.69,
+     "comboBurst": 691.44,
      "autoDps": 54.52,
-     "weightedEHP": 32991.38,
-     "proj20": 7017.88,
-     "wpa": 12.1
+     "weightedEHP": 24017.82,
+     "proj20": 7076.55,
+     "wpa": 9.5
     }
    },
    {
@@ -29296,11 +29296,11 @@
     "focus": "SustainedDPS",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "heartsteel",
+      "unending_despair",
+      "randuins_omen",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -29317,17 +29317,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.1",
      "5:mercurys_treads:0.1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 508.92,
+     "comboBurst": 477.65,
      "autoDps": 51.19,
-     "weightedEHP": 57432.91,
-     "proj20": 4688.34,
-     "wpa": 16.6
+     "weightedEHP": 51144.2,
+     "proj20": 4733.5,
+     "wpa": 15.4
     }
    },
    {
@@ -29335,11 +29335,11 @@
     "focus": "Survivability",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "heartsteel",
+      "unending_despair",
+      "kaenic_rookern",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -29356,59 +29356,59 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
+     "4:force_of_nature:0.1",
      "4:randuins_omen:0.1",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 508.92,
+     "comboBurst": 475.91,
      "autoDps": 51.19,
-     "weightedEHP": 57432.91,
-     "proj20": 4688.34,
-     "wpa": 16.4
+     "weightedEHP": 50930.98,
+     "proj20": 4718.09,
+     "wpa": 14.4
     }
    }
   ],
   "reeval": {
-   "comboBurst": 508.92,
-   "weightedEHP": 57432.91,
+   "comboBurst": 477.65,
+   "weightedEHP": 51144.2,
    "roleImpactGrade": "S+",
-   "peelScore": 71.53,
-   "teamImpactScore": 355.51
+   "peelScore": 65.03,
+   "teamImpactScore": 330.74
   },
   "slot2": [
-   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.5,\"slotWinProb\":5.2,\"burstDelta\":11.3,\"dpsDelta\":0,\"ehpDelta\":2888.8,\"verdictTag\":",
-   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":4.4,\"slotWinProb\":4.9,\"burstDelta\":11.3,\"dpsDelta\":0,\"ehpDelta\":2582.1,\"verdictTag\":\"Core Spike",
-   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":4.4,\"slotWinProb\":4.9,\"burstDelta\":9.7,\"dpsDelta\":0,\"ehpDelta\":2233.6",
-   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.7,\"slotWinProb\":3.5,\"burstDelta\":38.1,\"dpsDelta\":0,\"ehpDelta\":500.6,\"verdic",
-   "{\"itemId\":\"bulwark_of_the_mountain\",\"itemName\":\"Bulwark of the Mountain\",\"marginalWpa\":3.6,\"slotWinProb\":3.3,\"burstDelta\":8.1,\"dpsDelta\":0,\"ehpDelta\":625.8,\"ver"
+   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":5.1,\"slotWinProb\":6.6,\"burstDelta\":11.3,\"dpsDelta\":0,\"ehpDelta\":3042.3,\"verdictTag\":",
+   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":4.3,\"slotWinProb\":4.4,\"burstDelta\":9.7,\"dpsDelta\":0,\"ehpDelta\":2333.6",
+   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.9,\"slotWinProb\":3.6,\"burstDelta\":11.3,\"dpsDelta\":0,\"ehpDelta\":2205.9,\"verdictTag\":\"Core Spike",
+   "{\"itemId\":\"iceborn_gauntlet\",\"itemName\":\"Iceborn Gauntlet\",\"marginalWpa\":3.8,\"slotWinProb\":3.5,\"burstDelta\":60.5,\"dpsDelta\":0,\"ehpDelta\":1497.9,\"verdictTag\":\"Co",
+   "{\"itemId\":\"frozen_heart\",\"itemName\":\"Frozen Heart\",\"marginalWpa\":3.7,\"slotWinProb\":3.3,\"burstDelta\":0,\"dpsDelta\":0,\"ehpDelta\":1256.5,\"verdictTag\":\"Core Spike\"}"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"force_of_nature\",\"selectedMarginalWpa\":2.4,\"cumulativeWpa\":10.8,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.7,\"slotWinProb\":5.1,\"burstDelta\":10.6,\"dpsDelta\":0,\"ehpDelta\":4660.6,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.4,\"slot",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"randuins_omen\",\"selectedMarginalWpa\":1.3,\"cumulativeWpa\":7.6,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.1,\"slotWinProb\":5.4,\"burstDelta\":13.7,\"dpsDelta\":0,\"ehpDelta\":3921.5,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Maokai (Frontline CC Vanguard, Build Score ~+16.4)",
-   "coreSynergy": "Iceborn Gauntlet + Amaranths Twinguard anchor a Spellblade/Ability Haste core (67 AH), amplifying Maokai's frontline cc vanguard pattern (Armor / MR Frontline EHP).",
-   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 57433 weighted EHP survives 3000 incoming burst with 7560 HP left.",
-   "powerCurveNote": "Spikes early on Iceborn Gauntlet → Amaranths Twinguard, then scales into Force Of Nature, Gargoyle Stoneplate, Warmogs Armor before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
+   "headline": "Standard Ranked (Spike & Scale) — Maokai (Frontline CC Vanguard, Build Score ~+15.3)",
+   "coreSynergy": "Heartsteel + Unending Despair build frontline durability (51144 weighted EHP) and peel (65) while scaling Maokai's resist/HP ratios.",
+   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 51144 weighted EHP survives 3000 incoming burst with 6997 HP left.",
+   "powerCurveNote": "Spikes early on Heartsteel → Unending Despair, then scales into Randuins Omen, Gargoyle Stoneplate, Amaranths Twinguard before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
    "runeSynergy": "Ice Overlord reinforces Maokai's frontline cc vanguard pattern.",
    "keyTakeaways": [
-    "Core Spike: Iceborn Gauntlet + Amaranths Twinguard unlock frontline cc vanguard tempo and 67 ability haste.",
-    "Kit Edge: Iceborn Gauntlet's Spellblade follows Maokai's ability weave for repeated empowered hits.",
+    "Core Spike: Heartsteel + Unending Despair unlock frontline cc vanguard tempo and 52 ability haste.",
+    "Kit Edge: Ice Overlord amplifies Armor / MR Frontline EHP through this item profile.",
     "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":16.4,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 7560 HP remaining.\",\"Near-optimal WPA (+16.4 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":0,\"currentItemId\":\"iceborn_gauntlet\",\"currentItemName\":\"Iceborn Gauntlet\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":1.5,\"slotWinProb\":8.5,\"reason\":\"+1.5 pp WPA (+2116 EHP)\"},{\"slotIndex\":1,\"currentItemId\":\"amaranths_",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":15.3,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 6997 HP remaining.\",\"Near-optimal WPA (+15.3 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":0,\"currentItemId\":\"heartsteel\",\"currentItemName\":\"Heartsteel\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":3.1,\"slotWinProb\":8.5,\"reason\":\"+3.1 pp WPA (+2116 EHP)\"},{\"slotIndex\":1,\"currentItemId\":\"unending_despair\",\"cur",
   "dive": [
    {
     "id": "maokai_starter_standard",
     "focus": "Standard",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
+      "sunfire_aegis",
       "unending_despair",
+      "randuins_omen",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -29425,17 +29425,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:force_of_nature:0.1",
-     "4:randuins_omen:0.1",
+     "4:force_of_nature:3.2",
+     "4:frozen_heart:0.1",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 522.43,
+     "comboBurst": 515.55,
      "autoDps": 51.19,
-     "weightedEHP": 54361.93,
-     "proj20": 4981.93,
-     "wpa": 20.1
+     "weightedEHP": 52054.95,
+     "proj20": 5582.01,
+     "wpa": 18.2
     }
    },
    {
@@ -29443,11 +29443,11 @@
     "focus": "Burst",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
       "sunfire_aegis",
+      "heartsteel",
       "randuins_omen",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "unending_despair",
+      "gargoyle_stoneplate",
       "spellslingers_shoes"
      ],
      "keystoneId": "ice_overlord",
@@ -29463,18 +29463,18 @@
     },
     "flex": [
      "3:thornmail:0.1",
-     "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:frozen_heart:0.8",
-     "5:chainlaced_crushers:1.6",
+     "3:imperial_mandate:0.4",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.1",
+     "5:chainlaced_crushers:1.3",
      "5:armorcrusher_boots:0.1"
     ],
     "eval": {
-     "comboBurst": 701.87,
+     "comboBurst": 682.14,
      "autoDps": 54.52,
-     "weightedEHP": 33110.72,
-     "proj20": 6748.31,
-     "wpa": 14.4
+     "weightedEHP": 35269.43,
+     "proj20": 6964.81,
+     "wpa": 16.2
     }
    },
    {
@@ -29482,11 +29482,11 @@
     "focus": "SustainedDPS",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
+      "heartsteel",
+      "randuins_omen",
       "unending_despair",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -29504,16 +29504,16 @@
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
      "4:force_of_nature:0.1",
-     "4:randuins_omen:0.1",
+     "4:frozen_heart:0.2",
      "5:mercurys_treads:0.1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 522.43,
+     "comboBurst": 477.65,
      "autoDps": 51.19,
-     "weightedEHP": 54361.93,
-     "proj20": 4981.93,
-     "wpa": 20.2
+     "weightedEHP": 53157.65,
+     "proj20": 4733.5,
+     "wpa": 18.4
     }
    },
    {
@@ -29521,12 +29521,12 @@
     "focus": "Survivability",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "sunfire_aegis",
+      "unending_despair",
+      "randuins_omen",
       "gargoyle_stoneplate",
-      "warmogs_armor",
-      "armored_advance"
+      "amaranths_twinguard",
+      "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
      "keystoneStacks": 1,
@@ -29542,17 +29542,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:0.2",
+     "4:force_of_nature:3.2",
+     "4:frozen_heart:0.1",
+     "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 508.92,
+     "comboBurst": 515.55,
      "autoDps": 51.19,
-     "weightedEHP": 57434.42,
-     "proj20": 4688.34,
-     "wpa": 19.4
+     "weightedEHP": 52054.95,
+     "proj20": 5582.01,
+     "wpa": 18.2
     }
    }
   ]
@@ -34186,11 +34186,11 @@
     "focus": "Standard",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "heartsteel",
+      "unending_despair",
+      "randuins_omen",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -34207,17 +34207,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.1",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 494.6,
+     "comboBurst": 463.6,
      "autoDps": 47.48,
-     "weightedEHP": 55978.79,
-     "proj20": 4481.55,
-     "wpa": 16.4
+     "weightedEHP": 50032.77,
+     "proj20": 4528.25,
+     "wpa": 15.1
     }
    },
    {
@@ -34225,11 +34225,11 @@
     "focus": "Burst",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
       "sunfire_aegis",
-      "force_of_nature",
+      "heartsteel",
+      "unending_despair",
       "riftmaker",
-      "imperial_mandate",
+      "dusk_and_dawn",
       "spellslingers_shoes"
      ],
      "keystoneId": "ice_overlord",
@@ -34245,18 +34245,18 @@
     },
     "flex": [
      "3:thornmail:0.1",
-     "3:shurelyas_battlesong:0.1",
-     "4:kaenic_rookern:0.1",
+     "3:imperial_mandate:0.1",
+     "4:force_of_nature:1",
      "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:1.2",
+     "5:chainlaced_crushers:1",
      "5:armorcrusher_boots:0.1"
     ],
     "eval": {
-     "comboBurst": 1491.56,
-     "autoDps": 54.61,
-     "weightedEHP": 17429.26,
-     "proj20": 11374.4,
-     "wpa": 13.2
+     "comboBurst": 1623.96,
+     "autoDps": 62.14,
+     "weightedEHP": 16489.95,
+     "proj20": 12878.6,
+     "wpa": 11.6
     }
    },
    {
@@ -34265,10 +34265,10 @@
     "build": {
      "itemIds": [
       "heartsteel",
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
+      "unending_despair",
+      "randuins_omen",
       "gargoyle_stoneplate",
-      "force_of_nature",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -34285,17 +34285,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.1",
      "5:mercurys_treads:0.1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 494.6,
+     "comboBurst": 463.6,
      "autoDps": 47.48,
-     "weightedEHP": 50766.72,
-     "proj20": 4481.55,
-     "wpa": 16.2
+     "weightedEHP": 50032.77,
+     "proj20": 4528.25,
+     "wpa": 15.3
     }
    },
    {
@@ -34303,80 +34303,11 @@
     "focus": "Survivability",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "gargoyle_stoneplate",
-      "warmogs_armor",
-      "chainlaced_crushers"
-     ],
-     "keystoneId": "ice_overlord",
-     "keystoneStacks": 1,
-     "runePage": {
-      "primaryTree": "Resolve",
-      "primaryRow1": "unshakeable",
-      "primaryRow2": "bone_plating",
-      "primaryRow3": "overgrowth",
-      "secondaryTree": "Sorcery",
-      "secondaryRune": "transcendence"
-     }
-    },
-    "flex": [
-     "3:thornmail:0.1",
-     "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
-     "5:mercurys_treads:0.1",
-     "5:mercurys_treads:0.1"
-    ],
-    "eval": {
-     "comboBurst": 494.6,
-     "autoDps": 47.48,
-     "weightedEHP": 55978.79,
-     "proj20": 4481.55,
-     "wpa": 16.4
-    }
-   }
-  ],
-  "reeval": {
-   "comboBurst": 494.6,
-   "weightedEHP": 55978.79,
-   "roleImpactGrade": "S+",
-   "peelScore": 71.53,
-   "teamImpactScore": 348.78
-  },
-  "slot2": [
-   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":4.9,\"slotWinProb\":4.3,\"burstDelta\":136.3,\"dpsDelta\":0,\"ehpDelta\":497.6,\"verdi",
-   "{\"itemId\":\"malignance\",\"itemName\":\"Malignance\",\"marginalWpa\":4.8,\"slotWinProb\":4,\"burstDelta\":469.1,\"dpsDelta\":0,\"ehpDelta\":0,\"verdictTag\":\"Core Spike\"}",
-   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.5,\"slotWinProb\":3.5,\"burstDelta\":11.3,\"dpsDelta\":0,\"ehpDelta\":2793,\"verdictTag\":\"C",
-   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":4.4,\"slotWinProb\":3.3,\"burstDelta\":11.3,\"dpsDelta\":0,\"ehpDelta\":2452.6,\"verdictTag\":\"Core Spike",
-   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":4.4,\"slotWinProb\":3.3,\"burstDelta\":9.7,\"dpsDelta\":0,\"ehpDelta\":2160.6"
-  ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"force_of_nature\",\"selectedMarginalWpa\":2.5,\"cumulativeWpa\":10.5,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.8,\"slotWinProb\":4,\"burstDelta\":10.6,\"dpsDelta\":0,\"ehpDelta\":4533.6,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"margin",
-  "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Nunu & Willump (Frontline CC Vanguard, Build Score ~+16.4)",
-   "coreSynergy": "Iceborn Gauntlet + Amaranths Twinguard anchor a Spellblade/Ability Haste core (67 AH), amplifying Nunu & Willump's frontline cc vanguard pattern (Ability Rotation & Haste & Armor / MR Frontline EHP).",
-   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 55979 weighted EHP survives 3000 incoming burst with 7429 HP left.",
-   "powerCurveNote": "Spikes early on Iceborn Gauntlet → Amaranths Twinguard, then scales into Force Of Nature, Gargoyle Stoneplate, Warmogs Armor before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
-   "runeSynergy": "Ice Overlord reinforces Nunu & Willump's frontline cc vanguard pattern.",
-   "keyTakeaways": [
-    "Core Spike: Iceborn Gauntlet + Amaranths Twinguard unlock frontline cc vanguard tempo and 67 ability haste.",
-    "Kit Edge: Iceborn Gauntlet's Spellblade follows Nunu & Willump's ability weave for repeated empowered hits.",
-    "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
-   ]
-  },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":16.4,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 7429 HP remaining.\",\"Near-optimal WPA (+16.4 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":0,\"currentItemId\":\"iceborn_gauntlet\",\"currentItemName\":\"Iceborn Gauntlet\",\"recommendedItemId\":\"malignance\",\"recommendedItemName\":\"Malignance\",\"wpaGain\":2.4,\"slotWinProb\":7.1,\"reason\":\"+2.4 pp WPA (+521 Burst)\"},{\"slotIndex\":1,\"currentItemId\":\"amaranths_twinguard\",\"cu",
-  "dive": [
-   {
-    "id": "nunu_willump_starter_standard",
-    "focus": "Standard",
-    "build": {
-     "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
+      "heartsteel",
       "unending_despair",
+      "randuins_omen",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -34394,16 +34325,85 @@
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
      "4:force_of_nature:0.1",
-     "4:randuins_omen:0.1",
+     "4:frozen_heart:0.1",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 508.11,
+     "comboBurst": 463.6,
      "autoDps": 47.48,
-     "weightedEHP": 52976.84,
-     "proj20": 4775.14,
-     "wpa": 20
+     "weightedEHP": 50032.77,
+     "proj20": 4528.25,
+     "wpa": 15.1
+    }
+   }
+  ],
+  "reeval": {
+   "comboBurst": 463.6,
+   "weightedEHP": 50032.77,
+   "roleImpactGrade": "S+",
+   "peelScore": 65.03,
+   "teamImpactScore": 325.57
+  },
+  "slot2": [
+   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":5.1,\"slotWinProb\":4.6,\"burstDelta\":11.3,\"dpsDelta\":0,\"ehpDelta\":2950.9,\"verdictTag\":",
+   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":4.8,\"slotWinProb\":3.9,\"burstDelta\":136.3,\"dpsDelta\":0,\"ehpDelta\":424.9,\"verdi",
+   "{\"itemId\":\"malignance\",\"itemName\":\"Malignance\",\"marginalWpa\":4.7,\"slotWinProb\":3.7,\"burstDelta\":470.1,\"dpsDelta\":0,\"ehpDelta\":0,\"verdictTag\":\"Core Spike\"}",
+   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":4.4,\"slotWinProb\":3.2,\"burstDelta\":9.7,\"dpsDelta\":0,\"ehpDelta\":2263.5",
+   "{\"itemId\":\"black_mist_scythe\",\"itemName\":\"Black Mist Scythe\",\"marginalWpa\":4.4,\"slotWinProb\":3.2,\"burstDelta\":148.4,\"dpsDelta\":10.1,\"ehpDelta\":0,\"verdictTag\":\"C"
+  ],
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"randuins_omen\",\"selectedMarginalWpa\":1.6,\"cumulativeWpa\":7.4,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.2,\"slotWinProb\":4.2,\"burstDelta\":13.7,\"dpsDelta\":0,\"ehpDelta\":3822.8,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"margina",
+  "explain": {
+   "headline": "Standard Ranked (Spike & Scale) — Nunu & Willump (Frontline CC Vanguard, Build Score ~+15.1)",
+   "coreSynergy": "Heartsteel + Unending Despair build frontline durability (50033 weighted EHP) and peel (65) while scaling Nunu & Willump's resist/HP ratios.",
+   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 50033 weighted EHP survives 3000 incoming burst with 6870 HP left.",
+   "powerCurveNote": "Spikes early on Heartsteel → Unending Despair, then scales into Randuins Omen, Gargoyle Stoneplate, Amaranths Twinguard before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
+   "runeSynergy": "Ice Overlord reinforces Nunu & Willump's frontline cc vanguard pattern.",
+   "keyTakeaways": [
+    "Core Spike: Heartsteel + Unending Despair unlock frontline cc vanguard tempo and 52 ability haste.",
+    "Kit Edge: Ice Overlord amplifies Ability Rotation & Haste through this item profile.",
+    "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
+   ]
+  },
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":15.1,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 6870 HP remaining.\",\"Near-optimal WPA (+15.1 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":0,\"currentItemId\":\"heartsteel\",\"currentItemName\":\"Heartsteel\",\"recommendedItemId\":\"malignance\",\"recommendedItemName\":\"Malignance\",\"wpaGain\":4.1,\"slotWinProb\":7.1,\"reason\":\"+4.1 pp WPA (+521 Burst)\"},{\"slotIndex\":1,\"currentItemId\":\"unending_despair\",\"currentItemName\":",
+  "dive": [
+   {
+    "id": "nunu_willump_starter_standard",
+    "focus": "Standard",
+    "build": {
+     "itemIds": [
+      "sunfire_aegis",
+      "unending_despair",
+      "randuins_omen",
+      "gargoyle_stoneplate",
+      "amaranths_twinguard",
+      "chainlaced_crushers"
+     ],
+     "keystoneId": "ice_overlord",
+     "keystoneStacks": 1,
+     "runePage": {
+      "primaryTree": "Resolve",
+      "primaryRow1": "unshakeable",
+      "primaryRow2": "bone_plating",
+      "primaryRow3": "overgrowth",
+      "secondaryTree": "Sorcery",
+      "secondaryRune": "transcendence"
+     }
+    },
+    "flex": [
+     "3:thornmail:0.1",
+     "3:imperial_mandate:0.1",
+     "4:force_of_nature:3.2",
+     "4:frozen_heart:0.1",
+     "5:mercurys_treads:0.1",
+     "5:mercurys_treads:0.1"
+    ],
+    "eval": {
+     "comboBurst": 501.5,
+     "autoDps": 47.48,
+     "weightedEHP": 50721.12,
+     "proj20": 5376.76,
+     "wpa": 18.1
     }
    },
    {
@@ -34411,11 +34411,11 @@
     "focus": "Burst",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
       "sunfire_aegis",
+      "heartsteel",
       "randuins_omen",
       "riftmaker",
-      "imperial_mandate",
+      "dusk_and_dawn",
       "spellslingers_shoes"
      ],
      "keystoneId": "ice_overlord",
@@ -34431,18 +34431,18 @@
     },
     "flex": [
      "3:thornmail:0.1",
-     "3:shurelyas_battlesong:0.1",
-     "4:force_of_nature:1.6",
-     "4:frozen_heart:0.1",
-     "5:chainlaced_crushers:1.5",
+     "3:imperial_mandate:0.1",
+     "4:force_of_nature:1.9",
+     "4:frozen_heart:0.2",
+     "5:chainlaced_crushers:1.4",
      "5:armorcrusher_boots:0.1"
     ],
     "eval": {
-     "comboBurst": 1491.56,
-     "autoDps": 54.61,
-     "weightedEHP": 14690.18,
-     "proj20": 11374.4,
-     "wpa": 14.6
+     "comboBurst": 1615.46,
+     "autoDps": 62.14,
+     "weightedEHP": 16474.75,
+     "proj20": 12557.9,
+     "wpa": 14
     }
    },
    {
@@ -34450,12 +34450,12 @@
     "focus": "SustainedDPS",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
+      "heartsteel",
+      "randuins_omen",
       "unending_despair",
       "gargoyle_stoneplate",
-      "warmogs_armor",
-      "armored_advance"
+      "amaranths_twinguard",
+      "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
      "keystoneStacks": 1,
@@ -34472,16 +34472,16 @@
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
      "4:force_of_nature:0.1",
-     "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:1",
+     "4:frozen_heart:0.1",
+     "5:mercurys_treads:0.1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 508.11,
+     "comboBurst": 463.6,
      "autoDps": 47.48,
-     "weightedEHP": 54070.8,
-     "proj20": 4775.14,
-     "wpa": 20.1
+     "weightedEHP": 51804.96,
+     "proj20": 4528.25,
+     "wpa": 18.4
     }
    },
    {
@@ -34489,11 +34489,11 @@
     "focus": "Survivability",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
+      "sunfire_aegis",
       "unending_despair",
+      "randuins_omen",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -34510,17 +34510,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:force_of_nature:0.1",
-     "4:randuins_omen:0.1",
+     "4:force_of_nature:3.2",
+     "4:frozen_heart:0.1",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 508.11,
+     "comboBurst": 501.5,
      "autoDps": 47.48,
-     "weightedEHP": 52976.84,
-     "proj20": 4775.14,
-     "wpa": 20
+     "weightedEHP": 50721.12,
+     "proj20": 5376.76,
+     "wpa": 18.1
     }
    }
   ],
@@ -34528,10 +34528,10 @@
    {
     "itemIds": [
      "heartsteel",
-     "iceborn_gauntlet",
      "sunfire_aegis",
+     "unending_despair",
      "blade_of_the_ruined_king",
-     "gargoyle_stoneplate",
+     "terminus",
      "chainlaced_crushers"
     ],
     "keystoneId": "conqueror",
@@ -34568,8 +34568,8 @@
    {
     "itemIds": [
      "heartsteel",
-     "iceborn_gauntlet",
      "sunfire_aegis",
+     "unending_despair",
      "riftmaker",
      "rabadons_deathcap",
      "chainlaced_crushers"
@@ -35765,197 +35765,11 @@
     "build": {
      "itemIds": [
       "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "gargoyle_stoneplate",
-      "warmogs_armor",
-      "chainlaced_crushers"
-     ],
-     "keystoneId": "ice_overlord",
-     "keystoneStacks": 1,
-     "runePage": {
-      "primaryTree": "Resolve",
-      "primaryRow1": "unshakeable",
-      "primaryRow2": "bone_plating",
-      "primaryRow3": "overgrowth",
-      "secondaryTree": "Sorcery",
-      "secondaryRune": "transcendence"
-     }
-    },
-    "flex": [
-     "3:thornmail:0.1",
-     "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
-     "5:mercurys_treads:0.1",
-     "5:mercurys_treads:0.1"
-    ],
-    "eval": {
-     "comboBurst": 527.73,
-     "autoDps": 50.43,
-     "weightedEHP": 58076.4,
-     "proj20": 4774.2,
-     "wpa": 16.4
-    }
-   },
-   {
-    "id": "poppy_starter_burst",
-    "focus": "Burst",
-    "build": {
-     "itemIds": [
-      "iceborn_gauntlet",
-      "sunfire_aegis",
-      "force_of_nature",
-      "amaranths_twinguard",
       "unending_despair",
-      "spellslingers_shoes"
-     ],
-     "keystoneId": "electrocute",
-     "keystoneStacks": 1,
-     "runePage": {
-      "primaryTree": "Resolve",
-      "primaryRow1": "unshakeable",
-      "primaryRow2": "bone_plating",
-      "primaryRow3": "overgrowth",
-      "secondaryTree": "Precision",
-      "secondaryRune": "cut_down"
-     }
-    },
-    "flex": [
-     "3:thornmail:0.1",
-     "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:1.8",
-     "5:armorcrusher_boots:0.1"
-    ],
-    "eval": {
-     "comboBurst": 696.02,
-     "autoDps": 53.71,
-     "weightedEHP": 21648.12,
-     "proj20": 6887.16,
-     "wpa": 8.8
-    }
-   },
-   {
-    "id": "poppy_starter_dps",
-    "focus": "SustainedDPS",
-    "build": {
-     "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "kaenic_rookern",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
-     ],
-     "keystoneId": "ice_overlord",
-     "keystoneStacks": 1,
-     "runePage": {
-      "primaryTree": "Resolve",
-      "primaryRow1": "unshakeable",
-      "primaryRow2": "bone_plating",
-      "primaryRow3": "overgrowth",
-      "secondaryTree": "Precision",
-      "secondaryRune": "legend_haste"
-     }
-    },
-    "flex": [
-     "3:thornmail:0.1",
-     "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
-     "5:mercurys_treads:0.1",
-     "5:spellslingers_shoes:0.1"
-    ],
-    "eval": {
-     "comboBurst": 527.73,
-     "autoDps": 50.43,
-     "weightedEHP": 58076.4,
-     "proj20": 4774.2,
-     "wpa": 16.6
-    }
-   },
-   {
-    "id": "poppy_starter_survival",
-    "focus": "Survivability",
-    "build": {
-     "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "gargoyle_stoneplate",
-      "warmogs_armor",
-      "chainlaced_crushers"
-     ],
-     "keystoneId": "ice_overlord",
-     "keystoneStacks": 1,
-     "runePage": {
-      "primaryTree": "Resolve",
-      "primaryRow1": "unshakeable",
-      "primaryRow2": "bone_plating",
-      "primaryRow3": "overgrowth",
-      "secondaryTree": "Sorcery",
-      "secondaryRune": "transcendence"
-     }
-    },
-    "flex": [
-     "3:thornmail:0.1",
-     "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
-     "5:mercurys_treads:0.1",
-     "5:mercurys_treads:0.1"
-    ],
-    "eval": {
-     "comboBurst": 527.73,
-     "autoDps": 50.43,
-     "weightedEHP": 58076.4,
-     "proj20": 4774.2,
-     "wpa": 16.4
-    }
-   }
-  ],
-  "reeval": {
-   "comboBurst": 527.73,
-   "weightedEHP": 58076.4,
-   "roleImpactGrade": "S+",
-   "peelScore": 71.53,
-   "teamImpactScore": 358.59
-  },
-  "slot2": [
-   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.6,\"slotWinProb\":5.4,\"burstDelta\":11.3,\"dpsDelta\":0,\"ehpDelta\":2895.1,\"verdictTag\":",
-   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":4.5,\"slotWinProb\":5.1,\"burstDelta\":11.3,\"dpsDelta\":0,\"ehpDelta\":2591.9,\"verdictTag\":\"Core Spike",
-   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":4.4,\"slotWinProb\":4.8,\"burstDelta\":9.7,\"dpsDelta\":0,\"ehpDelta\":2238.5",
-   "{\"itemId\":\"hollow_radiance\",\"itemName\":\"Hollow Radiance\",\"marginalWpa\":3.6,\"slotWinProb\":3.2,\"burstDelta\":55.2,\"dpsDelta\":0,\"ehpDelta\":2336.2,\"verdictTag\":\"Core",
-   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.6,\"slotWinProb\":3.2,\"burstDelta\":22.3,\"dpsDelta\":0,\"ehpDelta\":501.3,\"verdic"
-  ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"force_of_nature\",\"selectedMarginalWpa\":2.4,\"cumulativeWpa\":10.9,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.7,\"slotWinProb\":5.1,\"burstDelta\":10.6,\"dpsDelta\":0,\"ehpDelta\":4689.6,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.4,\"slot",
-  "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Poppy (Frontline CC Vanguard, Build Score ~+16.4)",
-   "coreSynergy": "Iceborn Gauntlet + Amaranths Twinguard anchor a Spellblade/Ability Haste core (67 AH), amplifying Poppy's frontline cc vanguard pattern (Spellblade Weaving & Armor / MR Frontline EHP).",
-   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 58076 weighted EHP survives 3000 incoming burst with 7619 HP left.",
-   "powerCurveNote": "Spikes early on Iceborn Gauntlet → Amaranths Twinguard, then scales into Force Of Nature, Gargoyle Stoneplate, Warmogs Armor before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
-   "runeSynergy": "Ice Overlord reinforces Poppy's frontline cc vanguard pattern.",
-   "keyTakeaways": [
-    "Core Spike: Iceborn Gauntlet + Amaranths Twinguard unlock frontline cc vanguard tempo and 67 ability haste.",
-    "Kit Edge: Iceborn Gauntlet's Spellblade follows Poppy's ability weave for repeated empowered hits.",
-    "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
-   ]
-  },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":16.4,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 7619 HP remaining.\",\"Near-optimal WPA (+16.4 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":0,\"currentItemId\":\"iceborn_gauntlet\",\"currentItemName\":\"Iceborn Gauntlet\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":1.5,\"slotWinProb\":8.3,\"reason\":\"+1.5 pp WPA (+2099 EHP)\"},{\"slotIndex\":1,\"currentItemId\":\"amaranths_",
-  "dive": [
-   {
-    "id": "poppy_starter_standard",
-    "focus": "Standard",
-    "build": {
-     "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "unending_despair",
-      "gargoyle_stoneplate",
-      "warmogs_armor",
-      "armored_advance"
      ],
      "keystoneId": "ice_overlord",
      "keystoneStacks": 1,
@@ -35973,15 +35787,201 @@
      "3:imperial_mandate:0.1",
      "4:force_of_nature:0.1",
      "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:1",
+     "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
+    ],
+    "eval": {
+     "comboBurst": 529.05,
+     "autoDps": 50.43,
+     "weightedEHP": 50133.48,
+     "proj20": 4959.97,
+     "wpa": 15.2
+    }
+   },
+   {
+    "id": "poppy_starter_burst",
+    "focus": "Burst",
+    "build": {
+     "itemIds": [
+      "iceborn_gauntlet",
+      "sunfire_aegis",
+      "heartsteel",
+      "unending_despair",
+      "kaenic_rookern",
+      "spellslingers_shoes"
+     ],
+     "keystoneId": "electrocute",
+     "keystoneStacks": 1,
+     "runePage": {
+      "primaryTree": "Resolve",
+      "primaryRow1": "unshakeable",
+      "primaryRow2": "bone_plating",
+      "primaryRow3": "overgrowth",
+      "secondaryTree": "Precision",
+      "secondaryRune": "cut_down"
+     }
+    },
+    "flex": [
+     "3:thornmail:0.1",
+     "3:imperial_mandate:0.4",
+     "4:force_of_nature:1",
+     "4:randuins_omen:0.1",
+     "5:chainlaced_crushers:1.7",
+     "5:armorcrusher_boots:0.1"
+    ],
+    "eval": {
+     "comboBurst": 706.09,
+     "autoDps": 53.71,
+     "weightedEHP": 16096.2,
+     "proj20": 7079.32,
+     "wpa": 7.6
+    }
+   },
+   {
+    "id": "poppy_starter_dps",
+    "focus": "SustainedDPS",
+    "build": {
+     "itemIds": [
+      "iceborn_gauntlet",
+      "heartsteel",
+      "unending_despair",
+      "gargoyle_stoneplate",
+      "amaranths_twinguard",
+      "chainlaced_crushers"
+     ],
+     "keystoneId": "ice_overlord",
+     "keystoneStacks": 1,
+     "runePage": {
+      "primaryTree": "Resolve",
+      "primaryRow1": "unshakeable",
+      "primaryRow2": "bone_plating",
+      "primaryRow3": "overgrowth",
+      "secondaryTree": "Precision",
+      "secondaryRune": "legend_haste"
+     }
+    },
+    "flex": [
+     "3:thornmail:0.1",
+     "3:imperial_mandate:0.1",
+     "4:force_of_nature:0.1",
+     "4:randuins_omen:0.1",
+     "5:mercurys_treads:0.1",
+     "5:spellslingers_shoes:0.1"
     ],
     "eval": {
      "comboBurst": 541.24,
      "autoDps": 50.43,
-     "weightedEHP": 55959.03,
+     "weightedEHP": 48453.88,
      "proj20": 5067.79,
-     "wpa": 20
+     "wpa": 16.8
+    }
+   },
+   {
+    "id": "poppy_starter_survival",
+    "focus": "Survivability",
+    "build": {
+     "itemIds": [
+      "iceborn_gauntlet",
+      "kaenic_rookern",
+      "unending_despair",
+      "gargoyle_stoneplate",
+      "amaranths_twinguard",
+      "chainlaced_crushers"
+     ],
+     "keystoneId": "ice_overlord",
+     "keystoneStacks": 1,
+     "runePage": {
+      "primaryTree": "Resolve",
+      "primaryRow1": "unshakeable",
+      "primaryRow2": "bone_plating",
+      "primaryRow3": "overgrowth",
+      "secondaryTree": "Sorcery",
+      "secondaryRune": "transcendence"
+     }
+    },
+    "flex": [
+     "3:thornmail:0.1",
+     "3:imperial_mandate:0.1",
+     "4:force_of_nature:0.1",
+     "4:randuins_omen:0.1",
+     "5:mercurys_treads:0.1",
+     "5:mercurys_treads:0.1"
+    ],
+    "eval": {
+     "comboBurst": 529.05,
+     "autoDps": 50.43,
+     "weightedEHP": 50133.48,
+     "proj20": 4959.97,
+     "wpa": 15.2
+    }
+   }
+  ],
+  "reeval": {
+   "comboBurst": 529.05,
+   "weightedEHP": 50133.48,
+   "roleImpactGrade": "S+",
+   "peelScore": 67.34,
+   "teamImpactScore": 312.33
+  },
+  "slot2": [
+   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.6,\"slotWinProb\":5.4,\"burstDelta\":11.3,\"dpsDelta\":0,\"ehpDelta\":2895.1,\"verdictTag\":",
+   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":4.5,\"slotWinProb\":5.1,\"burstDelta\":11.3,\"dpsDelta\":0,\"ehpDelta\":2591.9,\"verdictTag\":\"Core Spike",
+   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":4.4,\"slotWinProb\":4.8,\"burstDelta\":9.7,\"dpsDelta\":0,\"ehpDelta\":2238.5",
+   "{\"itemId\":\"hollow_radiance\",\"itemName\":\"Hollow Radiance\",\"marginalWpa\":3.6,\"slotWinProb\":3.3,\"burstDelta\":55.2,\"dpsDelta\":0,\"ehpDelta\":2336.2,\"verdictTag\":\"Core",
+   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.6,\"slotWinProb\":3.3,\"burstDelta\":22.3,\"dpsDelta\":0,\"ehpDelta\":501.3,\"verdic"
+  ],
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"kaenic_rookern\",\"selectedMarginalWpa\":1,\"cumulativeWpa\":8.5,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.4,\"slotWinProb\":4.4,\"burstDelta\":13.7,\"dpsDelta\":0,\"ehpDelta\":3777.2,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"",
+  "explain": {
+   "headline": "Standard Ranked (Spike & Scale) — Poppy (Frontline CC Vanguard, Build Score ~+15.2)",
+   "coreSynergy": "Iceborn Gauntlet + Unending Despair anchor a Spellblade/Ability Haste core (57 AH), amplifying Poppy's frontline cc vanguard pattern (Spellblade Weaving & Armor / MR Frontline EHP).",
+   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 50133 weighted EHP survives 3000 incoming burst with 6091 HP left.",
+   "powerCurveNote": "Spikes early on Iceborn Gauntlet → Unending Despair, then scales into Kaenic Rookern, Gargoyle Stoneplate, Amaranths Twinguard before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
+   "runeSynergy": "Ice Overlord reinforces Poppy's frontline cc vanguard pattern.",
+   "keyTakeaways": [
+    "Core Spike: Iceborn Gauntlet + Unending Despair unlock frontline cc vanguard tempo and 57 ability haste.",
+    "Kit Edge: Iceborn Gauntlet's Spellblade follows Poppy's ability weave for repeated empowered hits.",
+    "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
+   ]
+  },
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":15.2,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 6091 HP remaining.\",\"Near-optimal WPA (+15.2 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"unending_despair\",\"currentItemName\":\"Unending Despair\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":2.5,\"slotWinProb\":5.4,\"reason\":\"+2.5 pp WPA (+2895 EHP)\"},{\"slotIndex\":2,\"currentItemId\":\"kaenic_roo",
+  "dive": [
+   {
+    "id": "poppy_starter_standard",
+    "focus": "Standard",
+    "build": {
+     "itemIds": [
+      "iceborn_gauntlet",
+      "unending_despair",
+      "randuins_omen",
+      "gargoyle_stoneplate",
+      "amaranths_twinguard",
+      "armored_advance"
+     ],
+     "keystoneId": "ice_overlord",
+     "keystoneStacks": 1,
+     "runePage": {
+      "primaryTree": "Resolve",
+      "primaryRow1": "unshakeable",
+      "primaryRow2": "bone_plating",
+      "primaryRow3": "overgrowth",
+      "secondaryTree": "Sorcery",
+      "secondaryRune": "transcendence"
+     }
+    },
+    "flex": [
+     "3:thornmail:0.1",
+     "3:imperial_mandate:0.1",
+     "4:force_of_nature:0.3",
+     "4:frozen_heart:0.1",
+     "5:chainlaced_crushers:1",
+     "5:mercurys_treads:0.1"
+    ],
+    "eval": {
+     "comboBurst": 530.79,
+     "autoDps": 50.43,
+     "weightedEHP": 51870.63,
+     "proj20": 4975.37,
+     "wpa": 18.5
     }
    },
    {
@@ -35992,8 +35992,8 @@
       "iceborn_gauntlet",
       "sunfire_aegis",
       "randuins_omen",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "unending_despair",
+      "heartsteel",
       "spellslingers_shoes"
      ],
      "keystoneId": "electrocute",
@@ -36009,18 +36009,18 @@
     },
     "flex": [
      "3:thornmail:0.1",
-     "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:frozen_heart:0.6",
-     "5:chainlaced_crushers:2",
+     "3:imperial_mandate:0.2",
+     "4:force_of_nature:0.6",
+     "4:frozen_heart:0.3",
+     "5:chainlaced_crushers:1.8",
      "5:armorcrusher_boots:0.1"
     ],
     "eval": {
-     "comboBurst": 680.88,
+     "comboBurst": 707.52,
      "autoDps": 53.71,
-     "weightedEHP": 21851.17,
-     "proj20": 6597.99,
-     "wpa": 10.9
+     "weightedEHP": 16389.44,
+     "proj20": 7106.78,
+     "wpa": 10.4
     }
    },
    {
@@ -36029,10 +36029,10 @@
     "build": {
      "itemIds": [
       "iceborn_gauntlet",
-      "amaranths_twinguard",
+      "heartsteel",
       "unending_despair",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -36057,9 +36057,9 @@
     "eval": {
      "comboBurst": 541.24,
      "autoDps": 50.43,
-     "weightedEHP": 54977.28,
+     "weightedEHP": 49906.44,
      "proj20": 5067.79,
-     "wpa": 20.3
+     "wpa": 19.9
     }
    },
    {
@@ -36068,10 +36068,10 @@
     "build": {
      "itemIds": [
       "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "unending_despair",
+      "randuins_omen",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "armored_advance"
      ],
      "keystoneId": "ice_overlord",
@@ -36088,17 +36088,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
-     "5:chainlaced_crushers:0.1",
+     "4:force_of_nature:0.3",
+     "4:frozen_heart:0.1",
+     "5:chainlaced_crushers:1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 527.73,
+     "comboBurst": 530.79,
      "autoDps": 50.43,
-     "weightedEHP": 58105.6,
-     "proj20": 4774.2,
-     "wpa": 19.4
+     "weightedEHP": 51870.63,
+     "proj20": 4975.37,
+     "wpa": 18.5
     }
    }
   ]
@@ -36901,11 +36901,11 @@
     "focus": "Standard",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
+      "sunfire_aegis",
+      "unending_despair",
+      "kaenic_rookern",
       "amaranths_twinguard",
-      "force_of_nature",
       "gargoyle_stoneplate",
-      "zekes_convergence",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -36922,17 +36922,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
+     "4:force_of_nature:0.1",
      "4:randuins_omen:0.1",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 372.15,
+     "comboBurst": 390.33,
      "autoDps": 45.97,
-     "weightedEHP": 52916.19,
-     "proj20": 3709.89,
-     "wpa": 15.5
+     "weightedEHP": 49282.57,
+     "proj20": 4656.19,
+     "wpa": 13.8
     }
    },
    {
@@ -36940,11 +36940,11 @@
     "focus": "Burst",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "force_of_nature",
-      "amaranths_twinguard",
+      "sunfire_aegis",
       "unending_despair",
+      "kaenic_rookern",
       "randuins_omen",
+      "iceborn_gauntlet",
       "spellslingers_shoes"
      ],
      "keystoneId": "ice_overlord",
@@ -36959,19 +36959,19 @@
      }
     },
     "flex": [
-     "3:thornmail:0.1",
-     "3:imperial_mandate:0.7",
-     "4:kaenic_rookern:0.2",
-     "4:frozen_heart:1.5",
-     "5:chainlaced_crushers:1.3",
+     "3:thornmail:10",
+     "3:imperial_mandate:0.2",
+     "4:force_of_nature:0.8",
+     "4:frozen_heart:0.1",
+     "5:chainlaced_crushers:2.2",
      "5:armorcrusher_boots:0.1"
     ],
     "eval": {
-     "comboBurst": 502.65,
+     "comboBurst": 563.3,
      "autoDps": 48.95,
-     "weightedEHP": 34029.16,
-     "proj20": 4809.09,
-     "wpa": 10.3
+     "weightedEHP": 22599.28,
+     "proj20": 5966.96,
+     "wpa": 8.8
     }
    },
    {
@@ -36979,11 +36979,11 @@
     "focus": "SustainedDPS",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "gargoyle_stoneplate",
+      "sunfire_aegis",
       "unending_despair",
+      "randuins_omen",
+      "amaranths_twinguard",
+      "gargoyle_stoneplate",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -37000,17 +37000,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
-     "4:randuins_omen:0.1",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.1",
      "5:mercurys_treads:0.1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 384.67,
+     "comboBurst": 392.85,
      "autoDps": 45.97,
-     "weightedEHP": 52696.02,
-     "proj20": 3966.81,
-     "wpa": 15.2
+     "weightedEHP": 47802.61,
+     "proj20": 4686.47,
+     "wpa": 14.6
     }
    },
    {
@@ -37018,11 +37018,11 @@
     "focus": "Survivability",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "sunfire_aegis",
+      "unending_despair",
+      "kaenic_rookern",
       "gargoyle_stoneplate",
-      "zekes_convergence",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -37039,59 +37039,59 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
+     "4:force_of_nature:0.1",
      "4:randuins_omen:0.1",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 372.15,
+     "comboBurst": 390.33,
      "autoDps": 45.97,
-     "weightedEHP": 52916.19,
-     "proj20": 3709.89,
-     "wpa": 15.5
+     "weightedEHP": 49282.57,
+     "proj20": 4656.19,
+     "wpa": 13.8
     }
    }
   ],
   "reeval": {
-   "comboBurst": 372.15,
-   "weightedEHP": 52916.19,
+   "comboBurst": 390.33,
+   "weightedEHP": 49282.57,
    "roleImpactGrade": "S+",
-   "peelScore": 81.5,
-   "teamImpactScore": 363.72
+   "peelScore": 50.57,
+   "teamImpactScore": 290.04
   },
   "slot2": [
-   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":4.6,\"slotWinProb\":5.2,\"burstDelta\":11.3,\"dpsDelta\":0,\"ehpDelta\":2541.1,\"verdictTag\":\"Core Spike",
-   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":4.6,\"slotWinProb\":5.2,\"burstDelta\":9.7,\"dpsDelta\":0,\"ehpDelta\":2189.7",
-   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":3.8,\"slotWinProb\":3.5,\"burstDelta\":40.3,\"dpsDelta\":0,\"ehpDelta\":490.6,\"verdic",
-   "{\"itemId\":\"hollow_radiance\",\"itemName\":\"Hollow Radiance\",\"marginalWpa\":3.7,\"slotWinProb\":3.3,\"burstDelta\":55.2,\"dpsDelta\":0,\"ehpDelta\":2291.6,\"verdictTag\":\"Core",
-   "{\"itemId\":\"redemption\",\"itemName\":\"Redemption\",\"marginalWpa\":3.7,\"slotWinProb\":3.3,\"burstDelta\":9.7,\"dpsDelta\":0,\"ehpDelta\":736,\"verdictTag\":\"Core Spike\"}"
+   "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":5.5,\"slotWinProb\":6.7,\"burstDelta\":17.8,\"dpsDelta\":0,\"ehpDelta\":2873.6,\"verdictTag\":",
+   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":4.8,\"slotWinProb\":4.8,\"burstDelta\":15.3,\"dpsDelta\":0,\"ehpDelta\":2217.",
+   "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":4.7,\"slotWinProb\":4.5,\"burstDelta\":17.8,\"dpsDelta\":0,\"ehpDelta\":2499.8,\"verdictTag\":\"Core Spike",
+   "{\"itemId\":\"talisman_of_ascension\",\"itemName\":\"Talisman of Ascension\",\"marginalWpa\":4,\"slotWinProb\":3.2,\"burstDelta\":44,\"dpsDelta\":0,\"ehpDelta\":479.2,\"verdictTag",
+   "{\"itemId\":\"redemption\",\"itemName\":\"Redemption\",\"marginalWpa\":3.9,\"slotWinProb\":3,\"burstDelta\":15.3,\"dpsDelta\":0,\"ehpDelta\":718.9,\"verdictTag\":\"Core Spike\"}"
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"force_of_nature\",\"selectedMarginalWpa\":2.8,\"cumulativeWpa\":9.9,\"candidates\":[{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.6,\"slotWinProb\":4.4,\"burstDelta\":10.6,\"dpsDelta\":0,\"ehpDelta\":4027.9,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginal",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"kaenic_rookern\",\"selectedMarginalWpa\":1.3,\"cumulativeWpa\":6.2,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.3,\"slotWinProb\":5.3,\"burstDelta\":19.8,\"dpsDelta\":0,\"ehpDelta\":3733.7,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":3.6,\"slotWi",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Rammus (Resist-Scaling Vanguard, Build Score ~+15.5)",
-   "coreSynergy": "Iceborn Gauntlet + Amaranths Twinguard anchor a Spellblade/Ability Haste core (62 AH), amplifying Rammus's resist-scaling vanguard pattern (Bonus Armor & MR Ratios & Iceborn Gauntlet + Twinguard Synergy).",
-   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 52916 weighted EHP survives 3000 incoming burst with 6102 HP left.",
-   "powerCurveNote": "Spikes early on Iceborn Gauntlet → Amaranths Twinguard, then scales into Force Of Nature, Gargoyle Stoneplate, Zekes Convergence before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
+   "headline": "Standard Ranked (Spike & Scale) — Rammus (Resist-Scaling Vanguard, Build Score ~+13.8)",
+   "coreSynergy": "Sunfire Aegis + Unending Despair build frontline durability (49283 weighted EHP) and peel (51) while scaling Rammus's resist/HP ratios.",
+   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 49283 weighted EHP survives 3000 incoming burst with 6144 HP left.",
+   "powerCurveNote": "Spikes early on Sunfire Aegis → Unending Despair, then scales into Kaenic Rookern, Amaranths Twinguard, Gargoyle Stoneplate before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
    "runeSynergy": "Ice Overlord reinforces Rammus's resist-scaling vanguard pattern.",
    "keyTakeaways": [
-    "Core Spike: Iceborn Gauntlet + Amaranths Twinguard unlock resist-scaling vanguard tempo and 62 ability haste.",
-    "Kit Edge: Iceborn Gauntlet's Spellblade follows Rammus's ability weave for repeated empowered hits.",
+    "Core Spike: Sunfire Aegis + Unending Despair unlock resist-scaling vanguard tempo and 47 ability haste.",
+    "Kit Edge: Ice Overlord amplifies Bonus Armor & MR Ratios through this item profile.",
     "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":15.5,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 6102 HP remaining.\",\"Near-optimal WPA (+15.5 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":5,\"currentItemId\":\"chainlaced_crushers\",\"currentItemName\":\"Chainlaced Crushers (T3)\",\"recommendedItemId\":\"ionian_boots\",\"recommendedItemName\":\"Ionian Boots of Lucidity\",\"wpaGain\":1.4,\"slotWinProb\":13.5,\"reason\":\"+1.4 pp WPA (Core Spike)\"},{\"slotIndex\":1,\"currentItemI",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":13.8,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 6144 HP remaining.\",\"Near-optimal WPA (+13.8 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":0,\"currentItemId\":\"sunfire_aegis\",\"currentItemName\":\"Sunfire Aegis\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":3.1,\"slotWinProb\":8.6,\"reason\":\"+3.1 pp WPA (+2069 EHP)\"},{\"slotIndex\":1,\"currentItemId\":\"unending_despair",
   "dive": [
    {
     "id": "rammus_starter_standard",
     "focus": "Standard",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "gargoyle_stoneplate",
+      "sunfire_aegis",
+      "unending_despair",
       "randuins_omen",
+      "gargoyle_stoneplate",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
@@ -37108,17 +37108,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:3.2",
-     "4:frozen_heart:1.4",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.1",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 373.5,
+     "comboBurst": 392.85,
      "autoDps": 45.97,
-     "weightedEHP": 52647.87,
-     "proj20": 3717.86,
-     "wpa": 17.5
+     "weightedEHP": 51145.15,
+     "proj20": 4686.47,
+     "wpa": 17.7
     }
    },
    {
@@ -37126,11 +37126,11 @@
     "focus": "Burst",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "randuins_omen",
+      "sunfire_aegis",
       "unending_despair",
-      "force_of_nature",
+      "randuins_omen",
+      "kaenic_rookern",
+      "iceborn_gauntlet",
       "spellslingers_shoes"
      ],
      "keystoneId": "ice_overlord",
@@ -37146,18 +37146,18 @@
     },
     "flex": [
      "3:thornmail:0.1",
-     "3:imperial_mandate:0.6",
-     "4:kaenic_rookern:0.1",
-     "4:frozen_heart:1.3",
-     "5:chainlaced_crushers:1.6",
+     "3:imperial_mandate:0.1",
+     "4:force_of_nature:0.9",
+     "4:frozen_heart:0.1",
+     "5:chainlaced_crushers:2.3",
      "5:armorcrusher_boots:0.1"
     ],
     "eval": {
-     "comboBurst": 502.65,
+     "comboBurst": 563.3,
      "autoDps": 48.95,
-     "weightedEHP": 34193.8,
-     "proj20": 4809.09,
-     "wpa": 12.8
+     "weightedEHP": 24445.33,
+     "proj20": 5966.96,
+     "wpa": 11.9
     }
    },
    {
@@ -37165,12 +37165,12 @@
     "focus": "SustainedDPS",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "gargoyle_stoneplate",
+      "sunfire_aegis",
+      "unending_despair",
       "randuins_omen",
-      "armored_advance"
+      "amaranths_twinguard",
+      "gargoyle_stoneplate",
+      "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
      "keystoneStacks": 1,
@@ -37186,17 +37186,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.4",
-     "4:frozen_heart:1.5",
-     "5:chainlaced_crushers:0.8",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.1",
+     "5:mercurys_treads:0.1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 373.5,
+     "comboBurst": 392.85,
      "autoDps": 45.97,
-     "weightedEHP": 54505.2,
-     "proj20": 3717.86,
-     "wpa": 17.6
+     "weightedEHP": 51145.15,
+     "proj20": 4686.47,
+     "wpa": 17.9
     }
    },
    {
@@ -37204,12 +37204,12 @@
     "focus": "Survivability",
     "build": {
      "itemIds": [
-      "iceborn_gauntlet",
-      "amaranths_twinguard",
-      "force_of_nature",
-      "gargoyle_stoneplate",
+      "sunfire_aegis",
+      "unending_despair",
       "randuins_omen",
-      "armored_advance"
+      "gargoyle_stoneplate",
+      "amaranths_twinguard",
+      "chainlaced_crushers"
      ],
      "keystoneId": "ice_overlord",
      "keystoneStacks": 1,
@@ -37225,17 +37225,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.4",
-     "4:frozen_heart:1.4",
-     "5:chainlaced_crushers:0.8",
+     "4:force_of_nature:0.1",
+     "4:frozen_heart:0.1",
+     "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 373.5,
+     "comboBurst": 392.85,
      "autoDps": 45.97,
-     "weightedEHP": 54505.2,
-     "proj20": 3717.86,
-     "wpa": 17.4
+     "weightedEHP": 51145.15,
+     "proj20": 4686.47,
+     "wpa": 17.7
     }
    }
   ]
@@ -39924,10 +39924,10 @@
     "build": {
      "itemIds": [
       "sunfire_aegis",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "heartsteel",
+      "unending_despair",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "grasp_of_the_undying",
@@ -39944,17 +39944,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
+     "4:force_of_nature:0.1",
      "4:randuins_omen:0.1",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 200.75,
+     "comboBurst": 214.96,
      "autoDps": 60.71,
-     "weightedEHP": 36967.26,
-     "proj20": 3951.31,
-     "wpa": 11.9
+     "weightedEHP": 30998.8,
+     "proj20": 4244.53,
+     "wpa": 11.2
     }
    },
    {
@@ -40003,9 +40003,9 @@
      "itemIds": [
       "sunfire_aegis",
       "unending_despair",
-      "amaranths_twinguard",
+      "heartsteel",
       "gargoyle_stoneplate",
-      "force_of_nature",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "grasp_of_the_undying",
@@ -40022,17 +40022,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
+     "4:force_of_nature:0.1",
      "4:randuins_omen:0.1",
      "5:mercurys_treads:0.1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 202.73,
+     "comboBurst": 214.96,
      "autoDps": 60.71,
-     "weightedEHP": 34020.05,
-     "proj20": 4077.24,
-     "wpa": 10.3
+     "weightedEHP": 30998.8,
+     "proj20": 4244.53,
+     "wpa": 11.4
     }
    },
    {
@@ -40041,10 +40041,10 @@
     "build": {
      "itemIds": [
       "sunfire_aegis",
-      "amaranths_twinguard",
-      "force_of_nature",
+      "unending_despair",
+      "heartsteel",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "grasp_of_the_undying",
@@ -40061,48 +40061,48 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:kaenic_rookern:0.1",
+     "4:force_of_nature:0.1",
      "4:randuins_omen:0.1",
      "5:mercurys_treads:0.1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 200.75,
+     "comboBurst": 214.96,
      "autoDps": 60.71,
-     "weightedEHP": 36967.26,
-     "proj20": 3951.31,
-     "wpa": 11.9
+     "weightedEHP": 30998.8,
+     "proj20": 4244.53,
+     "wpa": 11.2
     }
    }
   ],
   "reeval": {
-   "comboBurst": 200.75,
-   "weightedEHP": 36967.26,
+   "comboBurst": 214.96,
+   "weightedEHP": 30998.8,
    "roleImpactGrade": "S+",
-   "peelScore": 55.34,
-   "teamImpactScore": 242.78
+   "peelScore": 59.53,
+   "teamImpactScore": 232.55
   },
   "slot2": [
    "{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.9,\"slotWinProb\":5.2,\"burstDelta\":13.7,\"dpsDelta\":0,\"ehpDelta\":1806.7,\"verdictTag\":",
-   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":4.2,\"slotWinProb\":3.7,\"burstDelta\":11.7,\"dpsDelta\":0,\"ehpDelta\":1411.",
+   "{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",\"marginalWpa\":4.2,\"slotWinProb\":3.6,\"burstDelta\":11.7,\"dpsDelta\":0,\"ehpDelta\":1411.",
    "{\"itemId\":\"abyssal_mask\",\"itemName\":\"Abyssal Mask\",\"marginalWpa\":4.1,\"slotWinProb\":3.5,\"burstDelta\":13.7,\"dpsDelta\":0,\"ehpDelta\":1587,\"verdictTag\":\"Core Spike\"}",
    "{\"itemId\":\"redemption\",\"itemName\":\"Redemption\",\"marginalWpa\":4.1,\"slotWinProb\":3.5,\"burstDelta\":11.7,\"dpsDelta\":0,\"ehpDelta\":579.3,\"verdictTag\":\"Core Spike\"}",
    "{\"itemId\":\"iceborn_gauntlet\",\"itemName\":\"Iceborn Gauntlet\",\"marginalWpa\":4,\"slotWinProb\":3.3,\"burstDelta\":62.5,\"dpsDelta\":0,\"ehpDelta\":873.7,\"verdictTag\":\"Core "
   ],
-  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"force_of_nature\",\"selectedMarginalWpa\":2,\"cumulativeWpa\":3.8,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":4.2,\"slotWinProb\":4.7,\"burstDelta\":12.8,\"dpsDelta\":0,\"ehpDelta\":2798.8,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\",",
+  "slotWpa": "{\"slotIndex\":2,\"stageLabel\":\"Slot 3 (Lv 12)\",\"level\":11,\"selectedItemId\":\"unending_despair\",\"selectedMarginalWpa\":1.6,\"cumulativeWpa\":4,\"candidates\":[{\"itemId\":\"zekes_convergence\",\"itemName\":\"Zeke's Convergence\",\"marginalWpa\":3.9,\"slotWinProb\":4.4,\"burstDelta\":12.8,\"dpsDelta\":0,\"ehpDelta\":2294.7,\"verdictTag\":\"Core Spike\"},{\"itemId\":\"locket_of_the_iron_solari\",\"itemName\":\"Locket of the Iron Solari\"",
   "explain": {
-   "headline": "Standard Ranked (Spike & Scale) — Shen (Frontline CC Vanguard, Build Score ~+11.9)",
-   "coreSynergy": "Sunfire Aegis + Amaranths Twinguard build frontline durability (36967 weighted EHP) and peel (55) while scaling Shen's resist/HP ratios.",
-   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 36967 weighted EHP survives 3000 incoming burst with 7421 HP left.",
-   "powerCurveNote": "Spikes early on Sunfire Aegis → Amaranths Twinguard, then scales into Force Of Nature, Gargoyle Stoneplate, Warmogs Armor before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
+   "headline": "Standard Ranked (Spike & Scale) — Shen (Frontline CC Vanguard, Build Score ~+11.2)",
+   "coreSynergy": "Sunfire Aegis + Heartsteel build frontline durability (30999 weighted EHP) and peel (60) while scaling Shen's resist/HP ratios.",
+   "threatAdaptation": "Tailored for 50% AD / 50% AP threats (Balanced): Chainlaced Crushers in Slot 6 plus 30999 weighted EHP survives 3000 incoming burst with 6509 HP left.",
+   "powerCurveNote": "Spikes early on Sunfire Aegis → Heartsteel, then scales into Unending Despair, Gargoyle Stoneplate, Amaranths Twinguard before completing Chainlaced Crushers. Optimized for 2800 HP (130 AR / 85 MR) targets with smooth 1–2 item tempo.",
    "runeSynergy": "Grasp Of The Undying reinforces Shen's frontline cc vanguard pattern.",
    "keyTakeaways": [
-    "Core Spike: Sunfire Aegis + Amaranths Twinguard unlock frontline cc vanguard tempo and 57 ability haste.",
+    "Core Spike: Sunfire Aegis + Heartsteel unlock frontline cc vanguard tempo and 67 ability haste.",
     "Kit Edge: Grasp Of The Undying amplifies Spellblade Weaving through this item profile.",
     "Matchup / Boot Call: Chainlaced Crushers and the defensive slot hold through 3000 incoming burst."
    ]
   },
-  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":11.9,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 7421 HP remaining.\",\"Near-optimal WPA (+11.9 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":1,\"currentItemId\":\"amaranths_twinguard\",\"currentItemName\":\"Amaranth's Twinguard\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":2.8,\"slotWinProb\":5.2,\"reason\":\"+2.8 pp WPA (+1807 EHP)\"},{\"slotIndex\":0,\"currentItemId\":\"sun",
+  "analysis": "{\"grade\":\"S\",\"score\":98,\"wpaPoints\":11.2,\"wpaVsOptimal\":0,\"strengths\":[\"No unique passive conflicts across equipped items.\",\"Slot 6 boots equipped (Chainlaced Crushers (T3)).\",\"Survives 3000 incoming burst with 6509 HP remaining.\",\"Near-optimal WPA (+11.2 pp, +0.0 pp vs. Standard Ranked).\"],\"issues\":[],\"slotUpgrades\":[{\"slotIndex\":0,\"currentItemId\":\"sunfire_aegis\",\"currentItemName\":\"Sunfire Aegis\",\"recommendedItemId\":\"zekes_convergence\",\"recommendedItemName\":\"Zeke's Convergence\",\"wpaGain\":2.5,\"slotWinProb\":6.2,\"reason\":\"+2.5 pp WPA (+1343 EHP)\"},{\"slotIndex\":2,\"currentItemId\":\"unending_despair",
   "dive": [
    {
     "id": "shen_starter_standard",
@@ -40110,10 +40110,10 @@
     "build": {
      "itemIds": [
       "sunfire_aegis",
-      "amaranths_twinguard",
+      "heartsteel",
       "randuins_omen",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "armored_advance"
      ],
      "keystoneId": "grasp_of_the_undying",
@@ -40130,17 +40130,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
+     "4:force_of_nature:0.8",
      "4:force_of_nature:0.1",
-     "4:force_of_nature:0.1",
-     "5:chainlaced_crushers:0.8",
+     "5:chainlaced_crushers:1.2",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
      "comboBurst": 200.75,
      "autoDps": 60.71,
-     "weightedEHP": 35333.62,
+     "weightedEHP": 32011.23,
      "proj20": 3951.31,
-     "wpa": 14.9
+     "wpa": 14.1
     }
    },
    {
@@ -40189,9 +40189,9 @@
      "itemIds": [
       "sunfire_aegis",
       "randuins_omen",
-      "amaranths_twinguard",
+      "unending_despair",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "chainlaced_crushers"
      ],
      "keystoneId": "grasp_of_the_undying",
@@ -40208,17 +40208,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
-     "4:force_of_nature:0.1",
+     "4:force_of_nature:3.2",
      "4:force_of_nature:0.1",
      "5:mercurys_treads:0.1",
      "5:spellslingers_shoes:0.1"
     ],
     "eval": {
-     "comboBurst": 200.75,
+     "comboBurst": 202.73,
      "autoDps": 60.71,
-     "weightedEHP": 35434.21,
-     "proj20": 3951.31,
-     "wpa": 15.4
+     "weightedEHP": 32792.7,
+     "proj20": 4077.24,
+     "wpa": 13.6
     }
    },
    {
@@ -40227,10 +40227,10 @@
     "build": {
      "itemIds": [
       "sunfire_aegis",
-      "amaranths_twinguard",
       "randuins_omen",
+      "unending_despair",
       "gargoyle_stoneplate",
-      "warmogs_armor",
+      "amaranths_twinguard",
       "armored_advance"
      ],
      "keystoneId": "grasp_of_the_undying",
@@ -40247,17 +40247,17 @@
     "flex": [
      "3:thornmail:0.1",
      "3:imperial_mandate:0.1",
+     "4:force_of_nature:0.4",
      "4:force_of_nature:0.1",
-     "4:force_of_nature:0.1",
-     "5:chainlaced_crushers:0.8",
+     "5:chainlaced_crushers:1",
      "5:mercurys_treads:0.1"
     ],
     "eval": {
-     "comboBurst": 200.75,
+     "comboBurst": 202.73,
      "autoDps": 60.71,
-     "weightedEHP": 35333.62,
-     "proj20": 3951.31,
-     "wpa": 14.9
+     "weightedEHP": 32872.19,
+     "proj20": 4077.24,
+     "wpa": 13.1
     }
    }
   ],

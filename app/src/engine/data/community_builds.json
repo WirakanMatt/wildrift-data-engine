@@ -5,6 +5,9 @@
  "champions": {
   "aatrox": {
    "slug": "aatrox",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Eclipse",
     "Sundered Sky",
@@ -29,6 +32,9 @@
   },
   "ahri": {
    "slug": "ahri",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Malignance",
     "Lich Bane",
@@ -53,6 +59,9 @@
   },
   "akali": {
    "slug": "akali",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Infinity Orb",
     "Zhonya's Hourglass",
@@ -77,6 +86,9 @@
   },
   "akshan": {
    "slug": "akshan",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "The Collector",
     "Infinity Edge",
@@ -101,6 +113,9 @@
   },
   "alistar": {
    "slug": "alistar",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Bulwark of the Mountain",
     "Zeke's Convergence",
@@ -125,6 +140,9 @@
   },
   "ambessa": {
    "slug": "ambessa",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Eclipse",
     "Spear of Shojin",
@@ -149,6 +167,9 @@
   },
   "amumu": {
    "slug": "amumu",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Liandry's Torment",
     "Sunfire Aegis",
@@ -173,6 +194,9 @@
   },
   "annie": {
    "slug": "annie",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Malignance",
     "Hextech Rocketbelt",
@@ -197,6 +221,9 @@
   },
   "ashe": {
    "slug": "ashe",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "Phantom Dancer",
     "Infinity Edge",
@@ -221,6 +248,9 @@
   },
   "aurelionsol": {
    "slug": "aurelion-sol",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Rylai's Crystal Scepter",
     "Liandry's Torment",
@@ -245,6 +275,9 @@
   },
   "aurora": {
    "slug": "aurora",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Stormsurge",
     "Infinity Orb",
@@ -269,6 +302,9 @@
   },
   "bard": {
    "slug": "bard",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Black Mist Scythe",
     "Dead Man's Plate",
@@ -293,6 +329,9 @@
   },
   "blitzcrank": {
    "slug": "blitzcrank",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Bulwark of the Mountain",
     "Zeke's Convergence",
@@ -317,6 +356,9 @@
   },
   "brand": {
    "slug": "brand",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Rylai's Crystal Scepter",
     "Liandry's Torment",
@@ -341,6 +383,9 @@
   },
   "braum": {
    "slug": "braum",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Bulwark of the Mountain",
     "Knight's Vow",
@@ -365,6 +410,9 @@
   },
   "caitlyn": {
    "slug": "caitlyn",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "Infinity Edge",
     "Lord Dominik's Regards",
@@ -389,6 +437,9 @@
   },
   "camille": {
    "slug": "camille",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Trinity Force",
     "Death's Dance",
@@ -413,6 +464,9 @@
   },
   "chogath": {
    "slug": "cho-gath",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Hextech Rocketbelt",
     "Riftmaker",
@@ -437,6 +491,9 @@
   },
   "corki": {
    "slug": "corki",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Trinity Force",
     "Manamune",
@@ -461,6 +518,9 @@
   },
   "darius": {
    "slug": "darius",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Youmuu's Ghostblade",
     "Death's Dance",
@@ -485,6 +545,9 @@
   },
   "diana": {
    "slug": "diana",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Dusk and Dawn",
     "Riftmaker",
@@ -509,6 +572,9 @@
   },
   "drmundo": {
    "slug": "dr-mundo",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Heartsteel",
     "Warmog's Armor",
@@ -533,6 +599,9 @@
   },
   "draven": {
    "slug": "draven",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "Bloodthirster",
     "Infinity Edge",
@@ -557,6 +626,9 @@
   },
   "ekko": {
    "slug": "ekko",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Stormsurge",
     "Dusk and Dawn",
@@ -581,6 +653,9 @@
   },
   "evelynn": {
    "slug": "evelynn",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Lich Bane",
     "Rabadon's Deathcap",
@@ -605,6 +680,9 @@
   },
   "ezreal": {
    "slug": "ezreal",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "Trinity Force",
     "Manamune",
@@ -629,6 +707,9 @@
   },
   "fiddlesticks": {
    "slug": "fiddlesticks",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Malignance",
     "Liandry's Torment",
@@ -653,6 +734,9 @@
   },
   "fiora": {
    "slug": "fiora",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Trinity Force",
     "Death's Dance",
@@ -677,6 +761,9 @@
   },
   "fizz": {
    "slug": "fizz",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Lich Bane",
     "Zhonya's Hourglass",
@@ -701,6 +788,9 @@
   },
   "galio": {
    "slug": "galio",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Hextech Rocketbelt",
     "Imperial Mandate",
@@ -725,6 +815,9 @@
   },
   "garen": {
    "slug": "garen",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Stridebreaker",
     "Black Cleaver",
@@ -749,6 +842,9 @@
   },
   "gnar": {
    "slug": "gnar",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Trinity Force",
     "Black Cleaver",
@@ -773,6 +869,9 @@
   },
   "gragas": {
    "slug": "gragas",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Lich Bane",
     "Infinity Orb",
@@ -797,6 +896,9 @@
   },
   "graves": {
    "slug": "graves",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "The Collector",
     "Lord Dominik's Regards",
@@ -821,6 +923,9 @@
   },
   "gwen": {
    "slug": "gwen",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Dusk and Dawn",
     "Infinity Orb",
@@ -845,6 +950,9 @@
   },
   "hecarim": {
    "slug": "hecarim",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Spear of Shojin",
     "Death's Dance",
@@ -869,6 +977,9 @@
   },
   "heimerdinger": {
    "slug": "heimerdinger",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Infinity Orb",
     "Rabadon's Deathcap",
@@ -893,6 +1004,9 @@
   },
   "hwei": {
    "slug": "hwei",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Blackfire Torch",
     "Infinity Orb",
@@ -917,6 +1031,9 @@
   },
   "irelia": {
    "slug": "irelia",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Blade of the Ruined King",
     "Hullbreaker",
@@ -941,6 +1058,9 @@
   },
   "janna": {
    "slug": "janna",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Black Mist Scythe",
     "Redemption",
@@ -965,6 +1085,9 @@
   },
   "jarvaniv": {
    "slug": "jarvan-iv",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Eclipse",
     "Black Cleaver",
@@ -989,6 +1112,9 @@
   },
   "jax": {
    "slug": "jax",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Trinity Force",
     "Zhonya's Hourglass",
@@ -1013,6 +1139,9 @@
   },
   "jayce": {
    "slug": "jayce",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Youmuu's Ghostblade",
     "Manamune",
@@ -1037,6 +1166,9 @@
   },
   "jhin": {
    "slug": "jhin",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "Phantom Dancer",
     "Infinity Edge",
@@ -1061,6 +1193,9 @@
   },
   "jinx": {
    "slug": "jinx",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "Runaan's Hurricane",
     "Infinity Edge",
@@ -1085,6 +1220,9 @@
   },
   "ksante": {
    "slug": "k-sante",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Iceborn Gauntlet",
     "Unending Despair",
@@ -1109,6 +1247,9 @@
   },
   "kaisa": {
    "slug": "kai-sa",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "Kraken Slayer",
     "Guinsoo's Rageblade",
@@ -1133,6 +1274,9 @@
   },
   "kalista": {
    "slug": "kalista",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "Guinsoo's Rageblade",
     "Terminus",
@@ -1157,6 +1301,9 @@
   },
   "karma": {
    "slug": "karma",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Black Mist Scythe",
     "Redemption",
@@ -1181,6 +1328,9 @@
   },
   "kassadin": {
    "slug": "kassadin",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Rod of Ages",
     "Archangel's Staff",
@@ -1205,6 +1355,9 @@
   },
   "katarina": {
    "slug": "katarina",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Lich Bane",
     "Infinity Orb",
@@ -1229,6 +1382,9 @@
   },
   "kayle": {
    "slug": "kayle",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Nashor's Tooth",
     "Dusk and Dawn",
@@ -1253,6 +1409,9 @@
   },
   "kayn": {
    "slug": "kayn",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Black Cleaver",
     "Death's Dance",
@@ -1277,6 +1436,9 @@
   },
   "kennen": {
    "slug": "kennen",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Hextech Rocketbelt",
     "Infinity Orb",
@@ -1301,6 +1463,9 @@
   },
   "khazix": {
    "slug": "kha-zix",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Youmuu's Ghostblade",
     "Eclipse",
@@ -1325,6 +1490,9 @@
   },
   "kindred": {
    "slug": "kindred",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Kraken Slayer",
     "The Collector",
@@ -1349,6 +1517,9 @@
   },
   "kogmaw": {
    "slug": "kog-maw",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "Dusk and Dawn",
     "Infinity Orb",
@@ -1373,6 +1544,9 @@
   },
   "leesin": {
    "slug": "lee-sin",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Eclipse",
     "Black Cleaver",
@@ -1397,6 +1571,9 @@
   },
   "leona": {
    "slug": "leona",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Bulwark of the Mountain",
     "Knight's Vow",
@@ -1421,6 +1598,9 @@
   },
   "lillia": {
    "slug": "lillia",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Liandry's Torment",
     "Riftmaker",
@@ -1445,6 +1625,9 @@
   },
   "lissandra": {
    "slug": "lissandra",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Malignance",
     "Infinity Orb",
@@ -1469,6 +1652,9 @@
   },
   "lucian": {
    "slug": "lucian",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "Essence Reaver",
     "Navori Quickblades",
@@ -1493,6 +1679,9 @@
   },
   "lulu": {
    "slug": "lulu",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Black Mist Scythe",
     "Ardent Censer",
@@ -1517,6 +1706,9 @@
   },
   "lux": {
    "slug": "lux",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Luden's Echo",
     "Stormsurge",
@@ -1541,6 +1733,9 @@
   },
   "malphite": {
    "slug": "malphite",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Sunfire Aegis",
     "Thornmail",
@@ -1565,6 +1760,9 @@
   },
   "maokai": {
    "slug": "maokai",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Bulwark of the Mountain",
     "Yordle Trap",
@@ -1589,6 +1787,9 @@
   },
   "masteryi": {
    "slug": "master-yi",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Kraken Slayer",
     "Guinsoo's Rageblade",
@@ -1613,6 +1814,9 @@
   },
   "mel": {
    "slug": "mel",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Luden's Echo",
     "Infinity Orb",
@@ -1637,6 +1841,9 @@
   },
   "milio": {
    "slug": "milio",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Bulwark of the Mountain",
     "Ardent Censer",
@@ -1661,6 +1868,9 @@
   },
   "missfortune": {
    "slug": "miss-fortune",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "Bloodthirster",
     "The Collector",
@@ -1685,6 +1895,9 @@
   },
   "mordekaiser": {
    "slug": "mordekaiser",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Rylai's Crystal Scepter",
     "Riftmaker",
@@ -1709,6 +1922,9 @@
   },
   "morgana": {
    "slug": "morgana",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Black Mist Scythe",
     "Liandry's Torment",
@@ -1733,6 +1949,9 @@
   },
   "nami": {
    "slug": "nami",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Black Mist Scythe",
     "Staff of Flowing Water",
@@ -1757,6 +1976,9 @@
   },
   "nasus": {
    "slug": "nasus",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Trinity Force",
     "Frozen Heart",
@@ -1781,6 +2003,9 @@
   },
   "nautilus": {
    "slug": "nautilus",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Bulwark of the Mountain",
     "Knight's Vow",
@@ -1805,6 +2030,9 @@
   },
   "nidalee": {
    "slug": "nidalee",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Lich Bane",
     "Hextech Rocketbelt",
@@ -1829,6 +2057,9 @@
   },
   "nilah": {
    "slug": "nilah",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "The Collector",
     "Infinity Edge",
@@ -1853,6 +2084,9 @@
   },
   "nocturne": {
    "slug": "nocturne",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Experimental Hexplate",
     "Stridebreaker",
@@ -1877,6 +2111,9 @@
   },
   "norra": {
    "slug": "norra",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Luden's Echo",
     "Infinity Orb",
@@ -1901,6 +2138,9 @@
   },
   "nunuwillump": {
    "slug": "nunu-willump",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Liandry's Torment",
     "Dead Man's Plate",
@@ -1925,6 +2165,9 @@
   },
   "olaf": {
    "slug": "olaf",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Stridebreaker",
     "Experimental Hexplate",
@@ -1949,6 +2192,9 @@
   },
   "orianna": {
    "slug": "orianna",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Blackfire Torch",
     "Hextech Rocketbelt",
@@ -1973,6 +2219,9 @@
   },
   "ornn": {
    "slug": "ornn",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Unending Despair",
     "Kaenic Rookern",
@@ -1997,6 +2246,9 @@
   },
   "pantheon": {
    "slug": "pantheon",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Sundered Sky",
     "Black Cleaver",
@@ -2021,6 +2273,9 @@
   },
   "poppy": {
    "slug": "poppy",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Sundered Sky",
     "Winter's Approach",
@@ -2045,6 +2300,9 @@
   },
   "pyke": {
    "slug": "pyke",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Bulwark of the Mountain",
     "Edge of Night",
@@ -2069,6 +2327,9 @@
   },
   "rakan": {
    "slug": "rakan",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Bulwark of the Mountain",
     "Zeke's Convergence",
@@ -2093,6 +2354,9 @@
   },
   "rammus": {
    "slug": "rammus",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Thornmail",
     "Mantle of the Twelfth Hour",
@@ -2117,6 +2381,9 @@
   },
   "reksai": {
    "slug": "rek-sai",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Eclipse",
     "Spear of Shojin",
@@ -2141,6 +2408,9 @@
   },
   "rell": {
    "slug": "rell",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Bulwark of the Mountain",
     "Zeke's Convergence",
@@ -2165,6 +2435,9 @@
   },
   "renekton": {
    "slug": "renekton",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Eclipse",
     "Black Cleaver",
@@ -2189,6 +2462,9 @@
   },
   "rengar": {
    "slug": "rengar",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Edge of Night",
     "Lord Dominik's Regards",
@@ -2213,6 +2489,9 @@
   },
   "riven": {
    "slug": "riven",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Eclipse",
     "Death's Dance",
@@ -2237,6 +2516,9 @@
   },
   "rumble": {
    "slug": "rumble",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Liandry's Torment",
     "Bloodletter's Curse",
@@ -2261,6 +2543,9 @@
   },
   "ryze": {
    "slug": "ryze",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Rod of Ages",
     "Archangel's Staff",
@@ -2285,6 +2570,9 @@
   },
   "samira": {
    "slug": "samira",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "The Collector",
     "Infinity Edge",
@@ -2309,6 +2597,9 @@
   },
   "senna": {
    "slug": "senna",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Black Mist Scythe",
     "Black Cleaver",
@@ -2333,6 +2624,9 @@
   },
   "seraphine": {
    "slug": "seraphine",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Black Mist Scythe",
     "Rylai's Crystal Scepter",
@@ -2357,6 +2651,9 @@
   },
   "sett": {
    "slug": "sett",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Stridebreaker",
     "Black Cleaver",
@@ -2381,6 +2678,9 @@
   },
   "shen": {
    "slug": "shen",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Titanic Hydra",
     "Dusk and Dawn",
@@ -2405,6 +2705,9 @@
   },
   "shyvana": {
    "slug": "shyvana",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Trinity Force",
     "Spear of Shojin",
@@ -2429,6 +2732,9 @@
   },
   "singed": {
    "slug": "singed",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Liandry's Torment",
     "Rylai's Crystal Scepter",
@@ -2453,6 +2759,9 @@
   },
   "sion": {
    "slug": "sion",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Hollow Radiance",
     "Unending Despair",
@@ -2477,6 +2786,9 @@
   },
   "sivir": {
    "slug": "sivir",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "Infinity Edge",
     "Navori Quickblades",
@@ -2501,6 +2813,9 @@
   },
   "skarner": {
    "slug": "skarner",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Heartsteel",
     "Unending Despair",
@@ -2525,6 +2840,9 @@
   },
   "smolder": {
    "slug": "smolder",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "Essence Reaver",
     "Black Cleaver",
@@ -2549,6 +2867,9 @@
   },
   "sona": {
    "slug": "sona",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Black Mist Scythe",
     "Archangel's Staff",
@@ -2573,6 +2894,9 @@
   },
   "soraka": {
    "slug": "soraka",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Black Mist Scythe",
     "Ardent Censer",
@@ -2597,6 +2921,9 @@
   },
   "swain": {
    "slug": "swain",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Blackfire Torch",
     "Rylai's Crystal Scepter",
@@ -2621,6 +2948,9 @@
   },
   "sylas": {
    "slug": "sylas",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Lich Bane",
     "Infinity Orb",
@@ -2645,6 +2975,9 @@
   },
   "syndra": {
    "slug": "syndra",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Blackfire Torch",
     "Cosmic Drive",
@@ -2669,6 +3002,9 @@
   },
   "taliyah": {
    "slug": "taliyah",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Blackfire Torch",
     "Rylai's Crystal Scepter",
@@ -2693,6 +3029,9 @@
   },
   "talon": {
    "slug": "talon",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Black Cleaver",
     "Death's Dance",
@@ -2717,6 +3056,9 @@
   },
   "teemo": {
    "slug": "teemo",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Liandry's Torment",
     "Malignance",
@@ -2741,6 +3083,9 @@
   },
   "thresh": {
    "slug": "thresh",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Bulwark of the Mountain",
     "Knight's Vow",
@@ -2765,6 +3110,9 @@
   },
   "tristana": {
    "slug": "tristana",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "Infinity Edge",
     "Navori Quickblades",
@@ -2789,6 +3137,9 @@
   },
   "tryndamere": {
    "slug": "tryndamere",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Lord Dominik's Regards",
     "Infinity Edge",
@@ -2813,6 +3164,9 @@
   },
   "twistedfate": {
    "slug": "twisted-fate",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Rod of Ages",
     "Lich Bane",
@@ -2837,6 +3191,9 @@
   },
   "twitch": {
    "slug": "twitch",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "The Collector",
     "Infinity Edge",
@@ -2861,6 +3218,9 @@
   },
   "urgot": {
    "slug": "urgot",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Black Cleaver",
     "Sterak's Gage",
@@ -2885,6 +3245,9 @@
   },
   "varus": {
    "slug": "varus",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "Guinsoo's Rageblade",
     "Terminus",
@@ -2909,6 +3272,9 @@
   },
   "vayne": {
    "slug": "vayne",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "Kraken Slayer",
     "Guinsoo's Rageblade",
@@ -2933,6 +3299,9 @@
   },
   "veigar": {
    "slug": "veigar",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Rod of Ages",
     "Archangel's Staff",
@@ -2957,6 +3326,9 @@
   },
   "velkoz": {
    "slug": "vel-koz",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Luden's Echo",
     "Infinity Orb",
@@ -2981,6 +3353,9 @@
   },
   "vex": {
    "slug": "vex",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Luden's Echo",
     "Infinity Orb",
@@ -3005,6 +3380,9 @@
   },
   "vi": {
    "slug": "vi",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Trinity Force",
     "Black Cleaver",
@@ -3029,6 +3407,9 @@
   },
   "viego": {
    "slug": "viego",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Kraken Slayer",
     "The Collector",
@@ -3053,6 +3434,9 @@
   },
   "viktor": {
    "slug": "viktor",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Blackfire Torch",
     "Lich Bane",
@@ -3077,6 +3461,9 @@
   },
   "vladimir": {
    "slug": "vladimir",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Stormsurge",
     "Liandry's Torment",
@@ -3101,6 +3488,9 @@
   },
   "volibear": {
    "slug": "volibear",
+   "lanes": [
+    "baron"
+   ],
    "core": [
     "Dusk and Dawn",
     "Navori Quickblades",
@@ -3125,6 +3515,9 @@
   },
   "warwick": {
    "slug": "warwick",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Stridebreaker",
     "Blade of the Ruined King",
@@ -3149,6 +3542,9 @@
   },
   "wukong": {
    "slug": "wukong",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Trinity Force",
     "Black Cleaver",
@@ -3173,6 +3569,9 @@
   },
   "xayah": {
    "slug": "xayah",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "Navori Quickblades",
     "Infinity Edge",
@@ -3197,6 +3596,9 @@
   },
   "xinzhao": {
    "slug": "xin-zhao",
+   "lanes": [
+    "jungle"
+   ],
    "core": [
     "Titanic Hydra",
     "Black Cleaver",
@@ -3221,6 +3623,9 @@
   },
   "yasuo": {
    "slug": "yasuo",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Infinity Edge",
     "Death's Dance",
@@ -3245,6 +3650,9 @@
   },
   "yone": {
    "slug": "yone",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Infinity Edge",
     "Death's Dance",
@@ -3269,6 +3677,9 @@
   },
   "yunara": {
    "slug": "yunara",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "Runaan's Hurricane",
     "Infinity Edge",
@@ -3293,6 +3704,9 @@
   },
   "yuumi": {
    "slug": "yuumi",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Black Mist Scythe",
     "Ardent Censer",
@@ -3317,6 +3731,9 @@
   },
   "zed": {
    "slug": "zed",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Serpent's Fang",
     "Lord Dominik's Regards",
@@ -3341,6 +3758,9 @@
   },
   "zeri": {
    "slug": "zeri",
+   "lanes": [
+    "dragon"
+   ],
    "core": [
     "Runaan's Hurricane",
     "Infinity Edge",
@@ -3365,6 +3785,9 @@
   },
   "ziggs": {
    "slug": "ziggs",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Luden's Echo",
     "Infinity Orb",
@@ -3389,6 +3812,9 @@
   },
   "zilean": {
    "slug": "zilean",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Bulwark of the Mountain",
     "Shurelya's Battlesong",
@@ -3413,6 +3839,9 @@
   },
   "zoe": {
    "slug": "zoe",
+   "lanes": [
+    "mid"
+   ],
    "core": [
     "Luden's Echo",
     "Lich Bane",
@@ -3437,6 +3866,9 @@
   },
   "zyra": {
    "slug": "zyra",
+   "lanes": [
+    "support"
+   ],
    "core": [
     "Black Mist Scythe",
     "Liandry's Torment",
