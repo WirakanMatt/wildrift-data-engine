@@ -919,18 +919,7 @@
       "id": "jax_passive",
       "name": "Relentless Assault",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10400001_r_Jax_Passive.png",
-      "description": "Basic attacks grant stacking Attack Speed up to +30% (and Grandmaster-at-Arms passive: bonus 75/130/185 + 70% AP magic on every 3rd strike).",
-      "scalingSummary": "+30% stacked Attack Speed; 75/130/185 (+70% AP) magic on-hit every 3rd strike, by ultimate rank (Measured 2026-12-05)",
-      "bonusAttackSpeed": 0.3,
-      "onHitMagicBase": 75,
-      "onHitMagicPerLevel": 7.8,
-      "onHitMagicApRatio": 0.7,
-      "onHitEveryN": 3,
-      "onHitMagicByUltRank": [
-        75,
-        130,
-        185
-      ]
+      "description": "Attacks against champions and minions grant 6%+ Attack Speed (scales with level) for 3s, stacking up to 5 times."
     },
     "abilities": [
       {
@@ -954,7 +943,7 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "global-7.3-ingame",
+        "source": "global-7.3g-screenshot",
         "parseNotes": [
           "All four abilities match the app kit. R passive (75/130/185 + 70% AP every 3rd attack) is not modeled."
         ]
@@ -980,7 +969,7 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "global-7.3-ingame",
+        "source": "global-7.3g-screenshot",
         "parseNotes": [
           "All four abilities match the app kit. R passive (75/130/185 + 70% AP every 3rd attack) is not modeled."
         ]
@@ -1007,7 +996,7 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "global-7.3-ingame",
+        "source": "global-7.3g-screenshot",
         "parseNotes": [
           "All four abilities match the app kit. R passive (75/130/185 + 70% AP every 3rd attack) is not modeled."
         ]
@@ -1031,9 +1020,10 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "global-7.3-ingame",
+        "source": "global-7.3g-screenshot",
         "parseNotes": [
-          "All four abilities match the app kit. R passive (75/130/185 + 70% AP every 3rd attack) is not modeled."
+          "Active: 100/200/300 (+100% AP) magic damage + 30/50/70 (+50% bAD) Armor & 18/30/42 (+30% bAD) MR (+15/20/25 +10% bAD AR & +9/12/15 +6% bAD MR per extra champ).",
+          "Passive: Every 3rd consecutive attack (2nd during R active) deals 75/130/185 (+70% AP) bonus magic damage."
         ]
       }
     ],
@@ -1194,8 +1184,7 @@
       "id": "jayce_passive",
       "name": "Hextech Capacitor",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11010001_Jayce_Passive.png",
-      "description": "Transforming between Mercury Hammer and Mercury Cannon grants bonus Move Speed for 1.25s and empowers the next stance transition attack (Hammer bonus magic burst or Cannon armor/MR shred).",
-      "scalingSummary": "Stance-swap burst & poke utility scaling with Bonus AD + Ability Haste"
+      "description": "Transforming between Mercury Hammer and Mercury Cannon grants 30 Movement Speed for 1.25s. Mercury Cannon empowered attack deals bonus magic damage and shreds 11%+ Armor & MR for 5s."
     },
     "abilities": [
       {
@@ -1221,7 +1210,7 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "global-7.3-ingame",
+        "source": "global-7.3g-screenshot",
         "parseNotes": [
           "Pages 74-77"
         ]
@@ -1273,7 +1262,7 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "global-7.3-ingame",
+        "source": "global-7.3g-screenshot",
         "parseNotes": [
           "Pages 74-77"
         ]
@@ -1311,7 +1300,7 @@
             0.2
           ]
         },
-        "source": "global-7.3-ingame",
+        "source": "global-7.3g-screenshot",
         "parseNotes": [
           "Pages 74-77"
         ]
@@ -4432,13 +4421,7 @@
       "id": "volibear_passive",
       "name": "The Relentless Storm",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10580001_Volibear_P.png",
-      "description": "Damaging enemies grants +5% Attack Speed (+4% per 100 AP) per stack, up to 5 stacks (+25% AS + 20% AS per 100 AP). At 5 stacks, basic attacks unleash chain lightning dealing 11–60 (+45% AP) magic on-hit damage.",
-      "scalingSummary": "+25% AS + 20% AS per 100 AP; 11–60 (+45% AP) magic on-hit at 5 stacks",
-      "attackSpeedPerAp": 0.002,
-      "bonusAttackSpeed": 0.25,
-      "onHitMagicBase": 11,
-      "onHitMagicPerLevel": 3.5,
-      "onHitMagicApRatio": 0.45
+      "description": "Abilities and attacks grant 5% (+4% AP per 100 AP) Attack Speed for 6s, stacking up to 5 times. At 5 stacks, attacks deal bonus chain magic damage (12+ scaling + 40% AP) to the target and 4 nearby enemies."
     },
     "abilities": [
       {
@@ -4462,7 +4445,7 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "global-7.3-ingame",
+        "source": "global-7.3g-screenshot",
         "parseNotes": [
           "All four abilities match the app kit."
         ]
@@ -4490,7 +4473,7 @@
         "hits": 1,
         "canCrit": false,
         "triggersOnHit": true,
-        "source": "global-7.3-ingame",
+        "source": "global-7.3g-screenshot",
         "parseNotes": [
           "All four abilities match the app kit."
         ]
@@ -4521,7 +4504,7 @@
           "maxHpRatio": 0.14,
           "ap": 0.75
         },
-        "source": "global-7.3-ingame",
+        "source": "global-7.3g-screenshot",
         "parseNotes": [
           "All four abilities match the app kit."
         ]
@@ -4546,7 +4529,7 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "global-7.3-ingame",
+        "source": "global-7.3g-screenshot",
         "parseNotes": [
           "All four abilities match the app kit."
         ]
@@ -30884,9 +30867,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "wukong_passive",
-      "name": "Wukong — Innate Passive",
+      "name": "Stone Skin",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10090001_wukong_0.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Damaging enemy champions grants 10 Armor and heals for 0.35% max Health per second (scales with level), stacking up to 3 times."
     },
     "abilities": [
       {
@@ -30910,9 +30893,9 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "global-7.3-ingame",
+        "source": "global-7.3g-screenshot",
         "parseNotes": [
-          "Pages 78-82"
+          "Passive enhances Q bonus damage by 50% every 10.5/9/7.5/6s; attacks reduce Q CD by 0.5s."
         ],
         "scalingByRank": {
           "totalAD": [
@@ -30922,6 +30905,30 @@
             0.5
           ]
         }
+      },
+      {
+        "id": "wukong_w",
+        "name": "Warrior Trickster",
+        "damageType": "physical",
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scaling": {},
+        "cooldown": [
+          14,
+          13.5,
+          13,
+          12.5
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "source": "global-7.3g-screenshot",
+        "parseNotes": [
+          "Invisibility 1s + clone lasting 3/3.5/4/4.5s that deals 20/30/40/50% damage mimicking Q, E, and R."
+        ]
       },
       {
         "id": "wukong_e",
@@ -30944,9 +30951,9 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "global-7.3-ingame",
+        "source": "global-7.3g-screenshot",
         "parseNotes": [
-          "Pages 78-82"
+          "Grants 25/35/45/55% Attack Speed for 4s after hitting target."
         ]
       },
       {
@@ -30976,7 +30983,7 @@
           70,
           60
         ],
-        "source": "global-7.3-ingame",
+        "source": "global-7.3g-screenshot",
         "parseNotes": [
           "Pages 78-82",
           "220% AD + 10/14/18% target max HP per cast, recast once, summed. Missing from the CN parse."

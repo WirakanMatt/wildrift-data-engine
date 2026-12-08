@@ -76,14 +76,16 @@ export function evaluateCombat(
   const baseAD = statAt(c, level, 'ad')
   const speed = c.stats.attackSpeed
   const alacrityAS = hasRune('legend_alacrity') ? 3 + 18 * progress : 0
+  const kitBaseAS = (c.id === 'volibear' ? 25 + 0.2 * stat('ap') : 0) + (c.id === 'jax' ? 30 : 0) + (c.id === 'wukong' ? 20 + 20 * progress : 0)
   const attacksPerSec = Math.min(rules.maxAttackSpeed, speed.base + speed.ratio *
-    (speed.baseBonusPct + speed.perLevelPct * growth(c, level) + stat('attackSpeedPct') + alacrityAS) / 100)
+    (speed.baseBonusPct + speed.perLevelPct * growth(c, level) + stat('attackSpeedPct') + alacrityAS + kitBaseAS) / 100)
   const key = page.keystoneId
   const terminus = passives.find(p => p.type === 'terminusStacks')
   const terminusStacks = terminus ? 2 / 3 : 0
   const twinguard = passives.find(p => p.type === 'twinguardBonusResists')
   const unshakeableMult = hasRune('unshakeable') ? 1.07 : 1
-  const baseArmor = (statAt(c, level, 'armor') + stat('armor')) * unshakeableMult + (terminus?.armorMrBonus ?? 0) * terminusStacks
+  const stoneSkinArmor = c.id === 'wukong' ? 24 : 0
+  const baseArmor = (statAt(c, level, 'armor') + stat('armor') + stoneSkinArmor) * unshakeableMult + (terminus?.armorMrBonus ?? 0) * terminusStacks
   const baseMR = (statAt(c, level, 'mr') + stat('mr')) * unshakeableMult + (terminus?.armorMrBonus ?? 0) * terminusStacks
   const armor = baseArmor * (1 + (twinguard?.pct ?? 0) * 0.5)
   const mr = baseMR * (1 + (twinguard?.pct ?? 0) * 0.5)
@@ -95,12 +97,13 @@ export function evaluateCombat(
     (1 - target.physicalShare) * mitigation(mr + uptime * iceMR)
 
   const innateArmorPen = c.id === 'ambessa' && level >= 5 ? (level >= 13 ? 0.3 : level >= 9 ? 0.2 : 0.1) : 0
+  const jayceShred = c.id === 'jayce' ? 0.11 + 0.04 * progress : 0
   const totalArmorPen = Math.min(0.65, stat('percentArmorPen') + (terminus?.penPct ?? 0) * terminusStacks + innateArmorPen)
   const totalMagicPen = Math.min(0.55, stat('percentMagicPen') + (terminus?.penPct ?? 0) * terminusStacks)
   const physical = mitigation(effectiveResist(target.armor, { flatPen: stat('flatArmorPen'),
-    percentPen: totalArmorPen, percentReduction: stat('percentArmorReduction') }))
+    percentPen: totalArmorPen, percentReduction: Math.min(0.6, stat('percentArmorReduction') + jayceShred) }))
   const magic = mitigation(effectiveResist(target.mr, { flatPen: stat('flatMagicPen'),
-    percentPen: totalMagicPen, percentReduction: stat('percentMagicReduction') }))
+    percentPen: totalMagicPen, percentReduction: Math.min(0.6, stat('percentMagicReduction') + jayceShred) }))
 
   const aweAD = items.reduce((sum, i) => {
     const conv = i.conversions?.find(x => x.from === 'maxMana' && x.to === 'ad')
@@ -179,6 +182,12 @@ export function evaluateCombat(
       const voliLightning = 11 + 49 * progress + 0.4 * ap
       autosDamage += Math.max(0, autos - 1) * voliLightning * magic
     }
+    if (c.id === 'jax' && level >= 5) {
+      // Grandmaster-At-Arms R passive: 75/130/185 + 70% AP magic damage every 3rd attack (2nd during R)
+      const rRank = level >= 13 ? 2 : level >= 9 ? 1 : 0
+      const hits3rd = Math.floor(autos / 2.6)
+      autosDamage += hits3rd * ([75, 130, 185][rRank] + 0.7 * ap) * magic
+    }
     let abilitiesDamage = 0
     let casts = 0
     const phaseRushActive = key === 'phase_rush' && opening.length + autos >= 3
@@ -226,6 +235,16 @@ export function evaluateCombat(
     const onHitTriggers = autos + (hasDoubleOnHit ? procs : 0)
     let itemProcsDamage = 0
     let healing = 0
+    if (c.id === 'volibear' && casts > 0) {
+      // Frenzied Maul W2 heal + Sky Splitter E shield
+      const wHeal = (20 + 30 * progress + 0.05 * 0.25 * hp) * (1 + Math.floor(Math.max(0, seconds - 2) / 5))
+      const eShield = 0.14 * hp + 0.75 * ap
+      healing += wHeal + eShield
+    }
+    if (c.id === 'wukong') {
+      // Stone Skin: 3 stacks × 0.35%/s max HP healing
+      healing += 0.0105 * hp * seconds
+    }
     for (const p of passives) {
       const hit = baseAD * (p.baseAdMult ?? 0) + ap * (p.apRatio ?? 0) + (p.flat ?? 0)
       const hpPct = (c.isRanged ? p.rangedPct : p.meleePct) ?? 0
