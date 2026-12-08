@@ -243,6 +243,24 @@ export function MatchPlanCard({
               </div>
             </div>
             <p className="early-reason">{bootReason}</p>
+            {plan.bootUpgrade ? (
+              <div className="boot-upgrade-row">
+                <GameIcon
+                  src={getItemIconSrc(
+                    plan.bootUpgrade.id,
+                    itemsById.get(plan.bootUpgrade.id)?.icon,
+                  )}
+                  fallbackSrc={itemsById.get(plan.bootUpgrade.id)?.icon}
+                  variant="item"
+                  size="xs"
+                  label={plan.bootUpgrade.name}
+                />
+                <span className="boot-upgrade-text">
+                  <strong>Upgrade:</strong> {plan.bootUpgrade.name}
+                  {plan.bootUpgrade.cost ? ` (${plan.bootUpgrade.cost}g)` : ''}
+                </span>
+              </div>
+            ) : null}
           </div>
         </div>
       </div>

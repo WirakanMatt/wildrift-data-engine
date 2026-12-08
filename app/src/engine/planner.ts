@@ -1,13 +1,14 @@
-import { canBuy, isEngageMage, evaluateCombat, statAt, usesAP } from './math'
+import { canBuy, evaluateCombat, isEngageMage, statAt, usesAP } from './math'
 import type { Champion, Item, MatchPlan, PlanInput, Role, Rune, RunePage, TargetDummy } from './types'
 
 const profiles = {
   fighter: ['conqueror', 'grasp_of_the_undying', 'lethal_tempo', 'empowerment'],
-  diver: ['conqueror', 'grasp_of_the_undying', 'lethal_tempo', 'first_strike'],
+  diver: ['conqueror', 'grasp_of_the_undying', 'lethal_tempo', 'first_strike', 'electrocute'],
   tank: ['grasp_of_the_undying', 'ice_overlord', 'guardian'],
   mage: ['conqueror', 'phase_rush', 'arcane_comet', 'electrocute', 'first_strike'],
-  ranged: ['conqueror', 'first_strike', 'fleet_footwork', 'lethal_tempo', 'empowerment']
+  ranged: ['conqueror', 'first_strike', 'fleet_footwork', 'lethal_tempo', 'empowerment'],
 }
+
 function profile(c: Champion): keyof typeof profiles {
   if (['jayce', 'gnar', 'teemo', 'kayle'].includes(c.id) || ['Artillery', 'Marksman'].includes(c.subclass)) return 'ranged'
   if (['dr_mundo', 'skarner'].includes(c.id) || ['Warden', 'Vanguard'].includes(c.subclass) || c.archetype.includes('Tank')) return 'tank'
@@ -17,29 +18,41 @@ function profile(c: Champion): keyof typeof profiles {
 }
 
 // Jungle tempo: extra keystones and clear/assassin items layered on the lane pools.
-const jungleKeystones = ['conqueror', 'electrocute', 'first_strike', 'phase_rush', 'ice_overlord', 'fleet_footwork']
+const jungleKeystones = ['conqueror', 'first_strike', 'phase_rush', 'fleet_footwork']
 const jungleAssassinItems = ['duskblade_of_draktharr', 'stridebreaker', 'youmuus_ghostblade', 'eclipse']
 
 function corePool(c: Champion, role: Role = 'Solo') {
   const base = lanePool(c)
   if (role !== 'Jungle' || profile(c) === 'tank') return base
-  const extra = usesAP(c) ? [] : jungleAssassinItems
+  const extra = usesAP(c) ? [] : [...jungleAssassinItems, ...(c.id === 'hecarim' || c.id === 'kayn_shadow' ? ['manamune'] : [])]
   return [...new Set([...base, ...extra])]
 }
+
 function lanePool(c: Champion) {
   if (c.id === 'urgot') return ['black_cleaver', 'steraks_gage', 'deaths_dance', 'seryldas_grudge', 'amaranths_twinguard', 'heartsteel', 'hullbreaker']
   if (c.id === 'dr_mundo') return ['heartsteel', 'warmogs_armor', 'titanic_hydra', 'sunfire_aegis',
     'hollow_radiance', 'amaranths_twinguard', 'force_of_nature', 'thornmail']
-  if (c.id === 'singed') return ['rylais_crystal_scepter', 'riftmaker', 'liandrys_torment',
+  if (c.id === 'singed') return ['liandrys_torment', 'rylais_crystal_scepter', 'riftmaker',
     'cosmic_drive', 'bloodletters_curse', 'dead_mans_plate', 'amaranths_twinguard']
   if (c.id === 'mordekaiser') return ['rylais_crystal_scepter', 'riftmaker', 'liandrys_torment',
     'cosmic_drive', 'bloodletters_curse', 'amaranths_twinguard']
+  if (['akali', 'sylas'].includes(c.id)) return ['lich_bane', 'infinity_orb', 'riftmaker',
+    'rabadons_deathcap', 'void_staff', 'cosmic_drive', 'bloodletters_curse']
   if (isEngageMage(c)) return ['infinity_orb', 'riftmaker', 'rabadons_deathcap', 'cosmic_drive', 'void_staff', 'bloodletters_curse']
   if (profile(c) === 'tank') return ['heartsteel', 'iceborn_gauntlet', 'sunfire_aegis', 'hollow_radiance',
     'unending_despair', 'warmogs_armor', 'titanic_hydra', 'amaranths_twinguard', 'force_of_nature']
   if (usesAP(c) || c.id === 'kayle') return ['dusk_and_dawn', 'lich_bane', 'nashors_tooth', 'riftmaker',
     'infinity_orb', 'rabadons_deathcap', 'cosmic_drive', 'void_staff']
-  if (c.id === 'jayce') return ['youmuus_ghostblade', 'manamune', 'eclipse', 'seryldas_grudge', 'deaths_dance', 'spear_of_shojin']
+  if (c.id === 'jayce') return ['manamune', 'eclipse', 'youmuus_ghostblade', 'seryldas_grudge',
+    'hullbreaker', 'deaths_dance', 'spear_of_shojin']
+  if (c.id === 'ezreal') return ['manamune', 'trinity_force', 'divine_sunderer', 'essence_reaver',
+    'seryldas_grudge', 'blade_of_the_ruined_king']
+  if (c.id === 'jax') return ['dusk_and_dawn', 'trinity_force', 'divine_sunderer', 'blade_of_the_ruined_king',
+    'riftmaker', 'hullbreaker', 'steraks_gage', 'deaths_dance']
+  if (c.id === 'volibear') return ['dusk_and_dawn', 'heartsteel', 'trinity_force', 'divine_sunderer',
+    'nashors_tooth', 'riftmaker', 'navori_quickblades', 'hullbreaker', 'unending_despair']
+  if (c.id === 'camille') return ['trinity_force', 'divine_sunderer', 'hullbreaker', 'steraks_gage',
+    'deaths_dance', 'sundered_sky', 'eclipse', 'spear_of_shojin']
   if (profile(c) === 'ranged') return ['trinity_force', 'youmuus_ghostblade', 'eclipse', 'spear_of_shojin',
     'blade_of_the_ruined_king', 'infinity_edge', 'bloodthirster', 'seryldas_grudge']
   if (['yasuo', 'yone', 'tryndamere'].includes(c.id)) return ['blade_of_the_ruined_king', 'infinity_edge', 'immortal_shieldbow',
@@ -52,8 +65,6 @@ function lanePool(c: Champion) {
     'steraks_gage', 'blade_of_the_ruined_king', 'black_cleaver']
 }
 
-// The published item catalog contains completed items only. These are shop prices,
-// before subtracting the cost of any components the player already owns.
 const recallComponent: Record<string, [name: string, cost: number]> = {
   trinity_force: ['Sheen', 800], divine_sunderer: ['Sheen', 800], iceborn_gauntlet: ['Sheen', 800],
   lich_bane: ['Sheen', 800], dusk_and_dawn: ['Sheen', 800], black_cleaver: ['Phage', 1000],
@@ -76,22 +87,36 @@ const recallComponent: Record<string, [name: string, cost: number]> = {
   cosmic_drive: ['Fiendish Codex', 900], infinity_orb: ['Hextech Alternator', 1100], void_staff: ['Void Amethyst', 1000],
 }
 
+const tier3BootUpgrade: Record<string, string> = {
+  plated_steelcaps: 'armored_advance',
+  mercurys_treads: 'chainlaced_crushers',
+  ionian_boots: 'crimson_lucidity',
+  boots_of_mana: 'spellslingers_shoes',
+  boots_of_dynamism: 'armorcrusher_boots',
+  berserkers_greaves: 'gunmetal_greaves',
+  gluttonous_greaves: 'immortal_treads',
+}
+
 function magicShare(c: Champion) {
   if (c.damageProfile) return c.damageProfile.magic / Math.max(0.01, c.damageProfile.magic + c.damageProfile.physical)
   if (usesAP(c) || ['akali', 'malphite', 'gragas', 'kayle'].includes(c.id)) return 0.8
   const spells = (c.abilities ?? []).filter(a => a.base?.some(n => n > 0))
   return spells.length ? 0.8 * spells.filter(a => a.damageType === 'magic').length / spells.length : 0.15
 }
+
 function laneTarget(enemy: Champion, level: number): TargetDummy {
   const tank = profile(enemy) === 'tank'
   const brawler = ['Juggernaut', 'Diver'].includes(enemy.subclass)
   const slots = (level - 4) / 3
   const bonusHP = slots * (tank ? 340 : brawler ? 185 : 75)
-  return { bonusHP, maxHP: statAt(enemy, level, 'hp') + bonusHP,
+  return {
+    bonusHP,
+    maxHP: statAt(enemy, level, 'hp') + bonusHP,
     armor: statAt(enemy, level, 'armor') + slots * (tank ? 34 : 6),
     mr: statAt(enemy, level, 'mr') + slots * (tank ? 14 : 3),
     incomingBurst: (600 + 130 * level) * (enemy.subclass === 'Assassin' ? 1.3 : 1),
-    physicalShare: 1 - magicShare(enemy) }
+    physicalShare: 1 - magicShare(enemy),
+  }
 }
 
 export function resolveReactiveRunePage(c: Champion, enemy: Champion, key: string, core: Item[], runes: Rune[]): RunePage {
@@ -110,59 +135,257 @@ export function resolveReactiveRunePage(c: Champion, enemy: Champion, key: strin
   const attackSpeed = core.reduce((sum, i) => sum + (i.stats.attackSpeedPct ?? 0), 0)
   const caster = usesAP(c) && !['gwen', 'teemo', 'kayle'].includes(c.id) || c.subclass === 'Artillery'
   const legend = caster ? 'legend_haste' : attackSpeed < 40 ? 'legend_alacrity' : 'legend_bloodline'
-  if (profile(c) === 'tank') return { keystoneId: key, primaryTree: 'Resolve', secondaryTree: 'Precision',
+  if (profile(c) === 'tank') return {
+    keystoneId: key,
+    primaryTree: 'Resolve',
+    secondaryTree: 'Precision',
     primaryIds: [minor('Resolve', 1, 'unshakeable'), minor('Resolve', 2, defense), minor('Resolve', 3, 'overgrowth')],
-    secondaryId: minor('Precision', 2, finisher) }
-  return { keystoneId: key, primaryTree: 'Precision', secondaryTree: 'Resolve',
+    secondaryId: minor('Precision', 2, finisher),
+  }
+  return {
+    keystoneId: key,
+    primaryTree: 'Precision',
+    secondaryTree: 'Resolve',
     primaryIds: [minor('Precision', 1, 'brutal'), minor('Precision', 2, finisher), minor('Precision', 3, legend)],
-    secondaryId: minor('Resolve', 2, defense) }
+    secondaryId: minor('Resolve', 2, defense),
+  }
 }
 
-// Window weights apply to damage per second so the ten-second window does
-// not automatically dominate a short-trade champion's score.
-const weights = { fighter: [0.15, 0.35, 0.5], diver: [0.3, 0.45, 0.25],
-  tank: [0.2, 0.45, 0.35], mage: [0.35, 0.45, 0.2], ranged: [0.55, 0.3, 0.15] }
-function optimize(c: Champion, enemy: Champion, pool: Item[], runes: Rune[], role: Role = 'Solo', behind = false) {
+const TREES = ['Precision', 'Domination', 'Sorcery', 'Resolve'] as const
+const weights = {
+  fighter: [0.15, 0.35, 0.5],
+  diver: [0.3, 0.45, 0.25],
+  tank: [0.2, 0.45, 0.35],
+  mage: [0.35, 0.45, 0.2],
+  ranged: [0.55, 0.3, 0.15],
+}
+
+function scoreEvaluation(
+  c: Champion,
+  enemy: Champion,
+  items: Item[],
+  page: Pick<RunePage, 'keystoneId'> & Partial<Pick<RunePage, 'primaryIds' | 'secondaryId'>>,
+  level: number,
+  target: TargetDummy,
+  role: Role,
+  behind: boolean,
+  slotIndex: number,
+) {
   const kind = profile(c)
   const jungle = role === 'Jungle'
-  // Jungle favors 5s gank/skirmish burst over lane-style sustain.
   const [short, mid, long] = jungle ? [0.3, 0.5, 0.2] : weights[kind]
-  const sustainWeight = (jungle ? 0.25 : 1) * (behind ? 1.25 : 1)
-  const durabilityWeight = (kind === 'tank' ? 1.8 : 0.5) * (behind ? 1.65 : 1)
+  const m = evaluateCombat(c, level, items, page, target, { role, behind, enemyIsRanged: enemy.isRanged })
+  const enemyEHP = Math.max(1, target.maxHP * (1 + (target.armor + target.mr) / 200))
+  const dps = short * m.shortTrade2s.damage / 2 + mid * m.skirmish5s.damage / 5 + long * m.extended10s.damage / 10
+  const hps = short * m.shortTrade2s.healing / 2 + mid * m.skirmish5s.healing / 5 + long * m.extended10s.healing / 10
+  const sustainWeight = (jungle ? 0.25 : 0.85) * (behind ? 1.35 : 1)
+  const durabilityWeight = (kind === 'tank' ? 1.5 : 0.45) * (behind ? 1.6 : 1)
+
+  const offenseScore = (dps * 6.5) / (enemyEHP / 2200)
+  const sustainScore = (hps * 6.5) / (Math.max(1800, m.weightedEHP) / 2200)
+  const durabilityScore = (0.03 * m.weightedEHP + 0.08 * m.hpAfterEnemyBurst) * durabilityWeight
+
+  const currentItem = items[slotIndex]
+  const itemCost = currentItem?.cost ?? 3000
+  const goldTempo = Math.pow(3050 / Math.max(2500, itemCost), behind ? 0.85 : 0.25)
+
+  let macroBonus = 0
+  if (currentItem) {
+    if (slotIndex < 2 && (currentItem.uniqueGroups.includes('spellblade') ||
+        ['eclipse', 'manamune', 'youmuus_ghostblade', 'liandrys_torment', 'stridebreaker', 'heartsteel'].includes(currentItem.id))) {
+      macroBonus += 10 / (slotIndex + 1)
+    }
+    if (slotIndex === 0 && currentItem.id === 'rabadons_deathcap') {
+      macroBonus -= 55
+    }
+    if (slotIndex < 2 && (currentItem.uniqueGroups.includes('last_whisper') || currentItem.uniqueGroups.includes('void_pen')) &&
+        profile(enemy) !== 'tank') {
+      macroBonus -= slotIndex === 0 ? 135 : 50
+    }
+    if (!jungle && currentItem.id === 'hullbreaker' && ['fighter', 'diver'].includes(kind)) {
+      macroBonus += 10
+    }
+    if (currentItem.id === 'rylais_crystal_scepter' && ['singed', 'mordekaiser'].includes(c.id)) {
+      macroBonus += 14
+    }
+    if (jungle && currentItem.id === 'youmuus_ghostblade') {
+      macroBonus += 12
+    }
+  }
+
+  return (offenseScore + sustainScore * sustainWeight) * goldTempo + durabilityScore + macroBonus
+}
+
+/** Co-optimize Primary tree (Rows 1–3) + Secondary minor rune alongside the selected Keystone and 3-item core. */
+export function optimizeRunePage(
+  c: Champion,
+  enemy: Champion,
+  key: string,
+  core: Item[],
+  runes: Rune[],
+  role: Role = 'Solo',
+  behind = false,
+  byId?: Map<string, Item>,
+): { page: RunePage; score: number } {
+  const baseline = resolveReactiveRunePage(c, enemy, key, core, runes)
+  const itemMap = byId ?? new Map<string, Item>()
+  const evalCore = core.map((item, idx) =>
+    idx === 0 && item.id === 'manamune' ? itemMap.get('muramana') ?? item : item,
+  )
+  const target = laneTarget(enemy, 10)
+  const kind = profile(c)
+  const jungle = role === 'Jungle'
+  const minorIn = (tree: string, row: number) =>
+    runes.filter(r => r.slot === 'minor' && r.tree === tree && r.row === row)
+
+  const minorUtilityBonus = (ids: string[]) => {
+    let bonus = 0
+    if (ids.includes('demolish') && !jungle && ['fighter', 'tank', 'diver'].includes(kind)) bonus += 10
+    if (ids.includes('botanist') && jungle) bonus += 8
+    if (ids.includes('relentless_hunter') && jungle) bonus += 9
+    if (ids.includes('perseverance') && (enemy.hardCCSlots?.length ?? 0) >= 2) bonus += 6
+    if (ids.includes('manaflow_band') && (c.stats.mana?.base ?? 0) === 0) bonus -= 40
+    if (ids.includes('courage_of_the_colossus') && c.hardCC === false) bonus -= 40
+    if (ids.includes('cheap_shot') && c.hardCC === false) bonus -= 40
+    if (ids.includes('sudden_impact') && !['Diver', 'Assassin', 'Skirmisher'].includes(c.subclass)) bonus -= 25
+    if (kind === 'tank' && (ids.includes('eyeball_collector') || ids.includes('chain_assault'))) bonus -= 22
+    if (c.id === 'singed' && (ids.includes('brutal') || ids.includes('legend_alacrity'))) bonus -= 25
+    return bonus
+  }
+
+  let bestTreePage: { page: RunePage; score: number } | undefined
+  for (const primaryTree of TREES) {
+    // Coordinate-descent over Rows 1, 2, 3 within this tree so each tree runs in ~9 evals
+    const row1 = minorIn(primaryTree, 1)
+    const row2 = minorIn(primaryTree, 2)
+    const row3 = minorIn(primaryTree, 3)
+    if (!row1.length || !row2.length || !row3.length) continue
+    let picks: [string, string, string] = [row1[0].id, row2[0].id, row3[0].id]
+    for (let pass = 0; pass < 2; pass++) {
+      for (const [rIdx, candidates] of [[0, row1], [1, row2], [2, row3]] as const) {
+        let bestId = picks[rIdx]
+        let bestRowScore = -Infinity
+        for (const cand of candidates) {
+          const nextIds: [string, string, string] = [...picks] as [string, string, string]
+          nextIds[rIdx] = cand.id
+          const candidatePage = { keystoneId: key, primaryIds: nextIds }
+          const s = scoreEvaluation(c, enemy, evalCore, candidatePage, 10, target, role, behind, 1) +
+            minorUtilityBonus(nextIds)
+          if (s > bestRowScore) {
+            bestRowScore = s
+            bestId = cand.id
+          }
+        }
+        picks[rIdx] = bestId
+      }
+    }
+
+    // Best secondary rune from a different tree
+    let bestSec: { tree: string; id: string; score: number } | undefined
+    for (const secTree of TREES) {
+      if (secTree === primaryTree) continue
+      for (const sec of runes.filter(r => r.slot === 'minor' && r.tree === secTree)) {
+        const candidatePage = { keystoneId: key, primaryIds: picks, secondaryId: sec.id }
+        const s = scoreEvaluation(c, enemy, evalCore, candidatePage, 10, target, role, behind, 1) +
+          minorUtilityBonus([...picks, sec.id])
+        if (!bestSec || s > bestSec.score) {
+          bestSec = { tree: secTree, id: sec.id, score: s }
+        }
+      }
+    }
+    if (bestSec && (!bestTreePage || bestSec.score + (kind === 'tank' && primaryTree === 'Resolve' ? 16 : 0) > bestTreePage.score)) {
+      bestTreePage = {
+        page: {
+          keystoneId: key,
+          primaryTree,
+          primaryIds: picks,
+          secondaryTree: bestSec.tree,
+          secondaryId: bestSec.id,
+        },
+        score: bestSec.score + (kind === 'tank' && primaryTree === 'Resolve' ? 16 : 0),
+      }
+    }
+  }
+  return bestTreePage ?? { page: baseline, score: 0 }
+}
+
+function optimize(
+  c: Champion,
+  enemy: Champion,
+  pool: Item[],
+  runes: Rune[],
+  byId: Map<string, Item>,
+  role: Role = 'Solo',
+  behind = false,
+) {
+  const kind = profile(c)
+  const jungle = role === 'Jungle'
   const laneKeys = c.id === 'singed' ? ['phase_rush', 'conqueror']
     : c.id === 'mordekaiser' ? ['conqueror', 'phase_rush', 'first_strike']
     : c.id === 'dr_mundo' ? ['grasp_of_the_undying', 'guardian']
+    : ['jax', 'camille', 'volibear', 'fiora'].includes(c.id) ? [...new Set(['grasp_of_the_undying', ...profiles[kind]])]
+    : c.id === 'jayce' ? ['conqueror', 'first_strike', 'fleet_footwork', 'electrocute']
     : profiles[kind]
-  const keystones = jungle ? [...new Set([...laneKeys, ...jungleKeystones])] : laneKeys
+  const allowIceJungle = kind === 'tank' || ['Vanguard', 'Warden'].includes(c.subclass) ||
+    (c.hardCC !== false && c.subclass === 'Juggernaut')
+  const allowElectroJungle = ['Assassin', 'Burst', 'Diver', 'Artillery'].includes(c.subclass)
+  const keystones = jungle
+    ? [...new Set([...laneKeys, ...jungleKeystones, ...(allowElectroJungle ? ['electrocute'] : []), ...(allowIceJungle ? ['ice_overlord'] : [])])]
+    : laneKeys
   const stages = [7, 10, 13].map(level => ({ level, target: laneTarget(enemy, level) }))
-  let best: { score: number; key: string; items: Item[] } | undefined
+  const muramana = byId.get('muramana')
+
+  const finalists: { score: number; key: string; items: Item[] }[] = []
   for (const key of keystones.filter(id => runes.some(r => r.slot === 'keystone' && r.id === id))) {
+    const basePage = resolveReactiveRunePage(c, enemy, key, [], runes)
+    let keyBest: { score: number; key: string; items: Item[] } | undefined
     function search(owned: Item[], score: number) {
       const slot = owned.length
       const { level, target } = stages[slot]
       for (const item of pool) {
         if (!canBuy(c, owned, item)) continue
         const next = [...owned, item]
-        const m = evaluateCombat(c, level, next, { keystoneId: key }, target)
-        const sustain = (short * m.shortTrade2s.healing / 2 + mid * m.skirmish5s.healing / 5 + long * m.extended10s.healing / 10)
-        const offense = short * m.shortTrade2s.damage / 2 + mid * m.skirmish5s.damage / 5 + long * m.extended10s.damage / 10
-        const durability = 0.035 * m.weightedEHP + 0.09 * m.hpAfterEnemyBurst
-        let spike = 0
-        if (slot < 2) {
-          if (item.uniqueGroups.includes('spellblade') || (item.stats.hp && item.stats.abilityHaste) ||
-              ['eclipse', 'manamune', 'youmuus_ghostblade', 'liandrys_torment'].includes(item.id)) spike += 10 / (slot + 1)
-          if ((item.uniqueGroups.includes('last_whisper') || item.uniqueGroups.includes('void_pen')) &&
-              profile(enemy) !== 'tank') spike -= 45 / (slot + 1)
-        }
-        const total = score + offense + sustain * sustainWeight + durability * durabilityWeight + spike
+        // Slot 1 Manamune stacks into Muramana by Slot 2/3 (level >= 10)
+        const evalItems = next.map((it, idx) =>
+          idx === 0 && it.id === 'manamune' && slot >= 1 && muramana ? muramana : it,
+        )
+        const total = score + scoreEvaluation(c, enemy, evalItems, basePage, level, target, role, behind, slot)
         if (slot < 2) search(next, total)
-        else if (!best || total > best.score) best = { score: total, key, items: next }
+        else if (!keyBest || total > keyBest.score) keyBest = { score: total, key, items: next }
       }
     }
     search([], 0)
+    if (keyBest) finalists.push(keyBest)
   }
-  if (!best) throw new Error('No legal keystone and three-item core for ' + c.id)
-  return best
+  if (!finalists.length) throw new Error('No legal keystone and three-item core for ' + c.id)
+
+  // Re-rank top keystone finalists with full co-optimized minor rune pages
+  finalists.sort((a, b) => b.score - a.score)
+  let bestJoint: { score: number; key: string; items: Item[]; runePage: RunePage } | undefined
+  for (const cand of finalists.slice(0, 4)) {
+    const solved = optimizeRunePage(c, enemy, cand.key, cand.items, runes, role, behind, byId)
+    let jointScore = 0
+    for (let slot = 0; slot < 3; slot++) {
+      const prefix = cand.items.slice(0, slot + 1).map((it, idx) =>
+        idx === 0 && it.id === 'manamune' && slot >= 1 && muramana ? muramana : it,
+      )
+      jointScore += scoreEvaluation(
+        c,
+        enemy,
+        prefix,
+        solved.page,
+        stages[slot].level,
+        stages[slot].target,
+        role,
+        behind,
+        slot,
+      )
+    }
+    if (!bestJoint || jointScore > bestJoint.score) {
+      bestJoint = { score: jointScore, key: cand.key, items: cand.items, runePage: solved.page }
+    }
+  }
+  return bestJoint!
 }
 
 export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameState, threats, data }: PlanInput): MatchPlan {
@@ -189,9 +412,27 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
     : profile(c) === 'ranged' ? 'berserkers_greaves' : 'ionian_boots'
   const boots = byId.get(bootId)
   if (!boots) throw new Error('Missing boots: ' + bootId)
+  const upgradeItem = byId.get(tier3BootUpgrade[bootId])
+  const quicksilver = byId.get('quicksilver_enchant')
+  const bootUpgrade = heavyCC && !tank && quicksilver
+    ? {
+        id: quicksilver.id,
+        name: quicksilver.name,
+        cost: quicksilver.cost,
+        reason: `Cleanse ${enemy.name}'s hard CC before upgrading ${boots.name}.`,
+      }
+    : upgradeItem
+      ? {
+          id: upgradeItem.id,
+          name: upgradeItem.name,
+          cost: upgradeItem.cost,
+          reason: `Late-game Tier 3 upgrade from ${boots.name}.`,
+        }
+      : undefined
+
   const pool = choices(corePool(c, role))
-  const best = optimize(c, enemy, pool, data.runes, role, behind)
-  const runePage = resolveReactiveRunePage(c, enemy, best.key, best.items, data.runes)
+  const best = optimize(c, enemy, pool, data.runes, byId, role, behind)
+  const runePage = best.runePage
   const owned = [boots, ...best.items]
   const flexItems: MatchPlan['flexItems'] = []
   function addFlex(ids: string[], trigger: string) {
@@ -226,15 +467,39 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
     else if (threats.heavyHealing) [name, cost] = ['Bramble Vest', 1000]
     else [name, cost] = ['Chain Vest', 900]
   }
-  const firstBack = { name, cost, reason: behind && (!jungle || invaded) ? 'Buy lane defense against ' + enemy.name + '.'
-    : 'Build toward ' + best.items[0].name + '.' }
+  const firstBack = {
+    name,
+    cost,
+    reason: behind && (!jungle || invaded)
+      ? 'Buy lane defense against ' + enemy.name + '.'
+      : best.items[0].id === 'manamune'
+        ? 'Stack Tear early so Manamune transforms into Muramana by Slot 2.'
+        : 'Build toward ' + best.items[0].name + '.',
+  }
   const named = ({ id, name }: Item) => ({ id, name })
-  return { role, championId, enemyLanerId, gameState, runePage, starterItem: { name: starter, cost: 500, reason },
-    firstBack, boots: named(boots), coreItems: best.items.map(named), flexItems,
-    whyBullets: ['Rush ' + best.items[0].name + (jungle ? ' for the first-clear and gank spike.' : ' for the level-seven lane spike.'),
-      data.runes.find(r => r.id === best.key)!.name + ' pairs with ' + best.items[0].name +
-        ' for ' + (profile(c) === 'tank' ? 'engage survival.' : profile(c) === 'ranged' ? 'short lane trades.' : jungle ? 'gank skirmishes.' : 'lane skirmishes.'),
-      'Against ' + enemy.name + ', open with ' + starter + '. ' + reason] }
+  return {
+    role,
+    championId,
+    enemyLanerId,
+    gameState,
+    runePage,
+    starterItem: { name: starter, cost: 500, reason },
+    firstBack,
+    boots: named(boots),
+    bootUpgrade,
+    coreItems: best.items.map(named),
+    flexItems,
+    whyBullets: [
+      best.items[0].id === 'manamune'
+        ? 'Rush Manamune first to stack into Muramana by mid-game for massive Shock proc damage.'
+        : 'Rush ' + best.items[0].name + (jungle ? ' for the first-clear and gank spike.' : ' for the level-seven lane spike.'),
+      data.runes.find(r => r.id === best.key)!.name + ' + ' +
+        (data.runes.find(r => r.id === runePage.primaryIds[0])?.name ?? runePage.primaryTree) +
+        ' pairs with ' + best.items[0].name + ' for ' +
+        (profile(c) === 'tank' ? 'engage survival.' : profile(c) === 'ranged' ? 'short lane trades.' : jungle ? 'gank skirmishes.' : 'lane skirmishes.'),
+      'Against ' + enemy.name + ', open with ' + starter + '. ' + reason,
+    ],
+  }
 }
 
-export const buildBaronMatchPlan = (input: PlanInput): MatchPlan => buildMatchPlan({ ...input, role: input.role ?? 'Solo' })
+export const buildBaronMatchPlan = (input: Omit<PlanInput, 'role'>) => buildMatchPlan({ ...input, role: 'Solo' })

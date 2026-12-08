@@ -31,6 +31,7 @@ export interface MatchPlan {
   starterItem: Purchase
   firstBack: Purchase
   boots: Named
+  bootUpgrade?: Named & { cost?: number; reason?: string }
   coreItems: Named[]
   flexItems: (Named & { trigger: string })[]
   whyBullets: [string, string, string]
@@ -46,27 +47,42 @@ export interface Champion extends Named {
   hardCCSlots?: string[]
   skillSchedule?: Record<string, number[]>
   stats: {
-    hp: Growth; mr: Growth; armor: Growth; ad: Growth
+    hp: Growth; mana?: Growth; mr: Growth; armor: Growth; ad: Growth
     attackSpeed: { base: number; ratio: number; baseBonusPct: number; perLevelPct: number }
   }
   abilities?: {
     id: string; base?: number[]; scaling?: Record<string, number | undefined>
-    cooldown?: number[]; hits?: number; damageType?: string
+    cooldown?: number[]; hits?: number; damageType?: string; triggersOnHit?: boolean
   }[]
+}
+export interface ItemConversion {
+  from: string
+  to: string
+  ratio: number
+}
+export interface ItemPassive {
+  type: string; baseAdMult?: number; apRatio?: number; flat?: number
+  meleePct?: number; rangedPct?: number; bonusMultiplier?: number
+  targetMaxHpPerSec?: number; pct?: number; totalAdMult?: number
+  damageType?: string; durationSec?: number; intervalSec?: number
+  bonusHpRatio?: number; healMult?: number; baseDpsMin?: number
+  baseDpsMax?: number; bonusHpDpsRatio?: number; healBonusHpPct?: number
+  healApRatio?: number; doubleOnHit?: boolean
+  healMeleePct?: number; healRangedPct?: number
+  autoMaxManaPct?: number; abilityMeleePct?: number; abilityRangedPct?: number
+  shieldFlatMelee?: number; shieldAdMelee?: number
+  shieldFlatRanged?: number; shieldAdRanged?: number
+  healBaseAdMult?: number; healAdMult?: number; healMissingHpPct?: number; cooldownSec?: number
+  maxBonusPct?: number; capBonusHP?: number
+  armorMrBonus?: number; penPct?: number; onHitMagic?: number
+  tenacity?: number; maxHpPct?: number; bonusHpPct?: number; rangedMult?: number
 }
 export interface Item extends Named {
   cost: number
   uniqueGroups: string[]
   stats: Record<string, number | undefined>
-  passives?: {
-    type: string; baseAdMult?: number; apRatio?: number; flat?: number
-    meleePct?: number; rangedPct?: number; bonusMultiplier?: number
-    targetMaxHpPerSec?: number; pct?: number; totalAdMult?: number
-    damageType?: string; durationSec?: number; intervalSec?: number
-    bonusHpRatio?: number; healMult?: number; baseDpsMin?: number
-    baseDpsMax?: number; bonusHpDpsRatio?: number; healBonusHpPct?: number
-    healApRatio?: number; doubleOnHit?: boolean
-  }[]
+  conversions?: ItemConversion[]
+  passives?: ItemPassive[]
 }
 export interface Rune extends Named { slot: string; tree: string; row?: number }
 export interface Matchups {

@@ -1046,7 +1046,15 @@
       "ad": 40.0,
       "mana": 1200.0,
       "abilityHaste": 15.0
-    }
+    },
+    "passives": [
+      {
+        "type": "muramanaShock",
+        "autoMaxManaPct": 0.015,
+        "abilityMeleePct": 0.035,
+        "abilityRangedPct": 0.03
+      }
+    ]
   },
   {
     "id": "wits_end",
@@ -1158,7 +1166,9 @@
       {
         "type": "spellbladeMaxHp",
         "meleePct": 0.1,
-        "rangedPct": 0.07
+        "rangedPct": 0.07,
+        "healMeleePct": 0.06,
+        "healRangedPct": 0.025
       }
     ],
     "cnEquipId": "2272",
@@ -1342,7 +1352,11 @@
     "passives": [
       {
         "type": "targetMaxHpPhysicalProc",
-        "pct": 0.06
+        "pct": 0.06,
+        "shieldFlatMelee": 150,
+        "shieldAdMelee": 0.4,
+        "shieldFlatRanged": 70,
+        "shieldAdRanged": 0.18
       }
     ],
     "cnEquipId": "2286",
@@ -1371,7 +1385,10 @@
     },
     "passives": [
       {
-        "type": "guaranteedFirstAutoCrit"
+        "type": "guaranteedFirstAutoCrit",
+        "healBaseAdMult": 1.25,
+        "healMissingHpPct": 0.06,
+        "cooldownSec": 6
       }
     ],
     "cnEquipId": "2287",
@@ -1470,7 +1487,8 @@
         "type": "activeBurst",
         "flat": 0,
         "totalAdMult": 1.0,
-        "damageType": "physical"
+        "damageType": "physical",
+        "cooldownSec": 25
       }
     ],
     "cnEquipId": "2293",
@@ -1506,7 +1524,10 @@
         "type": "activeBurst",
         "flat": 0,
         "baseAdMult": 1.75,
-        "damageType": "physical"
+        "damageType": "physical",
+        "cooldownSec": 12,
+        "healAdMult": 0.2,
+        "healMissingHpPct": 0.1
       }
     ],
     "cnEquipId": "2294",
@@ -1823,7 +1844,15 @@
     "cnLiveStats": {
       "hp": 700.0,
       "abilityHaste": 20.0
-    }
+    },
+    "passives": [
+      {
+        "type": "colossalConsumption",
+        "flat": 140,
+        "maxHpPct": 0.035,
+        "cooldownSec": 20
+      }
+    ]
   },
   {
     "id": "titanic_hydra",
@@ -1910,7 +1939,15 @@
       "ad": 50.0,
       "hp": 400.0,
       "mr": 120.0
-    }
+    },
+    "passives": [
+      {
+        "type": "fourthHitPhysical",
+        "baseAdMult": 1.6,
+        "bonusHpPct": 0.05,
+        "rangedMult": 0.4
+      }
+    ]
   },
   {
     "id": "overlords_bloodmail",
@@ -3018,7 +3055,14 @@
     "into": [],
     "tags": "",
     "itemType": "Attack",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "ignorePain",
+        "meleePct": 0.3,
+        "rangedPct": 0.12
+      }
+    ]
   },
   {
     "id": "phantom_dancer",
@@ -3075,7 +3119,14 @@
     "into": [],
     "tags": "",
     "itemType": "Attack",
-    "tier": "completed"
+    "tier": "completed",
+    "conversions": [
+      {
+        "from": "maxMana",
+        "to": "ad",
+        "ratio": 0.015
+      }
+    ]
   },
   {
     "id": "navori_quickblades",

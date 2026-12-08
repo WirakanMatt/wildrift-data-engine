@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { BuildLabPanel } from './components/BuildLabPanel'
 import { GameIcon, getChampionIconSrc } from './components/GameIcon'
 import {
   MatchPlanCard,
@@ -77,6 +78,7 @@ export default function App() {
   const [data, setData] = useState<LoadedData | null>(null)
   const [error, setError] = useState<string | null>(null)
 
+  const [mode, setMode] = useState<'planner' | 'lab'>('planner')
   const [role, setRole] = useState<Role>('Solo')
   const [enemySearch, setEnemySearch] = useState('')
   const [enemyLanerId, setEnemyLanerId] = useState('garen')
@@ -258,23 +260,48 @@ export default function App() {
     <main className="planner-shell">
       <header className="planner-header">
         <h1 className="planner-title">Wild Rift Match Planner</h1>
-        <div className="segmented-toggle role-toggle" role="group" aria-label="Role">
-          {(['Solo', 'Jungle'] as const).map((r) => (
+        <div className="header-controls">
+          <div className="segmented-toggle mode-toggle" role="group" aria-label="View mode">
             <button
-              key={r}
               type="button"
-              className={`segment-btn${role === r ? ' is-active' : ''}`}
+              className={`segment-btn${mode === 'planner' ? ' is-active' : ''}`}
               style={{ minHeight: 44 }}
-              aria-pressed={role === r}
-              onClick={() => handleSelectRole(r)}
+              aria-pressed={mode === 'planner'}
+              onClick={() => setMode('planner')}
             >
-              {ROLE_LABEL[r]}
+              Planner
             </button>
-          ))}
+            <button
+              type="button"
+              className={`segment-btn${mode === 'lab' ? ' is-active' : ''}`}
+              style={{ minHeight: 44 }}
+              aria-pressed={mode === 'lab'}
+              onClick={() => setMode('lab')}
+            >
+              Build Lab
+            </button>
+          </div>
+          {mode === 'planner' ? (
+            <div className="segmented-toggle role-toggle" role="group" aria-label="Role">
+              {(['Solo', 'Jungle'] as const).map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  className={`segment-btn${role === r ? ' is-active' : ''}`}
+                  style={{ minHeight: 44 }}
+                  aria-pressed={role === r}
+                  onClick={() => handleSelectRole(r)}
+                >
+                  {ROLE_LABEL[r]}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          <span className="patch-pill">
+            {mode === 'lab' ? 'Comparator Lab' : ROLE_LABEL[role]} · Patch{' '}
+            {data?.patch ?? '7.3g'}
+          </span>
         </div>
-        <span className="patch-pill">
-          {ROLE_LABEL[role]} · Patch {data?.patch ?? '7.3g'}
-        </span>
       </header>
 
       {error ? (
@@ -285,6 +312,13 @@ export default function App() {
         <div className="status-card" aria-live="polite">
           Loading Patch 7.3g champions, items, runes, and matchups…
         </div>
+      ) : mode === 'lab' ? (
+        <BuildLabPanel
+          champions={data.champions}
+          items={data.items}
+          runes={data.runes}
+          activePlan={matchPlan}
+        />
       ) : (
         <>
           {/* Step 1: Enemy Baron Laner */}

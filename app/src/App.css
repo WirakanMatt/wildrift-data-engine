@@ -911,3 +911,247 @@ button {
   background: linear-gradient(135deg, rgba(200, 155, 60, 0.16) 0%, var(--surface-elevated) 100%);
   border-color: rgba(200, 155, 60, 0.4);
 }
+
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.boot-upgrade-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.boot-upgrade-text strong {
+  color: #f3d078;
+}
+
+/* Build & Rune Lab */
+.lab-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lab-controls-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .lab-controls-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.lab-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lab-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.lab-select-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lab-level-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.lab-lv-btn {
+  min-height: 36px;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+.lab-range {
+  flex: 1;
+  min-width: 90px;
+  accent-color: var(--gold);
+}
+
+.lab-toggle-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.lab-builders-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .lab-builders-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.lab-builder-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lab-builder-card.is-build-a {
+  border-color: var(--gold-border);
+}
+
+.lab-builder-card.is-build-b {
+  border-color: var(--cyan-border);
+}
+
+.lab-builder-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lab-builder-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.lab-minor-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .lab-minor-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.lab-items-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lab-summary-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .lab-summary-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.lab-summary-box {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-inset);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lab-summary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lab-tag-a {
+  color: #f3d078;
+}
+
+.lab-tag-b {
+  color: var(--cyan);
+}
+
+.lab-icons-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.lab-breakdown-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.lab-metrics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lab-metric-row {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.9fr 0.8fr;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-inset);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+
+.lab-metric-name {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.lab-metric-val {
+  text-align: right;
+  font-weight: 650;
+  color: var(--text-secondary);
+}
+
+.lab-metric-val.is-winner {
+  color: var(--green);
+}
+
+.lab-metric-diff {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #f3d078;
+}
