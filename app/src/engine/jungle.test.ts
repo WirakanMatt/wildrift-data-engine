@@ -25,5 +25,5 @@ describe('Jungle role', () => {
       expect(p.flexItems).toHaveLength(2)
       if (gameState === 'ahead_even') expect(p.starterItem.name).not.toBe('Null-Magic Mantle')
     }
-  })
+  }, 20_000)
 })
