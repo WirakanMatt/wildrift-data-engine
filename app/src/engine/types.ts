@@ -52,6 +52,7 @@ export interface Champion extends Named {
   }
   abilities?: {
     id: string; base?: number[]; scaling?: Record<string, number | undefined>
+    scalingByRank?: Record<string, number[]>; canCrit?: boolean
     cooldown?: number[]; hits?: number; damageType?: string; triggersOnHit?: boolean
   }[]
 }

@@ -9,4 +9,5 @@ pipeline/raw_cn_dump/
 .DS_Store
 *.log
 pipeline/match_screenshots/
+Screenshots/
 app/public/api/latest/match_log.json

@@ -138,8 +138,8 @@ describe('Baron defensive item and damage-window modeling', () => {
   const page = { keystoneId: 'none' }
 
   it.each([
-    ['yasuo', 1, 350], ['yasuo', 13, 350 + 300 * 12 / 14], ['yasuo', 15, 650],
-    ['gnar', 1, 300], ['gnar', 13, 300 + 250 * 12 / 14], ['gnar', 15, 550],
+    ['yasuo', 1, 380], ['yasuo', 13, 380 + 320 * 12 / 14], ['yasuo', 15, 700],
+    ['gnar', 1, 320], ['gnar', 13, 320 + 230 * 12 / 14], ['gnar', 15, 550],
   ] as const)('scales Shieldbow for %s at level %s', (id, level, shield) => {
     const shieldbow = item('immortal_shieldbow')
     const c = champion(id)

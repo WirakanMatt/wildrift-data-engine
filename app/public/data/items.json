@@ -1022,15 +1022,15 @@
       "tear"
     ],
     "stats": {
-      "ad": 25,
-      "mana": 1000,
-      "abilityHaste": 20
+      "ad": 40,
+      "mana": 1200,
+      "abilityHaste": 15
     },
     "conversions": [
       {
         "from": "maxMana",
         "to": "ad",
-        "ratio": 0.015
+        "ratio": 0.02
       }
     ],
     "cnEquipId": "2263",
@@ -1039,7 +1039,7 @@
     "englishVerified": true,
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mq.png",
     "description": "攻击力 +40 攻击力 法力值 +1200 最大法力值 冷却 +15 技能急速 敬畏：增加相当于2%最大法力值的攻击力，并返还15%总法力消耗。 冲击：普攻命中敌方英雄时，将造成1.5%最大法力值的额外物理伤害。对敌方英雄造成技能伤害时，额外造成3.5%最大法力值（远程3%）的额外物理伤害。 单个普攻或技能对同一个英雄仅触发一次此效果。",
-    "englishDescription": "Awe & Shock: Grants bonus AD equal to 1.5% of max Mana. Attacks and abilities consume mana to deal bonus physical on-hit/spell damage.",
+    "englishDescription": "Awe & Shock: +40 AD, +1200 Mana, +15 AH. Grants 2% max Mana as AD; attacks/abilities deal 1.5% / 3.5% (3% ranged) max Mana bonus physical damage.",
     "utilityTags": [],
     "tier": "completed",
     "cnLiveStats": {
@@ -1346,13 +1346,14 @@
     "cost": 2900,
     "uniqueGroups": [],
     "stats": {
-      "ad": 55,
+      "ad": 60,
       "abilityHaste": 20
     },
     "passives": [
       {
         "type": "targetMaxHpPhysicalProc",
-        "pct": 0.06,
+        "pct": 0.07,
+        "rangedPct": 0.035,
         "shieldFlatMelee": 150,
         "shieldAdMelee": 0.4,
         "shieldFlatRanged": 70,
@@ -1365,7 +1366,7 @@
     "englishVerified": true,
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_xingshi.png",
     "description": "攻击力 +65 攻击力 冷却 +20 技能急速 永升之月：1.8秒内使用2次独立的普攻或技能命中同一名敌方英雄时，造成目标7%最大生命值的额外物理伤害（远程则为3.5%），并为自身提供150+40%额外攻击力的护盾（远程则为70+18%额外攻击力），持续2秒。（6秒冷却时间）",
-    "englishDescription": "Ever Rising Moon: Hitting a champion with 2 separate attacks/abilities within 1.8s deals 6% target max HP bonus physical damage and grants a shield.",
+    "englishDescription": "Ever Rising Moon: 2 hits within 1.8s deal 7% (3.5% ranged) target max HP bonus physical damage and grant a shield (6s CD).",
     "utilityTags": [],
     "tier": "completed",
     "cnLiveStats": {
@@ -1535,7 +1536,7 @@
     "englishVerified": true,
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_kxzf.png",
     "description": "生命值 +350 最大生命值 攻击力 +40 攻击力 冷却 +15 技能急速 渴血（被动）：获得8%全能吸血。 饥渴斩击（主动）：对附近的敌人造成175%基础攻击力物理伤害。每命中—个敌方英雄回复（20%攻击力+10%已损失）。（12秒冷却时间）",
-    "englishDescription": "Thirsting Slash (Active): +8% Omnivamp. Slash nearby enemies for physical damage and heal based on missing HP.",
+    "englishDescription": "+400 HP, +45 AD, +15 AH, +8% Omnivamp. Thirsting Slash (Active): Deal 175% base AD physical damage and heal 20% AD + 10% missing HP per champion hit (12s CD).",
     "tier": "completed",
     "cnLiveStats": {
       "ad": 40.0,
@@ -1824,7 +1825,7 @@
     "id": "heartsteel",
     "name": "Heartsteel",
     "category": "Tank / Survival",
-    "cost": 3000,
+    "cost": 2800,
     "uniqueGroups": [],
     "stats": {
       "hp": 700,
@@ -3110,7 +3111,7 @@
     "utilityTags": [],
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_mz.png",
     "description": "攻击力 +40 攻击力 法力值 +500 最大法力值 冷却 +15 技能急速 敬畏：增加相当于2%最大法力值的攻击力，并返还15%总法力消耗。 法力积攒：每次发起普攻或消耗法力时，增加14最大法力值。最多增加700最大法力值，此时该装备会自动升级为魔切。每10秒最多可触发3次效果。限持一件女神之泪系列装备。",
-    "englishDescription": "Core stats item providing +40 AD, +500 Mana, +15 Ability Haste.",
+    "englishDescription": "Awe: +40 AD, +500 Mana, +15 AH. Grants AD equal to 2% max Mana; transforms at 700 bonus Mana.",
     "from": [
       "2121",
       "2201",
@@ -3124,7 +3125,7 @@
       {
         "from": "maxMana",
         "to": "ad",
-        "ratio": 0.015
+        "ratio": 0.02
       }
     ]
   },
@@ -3173,9 +3174,9 @@
     "passives": [
       {
         "type": "lifelineShield",
-        "meleeMin": 350,
-        "meleeMax": 650,
-        "rangedMin": 300,
+        "meleeMin": 380,
+        "meleeMax": 700,
+        "rangedMin": 320,
         "rangedMax": 550
       }
     ],
@@ -3184,7 +3185,7 @@
     ],
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bxdg.png",
     "description": "攻击力 +55 攻击力 暴击率 +25% 暴击率 救主灵刃：在受到将使你的生命值跌到35%以下的伤害时，提供持续3秒的护盾值，近战350~650/远程300~550（随等级成长）。（70秒冷却时间）",
-    "englishDescription": "Core stats item providing +55 AD, +25% Crit. Utility: Self-Shield.",
+    "englishDescription": "Lifeline: +55 AD, +25% Crit. Dropping below 35% HP grants a 380–700 (320–550 ranged) shield for 3s (70s CD).",
     "from": [
       "2201",
       "2202",

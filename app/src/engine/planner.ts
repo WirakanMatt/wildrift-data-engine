@@ -226,6 +226,8 @@ function scoreEvaluation(
     }
     if (slotIndex === 0 && currentItem.id === 'rabadons_deathcap') {
       macroBonus -= jungle ? 115 : 320
+    } else if (behind && slotIndex === 1 && currentItem.id === 'rabadons_deathcap') {
+      macroBonus -= 45
     }
     const armorPenItem = currentItem.uniqueGroups.includes('last_whisper')
     const magicPenItem = currentItem.uniqueGroups.includes('void_pen')
@@ -352,7 +354,7 @@ export function optimizeRunePage(
           secondaryTree: bestSec.tree,
           secondaryId: bestSec.id,
         },
-        score: bestSec.score + (kind === 'tank' && primaryTree === 'Resolve' ? 16 : 0),
+        score: bestSec.score + (kind === 'tank' && primaryTree === 'Resolve' ? 28 : 0),
       }
     }
   }

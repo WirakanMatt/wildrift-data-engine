@@ -3918,92 +3918,94 @@
         "name": "Super Scorcher Breath",
         "damageType": "physical",
         "base": [
-          20,
-          35,
-          50,
-          65
+          45.0,
+          80.0,
+          115.0,
+          150.0
         ],
         "scaling": {
-          "totalAD": 1.0,
-          "ap": 0.15
+          "bonusAD": 1.1,
+          "ap": 0.3
         },
         "cooldown": [
+          5.5,
+          5.0,
           4.5,
-          4.0,
-          3.5,
-          3.0
+          4.0
         ],
         "hits": 1,
         "canCrit": true,
-        "triggersOnHit": true
+        "triggersOnHit": true,
+        "source": "global-7.3g-screenshot"
       },
       {
         "id": "smolder_w",
         "name": "Achooo!",
         "damageType": "physical",
         "base": [
-          70,
-          110,
-          150,
-          190
+          75.0,
+          120.0,
+          165.0,
+          210.0
         ],
         "scaling": {
-          "bonusAD": 0.65,
-          "ap": 0.4
+          "bonusAD": 1.15,
+          "ap": 0.8
         },
         "cooldown": [
-          13,
-          12,
-          11,
-          10
+          13.0,
+          12.0,
+          11.0,
+          10.0
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3g-screenshot"
       },
       {
         "id": "smolder_e",
         "name": "Flap, Flap, Flap",
         "damageType": "physical",
         "base": [
-          75,
-          125,
-          175,
-          225
+          75.0,
+          100.0,
+          125.0,
+          150.0
         ],
         "scaling": {
-          "bonusAD": 0.75
+          "totalAD": 1.5
         },
         "cooldown": [
-          20,
-          18,
-          16,
-          14
+          22.0,
+          19.0,
+          16.0,
+          13.0
         ],
         "hits": 5,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3g-screenshot"
       },
       {
         "id": "smolder_r",
         "name": "MMOOOMMMM!",
         "damageType": "physical",
         "base": [
-          225,
-          350,
-          475,
-          475
+          250.0,
+          375.0,
+          500.0
         ],
         "scaling": {
-          "bonusAD": 1.1,
-          "ap": 1.0
+          "bonusAD": 1.35,
+          "ap": 1.25
         },
         "cooldown": [
-          90,
-          80,
-          70,
-          70
+          80.0,
+          70.0,
+          60.0
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "global-7.3g-screenshot"
       }
     ],
     "rawSkills": [
@@ -8090,7 +8092,7 @@
     "abilities": [
       {
         "id": "camille_q",
-        "name": "精准礼仪",
+        "name": "Precision Protocol",
         "damageType": "physical",
         "base": [
           81.0,
@@ -8123,8 +8125,40 @@
         ]
       },
       {
+        "id": "camille_w",
+        "name": "Tactical Sweep",
+        "damageType": "physical",
+        "base": [
+          100.0,
+          130.0,
+          160.0,
+          190.0
+        ],
+        "scaling": {
+          "bonusAD": 1.1,
+          "targetMaxHP": 0.06
+        },
+        "scalingByRank": {
+          "targetMaxHP": [
+            0.03,
+            0.05,
+            0.07,
+            0.09
+          ]
+        },
+        "cooldown": [
+          15.0,
+          13.0,
+          11.0,
+          9.0
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "source": "global-7.3g-screenshot"
+      },
+      {
         "id": "camille_e",
-        "name": "钩索",
+        "name": "Hookshot",
         "damageType": "physical",
         "base": [
           60.0,
@@ -8144,6 +8178,34 @@
         "hits": 1,
         "canCrit": false,
         "source": "cn-7.3-tooltip"
+      },
+      {
+        "id": "camille_r",
+        "name": "The Hextech Ultimatum",
+        "damageType": "magic",
+        "base": [
+          30.0,
+          30.0,
+          30.0
+        ],
+        "scaling": {
+          "targetMaxHP": 0.12
+        },
+        "scalingByRank": {
+          "targetMaxHP": [
+            0.09,
+            0.12,
+            0.15
+          ]
+        },
+        "cooldown": [
+          90.0,
+          80.0,
+          70.0
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "source": "global-7.3g-screenshot"
       }
     ],
     "rawSkills": [
@@ -11251,23 +11313,23 @@
       },
       {
         "id": "garen_e",
-        "name": "审判",
+        "name": "Judgment",
         "damageType": "physical",
         "base": [
-          13.0,
-          17.0,
-          21.0,
-          25.0
+          80.0,
+          104.0,
+          128.0,
+          152.0
         ],
         "scaling": {
-          "totalAD": 0.325
+          "totalAD": 3.12
         },
         "scalingByRank": {
           "totalAD": [
-            0.25,
-            0.3,
-            0.35,
-            0.4
+            2.4,
+            2.88,
+            3.36,
+            3.84
           ]
         },
         "cooldown": [
@@ -11275,7 +11337,7 @@
         ],
         "hits": 8,
         "canCrit": false,
-        "source": "cn-7.3-tooltip",
+        "source": "global-7.3g-screenshot",
         "parseNotes": [
           "ratio varies by rank; per-rank table kept",
           "hits=8 from '8次'",
