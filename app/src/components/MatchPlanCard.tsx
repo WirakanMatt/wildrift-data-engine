@@ -1,14 +1,30 @@
 import type { Champion, Item, MatchPlan, Rune, ThreatFlags } from '../engine/types'
+import {
+  GameIcon,
+  getChampionIconSrc,
+  getComponentIconSrc,
+  getItemIconSrc,
+  getRuneIconSrc,
+} from './GameIcon'
+
+export interface UIChampion extends Champion {
+  avatar?: string
+}
 
 export interface UIItem extends Item {
   englishDescription?: string
+  icon?: string
+}
+
+export interface UIRune extends Rune {
+  icon?: string
 }
 
 interface MatchPlanCardProps {
   plan: MatchPlan
-  champion: Champion
-  enemy: Champion
-  runesById: Map<string, Rune>
+  champion: UIChampion
+  enemy: UIChampion
+  runesById: Map<string, UIRune>
   itemsById: Map<string, UIItem>
   threats: ThreatFlags
 }
@@ -34,6 +50,15 @@ export function MatchPlanCard({
 }: MatchPlanCardProps) {
   const keystone = runesById.get(plan.runePage.keystoneId)
   const bootItem = itemsById.get(plan.boots.id)
+  const starterIconSrc = getComponentIconSrc(plan.starterItem.name)
+  const firstBackCatalogItem = !getComponentIconSrc(plan.firstBack.name)
+    ? Array.from(itemsById.values()).find((i) => i.name === plan.firstBack.name)
+    : undefined
+  const firstBackIconSrc =
+    getComponentIconSrc(plan.firstBack.name) ??
+    (firstBackCatalogItem
+      ? getItemIconSrc(firstBackCatalogItem.id, firstBackCatalogItem.icon)
+      : undefined)
   const bootReason =
     bootItem?.englishDescription ??
     (plan.gameState === 'behind'
@@ -54,9 +79,27 @@ export function MatchPlanCard({
 
       <div className="matchup-banner">
         <div className="matchup-title">
-          <span>{champion.name}</span>
+          <span className="matchup-side">
+            <GameIcon
+              src={getChampionIconSrc(champion.id)}
+              fallbackSrc={champion.avatar}
+              variant="champion"
+              size="sm"
+              label={champion.name}
+            />
+            <span>{champion.name}</span>
+          </span>
           <span className="matchup-vs">vs</span>
-          <span>{enemy.name}</span>
+          <span className="matchup-side">
+            <GameIcon
+              src={getChampionIconSrc(enemy.id)}
+              fallbackSrc={enemy.avatar}
+              variant="champion"
+              size="sm"
+              label={enemy.name}
+            />
+            <span>{enemy.name}</span>
+          </span>
         </div>
         <span className="state-tag">
           {plan.gameState === 'behind' ? 'Behind' : 'Even / Ahead'}
@@ -68,13 +111,22 @@ export function MatchPlanCard({
         <h3 className="plan-section-title">Full Rune Page</h3>
         <div className="rune-layout">
           <div className="keystone-box">
-            <span className="keystone-label">Keystone</span>
-            <span className="keystone-name">
-              {keystone?.name ?? plan.runePage.keystoneId}
-            </span>
-            <span className="keystone-tree">
-              {keystone?.tree ?? plan.runePage.primaryTree} Keystone
-            </span>
+            <GameIcon
+              src={getRuneIconSrc(plan.runePage.keystoneId, keystone?.icon)}
+              fallbackSrc={keystone?.icon}
+              variant="rune"
+              size="lg"
+              label={keystone?.name ?? plan.runePage.keystoneId}
+            />
+            <div className="keystone-copy">
+              <span className="keystone-label">Keystone</span>
+              <span className="keystone-name">
+                {keystone?.name ?? plan.runePage.keystoneId}
+              </span>
+              <span className="keystone-tree">
+                {keystone?.tree ?? plan.runePage.primaryTree} Keystone
+              </span>
+            </div>
           </div>
 
           <div className="rune-trees">
@@ -84,11 +136,24 @@ export function MatchPlanCard({
                 <span>3 Rows</span>
               </div>
               <div className="rune-rows">
-                {plan.runePage.primaryIds.map((runeId, index) => (
-                  <span key={runeId} className="rune-pill">
-                    R{index + 1}: {runesById.get(runeId)?.name ?? runeId}
-                  </span>
-                ))}
+                {plan.runePage.primaryIds.map((runeId, index) => {
+                  const rune = runesById.get(runeId)
+                  const runeName = rune?.name ?? runeId
+                  return (
+                    <span key={runeId} className="rune-pill">
+                      <GameIcon
+                        src={getRuneIconSrc(runeId, rune?.icon)}
+                        fallbackSrc={rune?.icon}
+                        variant="rune"
+                        size="xs"
+                        label={runeName}
+                      />
+                      <span>
+                        R{index + 1}: {runeName}
+                      </span>
+                    </span>
+                  )
+                })}
               </div>
             </div>
 
@@ -98,10 +163,22 @@ export function MatchPlanCard({
                 <span>1 Rune</span>
               </div>
               <div className="rune-rows">
-                <span className="rune-pill">
-                  {runesById.get(plan.runePage.secondaryId)?.name ??
-                    plan.runePage.secondaryId}
-                </span>
+                {(() => {
+                  const secRune = runesById.get(plan.runePage.secondaryId)
+                  const secName = secRune?.name ?? plan.runePage.secondaryId
+                  return (
+                    <span className="rune-pill">
+                      <GameIcon
+                        src={getRuneIconSrc(plan.runePage.secondaryId, secRune?.icon)}
+                        fallbackSrc={secRune?.icon}
+                        variant="rune"
+                        size="xs"
+                        label={secName}
+                      />
+                      <span>{secName}</span>
+                    </span>
+                  )
+                })()}
               </div>
             </div>
           </div>
@@ -113,26 +190,58 @@ export function MatchPlanCard({
         <h3 className="plan-section-title">Early Lane Plan</h3>
         <div className="early-grid">
           <div className="early-card">
-            <span className="early-step-label">
-              Starter ({plan.starterItem.cost}g)
-            </span>
-            <span className="early-item-name">{plan.starterItem.name}</span>
+            <div className="early-item-row">
+              <GameIcon
+                src={starterIconSrc}
+                variant="item"
+                size="md"
+                label={plan.starterItem.name}
+              />
+              <div className="early-item-meta">
+                <span className="early-step-label">
+                  Starter ({plan.starterItem.cost}g)
+                </span>
+                <span className="early-item-name">{plan.starterItem.name}</span>
+              </div>
+            </div>
             <p className="early-reason">{plan.starterItem.reason}</p>
           </div>
 
           <div className="early-card">
-            <span className="early-step-label">
-              First Recall ({plan.firstBack.cost}g)
-            </span>
-            <span className="early-item-name">{plan.firstBack.name}</span>
+            <div className="early-item-row">
+              <GameIcon
+                src={firstBackIconSrc}
+                fallbackSrc={firstBackCatalogItem?.icon}
+                variant="item"
+                size="md"
+                label={plan.firstBack.name}
+              />
+              <div className="early-item-meta">
+                <span className="early-step-label">
+                  First Recall ({plan.firstBack.cost}g)
+                </span>
+                <span className="early-item-name">{plan.firstBack.name}</span>
+              </div>
+            </div>
             <p className="early-reason">{plan.firstBack.reason}</p>
           </div>
 
           <div className="early-card">
-            <span className="early-step-label">
-              Boots{bootItem?.cost ? ` (${bootItem.cost}g)` : ''}
-            </span>
-            <span className="early-item-name">{plan.boots.name}</span>
+            <div className="early-item-row">
+              <GameIcon
+                src={getItemIconSrc(plan.boots.id, bootItem?.icon)}
+                fallbackSrc={bootItem?.icon}
+                variant="item"
+                size="md"
+                label={plan.boots.name}
+              />
+              <div className="early-item-meta">
+                <span className="early-step-label">
+                  Boots{bootItem?.cost ? ` (${bootItem.cost}g)` : ''}
+                </span>
+                <span className="early-item-name">{plan.boots.name}</span>
+              </div>
+            </div>
             <p className="early-reason">{bootReason}</p>
           </div>
         </div>
@@ -152,7 +261,16 @@ export function MatchPlanCard({
                     <span className="item-cost">{detail.cost}g</span>
                   ) : null}
                 </div>
-                <span className="item-name">{core.name}</span>
+                <div className="item-identity">
+                  <GameIcon
+                    src={getItemIconSrc(core.id, detail?.icon)}
+                    fallbackSrc={detail?.icon}
+                    variant="item"
+                    size="md"
+                    label={core.name}
+                  />
+                  <span className="item-name">{core.name}</span>
+                </div>
               </div>
             )
           })}
@@ -179,7 +297,16 @@ export function MatchPlanCard({
                     <span className="item-cost">{detail.cost}g</span>
                   ) : null}
                 </div>
-                <span className="item-name">{flex.name}</span>
+                <div className="item-identity">
+                  <GameIcon
+                    src={getItemIconSrc(flex.id, detail?.icon)}
+                    fallbackSrc={detail?.icon}
+                    variant="item"
+                    size="md"
+                    label={flex.name}
+                  />
+                  <span className="item-name">{flex.name}</span>
+                </div>
                 <span
                   className={`trigger-pill${highlighted ? ' is-highlighted' : ''}`}
                 >

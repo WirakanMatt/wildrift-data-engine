@@ -1,14 +1,18 @@
 import { useEffect, useMemo, useState } from 'react'
-import { MatchPlanCard, type UIItem } from './components/MatchPlanCard'
+import { GameIcon, getChampionIconSrc } from './components/GameIcon'
+import {
+  MatchPlanCard,
+  type UIChampion,
+  type UIItem,
+  type UIRune,
+} from './components/MatchPlanCard'
 import { getCountersForRole } from './engine/counters'
 import { buildMatchPlan } from './engine/planner'
 import type {
-  Champion,
   GameState,
   Matchups,
   PlannerData,
   Role,
-  Rune,
   ThreatFlags,
 } from './engine/types'
 import './App.css'
@@ -18,7 +22,9 @@ interface OverridesMeta {
 }
 
 interface LoadedData extends PlannerData {
+  champions: UIChampion[]
   items: UIItem[]
+  runes: UIRune[]
   patch: string
 }
 
@@ -86,9 +92,9 @@ export default function App() {
       try {
         const [champions, items, runes, matchupsWr, overrides] =
           await Promise.all([
-            fetchJson<Champion[]>('champions.json'),
+            fetchJson<UIChampion[]>('champions.json'),
             fetchJson<UIItem[]>('items.json'),
-            fetchJson<Rune[]>('runes.json'),
+            fetchJson<UIRune[]>('runes.json'),
             fetchJson<Matchups>('matchups_wr.json'),
             fetchJson<OverridesMeta>('overrides.json'),
           ])
@@ -349,7 +355,14 @@ export default function App() {
                     }`}
                     onClick={() => handleSelectEnemy(c.id)}
                   >
-                    {c.name}
+                    <GameIcon
+                      src={getChampionIconSrc(c.id)}
+                      fallbackSrc={c.avatar}
+                      variant="champion"
+                      size="xs"
+                      label={c.name}
+                    />
+                    <span>{c.name}</span>
                   </button>
                 ))}
               </div>
@@ -370,7 +383,14 @@ export default function App() {
                     aria-pressed={enemyLanerId === id}
                     onClick={() => handleSelectEnemy(id)}
                   >
-                    {champ.name}
+                    <GameIcon
+                      src={getChampionIconSrc(champ.id)}
+                      fallbackSrc={champ.avatar}
+                      variant="champion"
+                      size="xs"
+                      label={champ.name}
+                    />
+                    <span>{champ.name}</span>
                   </button>
                 )
               })}
@@ -393,6 +413,7 @@ export default function App() {
               {counters.map((counter) => {
                 const selected = activeChampionId === counter.championId
                 const delta = formatWinRateDelta(counter.winRateDelta)
+                const champ = championsById.get(counter.championId)
                 return (
                   <button
                     key={counter.championId}
@@ -402,11 +423,20 @@ export default function App() {
                     onClick={() => handleSelectCounter(counter.championId)}
                   >
                     <div className="counter-top">
-                      <div className="counter-identity">
-                        <span className="counter-name">{counter.name}</span>
-                        <span className="subclass-badge">
-                          {counter.subclass}
-                        </span>
+                      <div className="counter-identity-wrap">
+                        <GameIcon
+                          src={getChampionIconSrc(counter.championId)}
+                          fallbackSrc={champ?.avatar}
+                          variant="champion"
+                          size="md"
+                          label={counter.name}
+                        />
+                        <div className="counter-identity">
+                          <span className="counter-name">{counter.name}</span>
+                          <span className="subclass-badge">
+                            {counter.subclass}
+                          </span>
+                        </div>
                       </div>
                       <span
                         className={`wr-delta-pill${

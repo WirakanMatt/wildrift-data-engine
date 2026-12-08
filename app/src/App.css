@@ -308,6 +308,13 @@ button {
   gap: 8px;
 }
 
+.counter-identity-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
 .counter-identity {
   display: flex;
   flex-direction: column;
@@ -483,15 +490,26 @@ button {
 }
 
 .matchup-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--text);
 }
 
+.matchup-side {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
 .matchup-vs {
   color: var(--gold);
   font-weight: 600;
-  margin: 0 6px;
+  margin: 0 2px;
 }
 
 .state-tag {
@@ -538,9 +556,16 @@ button {
   background: linear-gradient(135deg, rgba(200, 155, 60, 0.18) 0%, var(--surface-inset) 100%);
   border: 1px solid var(--gold-border);
   display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.keystone-copy {
+  display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
+  min-width: 0;
 }
 
 .keystone-label {
@@ -596,6 +621,9 @@ button {
 }
 
 .rune-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 5px 10px;
   border-radius: 8px;
   background: var(--surface-elevated);
@@ -625,7 +653,21 @@ button {
   border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
+  min-width: 0;
+}
+
+.early-item-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.early-item-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   min-width: 0;
 }
 
@@ -641,6 +683,7 @@ button {
   font-size: 0.95rem;
   font-weight: 700;
   color: var(--text);
+  overflow-wrap: break-word;
 }
 
 .early-reason {
@@ -719,11 +762,19 @@ button {
   color: var(--text-muted);
 }
 
+.item-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
 .item-name {
   font-size: 0.96rem;
   font-weight: 700;
   color: var(--text);
   overflow-wrap: break-word;
+  min-width: 0;
 }
 
 .trigger-pill {
@@ -789,4 +840,74 @@ button {
   line-height: 1.45;
   color: var(--text-muted);
   text-align: center;
+}
+
+/* Game Icons */
+.game-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--surface-inset);
+  border: 1px solid var(--border-strong);
+  user-select: none;
+}
+
+.game-icon--champion,
+.game-icon--rune {
+  border-radius: 999px;
+}
+
+.game-icon--item {
+  border-radius: 8px;
+}
+
+.game-icon--rune {
+  border-color: var(--gold-border);
+  background: radial-gradient(circle at center, rgba(200, 155, 60, 0.2) 0%, var(--surface-inset) 75%);
+}
+
+.game-icon--xs {
+  width: 20px;
+  height: 20px;
+  font-size: 0.62rem;
+}
+
+.game-icon--sm {
+  width: 28px;
+  height: 28px;
+  font-size: 0.7rem;
+}
+
+.game-icon--md {
+  width: 38px;
+  height: 38px;
+  font-size: 0.78rem;
+}
+
+.game-icon--lg {
+  width: 46px;
+  height: 46px;
+  font-size: 0.9rem;
+}
+
+.game-icon__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.game-icon--rune .game-icon__img {
+  padding: 2px;
+  object-fit: contain;
+}
+
+.game-icon.is-monogram {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #f3d078;
+  background: linear-gradient(135deg, rgba(200, 155, 60, 0.16) 0%, var(--surface-elevated) 100%);
+  border-color: rgba(200, 155, 60, 0.4);
 }
