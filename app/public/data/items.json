@@ -206,7 +206,7 @@
     "id": "rod_of_ages",
     "name": "Rod of Ages",
     "category": "AP / Mage",
-    "cost": 2700,
+    "cost": 2600,
     "uniqueGroups": [],
     "stats": {
       "ap": 120,
@@ -239,10 +239,10 @@
       "spellblade"
     ],
     "stats": {
-      "hp": 250,
+      "hp": 300,
       "armor": 50,
       "mana": 250,
-      "abilityHaste": 25
+      "abilityHaste": 30
     },
     "utilityTags": [
       "Frontline",
@@ -514,9 +514,9 @@
     "cost": 3000,
     "uniqueGroups": [],
     "stats": {
-      "ap": 75,
-      "hp": 200,
-      "abilityHaste": 30
+      "ap": 70,
+      "hp": 300,
+      "abilityHaste": 25
     },
     "utilityTags": [],
     "cnEquipId": "2167",
@@ -971,7 +971,7 @@
     "uniqueGroups": [],
     "stats": {
       "ad": 55,
-      "abilityHaste": 15,
+      "abilityHaste": 10,
       "flatArmorPen": 18
     },
     "cnEquipId": "2256",
@@ -995,7 +995,7 @@
     "cost": 3200,
     "uniqueGroups": [],
     "stats": {
-      "ad": 40,
+      "ad": 45,
       "armor": 40
     },
     "cnEquipId": "2259",
@@ -1063,8 +1063,9 @@
     "cost": 2800,
     "uniqueGroups": [],
     "stats": {
-      "mr": 50,
-      "attackSpeedPct": 45
+      "mr": 45,
+      "attackSpeedPct": 50,
+      "tenacity": 0.2
     },
     "utilityTags": [
       "Sustain",
@@ -1097,7 +1098,7 @@
       "spellblade"
     ],
     "stats": {
-      "ad": 40,
+      "ad": 55,
       "critChance": 0.25,
       "abilityHaste": 20
     },
@@ -1253,7 +1254,7 @@
     "cost": 3000,
     "uniqueGroups": [],
     "stats": {
-      "ad": 40,
+      "ad": 50,
       "critChance": 0.25,
       "flatArmorPen": 10
     },
@@ -1617,7 +1618,7 @@
     "uniqueGroups": [],
     "stats": {
       "hp": 400,
-      "armor": 65
+      "armor": 75
     },
     "utilityTags": [
       "Anti-Crit",
@@ -1641,7 +1642,7 @@
     "id": "thornmail",
     "name": "Thornmail",
     "category": "Tank / Survival",
-    "cost": 2700,
+    "cost": 2850,
     "uniqueGroups": [],
     "stats": {
       "hp": 200,
@@ -1703,14 +1704,14 @@
     "id": "frozen_heart",
     "name": "Frozen Heart",
     "category": "Tank / Survival",
-    "cost": 2700,
+    "cost": 2550,
     "uniqueGroups": [
       "tear"
     ],
     "stats": {
       "armor": 80,
-      "mana": 300,
-      "abilityHaste": 25
+      "mana": 400,
+      "abilityHaste": 20
     },
     "utilityTags": [
       "Frontline",
@@ -1862,7 +1863,8 @@
     "cost": 3000,
     "uniqueGroups": [],
     "stats": {
-      "hp": 550
+      "hp": 450,
+      "ad": 40
     },
     "utilityTags": [
       "Frontline"
@@ -1884,19 +1886,26 @@
     "cnLiveStats": {
       "ad": 40.0,
       "hp": 450.0
-    }
+    },
+    "passives": [
+      {
+        "type": "onHitPhysical",
+        "flat": 25,
+        "bonusHpPct": 0.03
+      }
+    ]
   },
   {
     "id": "zekes_convergence",
     "name": "Zeke's Convergence",
     "category": "Support",
-    "cost": 2700,
+    "cost": 2400,
     "uniqueGroups": [],
     "stats": {
-      "hp": 350,
-      "armor": 40,
-      "mr": 40,
-      "abilityHaste": 15
+      "hp": 300,
+      "armor": 25,
+      "mr": 25,
+      "abilityHaste": 10
     },
     "utilityTags": [
       "Ally Buff",
@@ -1921,10 +1930,10 @@
   {
     "id": "hullbreaker",
     "name": "Hullbreaker",
-    "cost": 3100,
+    "cost": 2800,
     "uniqueGroups": [],
     "stats": {
-      "ad": 55,
+      "ad": 50,
       "hp": 400
     },
     "cnEquipId": "2375",
@@ -2424,8 +2433,8 @@
     "uniqueGroups": [],
     "stats": {
       "hp": 350,
-      "mr": 55,
-      "abilityHaste": 15
+      "mr": 45,
+      "abilityHaste": 10
     },
     "utilityTags": [
       "Frontline",
@@ -2661,7 +2670,7 @@
     "cnEquipId": "2149",
     "name": "Morellonomicon",
     "cnName": "莫雷洛秘典",
-    "cost": 2650,
+    "cost": 2550,
     "category": "AP / Mage",
     "englishVerified": true,
     "uniqueGroups": [],
@@ -3511,7 +3520,7 @@
     "uniqueGroups": [],
     "stats": {
       "hp": 350.0,
-      "mr": 80.0
+      "mr": 85
     },
     "utilityTags": [],
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bm.png",
