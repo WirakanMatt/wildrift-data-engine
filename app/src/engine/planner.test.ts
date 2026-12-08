@@ -111,6 +111,18 @@ describe('Baron plan behavior', () => {
       expect(purchases).not.toContain(trap)
     }
   })
+  it('uses distinct archetype pools and item passives for tanks, AP bruisers, casters, and crit skirmishers', () => {
+    const mundo = plan('dr_mundo')
+    expect(mundo.runePage.keystoneId).toBe('grasp_of_the_undying')
+    expect(mundo.coreItems.map(i => i.id)).toContain('heartsteel')
+    expect(plan('singed').runePage.keystoneId).toBe('phase_rush')
+    expect(plan('mordekaiser').runePage.keystoneId).toBe('conqueror')
+    expect(plan('mordekaiser').coreItems.map(i => i.id)).not.toContain('nashors_tooth')
+    expect(plan('yasuo').coreItems.map(i => i.id)).toContain('infinity_edge')
+    expect(plan('ambessa').coreItems.map(i => i.id)).toContain('eclipse')
+    expect(plan('garen').coreItems.map(i => i.id)).toContain('stridebreaker')
+    expect(plan('kennen', 'garen', 'behind').coreItems).not.toEqual(plan('kennen', 'garen', 'ahead_even').coreItems)
+  })
   it('responds to lane health and trade pattern in the correct rune rows', () => {
     const page = (id: string, enemy: string) => resolveReactiveRunePage(champion(id), champion(enemy),
       'first_strike', [], data.runes)

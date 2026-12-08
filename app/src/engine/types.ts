@@ -61,7 +61,11 @@ export interface Item extends Named {
   passives?: {
     type: string; baseAdMult?: number; apRatio?: number; flat?: number
     meleePct?: number; rangedPct?: number; bonusMultiplier?: number
-    targetMaxHpPerSec?: number; pct?: number
+    targetMaxHpPerSec?: number; pct?: number; totalAdMult?: number
+    damageType?: string; durationSec?: number; intervalSec?: number
+    bonusHpRatio?: number; healMult?: number; baseDpsMin?: number
+    baseDpsMax?: number; bonusHpDpsRatio?: number; healBonusHpPct?: number
+    healApRatio?: number; doubleOnHit?: boolean
   }[]
 }
 export interface Rune extends Named { slot: string; tree: string; row?: number }
