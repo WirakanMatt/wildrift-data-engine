@@ -76,7 +76,8 @@ export function evaluateCombat(
   const baseAD = statAt(c, level, 'ad')
   const speed = c.stats.attackSpeed
   const alacrityAS = hasRune('legend_alacrity') ? 3 + 18 * progress : 0
-  const kitBaseAS = (c.id === 'volibear' ? 25 + 0.2 * stat('ap') : 0) + (c.id === 'jax' ? 30 : 0) + (c.id === 'wukong' ? 20 + 20 * progress : 0)
+  const kitBaseAS = (c.id === 'volibear' ? 25 + 0.2 * stat('ap') : 0) + (c.id === 'jax' ? 30 : 0) +
+    (c.id === 'wukong' ? 20 + 20 * progress : 0) + (c.id === 'irelia' ? 44 + 56 * progress : 0)
   const attacksPerSec = Math.min(rules.maxAttackSpeed, speed.base + speed.ratio *
     (speed.baseBonusPct + speed.perLevelPct * growth(c, level) + stat('attackSpeedPct') + alacrityAS + kitBaseAS) / 100)
   const key = page.keystoneId
@@ -96,7 +97,9 @@ export function evaluateCombat(
   const incoming = (uptime: number) => target.physicalShare * mitigation(armor + uptime * iceArmor) +
     (1 - target.physicalShare) * mitigation(mr + uptime * iceMR)
 
-  const innateArmorPen = c.id === 'ambessa' && level >= 5 ? (level >= 13 ? 0.3 : level >= 9 ? 0.2 : 0.1) : 0
+  const innateArmorPen = (c.id === 'ambessa' && level >= 5 ? (level >= 13 ? 0.3 : level >= 9 ? 0.2 : 0.1) : 0) +
+    (c.id === 'pantheon' && level >= 5 ? (level >= 13 ? 0.3 : level >= 9 ? 0.2 : 0.1) : 0) +
+    (c.id === 'darius' && level >= 3 ? (level >= 14 ? 0.29 : level >= 12 ? 0.22 : 0.15) : 0)
   const jayceShred = c.id === 'jayce' ? 0.11 + 0.04 * progress : 0
   const totalArmorPen = Math.min(0.65, stat('percentArmorPen') + (terminus?.penPct ?? 0) * terminusStacks + innateArmorPen)
   const totalMagicPen = Math.min(0.55, stat('percentMagicPen') + (terminus?.penPct ?? 0) * terminusStacks)
@@ -163,14 +166,19 @@ export function evaluateCombat(
       (hasRune('absolute_focus') ? (3.3 + 26.7 * progress) * focusUp : 0)
     : 0
   const runeHaste = (hasRune('legend_haste') ? 15 * progress : 0) + (hasRune('transcendence') ? (level >= 5 ? 10 : 5) : 0)
-  const runeVamp = (hasRune('legend_bloodline') ? 0.01 + 0.07 * progress : 0) + (c.id === 'ambessa' && level >= 5 ? (level >= 13 ? 0.175 : level >= 9 ? 0.15 : 0.125) : 0)
+  const kitVamp = (c.id === 'ambessa' && level >= 5 ? (level >= 13 ? 0.175 : level >= 9 ? 0.15 : 0.125) : 0) +
+    (c.id === 'aatrox' ? 0.19 + 0.08 * progress : 0) +
+    (c.id === 'nasus' ? (level >= 13 ? 0.24 : level >= 9 ? 0.18 : level >= 5 ? 0.12 : 0.06) : 0)
+  const runeVamp = (hasRune('legend_bloodline') ? 0.01 + 0.07 * progress : 0) + kitVamp
 
   const window = (seconds: number) => {
     const opening = spells.slice(0, Math.min(spells.length, Math.ceil(seconds)))
     const cadence = opening.reduce((n, a) => n + 1 + 0.15 * Math.min(3, (a.hits ?? 1) - 1), 0)
     const ramp = Math.min(0.9, Math.max(0.45, (seconds * attacksPerSec + cadence) / 12))
     const stacks = key === 'conqueror' ? 6 * ramp : 0
-    const ad = staticBonusAD + runeBonusAD + (usesAP(c) ? 0 : stacks * (3 + 2 * progress))
+    const aatroxUltAdMult = c.id === 'aatrox' && level >= 5 && seconds >= 3 ? (level >= 13 ? 1.5 : level >= 9 ? 1.4 : 1.3) : 1
+    const ad = (staticBonusAD + runeBonusAD + (usesAP(c) ? 0 : stacks * (3 + 2 * progress))) * aatroxUltAdMult +
+      (baseAD * (aatroxUltAdMult - 1))
     const ap = (stat('ap') + extraAPFromHP + runeBonusAP + (usesAP(c) ? stacks * (5 + 3 * progress) : 0)) * apMult
     const tempo = key === 'lethal_tempo' ? Math.min(6, seconds * attacksPerSec / 2) : 0
     const rate = Math.min(rules.maxAttackSpeed, attacksPerSec + tempo * speed.ratio * (c.isRanged ? 0.048 : 0.06))
@@ -178,9 +186,13 @@ export function evaluateCombat(
     const brutalPerHit = hasRune('brutal') ? (5 + 0.06 * ad + 0.03 * ap) * adaptive : 0
     let autosDamage = autos * (baseAD + ad) * (1 + critChance * (critical - 1)) * physical + autos * brutalPerHit
     if (c.id === 'volibear') {
-      // Relentless Storm chain lightning on attacks once stacked
-      const voliLightning = 11 + 49 * progress + 0.4 * ap
+      // Relentless Storm chain lightning on attacks once stacked (12–68 + 40% AP)
+      const voliLightning = 12 + 56 * progress + 0.4 * ap
       autosDamage += Math.max(0, autos - 1) * voliLightning * magic
+    }
+    if (c.id === 'irelia') {
+      // Ionian Fervor 4-stack magic on-hit (10–80 + 20% bonus AD)
+      autosDamage += Math.max(0, autos - 1) * (10 + 70 * progress + 0.2 * ad) * magic
     }
     if (c.id === 'jax' && level >= 5) {
       // Grandmaster-At-Arms R passive: 75/130/185 + 70% AP magic damage every 3rd attack (2nd during R)
@@ -204,9 +216,15 @@ export function evaluateCombat(
         bonusHP * sr('bonusHP') + stat('armor') * sr('bonusArmor') + stat('mr') * sr('bonusMR')
       if (c.id === 'smolder' && slot === 'q') {
         raw *= 1 + Math.min(0.585, 0.585 * critChance * (critical / 1.75))
+      } else if (c.id === 'aatrox' && slot === 'q') {
+        // Darkin Blade Q1-Q3 (+25% per recast + sweetspot)
+        raw *= seconds >= 3.5 ? 2.8 : 1.75
+      } else if (c.id === 'nasus' && slot === 'q') {
+        raw += 60 + 220 * progress
       }
       const haste = stat('abilityHaste') + runeHaste + (phaseRushActive && slot !== 'r' ? 10 : 0)
-      const cdMult = (phaseRushActive && slot !== 'r' ? 0.85 : 1) * (hasRune('transcendence') && level >= 9 && slot !== 'r' ? 0.96 : 1)
+      const nasusR = c.id === 'nasus' && slot === 'q' && level >= 5 && seconds >= 5 ? 0.65 : 1
+      const cdMult = (phaseRushActive && slot !== 'r' ? 0.85 : 1) * (hasRune('transcendence') && level >= 9 && slot !== 'r' ? 0.96 : 1) * nasusR
       const uses = 1 + Math.floor((seconds - 1) * (1 + haste / 100) / Math.max(1, (atRank(a.cooldown) ?? 12) * cdMult))
       const axiomMult = slot === 'r' && hasRune('axiom_arcanist') ? 1.1 : 1
       const battleZealAmp = hasRune('battle_zeal') && slot !== 'r' ? 1 + 0.042 * ramp : 1
@@ -244,6 +262,20 @@ export function evaluateCombat(
     if (c.id === 'wukong') {
       // Stone Skin: 3 stacks × 0.35%/s max HP healing
       healing += 0.0105 * hp * seconds
+    }
+    if (c.id === 'fiora') {
+      // Duelist's Dance vital true damage (4% + 0.055% bonus AD) + heal
+      const vitals = Math.max(1, Math.floor(seconds / 2.2))
+      const vitalDmg = target.maxHP * (0.04 + 0.00055 * ad)
+      abilitiesDamage += vitals * vitalDmg
+      healing += vitals * (45 + 5 * (level - 1))
+    }
+    if (c.id === 'aatrox') {
+      // Deathbringer Stance: enhanced attack dealing 4–13% target max HP physical dmg + equal heal
+      const procsDb = 1 + Math.floor(Math.max(0, seconds - 1) / 10)
+      const dbDmg = target.maxHP * (0.04 + 0.09 * progress) * physical
+      autosDamage += procsDb * dbDmg
+      healing += procsDb * dbDmg * (aatroxUltAdMult > 1 ? 1.3 : 1)
     }
     for (const p of passives) {
       const hit = baseAD * (p.baseAdMult ?? 0) + ap * (p.apRatio ?? 0) + (p.flat ?? 0)

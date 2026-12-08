@@ -70,37 +70,9 @@
     "rangeType": "melee",
     "passive": {
       "id": "ambessa_passive",
-      "name": "Drakehound's Step",
-      "description": "Gains 10/20/30% Armor Penetration by ultimate rank. Active abilities heal her for 12.5% of the damage dealt (25% of that on minions, 40% on monsters). Feint (joystick right after a cast) makes her next attack within 4s 50% faster with extra range, +5 (+25% bonus AD) physical damage and restores energy; stacks up to 3.",
+      "name": "Drakehound'S Step",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10820001_Ambessa_Passive.png",
-      "scalingSummary": "10/20/30% armor penetration by ultimate rank (Measured 2026-12-05: auto 45 / 48 / 50 at R0 / R1 / R2 on a 100-armor dummy); 12.5/15/17.5% ability vamp by ultimate rank (owner tooltip text, 2026-12-06; not hit-tested)",
-      "physicalAbilityVamp": 0.125,
-      "mechanics": {
-        "innateArmorPenPctByUltRank": [
-          0.1,
-          0.2,
-          0.3
-        ],
-        "abilityVampByUltRank": [
-          0.125,
-          0.15,
-          0.175
-        ],
-        "feint": {
-          "base": 5,
-          "perLevel": 2.5,
-          "bonusADRatio": 0.25,
-          "maxStacks": 3,
-          "durationSeconds": 4,
-          "stacksByAbility": {
-            "ambessa_q": 2,
-            "ambessa_w": 1,
-            "ambessa_e": 1,
-            "ambessa_r": 1
-          },
-          "attackSpeedBonus": 0.5
-        }
-      }
+      "description": "Feint: Pushing the left joystick right after casting an ability causes Ambessa to dash a short distance in that direction. Drakehoud's Step: Ambessa's next attack within 4 seconds of triggering Feint is 50% faster , has inreased range, deals 5 bonus physical damage (5~40 + 2.5 ( ) + 25% bonus ), and restores 50 Energy ( ) (increases at level 1/6/11). Stacks 3 times. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
@@ -380,9 +352,9 @@
     "rangeType": "melee",
     "passive": {
       "id": "chogath_passive",
-      "name": "Cho'Gath — Innate Passive",
+      "name": "Carnivore",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10880001_Chogath_Passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Killing an enemy restores 18 Health (16 + 2 × ) and 4.35 Mana (4 + 0.35 × ). The values restored are doubled if the unit is a champion, turret, or epic monster. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
@@ -655,9 +627,9 @@
     "rangeType": "ranged",
     "passive": {
       "id": "gnar_passive",
-      "name": "Gnar — Innate Passive",
+      "name": "Rage Gene",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10780001_Gnar_Passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Dealing or taking damage generates Rage . At max Rage , Gnar's abilities will change, and his next ability transforms him into Mega Gnar for 15 second(s). Mini Gnar: Gains 0 Movement Speed ( max 20 ; ), 0 Attack Range ( max 150 ; ), and 0% Attack Speed ( max 90% ; ). Mega Gnar: Gains 100 Health (max 900; <img class=\"emoji wrm2-game-emoji wrm2-game-emoji--stat\" src=\"/templates/WRM"
     },
     "abilities": [
       {
@@ -1462,14 +1434,9 @@
     "rangeType": "melee",
     "passive": {
       "id": "ksante_passive",
-      "name": "Dauntless Instinct",
+      "name": "Dauntless Instinct K'",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11520001_Icons_K_sante_Passive.png",
-      "description": "Damaging abilities mark enemies; basic attacks consume marks for 12 + 1%–2% target max HP bonus physical damage. During All Out, K'Sante loses 30% max HP and 80% bonus resists to gain Attack Speed, Omnivamp, 50% bonus Armor Penetration, and converts bonus Armor & MR into bonus % target max HP damage.",
-      "scalingSummary": "12 + 1%–2% target max HP mark proc; All Out converts bonus Armor/MR into % max HP damage",
-      "mechanics": {
-        "targetMaxHpProcPct": 0.02,
-        "allOutBonusResistMaxHpRatio": 0.0001
-      }
+      "description": "Sante's damaging abilities mark enemies with Dauntless Instinct . Attacking a marked target deals physical damage equal to 12 plus 1% of their max Health (1%–2% ) and consumes the mark. All Out: K'Sante's attacks, active abilities, and passive deal an additional 1% of the target's max Health (1% + 0.01% bonus + 0.01% bonus ) as physical damage . Health percent damage against minions has a minimum cap of 15–85 ( ). Health percent damage against monsters has a maximum cap of 25–95 ( ). </sp"
     },
     "abilities": [
       {
@@ -2221,15 +2188,7 @@
       "id": "mordekaiser_passive",
       "name": "Darkness Rise",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10350001_Mordekaiser_P.png",
-      "description": "Basic attacks deal 30% AP bonus magic damage on-hit. Hitting champions with 3 attacks or abilities unleashes a 3s storm aura dealing % target max HP magic damage, plus Death's Grasp grants 15% innate Magic Penetration.",
-      "scalingSummary": "30% AP on-hit + AP/% max HP storm aura + 15% innate Magic Pen",
-      "onHitMagicBase": 0,
-      "onHitMagicPerLevel": 0,
-      "onHitMagicApRatio": 0.3,
-      "bonusPctMagicPen": 0.15,
-      "mechanics": {
-        "innateMagicPenPct": 0.15
-      }
+      "description": "Gains 3/6/9/12% Magic Pen ( ). Attacks deal 30% bonus magic damage . When Mordekaiser gets a takedown, or his basic abilities or attacks hit an enemy champion or large monster, he gains 1 stack of Darkness Rise for 5 seconds. At 3 stacks, he cloaks himself in a negative energy field. The negative energy field deals magic damage equal to 5 plus 1% of the target's max Health ( ) per second and grants him 3% Movement Speed ( ) for 5 seconds. Takedowns and basic ability or attack hits against enemy "
     },
     "abilities": [
       {
@@ -2505,9 +2464,9 @@
     "rangeType": "melee",
     "passive": {
       "id": "ornn_passive",
-      "name": "Ornn — Innate Passive",
+      "name": "Living Forge",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11360001_Ornn_Passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Ornn can spend gold to forge items anywhere on the map. Ornn gains an additional 7/12/17/22% bonus , , from all sources. Upon reaching level 7, crafting items with Living Forge grants a nearby ally 5 stacks of Living Forge, allowing them to purchase items anywhere on the map. This buff stacks up to 15 times, this effect can be triggered every 3 levels (level 7/10/13). <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
@@ -2783,10 +2742,9 @@
     "rangeType": "melee",
     "passive": {
       "id": "renekton_passive",
-      "name": "Reign of Anger",
+      "name": "Reign Of Anger",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11210001_Renekton_Passive.png",
-      "description": "Basic attacks and abilities generate Fury (50% faster below 50% HP). At 50+ Fury, Q, W, and E consume 50 Fury to unleash empowered AD-caster damage, healing, or armor shred.",
-      "scalingSummary": "Empowers Q/W/E AD ratios at 50 Fury; pure AD-caster rotation"
+      "description": "Casting abilities with 50 Fury or more consumes that Fury for enhanced effects. Enhanced abilities do not generate any Fury . Attacks generate 5 Fury . Fury gains are increased by 50% when under 50% Health . Out of combat, 4 Fury dissipates every second. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
@@ -3052,9 +3010,9 @@
     "rangeType": "melee",
     "passive": {
       "id": "rumble_passive",
-      "name": "Rumble — Innate Passive",
+      "name": "Junkyard Titan",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11400001_Rumble_Passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Every ability Rumble casts generates Heat . While above 50 Heat , Rumble enters the Danger Zone , causing his basic abilities to gain bonus effects. When he reaches 150 Heat , he becomes Overheated for 4 second(s). Overheated: Silences himself, but gains 55% bonus Attack Speed ( ) and empowers his attacks to deal additional magic damage equal to 5 (2.5 + 2.5 ( ) + 25% ) plus 5% of the target's max"
     },
     "abilities": [
       {
@@ -3315,9 +3273,9 @@
     "rangeType": "melee",
     "passive": {
       "id": "sett_passive",
-      "name": "Sett — Innate Passive",
+      "name": "Pit Grit",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10680001_ui_Sett_p.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Sett's Attacks alternate between left and right punches. Right punches follow the left quickly and deal an additional 9 physical damage (9 + 50% bonus ). Sett gains 0.25/0.5/1/2 Health Regeneration ( ) for each 5% missing Health. Sett will reset back to a left punch if he does not do a right punch within 2 seconds of doing a left punch. The Attack Speed of a right punch is 8 times that of a left punch. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
@@ -3602,9 +3560,9 @@
     "rangeType": "melee",
     "passive": {
       "id": "sion_passive",
-      "name": "Sion — Innate Passive",
+      "name": "Glory In Death",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11250001_Sion_Passive1.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Sion permanently gains 5 bonus health whenever he kills a unit, increased to 20 against large units, and champion takedowns . Upon talking fatal damage, Sion will reanimate himself Fearing those around him for 1 second, while slowing their Movement Speed by 90% . After reanimating, Sion can move and Attack, but his health rapidly decays while he is reanimated. Sion reanimates with 100% health , attacks at 1.75 attacks per second, gains 100% Physical Vamp , his attacks deal an additional 10% max "
     },
     "abilities": [
       {
@@ -4152,8 +4110,7 @@
       "id": "sylas_passive",
       "name": "Petricite Burst",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11200001_Sylas_P.png",
-      "description": "Casting an ability stores a charge of Petricite Burst (up to 3). Basic attacks consume a charge to whirl chains in an area, converting the attack into 130% Total AD + 30% AP magic damage with bonus Attack Speed.",
-      "scalingSummary": "3 empowered AoE magic autos per rotation (130% Total AD + 30% AP per hit)"
+      "description": "After using an ability, gains a charge (max 3 charges). His next attack expends a charge to whirl his chains, causing the effects below: - Deals 81 magic damage ( 130% + 30% ) to the primary target. - Deals 25 magic damage ( 40% + 20% ) to other nearby enemies. - Gains 125% Attack Speed while he has at least 1 charge. Deals 100% damage to monsters. Executes minions below 25 Health when they are secondary targets. Only damage against the primary target can Critically Strike . <button class=\"wrm2-"
     },
     "abilities": [
       {
@@ -4682,14 +4639,14 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "aatrox_passive",
-      "name": "Aatrox — Innate Passive",
+      "name": "Deathbringer Stance",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10020001_Aatrox_Passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Enhances his attack every 24 seconds to deal bonus physical damage equal to 4-13% ( ) of the target's Maximum Health and heals himself for the same amount. Deathbringer Stance's cooldown is reduced by 3 seconds when Aatrox hits a Champion or large monster with an attack or ability. Max 50 damage against monsters. Healing reduced to 60% against minions. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "aatrox_q",
-        "name": "暗裔利刃",
+        "name": "The Darkin Blade",
         "damageType": "physical",
         "base": [
           10.0,
@@ -4714,16 +4671,16 @@
           8.0,
           6.0
         ],
-        "hits": 1,
+        "hits": 3,
         "canCrit": false,
-        "source": "cn-7.3-tooltip",
+        "source": "global-7.3g-capture+wr-meta",
         "parseNotes": [
-          "ratio varies by rank; per-rank table kept"
+          "Text screen L1=57 (=10 + 0.75*62 totalAD); 3 casts (+25% each), sweetspot +60%."
         ]
       },
       {
         "id": "aatrox_w",
-        "name": "恶火束链",
+        "name": "Infernal Chains",
         "damageType": "physical",
         "base": [
           25.0,
@@ -4742,7 +4699,56 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "global-7.3g-capture+wr-meta",
+        "parseNotes": [
+          "Pullback after 1.5s deals damage a second time."
+        ]
+      },
+      {
+        "id": "aatrox_e",
+        "name": "Umbral Dash",
+        "damageType": "physical",
+        "base": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scaling": {},
+        "cooldown": [
+          8.0,
+          7.0,
+          6.0,
+          5.0
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "source": "global-7.3g-capture+wr-meta",
+        "parseNotes": [
+          "19/21/23/25% physical vamp vs champions (+50% during R); resets auto attack."
+        ]
+      },
+      {
+        "id": "aatrox_r",
+        "name": "World Ender",
+        "damageType": "physical",
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scaling": {},
+        "cooldown": [
+          75.0,
+          65.0,
+          55.0
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "source": "global-7.3g-capture+wr-meta",
+        "parseNotes": [
+          "10s buff: +30/40/50% AD, +25/35/45% healing, +60/75/90% MS, +50% E physical vamp."
+        ]
       }
     ],
     "rawSkills": [
@@ -5174,14 +5180,14 @@
     "archetype": "ADAssassin",
     "passive": {
       "id": "akali_passive",
-      "name": "Akali — Innate Passive",
+      "name": "Assassin'S Mark",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10310001_Akali_P.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Dealing active ability damage to a champion reveals a ring for 4 seconds. Crossing the ring empowers Akali's next attack to gain 100 range, deal 25-165 bonus magic damage (25 (+12 ) + 60% bonus + 65% ). Gains 30/40/50/60% Movement Speed while moving toward the ring. Upon crossing the ring, she gains 30/40/50/60% Movement Speed while moving toward enemy champions for 2 seconds. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "akali_q",
-        "name": "我流奥义！寒影",
+        "name": "Five Point Strike",
         "damageType": "magic",
         "base": [
           35.0,
@@ -5194,18 +5200,18 @@
           "totalAD": 0.65
         },
         "cooldown": [
-          1.0,
-          1.0,
-          1.0,
-          1.0
+          1.5,
+          1.5,
+          1.5,
+          1.5
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "wr-meta-7.3g"
       },
       {
         "id": "akali_e",
-        "name": "我流奥义！隼舞",
+        "name": "Shuriken Flip",
         "damageType": "magic",
         "base": [
           30.0,
@@ -5232,7 +5238,7 @@
       },
       {
         "id": "akali_r",
-        "name": "我流秘奥义！表里杀缭乱",
+        "name": "Perfect Execution",
         "damageType": "magic",
         "base": [
           80.0,
@@ -8590,9 +8596,9 @@
     "englishVerified": true,
     "passive": {
       "id": "darius_passive",
-      "name": "Darius — Innate Passive",
+      "name": "Hemorrhage",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10710001_darius_passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Attacks cause enemies to bleed, dealing 18~46 physical damage ( ) + 40% bonus ) over 5 seconds. Can stack up to 5 times. Upon reaching full stacks, Darius gains Noxian Might for 5 seconds, gaining 32~236 Attack Damage ( ) and applying full stacks of Hemorrhage instead of 1. Deals 180% dmg to monsters. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
@@ -8600,85 +8606,107 @@
         "name": "Decimate",
         "damageType": "physical",
         "base": [
-          40,
-          70,
-          100,
-          130
+          50.0,
+          90.0,
+          130.0,
+          170.0
         ],
         "scaling": {
-          "totalAD": 1.0
+          "totalAD": 1.225
+        },
+        "scalingByRank": {
+          "totalAD": [
+            1.0,
+            1.15,
+            1.3,
+            1.45
+          ]
         },
         "cooldown": [
-          9,
-          8,
-          7,
-          6
+          9.5,
+          8.0,
+          6.5,
+          5.0
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "wr-meta-7.3g"
       },
       {
         "id": "darius_w",
         "name": "Crippling Strike",
         "damageType": "physical",
         "base": [
-          20,
-          35,
-          50,
-          65
+          0.0,
+          0.0,
+          0.0,
+          0.0
         ],
         "scaling": {
-          "totalAD": 1.0
+          "totalAD": 0.45
+        },
+        "scalingByRank": {
+          "totalAD": [
+            0.3,
+            0.4,
+            0.5,
+            0.6
+          ]
         },
         "cooldown": [
-          5,
-          4.5,
-          4,
-          3.5
+          5.5,
+          5.5,
+          5.5,
+          5.5
         ],
         "hits": 1,
         "canCrit": false,
-        "triggersOnHit": true
+        "source": "wr-meta-7.3g"
       },
       {
         "id": "darius_e",
         "name": "Apprehend",
         "damageType": "physical",
         "base": [
-          0,
-          0,
-          0,
-          0
+          0.0,
+          0.0,
+          0.0,
+          0.0
         ],
         "scaling": {},
         "cooldown": [
-          18,
-          16,
-          14,
-          12
+          18.0,
+          16.0,
+          14.0,
+          12.0
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "wr-meta-7.3g",
+        "parseNotes": [
+          "Passive: 15/22/29/36% Armor Penetration."
+        ]
       },
       {
         "id": "darius_r",
         "name": "Noxian Guillotine",
         "damageType": "true",
         "base": [
-          125,
-          200,
-          275
+          125.0,
+          250.0,
+          375.0
         ],
         "scaling": {
           "bonusAD": 0.75
         },
         "cooldown": [
-          100,
-          80,
-          60
+          70.0,
+          65.0,
+          60.0
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "wr-meta-7.3g"
       }
     ],
     "rawSkills": [
@@ -9081,14 +9109,14 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "dr_mundo_passive",
-      "name": "Dr. Mundo — Innate Passive",
+      "name": "Goes Where He Pleases",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10620001_newmundo_passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Resist the first immobilizing effects, losing 3% current Health instead and dropping a Chemical Canister nearby. Retrieving the Canister reduces the cooldown by 10 seconds and heals Dr. Mundo for 4% of his maximum health . Regenerates 1% of his Maximum Health every 5 seconds. Enemy champions destroy the Canister if they reach it first. Cooldown: 40s. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "dr_mundo_q",
-        "name": "病毒屠刀",
+        "name": "Infected Bonesaw",
         "damageType": "magic",
         "base": [
           0.0,
@@ -9121,7 +9149,7 @@
       },
       {
         "id": "dr_mundo_w",
-        "name": "电击疗法",
+        "name": "Heart Zapper",
         "damageType": "magic",
         "base": [
           20.0,
@@ -9145,7 +9173,7 @@
       },
       {
         "id": "dr_mundo_e",
-        "name": "大力行医",
+        "name": "Blunt Force Trauma",
         "damageType": "physical",
         "base": [
           5.0,
@@ -10530,20 +10558,20 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "fiora_passive",
-      "name": "Fiora — Innate Passive",
+      "name": "Duelist'S Dance",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10320001_fiora_Passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "After 2 seconds (scales with Grand Challenge's level), Reveals Vitals on nearby enemy champions. Striking a Vital deals 4% (4% + 0.055% bonus ) of the target's max Health as true damage , heals Fiora for 45 Health (+5 ), and grants her 30% Movement Speed (scales with Grand Challenge's level), decaying over 1.75s. Reveals a new Vitals after striking one, or after 16.75s. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "fiora_q",
-        "name": "破空斩",
+        "name": "Lunge",
         "damageType": "physical",
         "base": [
           75.0,
           85.0,
           95.0,
-          105.0
+          100.0
         ],
         "scaling": {
           "bonusAD": 1.175
@@ -10565,14 +10593,14 @@
         "hits": 1,
         "canCrit": false,
         "triggersOnHit": true,
-        "source": "cn-7.3-tooltip",
+        "source": "wr-meta-7.3g",
         "parseNotes": [
           "ratio varies by rank; per-rank table kept"
         ]
       },
       {
         "id": "fiora_w",
-        "name": "劳伦特心眼刀",
+        "name": "Riposte",
         "damageType": "magic",
         "base": [
           120.0,
@@ -10594,8 +10622,42 @@
         "source": "cn-7.3-tooltip"
       },
       {
+        "id": "fiora_e",
+        "name": "Bladework",
+        "damageType": "physical",
+        "base": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scaling": {
+          "totalAD": 0.85
+        },
+        "scalingByRank": {
+          "totalAD": [
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ]
+        },
+        "cooldown": [
+          11.0,
+          9.0,
+          7.0,
+          5.0
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "source": "wr-meta-7.3g",
+        "parseNotes": [
+          "2nd empowered attack crits for 170/180/190/200% damage (+70..100% extra AD)."
+        ]
+      },
+      {
         "id": "fiora_r",
-        "name": "无双挑战",
+        "name": "Grand Challenge",
         "damageType": "true",
         "base": [
           0.0,
@@ -11506,14 +11568,14 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "gragas_passive",
-      "name": "Gragas — Innate Passive",
+      "name": "Happy Hour",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10890001_Gragas_Passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "8/7/6/5s Casting an ability restores 55 Health ( 8.5% ). <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "gragas_q",
-        "name": "滚动酒桶",
+        "name": "Barrel Roll",
         "damageType": "magic",
         "base": [
           65.0,
@@ -11536,7 +11598,7 @@
       },
       {
         "id": "gragas_w",
-        "name": "醉酒狂暴",
+        "name": "Drunken Rage",
         "damageType": "magic",
         "base": [
           35.0,
@@ -11559,7 +11621,7 @@
       },
       {
         "id": "gragas_e",
-        "name": "肉弹冲击",
+        "name": "Body Slam",
         "damageType": "magic",
         "base": [
           70.0,
@@ -11582,7 +11644,7 @@
       },
       {
         "id": "gragas_r",
-        "name": "爆破酒桶",
+        "name": "Explosive Cask",
         "damageType": "magic",
         "base": [
           200.0,
@@ -12008,9 +12070,9 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "gwen_passive",
-      "name": "Gwen — Innate Passive",
+      "name": "A Thousand Cuts",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10540001_Gwen_P.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Attacks deal bonus magic damage equal to 1% (1% + 0.005% ) of the target's maximum health. Heals for 70% of the damage this ability deals to champion, up to 12 (12 + 7% ). Deals a max of 2 magic damage (2 + 3% ) against monsters. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
@@ -12988,14 +13050,14 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "irelia_passive",
-      "name": "Irelia — Innate Passive",
+      "name": "Ionian Fervor",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10940001_Irelia_Passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Hitting enemies with abilities grant 11-25% ( ) bonus Attack Speed for 6 seconds, stacking up to 4 times At max stacks, attacks deal an additional 10 magic damage (10~80 ( ) + 20% bonus ) on hit . Attacking enemy champions refreshes the duration. An ability grants multiple stacks upon hitting multiple champions. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "irelia_q",
-        "name": "利刃冲击",
+        "name": "Bladesurge",
         "damageType": "physical",
         "base": [
           10.0,
@@ -13004,21 +13066,22 @@
           100.0
         ],
         "scaling": {
-          "totalAD": 0.65
+          "totalAD": 0.8
         },
         "cooldown": [
-          9.0,
           8.0,
           7.0,
-          6.0
+          6.0,
+          5.0
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "wr-meta-7.3g",
+        "triggersOnHit": true
       },
       {
         "id": "irelia_w",
-        "name": "距破之舞",
+        "name": "Defiant Dance",
         "damageType": "physical",
         "base": [
           20.0,
@@ -13042,7 +13105,7 @@
       },
       {
         "id": "irelia_e",
-        "name": "比翼双刃",
+        "name": "Flawless Duet",
         "damageType": "magic",
         "base": [
           80.0,
@@ -13065,7 +13128,7 @@
       },
       {
         "id": "irelia_r",
-        "name": "先锋之刃",
+        "name": "Vanguard'S Edge",
         "damageType": "magic",
         "base": [
           125.0,
@@ -14319,37 +14382,37 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "kalista_passive",
-      "name": "Kalista — Innate Passive",
+      "name": "Martial Poise",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11340001_Kallista_Passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "When Kalista winds up her attacks, moving the left joystick will cause her to dash for a short distance in that direction after she throws her spear. When the game starts, she can choose an ally to become her Oathsworn . Kalista cannot change her Oathsworn. Once Kalista launches her attacks, they cannot be canceled. Her dash speed and distance scale with boot tier. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "kalista_q",
-        "name": "穿刺",
+        "name": "Pierce",
         "damageType": "physical",
         "base": [
-          70.0,
-          135.0,
-          200.0,
-          265.0
+          30.0,
+          110.0,
+          190.0,
+          270.0
         ],
         "scaling": {
           "totalAD": 1.1
         },
         "cooldown": [
           8.0,
+          7.5,
           7.0,
-          7.0,
-          6.0
+          6.5
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "wr-meta-7.3g"
       },
       {
         "id": "kalista_e",
-        "name": "撕裂",
+        "name": "Rend",
         "damageType": "physical",
         "base": [
           30.0,
@@ -15215,14 +15278,14 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "kayle_passive",
-      "name": "Kayle — Innate Passive",
+      "name": "Divine Ascent",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10410001_Kayle_Passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Kayle ascends as she gains levels. Level 1: Attack grants 4% Attack Speed (4% + 1% ) for 5 seconds, stacking up to 5 times. Gains 8% Movement Speed at max stacks. Passive hit bonus magic damage 12 (12/15/18/21 + 15% ) Level 5: Attack range is increased to 525. Level 9: Attacks fire waves of flame at max stacks, dealing passive damage of Starfire Spellblade . Level 13: Attack range is increased to 575. The bonus from reaching max stacks becomes permanent. <button class=\"wrm2-cb-skill wrm2-game-ic"
     },
     "abilities": [
       {
         "id": "kayle_q",
-        "name": "耀焰冲击",
+        "name": "Radiant Blast",
         "damageType": "magic",
         "base": [
           60.0,
@@ -15246,7 +15309,7 @@
       },
       {
         "id": "kayle_e",
-        "name": "星火符刃",
+        "name": "Starfire Spellblade",
         "damageType": "magic",
         "base": [
           8.0,
@@ -15260,17 +15323,17 @@
         },
         "cooldown": [
           8.0,
+          7.5,
           7.0,
-          7.0,
-          6.0
+          6.5
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "wr-meta-7.3g"
       },
       {
         "id": "kayle_r",
-        "name": "圣裁之刻",
+        "name": "Divine Judgment",
         "damageType": "magic",
         "base": [
           150.0,
@@ -15437,14 +15500,14 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "kennen_passive",
-      "name": "Kennen — Innate Passive",
+      "name": "Mark Of The Storm",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10610001_kennen_Passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Hitting enemies with abilities places a Mark of the Storm on them for 6 seconds. At 3 stacks, the enemy is stunned for 1.25 seconds and Kennen gains 25 Energy . Stunning an enemy multiple times within 6 seconds reduces the stun duration to 0.5 seconds . <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "kennen_q",
-        "name": "奥义！千鸟",
+        "name": "Thundering Shuriken",
         "damageType": "magic",
         "base": [
           75.0,
@@ -15467,7 +15530,7 @@
       },
       {
         "id": "kennen_w",
-        "name": "奥义！电刃",
+        "name": "Electrical Surge",
         "damageType": "magic",
         "base": [
           55.0,
@@ -15504,7 +15567,7 @@
       },
       {
         "id": "kennen_e",
-        "name": "奥义！雷铠",
+        "name": "Lightning Rush",
         "damageType": "magic",
         "base": [
           70.0,
@@ -15527,7 +15590,7 @@
       },
       {
         "id": "kennen_r",
-        "name": "秘奥义！万雷天牢引",
+        "name": "Slicing Maelstrom",
         "damageType": "magic",
         "base": [
           20.0,
@@ -17963,14 +18026,14 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "malphite_passive",
-      "name": "Malphite — Innate Passive",
+      "name": "Granite Shield",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10830001_malphite_passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Shield 72 damage ( 10% maximum ) after not taking damage for 8/7/6s (at levels 1/5/11). <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "malphite_q",
-        "name": "地震碎片",
+        "name": "Seismic Shard",
         "damageType": "magic",
         "base": [
           70.0,
@@ -17993,7 +18056,7 @@
       },
       {
         "id": "malphite_w",
-        "name": "雷霆拍击",
+        "name": "Thunderclap",
         "damageType": "physical",
         "base": [
           20.0,
@@ -18020,7 +18083,7 @@
       },
       {
         "id": "malphite_e",
-        "name": "大地震颤",
+        "name": "Ground Slam",
         "damageType": "magic",
         "base": [
           60.0,
@@ -18044,7 +18107,7 @@
       },
       {
         "id": "malphite_r",
-        "name": "势不可挡",
+        "name": "Unstoppable Force",
         "damageType": "magic",
         "base": [
           200.0,
@@ -19771,14 +19834,14 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "nasus_passive",
-      "name": "Nasus — Innate Passive",
+      "name": "Soul Eater",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10650001_Nasus_Passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Gains 6/12/18/24% (increased by level 1/5/9/13) Physical Vamp . <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "nasus_q",
-        "name": "汲魂痛击",
+        "name": "Siphoning Strike",
         "damageType": "physical",
         "base": [
           20.0,
@@ -19802,7 +19865,7 @@
       },
       {
         "id": "nasus_e",
-        "name": "灵魂烈焰",
+        "name": "Spirit Fire",
         "damageType": "magic",
         "base": [
           50.0,
@@ -19824,6 +19887,38 @@
         "source": "cn-7.3-tooltip",
         "parseNotes": [
           "1 conditional/other-target damage instance(s) not counted"
+        ]
+      },
+      {
+        "id": "nasus_r",
+        "name": "Fury of the Sands",
+        "damageType": "magic",
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scaling": {
+          "targetMaxHP": 0.04,
+          "ap": 0.0001
+        },
+        "scalingByRank": {
+          "targetMaxHP": [
+            0.03,
+            0.04,
+            0.05
+          ]
+        },
+        "cooldown": [
+          90.0,
+          80.0,
+          70.0
+        ],
+        "hits": 5,
+        "canCrit": false,
+        "source": "wr-meta-7.3g",
+        "parseNotes": [
+          "12s aura: 3/4/5% target max HP per sec (50% Q CD reduction, +300/450/600 HP, +40/55/70 AR/MR)."
         ]
       }
     ],
@@ -19973,14 +20068,14 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "nautilus_passive",
-      "name": "Nautilus — Innate Passive",
+      "name": "Staggering Blow",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11320001_Nautilus_StaggeringBlow.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Attacks deal an additional 125 physical damage ( ) and root the target gor 1 - 1.75s ( ) seconds. 6s cooldown on the same target. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "nautilus_q",
-        "name": "疏通航道",
+        "name": "Dredge Line",
         "damageType": "magic",
         "base": [
           90.0,
@@ -20003,7 +20098,7 @@
       },
       {
         "id": "nautilus_w",
-        "name": "泰坦之怒",
+        "name": "Titan'S Wrath",
         "damageType": "magic",
         "base": [
           50.0,
@@ -20026,7 +20121,7 @@
       },
       {
         "id": "nautilus_e",
-        "name": "暗流涌动",
+        "name": "Riptide",
         "damageType": "magic",
         "base": [
           70.0,
@@ -20049,7 +20144,7 @@
       },
       {
         "id": "nautilus_r",
-        "name": "深海冲击",
+        "name": "Depth Charge",
         "damageType": "magic",
         "base": [
           150.0,
@@ -21365,14 +21460,14 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "olaf_passive",
-      "name": "Olaf — Innate Passive",
+      "name": "Berserker Rage",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11060001_Olaf_Passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Gains 1% Attack Speed ( ) and 0.2% Physical Vamp ( ) per 1% of his missing Health , capped at 70% Attack Speed ( ) and 15% Physical Vamp ( ) after losing 70% of his Health. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "olaf_q",
-        "name": "逆流投掷",
+        "name": "Undertow",
         "damageType": "physical",
         "base": [
           50.0,
@@ -21395,7 +21490,7 @@
       },
       {
         "id": "olaf_e",
-        "name": "鲁莽挥击",
+        "name": "Reckless Swing",
         "damageType": "true",
         "base": [
           45.0,
@@ -21808,14 +21903,14 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "pantheon_passive",
-      "name": "Pantheon — Innate Passive",
+      "name": "Mortal Will",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10300001_Pantheon_AbilityIcons_Passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "After 5 seconds or abilities Pantheon's next basic ability is enhanced. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "pantheon_q",
-        "name": "贯星长枪",
+        "name": "Comet Spear",
         "damageType": "physical",
         "base": [
           80.0,
@@ -21841,7 +21936,7 @@
       },
       {
         "id": "pantheon_w",
-        "name": "斗盾跃击",
+        "name": "Shield Vault",
         "damageType": "physical",
         "base": [
           70.0,
@@ -21867,7 +21962,7 @@
       },
       {
         "id": "pantheon_e",
-        "name": "神佑枪阵",
+        "name": "Aegis Assault",
         "damageType": "physical",
         "base": [
           64.0,
@@ -21890,7 +21985,7 @@
       },
       {
         "id": "pantheon_e_2",
-        "name": "神佑枪阵 (part 2)",
+        "name": "Aegis Assault",
         "damageType": "physical",
         "base": [
           60.0,
@@ -21917,14 +22012,16 @@
       },
       {
         "id": "pantheon_r",
-        "name": "大荒星陨",
-        "damageType": "physical",
+        "name": "Grand Starfall",
+        "damageType": "magic",
         "base": [
-          40.0,
-          40.0,
-          40.0
+          300.0,
+          500.0,
+          700.0
         ],
-        "scaling": {},
+        "scaling": {
+          "ap": 1.0
+        },
         "cooldown": [
           90.0,
           80.0,
@@ -21932,7 +22029,7 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip",
+        "source": "wr-meta-7.3g",
         "parseNotes": [
           "unparsed term '贯星长枪伤害'",
           "1 conditional/other-target damage instance(s) not counted"
@@ -22087,14 +22184,38 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "poppy_passive",
-      "name": "Poppy — Innate Passive",
+      "name": "Iron Ambassador",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10760001_Poppy_Passive1.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Every 12 seconds ( ), Poppy's next attack throws her buckler, gaining 350 Attack Range and dealing 20 bonus magic damage ( ). The buckler ricochets off the target, landing nearby for 4 seconds. Poppy can pick it up to gain a shield that absorbs 86 damage ( 13% of max Health ) ( ) for 3 second(s). If the buckler kills the target or if the target dies before being hit, it automatically returns to Poppy. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
+        "id": "poppy_q",
+        "name": "Hammer Shock",
+        "damageType": "physical",
+        "base": [
+          100.0,
+          140.0,
+          180.0,
+          220.0
+        ],
+        "scaling": {
+          "bonusAD": 1.8,
+          "targetMaxHP": 0.18
+        },
+        "cooldown": [
+          7.0,
+          6.0,
+          5.0,
+          4.0
+        ],
+        "hits": 2,
+        "canCrit": false,
+        "source": "wr-meta-7.3g"
+      },
+      {
         "id": "poppy_w",
-        "name": "坚定风采",
+        "name": "Steadfast Presence",
         "damageType": "magic",
         "base": [
           95.0,
@@ -22107,17 +22228,17 @@
         },
         "cooldown": [
           19.0,
-          16.0,
+          16.5,
           14.0,
-          11.0
+          11.5
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "wr-meta-7.3g"
       },
       {
         "id": "poppy_e",
-        "name": "英勇冲锋",
+        "name": "Heroic Charge",
         "damageType": "physical",
         "base": [
           75.0,
@@ -22143,7 +22264,7 @@
       },
       {
         "id": "poppy_r",
-        "name": "持卫的裁决",
+        "name": "Keeper'S Verdict",
         "damageType": "physical",
         "base": [
           200.0,
@@ -23422,14 +23543,14 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "riven_passive",
-      "name": "Riven — Innate Passive",
+      "name": "Runic Blade",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10920001_Riven_Passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Abilities charge Riven's blade up to 3 times. Attacks expend charges to deal 15 physical damage ( 22% + 2% ( )). Bonus damage to structures is reduced to 50%. Bonus damage to monsters is reduced to 65%. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "riven_q",
-        "name": "折翼之舞",
+        "name": "Broken Wings",
         "damageType": "physical",
         "base": [
           30.0,
@@ -23463,7 +23584,7 @@
       },
       {
         "id": "riven_w",
-        "name": "震魂怒吼",
+        "name": "Ki Burst",
         "damageType": "physical",
         "base": [
           55.0,
@@ -23486,7 +23607,7 @@
       },
       {
         "id": "riven_r",
-        "name": "放逐之锋",
+        "name": "Blade Of The Exile",
         "damageType": "physical",
         "base": [
           300.0,
@@ -24582,14 +24703,49 @@
     "archetype": "VanguardTank",
     "passive": {
       "id": "shen_passive",
-      "name": "Shen — Innate Passive",
+      "name": "Ki Barrier",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11180001_Shen-Passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Gains a shield that absorbs 51-100 ( ) damage (51-100 ( ) + 14% bonus ) for 2.5 seconds after completing an ability. If the ability affected at least one champion, Ki Barrier's cooldown is reduced by 4.3 seconds. Gains 10/12.5/15 ( ) energy when Shen's abilities damage an enemy. Cooldown: 10s. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
+        "id": "shen_q",
+        "name": "Twilight Assault",
+        "damageType": "magic",
+        "base": [
+          36.0,
+          36.0,
+          36.0,
+          36.0
+        ],
+        "scaling": {
+          "targetMaxHP": 0.145,
+          "ap": 0.05
+        },
+        "scalingByRank": {
+          "targetMaxHP": [
+            0.12,
+            0.135,
+            0.15,
+            0.165
+          ]
+        },
+        "cooldown": [
+          8.0,
+          7.0,
+          6.0,
+          5.0
+        ],
+        "hits": 3,
+        "canCrit": false,
+        "source": "wr-meta-7.3g",
+        "parseNotes": [
+          "3 empowered autos (~avg non-drag & drag-through 3-7% target max HP)."
+        ]
+      },
+      {
         "id": "shen_e",
-        "name": "奥义！影缚",
+        "name": "Shadow Dash",
         "damageType": "physical",
         "base": [
           60.0,
@@ -24597,7 +24753,9 @@
           120.0,
           150.0
         ],
-        "scaling": {},
+        "scaling": {
+          "bonusHP": 0.15
+        },
         "cooldown": [
           16.0,
           14.0,
@@ -24606,7 +24764,7 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip",
+        "source": "wr-meta-7.3g",
         "parseNotes": [
           "unmapped ratio '15%额外'"
         ]
@@ -24981,14 +25139,14 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "singed_passive",
-      "name": "Singed — Innate Passive",
+      "name": "Noxious Slipstream",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10960001_Singed_Passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Draft off of nearby champions, gaining 20% bonus Movement Speed for 2 seconds. Each champion has a 10 second cooldown. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "singed_q",
-        "name": "剧毒踪迹",
+        "name": "Poison Trail",
         "damageType": "magic",
         "base": [
           20.0,
@@ -25012,7 +25170,7 @@
       },
       {
         "id": "singed_w",
-        "name": "强力粘胶",
+        "name": "Mega Adhesive",
         "damageType": "magic",
         "base": [
           50.0,
@@ -25032,6 +25190,38 @@
         "hits": 1,
         "canCrit": false,
         "source": "cn-7.3-tooltip"
+      },
+      {
+        "id": "singed_e",
+        "name": "Fling",
+        "damageType": "magic",
+        "base": [
+          40.0,
+          60.0,
+          80.0,
+          100.0
+        ],
+        "scaling": {
+          "ap": 0.5,
+          "targetMaxHP": 0.065
+        },
+        "scalingByRank": {
+          "targetMaxHP": [
+            0.05,
+            0.06,
+            0.07,
+            0.08
+          ]
+        },
+        "cooldown": [
+          13.0,
+          13.0,
+          13.0,
+          13.0
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "source": "wr-meta-7.3g"
       }
     ],
     "rawSkills": [
@@ -25391,14 +25581,14 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "skarner_passive",
-      "name": "Skarner — Innate Passive",
+      "name": "Threads Of Vibration",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11170001_Skarner_P.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Skarner's attacks, Shattered Earth , Upheaval , and Impale apply Quaking to targets for 4 second(s) (max 3 stacks). At 3 stacks of Quaking , enemies take 5%–10% ( ) of their max Health as magic damage over its duration. Deals up to 100–450 damage ( ) against monsters. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "skarner_q",
-        "name": "撼地",
+        "name": "Shattered Earth",
         "damageType": "physical",
         "base": [
           15.0,
@@ -25424,7 +25614,7 @@
       },
       {
         "id": "skarner_w",
-        "name": "震地壁垒",
+        "name": "Seismic Bastion",
         "damageType": "magic",
         "base": [
           50.0,
@@ -25447,7 +25637,7 @@
       },
       {
         "id": "skarner_e",
-        "name": "以绪塔尔冲击",
+        "name": "Ixtal'S Impact",
         "damageType": "physical",
         "base": [
           60.0,
@@ -25471,7 +25661,7 @@
       },
       {
         "id": "skarner_r",
-        "name": "毒刺贯体",
+        "name": "Impale",
         "damageType": "magic",
         "base": [
           150.0,
@@ -27004,14 +27194,14 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "teemo_passive",
-      "name": "Teemo — Innate Passive",
+      "name": "Toxic Shot",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10460001_Teemo_E.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Attacks deal 8~36 bonus magic damage ((8 + × 2) + 20% ) on impact and an additional 8~50 magic damage ((8 + × 2) + 9% ) each second for 4 seconds. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "teemo_q",
-        "name": "致盲吹箭",
+        "name": "Blinding Dart",
         "damageType": "magic",
         "base": [
           50.0,
@@ -27035,7 +27225,7 @@
       },
       {
         "id": "teemo_r",
-        "name": "种蘑菇",
+        "name": "Noxious Trap",
         "damageType": "magic",
         "base": [
           225.0,
@@ -27646,14 +27836,14 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "tryndamere_passive",
-      "name": "Tryndamere — Innate Passive",
+      "name": "Battle Fury",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10150501_Tryndamere_beidong.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Each point of Fury grants 0.5% Critical Rate . Gains 5 Fury for an attack, 10 Fury for a Critical Strike , and 15 Fury for killing a unit. After 8 seconds of being out of combat, Tryndamere loses 5 Fury every second. Every 1% Critical Rate above 100% is converted into 1 Attack Damage. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "tryndamere_e",
-        "name": "旋风斩",
+        "name": "Spinning Slash",
         "damageType": "physical",
         "base": [
           80.0,
@@ -28232,14 +28422,14 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "urgot_passive",
-      "name": "Urgot — Innate Passive",
+      "name": "Echoing Flames",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11020001_Urgot_Passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Urgot's attacks and Purge periodically trigger blasts from his leg cannons, dealing 37 (60/75/90/105% ) + 3/4/5/6% (increase at level 1/5/9/13) of the target's max health as physical damage . (15/8/4/2s ( ) cooldown per leg). Deals 100 ( ) max damage against monsters. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "urgot_q",
-        "name": "腐蚀电荷",
+        "name": "Corrosive Charge",
         "damageType": "physical",
         "base": [
           40.0,
@@ -28262,7 +28452,7 @@
       },
       {
         "id": "urgot_w",
-        "name": "净除",
+        "name": "Purge",
         "damageType": "physical",
         "base": [
           10.0,
@@ -28285,19 +28475,19 @@
           12.0,
           8.0,
           4.0,
-          0.0
+          0.5
         ],
         "hits": 1,
         "canCrit": false,
         "triggersOnHit": true,
-        "source": "cn-7.3-tooltip",
+        "source": "wr-meta-7.3g",
         "parseNotes": [
           "ratio varies by rank; per-rank table kept"
         ]
       },
       {
         "id": "urgot_e",
-        "name": "鄙弃",
+        "name": "Disdain",
         "damageType": "physical",
         "base": [
           90.0,
@@ -28320,7 +28510,7 @@
       },
       {
         "id": "urgot_r",
-        "name": "超越死亡的恐惧",
+        "name": "Fear Beyond Death",
         "damageType": "physical",
         "base": [
           100.0,
@@ -28745,14 +28935,14 @@
     "archetype": "CritMarksman",
     "passive": {
       "id": "vayne_passive",
-      "name": "Vayne — Innate Passive",
+      "name": "Night Hunter",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10100501_Vayne_P.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Gains 10/15/20 Movement Speed ( ) when moving towards enemy champions. Final Hour: Gains 70 Movement Speed instead. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "vayne_q",
-        "name": "闪避突袭",
+        "name": "Tumble",
         "damageType": "physical",
         "base": [
           30.0,
@@ -28786,7 +28976,7 @@
       },
       {
         "id": "vayne_w",
-        "name": "圣银弩箭",
+        "name": "Silver Bolts",
         "damageType": "true",
         "base": [
           0.0,
@@ -28820,7 +29010,7 @@
       },
       {
         "id": "vayne_e",
-        "name": "恶魔审判",
+        "name": "Condemn",
         "damageType": "physical",
         "base": [
           50.0,
@@ -30443,14 +30633,14 @@
     "archetype": "APMage",
     "passive": {
       "id": "vladimir_passive",
-      "name": "Vladimir — Innate Passive",
+      "name": "Crimson Pact",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10900001_Vladimir_Passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Gains Ability Power equal to 5% of Health and Bonus Health equal to 150% of Ability Power (Both effects do not mutually stack). <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "vladimir_q",
-        "name": "鲜血转换",
+        "name": "Transfusion",
         "damageType": "magic",
         "base": [
           70.0,
@@ -30463,9 +30653,9 @@
         },
         "cooldown": [
           9.0,
-          7.0,
+          7.5,
           6.0,
-          4.0
+          4.5
         ],
         "hits": 1,
         "canCrit": false,
@@ -30473,7 +30663,7 @@
       },
       {
         "id": "vladimir_w",
-        "name": "血红之池",
+        "name": "Sanguine Pool",
         "damageType": "magic",
         "base": [
           20.0,
@@ -30482,7 +30672,7 @@
           80.0
         ],
         "scaling": {
-          "maxHP": 0.02
+          "bonusHP": 0.02
         },
         "cooldown": [
           25.0,
@@ -30496,7 +30686,7 @@
       },
       {
         "id": "vladimir_e",
-        "name": "血之潮汐",
+        "name": "Tides Of Blood",
         "damageType": "magic",
         "base": [
           30.0,
@@ -30506,21 +30696,21 @@
         ],
         "scaling": {
           "ap": 0.35,
-          "maxHP": 0.03
+          "bonusHP": 0.03
         },
         "cooldown": [
-          12.0,
+          12.5,
           10.0,
-          7.0,
+          7.5,
           5.0
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "wr-meta-7.3g"
       },
       {
         "id": "vladimir_r",
-        "name": "血之瘟疫",
+        "name": "Hemoplague",
         "damageType": "magic",
         "base": [
           150.0,
@@ -31609,14 +31799,14 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "yasuo_passive",
-      "name": "Yasuo — Innate Passive",
+      "name": "Way Of The Wanderer",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10370001_yasuo_passive.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Resolve: Moving builds Flow, which is tracked on Yasuo's resource bar. At max Flow, damage from a champion or monster grants a shield that absorbs 77-630 damage ( ) and lasts 1 seconds. Intent: Yasuo's Critical Rate is doubled, but Critical Strikes only deal 95% Critical Damage . Gains 0.5 bonus Attack Damage for every 1% Critical Rate above 100%. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "yasuo_q",
-        "name": "斩钢闪",
+        "name": "Steel Tempest",
         "damageType": "physical",
         "base": [
           20.0,
@@ -31640,31 +31830,31 @@
       },
       {
         "id": "yasuo_e",
-        "name": "踏前斩",
+        "name": "Sweeping Blade",
         "damageType": "magic",
         "base": [
           70.0,
-          80.0,
           90.0,
-          100.0
+          110.0,
+          130.0
         ],
         "scaling": {
           "ap": 0.6,
           "bonusAD": 0.2
         },
         "cooldown": [
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0.4,
+          0.3,
+          0.2,
+          0.1
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "cn-7.3-tooltip"
+        "source": "wr-meta-7.3g"
       },
       {
         "id": "yasuo_r",
-        "name": "狂风绝息斩",
+        "name": "Last Breath",
         "damageType": "physical",
         "base": [
           200.0,
@@ -31833,14 +32023,14 @@
     "archetype": "ADFighter",
     "passive": {
       "id": "yone_passive",
-      "name": "Yone — Innate Passive",
+      "name": "Way Of The Hunter",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/10690001_P.png",
-      "description": "Innate champion passive (base stats and scaling curves synced from Patch 7.3g; full English tooltip pending calibration)."
+      "description": "Steel and Spirit: Every other attack deals 50% of the attack's damage as magic damage instead. Intent: Yone's Critical Rate is doubled, but his Critical Strikes deal only 90% Critical Damage . Gains 0.5 bonus Attack Damage for every 1% Critical Rate above 100%. <button class=\"wrm2-cb-skill wrm2-game-icon\" type=\"button\""
     },
     "abilities": [
       {
         "id": "yone_q",
-        "name": "错玉切",
+        "name": "Mortal Steel",
         "damageType": "physical",
         "base": [
           30.0,
@@ -31863,8 +32053,42 @@
         ]
       },
       {
+        "id": "yone_w",
+        "name": "Spirit Cleave",
+        "damageType": "magic",
+        "base": [
+          20.0,
+          35.0,
+          50.0,
+          65.0
+        ],
+        "scaling": {
+          "targetMaxHP": 0.105
+        },
+        "scalingByRank": {
+          "targetMaxHP": [
+            0.09,
+            0.1,
+            0.11,
+            0.12
+          ]
+        },
+        "cooldown": [
+          14.0,
+          14.0,
+          14.0,
+          14.0
+        ],
+        "hits": 1,
+        "canCrit": false,
+        "source": "wr-meta-7.3g",
+        "parseNotes": [
+          "Also grants 40/55/70/85 (+60% bonus AD) shield amplified vs champions."
+        ]
+      },
+      {
         "id": "yone_r",
-        "name": "封尘绝念斩",
+        "name": "Fate Sealed",
         "damageType": "physical",
         "base": [
           200.0,
