@@ -72,6 +72,8 @@ export interface ItemPassive {
   autoMaxManaPct?: number; abilityMeleePct?: number; abilityRangedPct?: number
   shieldFlatMelee?: number; shieldAdMelee?: number
   shieldFlatRanged?: number; shieldAdRanged?: number
+  meleeMin?: number; meleeMax?: number; rangedMin?: number; rangedMax?: number
+  burstMitigation?: number
   healBaseAdMult?: number; healAdMult?: number; healMissingHpPct?: number; cooldownSec?: number
   maxBonusPct?: number; capBonusHP?: number
   armorMrBonus?: number; penPct?: number; onHitMagic?: number

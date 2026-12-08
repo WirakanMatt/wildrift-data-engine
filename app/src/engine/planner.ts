@@ -29,6 +29,8 @@ function corePool(c: Champion, role: Role = 'Solo') {
 }
 
 function lanePool(c: Champion) {
+  if (c.id === 'gnar') return ['trinity_force', 'black_cleaver', 'steraks_gage', 'blade_of_the_ruined_king',
+    'deaths_dance', 'sundered_sky', 'hullbreaker']
   if (c.id === 'urgot') return ['black_cleaver', 'steraks_gage', 'deaths_dance', 'seryldas_grudge', 'amaranths_twinguard', 'heartsteel', 'hullbreaker']
   if (c.id === 'dr_mundo') return ['heartsteel', 'warmogs_armor', 'titanic_hydra', 'sunfire_aegis',
     'hollow_radiance', 'amaranths_twinguard', 'force_of_nature', 'thornmail']
@@ -36,10 +38,10 @@ function lanePool(c: Champion) {
     'cosmic_drive', 'bloodletters_curse', 'dead_mans_plate', 'amaranths_twinguard']
   if (c.id === 'mordekaiser') return ['rylais_crystal_scepter', 'riftmaker', 'liandrys_torment',
     'cosmic_drive', 'bloodletters_curse', 'amaranths_twinguard']
-  if (['akali', 'sylas'].includes(c.id)) return ['lich_bane', 'infinity_orb', 'riftmaker',
-    'rabadons_deathcap', 'void_staff', 'cosmic_drive', 'bloodletters_curse']
-  if (c.id === 'rumble') return ['liandrys_torment', 'riftmaker', 'bloodletters_curse',
-    'infinity_orb', 'rabadons_deathcap', 'void_staff']
+  if (['akali', 'sylas'].includes(c.id)) return ['zhonyas_hourglass', 'lich_bane', 'infinity_orb', 'riftmaker',
+    'rabadons_deathcap', 'void_staff', 'cosmic_drive', ...(c.id === 'sylas' ? ['bloodletters_curse'] : [])]
+  if (c.id === 'rumble') return ['liandrys_torment', 'bloodletters_curse', 'zhonyas_hourglass',
+    'riftmaker', 'rabadons_deathcap', 'void_staff']
   if (['gwen', 'kayle'].includes(c.id)) return ['dusk_and_dawn', 'nashors_tooth', 'riftmaker',
     'infinity_orb', 'rabadons_deathcap', 'void_staff']
   if (isEngageMage(c)) return ['infinity_orb', 'riftmaker', 'rabadons_deathcap', 'cosmic_drive', 'void_staff', 'bloodletters_curse']
@@ -110,18 +112,29 @@ function magicShare(c: Champion) {
   return spells.length ? 0.8 * spells.filter(a => a.damageType === 'magic').length / spells.length : 0.15
 }
 
-function laneTarget(enemy: Champion, level: number): TargetDummy {
+function laneTarget(enemy: Champion, level: number, slot = 0): TargetDummy {
   const tank = profile(enemy) === 'tank'
   const brawler = ['Juggernaut', 'Diver'].includes(enemy.subclass)
   const slots = (level - 4) / 3
   const bonusHP = slots * (tank ? 340 : brawler ? 185 : 75)
-  return {
+  const laner = {
     bonusHP,
     maxHP: statAt(enemy, level, 'hp') + bonusHP,
     armor: statAt(enemy, level, 'armor') + slots * (tank ? 34 : 6),
     mr: statAt(enemy, level, 'mr') + slots * (tank ? 14 : 3),
     incomingBurst: (600 + 130 * level) * (enemy.subclass === 'Assassin' ? 1.3 : 1),
     physicalShare: 1 - magicShare(enemy),
+  }
+  if (slot === 0) return laner
+
+  const mixedShare = slot * 0.25
+  const blend = (laneValue: number, mixedValue: number) => (1 - mixedShare) * laneValue + mixedShare * mixedValue
+  return {
+    ...laner,
+    armor: blend(laner.armor, 55 + 5 * level),
+    mr: blend(laner.mr, 35 + 3 * level),
+    physicalShare: blend(laner.physicalShare, 0.55),
+    incomingBurst: laner.incomingBurst * (slot === 2 ? 1.1 : 1),
   }
 }
 
@@ -180,12 +193,22 @@ function scoreEvaluation(
   const kind = profile(c)
   const jungle = role === 'Jungle'
   const [short, mid, long] = jungle ? [0.3, 0.5, 0.2] : weights[kind]
-  const m = evaluateCombat(c, level, items, page, target, { role, behind, enemyIsRanged: enemy.isRanged })
+  const m = evaluateCombat(c, level, items, page, target, {
+    role, behind, enemyIsRanged: enemy.isRanged,
+    // Lane trades can happen between Ice Overlord cooldowns. Grasp retains HP from earlier trades.
+    graspStacks: jungle ? 0 : 8 * (slotIndex + 1),
+    iceOverlordAvailability: !jungle && slotIndex < 2 ? 0.6 : 1,
+  })
   const enemyEHP = Math.max(1, target.maxHP * (1 + (target.armor + target.mr) / 200))
   const dps = short * m.shortTrade2s.damage / 2 + mid * m.skirmish5s.damage / 5 + long * m.extended10s.damage / 10
   const hps = short * m.shortTrade2s.healing / 2 + mid * m.skirmish5s.healing / 5 + long * m.extended10s.healing / 10
   const sustainWeight = (jungle ? 0.25 : 0.85) * (behind ? 1.35 : 1)
-  const durabilityWeight = (kind === 'tank' ? 1.5 : 0.45) * (behind ? 1.6 : 1)
+  const finishedMeleeCore = !jungle && !c.isRanged && slotIndex === 2
+  // Gnar needs health for Mega Gnar engages from the first completed item.
+  const baseDurabilityWeight = kind === 'tank' ? 1.5
+    : !jungle && c.id === 'gnar' ? (slotIndex === 0 ? 3.5 : 1.5)
+    : finishedMeleeCore ? 1.15 : 0.45
+  const durabilityWeight = baseDurabilityWeight * (behind ? 1.6 : 1)
 
   const offenseScore = (dps * 6.5) / (enemyEHP / 2200)
   const sustainScore = (hps * 6.5) / (Math.max(1800, m.weightedEHP) / 2200)
@@ -202,15 +225,18 @@ function scoreEvaluation(
       macroBonus += 10 / (slotIndex + 1)
     }
     if (slotIndex === 0 && currentItem.id === 'rabadons_deathcap') {
-      macroBonus -= 115
+      macroBonus -= jungle ? 115 : 320
     }
-    if (slotIndex < 2 && (currentItem.uniqueGroups.includes('last_whisper') || currentItem.uniqueGroups.includes('void_pen')) &&
-        profile(enemy) !== 'tank') {
+    const armorPenItem = currentItem.uniqueGroups.includes('last_whisper')
+    const magicPenItem = currentItem.uniqueGroups.includes('void_pen')
+    const tankOpponent = profile(enemy) === 'tank'
+    // A full armor-pen purchase is less reliable into non-tank lanes, where most targets have yet to stack armor.
+    if (!jungle && armorPenItem && (currentItem.stats.percentArmorPen ?? 0) > 0 && !tankOpponent) {
+      macroBonus -= [350, 225, 180][slotIndex]
+    } else if (slotIndex < 2 && (armorPenItem || magicPenItem) && !tankOpponent) {
       macroBonus -= slotIndex === 0 ? 220 : 50
-    }
-    if (!jungle && page.keystoneId === 'grasp_of_the_undying' && kind === 'tank' && slotIndex === 0) {
-      // Grasp stacks permanent Max HP in 1v1 lane trades while Ice Overlord is gated by ~25s CC cooldown.
-      macroBonus += 14
+    } else if (!jungle && slotIndex === 0 && (currentItem.stats.percentMagicPen ?? 0) >= 0.3) {
+      macroBonus -= 100
     }
     if (!jungle && currentItem.id === 'hullbreaker' && ['fighter', 'diver'].includes(kind)) {
       macroBonus += 10
@@ -223,7 +249,21 @@ function scoreEvaluation(
     }
   }
 
-  return (offenseScore + sustainScore * sustainWeight) * goldTempo + durabilityScore + macroBonus
+  if (!jungle) {
+    // Unlike personal penetration, resistance shred also helps allied damage.
+    macroBonus += items.reduce((sum, { stats }) => sum + 2.5 *
+      (target.armor * (stats.percentArmorReduction ?? 0) + target.mr * (stats.percentMagicReduction ?? 0)), 0)
+  }
+
+  let defensePenalty = 0
+  if (finishedMeleeCore && !items.some(i => i.passives?.some(p =>
+    ['lifelineShield', 'stasisSurvival', 'ignorePain', 'bonusAdPctOfBaseAd'].includes(p.type)))) {
+    const defensiveStats = items.reduce((sum, { stats }) =>
+      sum + (stats.hp ?? 0) + 8 * ((stats.armor ?? 0) + (stats.mr ?? 0)), 0)
+    defensePenalty = 1.5 * Math.max(0, 300 - defensiveStats)
+  }
+
+  return (offenseScore + sustainScore * sustainWeight) * goldTempo + durabilityScore + macroBonus - defensePenalty
 }
 
 /** Co-optimize Primary tree (Rows 1–3) + Secondary minor rune alongside the selected Keystone and 3-item core. */
@@ -242,7 +282,7 @@ export function optimizeRunePage(
   const evalCore = core.map((item, idx) =>
     idx === 0 && item.id === 'manamune' ? itemMap.get('muramana') ?? item : item,
   )
-  const target = laneTarget(enemy, 10)
+  const target = laneTarget(enemy, 10, role === 'Solo' ? 1 : 0)
   const kind = profile(c)
   const jungle = role === 'Jungle'
   const minorIn = (tree: string, row: number) =>
@@ -342,7 +382,7 @@ function optimize(
   const keystones = jungle
     ? [...new Set([...laneKeys, ...jungleKeystones, ...(allowElectroJungle ? ['electrocute'] : []), ...(allowIceJungle ? ['ice_overlord'] : [])])]
     : laneKeys
-  const stages = [7, 10, 13].map(level => ({ level, target: laneTarget(enemy, level) }))
+  const stages = [7, 10, 13].map((level, slot) => ({ level, target: laneTarget(enemy, level, jungle ? 0 : slot) }))
   const muramana = byId.get('muramana')
 
   const finalists: { score: number; key: string; items: Item[] }[] = []

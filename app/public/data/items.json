@@ -3170,6 +3170,15 @@
       "ad": 55.0,
       "critChance": 0.25
     },
+    "passives": [
+      {
+        "type": "lifelineShield",
+        "meleeMin": 350,
+        "meleeMax": 650,
+        "rangedMin": 300,
+        "rangedMax": 550
+      }
+    ],
     "utilityTags": [
       "Self-Shield"
     ],
@@ -3671,6 +3680,12 @@
       "ap": 110.0,
       "armor": 40.0
     },
+    "passives": [
+      {
+        "type": "stasisSurvival",
+        "burstMitigation": 0.35
+      }
+    ],
     "utilityTags": [
       "Anti-Burst / Stasis"
     ],

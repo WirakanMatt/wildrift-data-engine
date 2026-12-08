@@ -46,6 +46,8 @@ export interface CombatContext {
   role?: Role
   behind?: boolean
   enemyIsRanged?: boolean
+  graspStacks?: number
+  iceOverlordAvailability?: number
 }
 
 export function evaluateCombat(
@@ -63,10 +65,13 @@ export function evaluateCombat(
   const minorRunes = new Set([...(page.primaryIds ?? []), ...(page.secondaryId ? [page.secondaryId] : [])])
   const hasRune = (id: string) => minorRunes.has(id)
 
-  const rawBaseHP = statAt(c, level, 'hp') + stat('hp')
+  const graspHP = page.keystoneId === 'grasp_of_the_undying'
+    ? (context.graspStacks ?? 0) * 8 * (c.isRanged ? 0.4 : 1)
+    : 0
+  const rawBaseHP = statAt(c, level, 'hp') + stat('hp') + graspHP
   const overgrowthHP = hasRune('overgrowth') ? (level >= 10 ? 220 + rawBaseHP * 0.035 : 110 + rawBaseHP * 0.02) : 0
   const hp = rawBaseHP + overgrowthHP
-  const bonusHP = stat('hp') + overgrowthHP
+  const bonusHP = stat('hp') + overgrowthHP + graspHP
   const maxMana = statAt(c, level, 'mana') + stat('mana') + (hasRune('manaflow_band') ? Math.min(300, 120 + 180 * progress) : 0)
   const baseAD = statAt(c, level, 'ad')
   const speed = c.stats.attackSpeed
@@ -83,6 +88,7 @@ export function evaluateCombat(
   const armor = baseArmor * (1 + (twinguard?.pct ?? 0) * 0.5)
   const mr = baseMR * (1 + (twinguard?.pct ?? 0) * 0.5)
   const iceActive = key === 'ice_overlord' && c.hardCC !== false && c.id !== 'dr_mundo'
+  const iceAvailability = context.iceOverlordAvailability ?? 1
   const iceArmor = iceActive ? 35 + 0.75 * stat('armor') : 0
   const iceMR = iceActive ? 35 + 0.75 * stat('mr') : 0
   const incoming = (uptime: number) => target.physicalShare * mitigation(armor + uptime * iceArmor) +
@@ -123,7 +129,12 @@ export function evaluateCombat(
     : 1
   const hasDoubleOnHit = passives.some(p => p.type === 'spellbladeAp' && p.doubleOnHit)
   const revitalizeMult = hasRune('revitalize') ? 1.075 : 1
-  const lifelineShield = passives.some(p => p.type === 'bonusAdPctOfBaseAd') ? 0.75 * bonusHP : 0
+  const steraksShield = passives.some(p => p.type === 'bonusAdPctOfBaseAd') ? 0.75 * bonusHP : 0
+  const lifeline = passives.find(p => p.type === 'lifelineShield')
+  const shieldMin = (c.isRanged ? lifeline?.rangedMin : lifeline?.meleeMin) ?? 0
+  const shieldMax = (c.isRanged ? lifeline?.rangedMax : lifeline?.meleeMax) ?? shieldMin
+  const lifelineShield = shieldMin + (shieldMax - shieldMin) * progress
+  const stasis = passives.find(p => p.type === 'stasisSurvival')
   const nullifyingShield = hasRune('nullifying_orb') ? (60 + 130 * progress) : 0
   const staticBonusAD = stat('ad') + aweAD + steraksAD + extraADFromHP
   const eclipsePassive = passives.find(p => p.type === 'targetMaxHpPhysicalProc')
@@ -192,7 +203,8 @@ export function evaluateCombat(
         abilitiesDamage += raw * uses * qSpellMult
       } else {
         const spellMult = a.damageType === 'true' ? 1 : (a.damageType === 'magic' ? magic : physical) * abilityAmp
-        abilitiesDamage += raw * uses * spellMult * axiomMult
+        const uptime = a.id === 'rumble_r' ? Math.min(1, seconds / 5) : 1
+        abilitiesDamage += raw * uses * spellMult * axiomMult * uptime
       }
       casts += uses
     }
@@ -339,7 +351,7 @@ export function evaluateCombat(
         break
       }
       case 'ice_overlord':
-        if (iceActive) keystoneDamage += (15 + 85 * progress + bonusHP * 0.05) * magic
+        if (iceActive) keystoneDamage += (15 + 85 * progress + bonusHP * 0.05) * magic * iceAvailability
         break
       case 'conqueror':
         healing += baseDamage * (c.isRanged ? 0.05 : 0.09) * ramp
@@ -363,13 +375,18 @@ export function evaluateCombat(
   }
 
   const bonePlatingMit = hasRune('bone_plating') ? (110 + 110 * progress) * (context.enemyIsRanged ? 0.45 : 1) : 0
-  const burstShields = (lifelineShield + eclipseShield + nullifyingShield) * revitalizeMult
+  const burstShields = (steraksShield + lifelineShield + eclipseShield + nullifyingShield) * revitalizeMult
+  const burstIntake = iceAvailability * incoming(1) + (1 - iceAvailability) * incoming(0)
+  const mitigatedBurst = target.incomingBurst * burstIntake * (1 - ignorePainMitigation) * (1 - (stasis?.burstMitigation ?? 0))
+  const sustainedHP = hp + (0.35 * eclipseShield + 0.25 * lifelineShield) * revitalizeMult
+  const weightedEHP = (sustainedHP / incoming(0.18)) * phaseRushEhpMult * celerityMult *
+    (hasStrideSlow ? 1.04 : 1) * (stasis ? 1.08 : 1) / (1 - ignorePainMitigation * 0.5)
   return {
     shortTrade2s: window(2),
     skirmish5s: window(5),
     extended10s: window(10),
-    hpAfterEnemyBurst: hp + burstShields + bonePlatingMit - target.incomingBurst * incoming(1) * (1 - ignorePainMitigation),
-    weightedEHP: (((hp + 0.35 * eclipseShield * revitalizeMult) / incoming(0.18)) * phaseRushEhpMult * celerityMult * (hasStrideSlow ? 1.04 : 1)) / (1 - ignorePainMitigation * 0.5),
+    hpAfterEnemyBurst: hp + burstShields + bonePlatingMit - mitigatedBurst,
+    weightedEHP,
     meta: { maxMana, aweAD, goldCost, effectiveArmor: armor, effectiveMR: mr },
   }
 }
