@@ -38,15 +38,21 @@ function lanePool(c: Champion) {
     'cosmic_drive', 'bloodletters_curse', 'amaranths_twinguard']
   if (['akali', 'sylas'].includes(c.id)) return ['lich_bane', 'infinity_orb', 'riftmaker',
     'rabadons_deathcap', 'void_staff', 'cosmic_drive', 'bloodletters_curse']
+  if (c.id === 'rumble') return ['liandrys_torment', 'riftmaker', 'bloodletters_curse',
+    'infinity_orb', 'rabadons_deathcap', 'void_staff']
+  if (['gwen', 'kayle'].includes(c.id)) return ['dusk_and_dawn', 'nashors_tooth', 'riftmaker',
+    'infinity_orb', 'rabadons_deathcap', 'void_staff']
   if (isEngageMage(c)) return ['infinity_orb', 'riftmaker', 'rabadons_deathcap', 'cosmic_drive', 'void_staff', 'bloodletters_curse']
   if (profile(c) === 'tank') return ['heartsteel', 'iceborn_gauntlet', 'sunfire_aegis', 'hollow_radiance',
     'unending_despair', 'warmogs_armor', 'titanic_hydra', 'amaranths_twinguard', 'force_of_nature']
-  if (usesAP(c) || c.id === 'kayle') return ['dusk_and_dawn', 'lich_bane', 'nashors_tooth', 'riftmaker',
+  if (usesAP(c)) return ['dusk_and_dawn', 'lich_bane', 'nashors_tooth', 'riftmaker',
     'infinity_orb', 'rabadons_deathcap', 'cosmic_drive', 'void_staff']
   if (c.id === 'jayce') return ['manamune', 'eclipse', 'youmuus_ghostblade', 'seryldas_grudge',
     'hullbreaker', 'deaths_dance', 'spear_of_shojin']
-  if (c.id === 'ezreal') return ['manamune', 'trinity_force', 'divine_sunderer', 'essence_reaver',
-    'seryldas_grudge', 'blade_of_the_ruined_king']
+  if (c.id === 'ezreal' || c.id === 'smolder') return ['manamune', 'trinity_force', 'divine_sunderer',
+    'essence_reaver', 'seryldas_grudge', 'blade_of_the_ruined_king']
+  if (['vayne', 'kalista'].includes(c.id)) return ['blade_of_the_ruined_king', 'guinsoos_rageblade',
+    'terminus', 'runaans_hurricane', 'wits_end', 'phantom_dancer', 'immortal_shieldbow']
   if (c.id === 'jax') return ['dusk_and_dawn', 'trinity_force', 'divine_sunderer', 'blade_of_the_ruined_king',
     'riftmaker', 'hullbreaker', 'steraks_gage', 'deaths_dance']
   if (c.id === 'volibear') return ['dusk_and_dawn', 'heartsteel', 'trinity_force', 'divine_sunderer',
@@ -196,11 +202,15 @@ function scoreEvaluation(
       macroBonus += 10 / (slotIndex + 1)
     }
     if (slotIndex === 0 && currentItem.id === 'rabadons_deathcap') {
-      macroBonus -= 55
+      macroBonus -= 115
     }
     if (slotIndex < 2 && (currentItem.uniqueGroups.includes('last_whisper') || currentItem.uniqueGroups.includes('void_pen')) &&
         profile(enemy) !== 'tank') {
-      macroBonus -= slotIndex === 0 ? 135 : 50
+      macroBonus -= slotIndex === 0 ? 220 : 50
+    }
+    if (!jungle && page.keystoneId === 'grasp_of_the_undying' && kind === 'tank' && slotIndex === 0) {
+      // Grasp stacks permanent Max HP in 1v1 lane trades while Ice Overlord is gated by ~25s CC cooldown.
+      macroBonus += 14
     }
     if (!jungle && currentItem.id === 'hullbreaker' && ['fighter', 'diver'].includes(kind)) {
       macroBonus += 10
