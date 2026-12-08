@@ -61,6 +61,12 @@ function lanePool(c: Champion) {
     'black_cleaver', 'steraks_gage', 'riftmaker', 'dusk_and_dawn', 'amaranths_twinguard', 'unending_despair', 'hullbreaker']
   if (c.id === 'camille') return ['trinity_force', 'divine_sunderer', 'hullbreaker', 'steraks_gage',
     'deaths_dance', 'sundered_sky', 'eclipse', 'spear_of_shojin']
+  if (c.id === 'nasus') return ['trinity_force', 'divine_sunderer', 'heartsteel', 'black_cleaver',
+    'steraks_gage', 'sundered_sky', 'deaths_dance', 'amaranths_twinguard']
+  if (c.id === 'wukong') return ['trinity_force', 'divine_sunderer', 'black_cleaver', 'sundered_sky',
+    'eclipse', 'deaths_dance', 'steraks_gage', 'spear_of_shojin']
+  if (c.id === 'fiora') return ['trinity_force', 'divine_sunderer', 'sundered_sky', 'black_cleaver',
+    'deaths_dance', 'spear_of_shojin', 'eclipse', 'steraks_gage']
   if (profile(c) === 'ranged') return ['trinity_force', 'youmuus_ghostblade', 'eclipse', 'spear_of_shojin',
     'blade_of_the_ruined_king', 'infinity_edge', 'bloodthirster', 'seryldas_grudge']
   if (['yasuo', 'yone', 'tryndamere'].includes(c.id)) return ['blade_of_the_ruined_king', 'infinity_edge', 'immortal_shieldbow',
@@ -212,8 +218,9 @@ function scoreEvaluation(
     : finishedMeleeCore ? 1.15 : 0.45
   const durabilityWeight = baseDurabilityWeight * (behind ? 1.6 : 1)
 
+  const expectedEHP = (kind === 'tank' ? 1.85 : kind === 'ranged' ? 0.9 : 1.25) * (1600 + 220 * level)
   const offenseScore = (dps * 6.5) / (enemyEHP / 2200)
-  const sustainScore = (hps * 6.5) / (Math.max(1800, m.weightedEHP) / 2200)
+  const sustainScore = (hps * 6.5) / (expectedEHP / 2200)
   const durabilityScore = (0.03 * m.weightedEHP + 0.08 * m.hpAfterEnemyBurst) * durabilityWeight
 
   const currentItem = items[slotIndex]
@@ -227,7 +234,7 @@ function scoreEvaluation(
       macroBonus += 10 / (slotIndex + 1)
     }
     if (slotIndex === 0 && currentItem.id === 'rabadons_deathcap') {
-      macroBonus -= jungle ? 115 : 320
+      macroBonus -= jungle ? 115 : 420
     } else if (behind && slotIndex === 1 && currentItem.id === 'rabadons_deathcap') {
       macroBonus -= 45
     } else if (!jungle && slotIndex === 0 && currentItem.id === 'deaths_dance') {
@@ -236,12 +243,14 @@ function scoreEvaluation(
     const armorPenItem = currentItem.uniqueGroups.includes('last_whisper')
     const magicPenItem = currentItem.uniqueGroups.includes('void_pen')
     const tankOpponent = profile(enemy) === 'tank'
-    // A full armor-pen purchase is less reliable into non-tank lanes, where most targets have yet to stack armor.
-    if (!jungle && armorPenItem && (currentItem.stats.percentArmorPen ?? 0) > 0 && !tankOpponent) {
+    const purePctPen = (currentItem.stats.percentArmorPen ?? 0) > 0
+    const pureMagicPen = (currentItem.stats.percentMagicPen ?? 0) >= 0.3
+    // Pure % armor/magic pen waits for Slot 3 or tank lanes; Black Cleaver & Bloodletter's shred are valid bruiser cores.
+    if (!jungle && armorPenItem && purePctPen && !tankOpponent) {
       macroBonus -= [350, 280, 140][slotIndex]
-    } else if (slotIndex < 2 && (armorPenItem || magicPenItem) && !tankOpponent) {
+    } else if (slotIndex < 2 && magicPenItem && pureMagicPen && !tankOpponent) {
       macroBonus -= slotIndex === 0 ? 220 : 50
-    } else if (!jungle && slotIndex === 0 && (currentItem.stats.percentMagicPen ?? 0) >= 0.3) {
+    } else if (!jungle && slotIndex === 0 && pureMagicPen) {
       macroBonus -= 100
     }
     if (!jungle && currentItem.id === 'hullbreaker' && ['fighter', 'diver'].includes(kind)) {
