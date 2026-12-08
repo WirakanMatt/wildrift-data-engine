@@ -51,14 +51,14 @@ function lanePool(c: Champion) {
     'infinity_orb', 'rabadons_deathcap', 'cosmic_drive', 'void_staff']
   if (c.id === 'jayce') return ['manamune', 'eclipse', 'youmuus_ghostblade', 'seryldas_grudge',
     'hullbreaker', 'deaths_dance', 'spear_of_shojin']
-  if (c.id === 'ezreal' || c.id === 'smolder') return ['manamune', 'trinity_force', 'divine_sunderer',
-    'essence_reaver', 'seryldas_grudge', 'blade_of_the_ruined_king']
+  if (c.id === 'ezreal' || c.id === 'smolder') return ['manamune', 'essence_reaver', 'trinity_force',
+    'divine_sunderer', 'infinity_edge', 'immortal_shieldbow', 'seryldas_grudge', 'spear_of_shojin']
   if (['vayne', 'kalista'].includes(c.id)) return ['blade_of_the_ruined_king', 'guinsoos_rageblade',
     'terminus', 'runaans_hurricane', 'wits_end', 'phantom_dancer', 'immortal_shieldbow']
   if (c.id === 'jax') return ['dusk_and_dawn', 'trinity_force', 'divine_sunderer', 'blade_of_the_ruined_king',
     'riftmaker', 'hullbreaker', 'steraks_gage', 'deaths_dance']
-  if (c.id === 'volibear') return ['dusk_and_dawn', 'heartsteel', 'trinity_force', 'divine_sunderer',
-    'nashors_tooth', 'riftmaker', 'navori_quickblades', 'hullbreaker', 'unending_despair']
+  if (c.id === 'volibear') return ['trinity_force', 'divine_sunderer', 'heartsteel', 'sundered_sky',
+    'black_cleaver', 'steraks_gage', 'riftmaker', 'dusk_and_dawn', 'amaranths_twinguard', 'unending_despair', 'hullbreaker']
   if (c.id === 'camille') return ['trinity_force', 'divine_sunderer', 'hullbreaker', 'steraks_gage',
     'deaths_dance', 'sundered_sky', 'eclipse', 'spear_of_shojin']
   if (profile(c) === 'ranged') return ['trinity_force', 'youmuus_ghostblade', 'eclipse', 'spear_of_shojin',
@@ -193,10 +193,12 @@ function scoreEvaluation(
   const kind = profile(c)
   const jungle = role === 'Jungle'
   const [short, mid, long] = jungle ? [0.3, 0.5, 0.2] : weights[kind]
+  const heartsteelIdx = items.findIndex(i => i.id === 'heartsteel')
   const m = evaluateCombat(c, level, items, page, target, {
     role, behind, enemyIsRanged: enemy.isRanged,
     // Lane trades can happen between Ice Overlord cooldowns. Grasp retains HP from earlier trades.
     graspStacks: jungle ? 0 : 8 * (slotIndex + 1),
+    heartsteelStacks: !jungle && heartsteelIdx >= 0 ? Math.max(0, slotIndex - heartsteelIdx) * 200 : 0,
     iceOverlordAvailability: !jungle && slotIndex < 2 ? 0.6 : 1,
   })
   const enemyEHP = Math.max(1, target.maxHP * (1 + (target.armor + target.mr) / 200))
@@ -228,13 +230,15 @@ function scoreEvaluation(
       macroBonus -= jungle ? 115 : 320
     } else if (behind && slotIndex === 1 && currentItem.id === 'rabadons_deathcap') {
       macroBonus -= 45
+    } else if (!jungle && slotIndex === 0 && currentItem.id === 'deaths_dance') {
+      macroBonus -= 60
     }
     const armorPenItem = currentItem.uniqueGroups.includes('last_whisper')
     const magicPenItem = currentItem.uniqueGroups.includes('void_pen')
     const tankOpponent = profile(enemy) === 'tank'
     // A full armor-pen purchase is less reliable into non-tank lanes, where most targets have yet to stack armor.
     if (!jungle && armorPenItem && (currentItem.stats.percentArmorPen ?? 0) > 0 && !tankOpponent) {
-      macroBonus -= [350, 225, 180][slotIndex]
+      macroBonus -= [350, 280, 140][slotIndex]
     } else if (slotIndex < 2 && (armorPenItem || magicPenItem) && !tankOpponent) {
       macroBonus -= slotIndex === 0 ? 220 : 50
     } else if (!jungle && slotIndex === 0 && (currentItem.stats.percentMagicPen ?? 0) >= 0.3) {
@@ -345,7 +349,8 @@ export function optimizeRunePage(
         }
       }
     }
-    if (bestSec && (!bestTreePage || bestSec.score + (kind === 'tank' && primaryTree === 'Resolve' ? 16 : 0) > bestTreePage.score)) {
+    const candScore = bestSec ? bestSec.score + (kind === 'tank' && primaryTree === 'Resolve' ? 36 : 0) : 0
+    if (bestSec && (!bestTreePage || candScore > bestTreePage.score)) {
       bestTreePage = {
         page: {
           keystoneId: key,
@@ -354,7 +359,7 @@ export function optimizeRunePage(
           secondaryTree: bestSec.tree,
           secondaryId: bestSec.id,
         },
-        score: bestSec.score + (kind === 'tank' && primaryTree === 'Resolve' ? 28 : 0),
+        score: candScore,
       }
     }
   }

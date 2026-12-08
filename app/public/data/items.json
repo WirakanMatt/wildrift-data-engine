@@ -90,14 +90,13 @@
     "uniqueGroups": [],
     "stats": {
       "ap": 60,
-      "hp": 300,
-      "percentMagicPen": 0.07
+      "hp": 300
     },
     "utilityTags": [],
     "passives": [
       {
         "type": "burnDot",
-        "targetMaxHpPerSec": 0.015,
+        "targetMaxHpPerSec": 0.02,
         "durationSec": 3
       },
       {
@@ -109,7 +108,7 @@
     "englishVerified": true,
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_ldldzm.png",
     "description": "生命值 +300 最大生命值 法术强度 +70 法术强度 折磨：伤害型技能或强化普攻会灼烧敌人，每秒造成2%敌人最大生命值的魔法伤害，持续3秒。 疯狂：与英雄对战时，每秒造成的伤害增加2%。3秒后，造成伤害最高可增至6%。",
-    "englishDescription": "Torment: Ability damage burns enemies for 1.5% target max HP magic damage per second over 3s and grants up to +6% bonus damage in combat.",
+    "englishDescription": "Torment & Madness: +300 HP, +60 AP. Burns enemies for 2% max HP/sec and ramps +2%/s up to +6% bonus damage.",
     "tier": "completed",
     "cnLiveStats": {
       "ap": 70.0,
@@ -343,9 +342,8 @@
     "cost": 3100,
     "uniqueGroups": [],
     "stats": {
-      "ap": 85,
-      "flatMagicPen": 15,
-      "percentMagicPen": 0.07
+      "ap": 110,
+      "flatMagicPen": 15
     },
     "utilityTags": [],
     "cnEquipId": "2158",
@@ -354,7 +352,7 @@
     "englishVerified": true,
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_InfinityOrb.png",
     "description": "法术强度 +110 法术强度 增加法术穿透 +15 法术穿透 大限：技能与强化攻击会对生命值低于40%的敌人施加暴击，造成20%额外伤害。",
-    "englishDescription": "Inevitable Demise: Abilities and empowered attacks critically strike for +20% bonus damage against enemies below 35% HP.",
+    "englishDescription": "Inevitable Demise: +110 AP, +15 Magic Pen. Abilities and empowered attacks critically strike for 20% bonus damage below 40% Health.",
     "tier": "completed",
     "cnLiveStats": {
       "ap": 110.0,
@@ -825,8 +823,8 @@
     "cost": 3200,
     "uniqueGroups": [],
     "stats": {
-      "ad": 50,
-      "critChance": 0.25
+      "ad": 75,
+      "vamp": 0.15
     },
     "cnEquipId": "2243",
     "cnName": "饮血剑",
@@ -834,7 +832,7 @@
     "englishVerified": true,
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_yxj.png",
     "description": "攻击力 +75 攻击力 灵液护盾：将来自你的生命偷取溢出的治疗效果转化为护盾值，最高165~345（随等级成长）。",
-    "englishDescription": "Bloodsworn: Grants physical vamp/lifesteal; overhealing converts into an anti-burst shield and grants bonus AD/AS above 50% HP.",
+    "englishDescription": "Ichorshield: +75 AD, +15% Lifesteal. Excess healing from Lifesteal converts into a shield absorbing up to 165–345 damage.",
     "utilityTags": [
       "Sustain"
     ],
@@ -1142,8 +1140,10 @@
     "englishVerified": true,
     "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/Seryldas_Grudge.png",
     "description": "攻击力 +50 攻击力 护甲穿透 +35% 护甲穿透率 冷却 +15 技能急速 严寒：伤害性主动技能与强化攻击可降低当前生命值低于60%的敌人30%移动速度，持续1秒。",
-    "englishDescription": "Bitter Cold: Damaging abilities slow enemies by 30% for 1s. Stacks with flat armor pen.",
-    "utilityTags": [],
+    "englishDescription": "Bitter Cold: +50 AD, +35% Armor Pen, +15 AH. Damaging active abilities and empowered attacks slow enemies below 60% HP by 30% for 1s.",
+    "utilityTags": [
+      "Slow / Peel"
+    ],
     "tier": "completed",
     "cnLiveStats": {
       "ad": 50.0,

@@ -47,6 +47,7 @@ export interface CombatContext {
   behind?: boolean
   enemyIsRanged?: boolean
   graspStacks?: number
+  heartsteelStacks?: number
   iceOverlordAvailability?: number
 }
 
@@ -68,10 +69,11 @@ export function evaluateCombat(
   const graspHP = page.keystoneId === 'grasp_of_the_undying'
     ? (context.graspStacks ?? 0) * 8 * (c.isRanged ? 0.4 : 1)
     : 0
-  const rawBaseHP = statAt(c, level, 'hp') + stat('hp') + graspHP
+  const heartsteelHP = items.some(i => i.id === 'heartsteel') ? (context.heartsteelStacks ?? 0) : 0
+  const rawBaseHP = statAt(c, level, 'hp') + stat('hp') + graspHP + heartsteelHP
   const overgrowthHP = hasRune('overgrowth') ? (level >= 10 ? 120 + rawBaseHP * 0.03 : 45) : 0
   const hp = rawBaseHP + overgrowthHP
-  const bonusHP = stat('hp') + overgrowthHP + graspHP
+  const bonusHP = stat('hp') + overgrowthHP + graspHP + heartsteelHP
   const maxMana = statAt(c, level, 'mana') + stat('mana') + (hasRune('manaflow_band') ? Math.min(300, 120 + 180 * progress) : 0)
   const baseAD = statAt(c, level, 'ad')
   const speed = c.stats.attackSpeed
@@ -100,7 +102,7 @@ export function evaluateCombat(
   const innateArmorPen = (c.id === 'ambessa' && level >= 5 ? (level >= 13 ? 0.3 : level >= 9 ? 0.2 : 0.1) : 0) +
     (c.id === 'pantheon' && level >= 5 ? (level >= 13 ? 0.3 : level >= 9 ? 0.2 : 0.1) : 0) +
     (c.id === 'darius' && level >= 3 ? (level >= 14 ? 0.29 : level >= 12 ? 0.22 : 0.15) : 0)
-  const jayceShred = c.id === 'jayce' ? 0.11 + 0.04 * progress : 0
+  const jayceShred = c.id === 'jayce' ? 0.11 + 0.14 * progress : 0
   const totalArmorPen = Math.min(0.65, stat('percentArmorPen') + (terminus?.penPct ?? 0) * terminusStacks + innateArmorPen)
   const totalMagicPen = Math.min(0.55, stat('percentMagicPen') + (terminus?.penPct ?? 0) * terminusStacks)
   const physical = mitigation(effectiveResist(target.armor, { flatPen: stat('flatArmorPen'),
@@ -182,7 +184,8 @@ export function evaluateCombat(
     const ap = (stat('ap') + extraAPFromHP + runeBonusAP + (usesAP(c) ? stacks * (5 + 3 * progress) : 0)) * apMult
     const tempo = key === 'lethal_tempo' ? Math.min(6, seconds * attacksPerSec / 2) : 0
     const rate = Math.min(rules.maxAttackSpeed, attacksPerSec + tempo * speed.ratio * (c.isRanged ? 0.048 : 0.06))
-    const autos = Math.max(1, rate * (seconds - 0.25 * opening.length))
+    const spellCasterAutoMult = usesAP(c) && !['kayle', 'gwen', 'teemo'].includes(c.id) ? 0.5 : 1
+    const autos = Math.max(1, rate * (seconds - 0.25 * opening.length) * spellCasterAutoMult)
     const brutalPerHit = hasRune('brutal') ? (5 + 0.06 * ad + 0.03 * ap) * adaptive : 0
     let autosDamage = autos * (baseAD + ad) * (1 + critChance * (critical - 1)) * physical + autos * brutalPerHit
     if (c.id === 'volibear') {
@@ -221,6 +224,8 @@ export function evaluateCombat(
         raw *= seconds >= 3.5 ? 2.8 : 1.75
       } else if (c.id === 'nasus' && slot === 'q') {
         raw += 60 + 220 * progress
+      } else if (c.id === 'vladimir' && (slot === 'q' || slot === 'e')) {
+        raw *= slot === 'q' ? 1.4 : 1.5
       }
       const haste = stat('abilityHaste') + runeHaste + (phaseRushActive && slot !== 'r' ? 10 : 0)
       const nasusR = c.id === 'nasus' && slot === 'q' && level >= 5 && seconds >= 5 ? 0.65 : 1
@@ -254,8 +259,10 @@ export function evaluateCombat(
     let itemProcsDamage = 0
     let healing = 0
     if (c.id === 'volibear' && casts > 0) {
-      // Frenzied Maul W2 heal + Sky Splitter E shield
-      const wHeal = (20 + 30 * progress + 0.05 * 0.25 * hp) * (1 + Math.floor(Math.max(0, seconds - 2) / 5))
+      // Frenzied Maul W2 heal (5/8/11/14% missing HP) + Sky Splitter E shield
+      const wRank = [1, 4, 6, 7].filter(n => n <= level).length - 1
+      const wHeal = (20 + 10 * wRank + [0.05, 0.08, 0.11, 0.14][wRank] * 0.25 * hp) *
+        (1 + Math.floor(Math.max(0, seconds - 2) / 5))
       const eShield = 0.14 * hp + 0.75 * ap
       healing += wHeal + eShield
     }
@@ -294,7 +301,7 @@ export function evaluateCombat(
         if (healPct > 0) healing += procDmg * (c.isRanged ? 0.35 : 0.55)
       }
       if (p.type === 'onHitMagic') itemProcsDamage += onHitTriggers * hit * magic
-      if (p.type === 'onHitTargetCurrentHpPhysical') itemProcsDamage += onHitTriggers * hpPct * target.maxHP * 0.5 * physical
+      if (p.type === 'onHitTargetCurrentHpPhysical') itemProcsDamage += onHitTriggers * hpPct * target.maxHP * 0.42 * physical
       if (p.type === 'terminusStacks') itemProcsDamage += onHitTriggers * (p.onHitMagic ?? 0) * magic
       if (p.type === 'muramanaShock') {
         const abilityPct = (c.isRanged ? p.abilityRangedPct : p.abilityMeleePct) ?? 0

@@ -1156,7 +1156,7 @@
       "id": "jayce_passive",
       "name": "Hextech Capacitor",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/SkillIcons/11010001_Jayce_Passive.png",
-      "description": "Transforming between Mercury Hammer and Mercury Cannon grants 30 Movement Speed for 1.25s. Mercury Cannon empowered attack deals bonus magic damage and shreds 11%+ Armor & MR for 5s."
+      "description": "Transforming between Mercury Hammer and Mercury Cannon grants 30 Movement Speed for 1.25s. Mercury Cannon attack shreds 11% (+1%/level) Armor & MR and deals 13 (+3/level) + 10% bonus AD magic damage; Mercury Hammer grants 16% (+1%/level) AS, 5 + 9% bonus AD Armor & MR, and deals 28 (+8/level) + 25% bonus AD magic damage."
     },
     "abilities": [
       {
@@ -1182,24 +1182,21 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "global-7.3g-screenshot",
-        "parseNotes": [
-          "Pages 74-77"
-        ]
+        "source": "global-7.3g-screenshot"
       },
       {
         "id": "jayce_q_cannon_accel",
         "name": "Accelerated Shock Blast",
         "damageType": "physical",
         "base": [
-          94,
-          188,
-          283,
-          377,
-          471
+          97.5,
+          195,
+          292.5,
+          390,
+          487.5
         ],
         "scaling": {
-          "bonusAD": 2.03
+          "bonusAD": 2.1
         },
         "cooldown": [
           8,
@@ -1209,7 +1206,8 @@
           8
         ],
         "hits": 1,
-        "canCrit": false
+        "canCrit": false,
+        "source": "wr-meta-7.3g"
       },
       {
         "id": "jayce_w_hammer",
@@ -1234,9 +1232,43 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "source": "global-7.3g-screenshot",
+        "source": "global-7.3g-screenshot"
+      },
+      {
+        "id": "jayce_w_cannon",
+        "name": "Hyper Charge",
+        "damageType": "physical",
+        "base": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scaling": {
+          "totalAD": 0.7
+        },
+        "scalingByRank": {
+          "totalAD": [
+            0.1,
+            0.4,
+            0.7,
+            1.0,
+            1.3
+          ]
+        },
+        "cooldown": [
+          13,
+          11,
+          9,
+          7,
+          5
+        ],
+        "hits": 3,
+        "canCrit": false,
+        "source": "wr-meta-7.3g",
         "parseNotes": [
-          "Pages 74-77"
+          "3 max-AS shots at 70/80/90/100/110% AD (net +0.1 to +1.3 AD bonus over base autos)."
         ]
       },
       {
@@ -1252,7 +1284,16 @@
         ],
         "scaling": {
           "bonusAD": 1.0,
-          "targetMaxHP": 0.1
+          "targetMaxHP": 0.15
+        },
+        "scalingByRank": {
+          "targetMaxHP": [
+            0.1,
+            0.125,
+            0.15,
+            0.175,
+            0.2
+          ]
         },
         "cooldown": [
           18,
@@ -1263,19 +1304,7 @@
         ],
         "hits": 1,
         "canCrit": false,
-        "scalingByRank": {
-          "targetMaxHP": [
-            0.1,
-            0.125,
-            0.15,
-            0.175,
-            0.2
-          ]
-        },
-        "source": "global-7.3g-screenshot",
-        "parseNotes": [
-          "Pages 74-77"
-        ]
+        "source": "global-7.3g-screenshot"
       }
     ],
     "rawSkills": [
@@ -4431,7 +4460,7 @@
         "triggersOnHit": true,
         "source": "global-7.3g-screenshot",
         "parseNotes": [
-          "All four abilities match the app kit."
+          "Empowered bite heals 20/30/40/50 + 5/8/11/14% missing Health; applies on-hit effects."
         ]
       },
       {
