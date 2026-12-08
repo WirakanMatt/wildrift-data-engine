@@ -1,0 +1,18 @@
+{
+  "name": "Wild Rift Match Planner",
+  "short_name": "WR Planner",
+  "description": "Patch 7.3g Baron & Jungle Counter-Pick and Match Plan Engine",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B111E",
+  "theme_color": "#0B111E",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
