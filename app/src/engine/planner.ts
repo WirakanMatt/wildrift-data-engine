@@ -459,7 +459,7 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
   const tempoBoot = ap ? 'boots_of_mana' : ['Assassin', 'Diver'].includes(c.subclass) ? 'boots_of_dynamism' : 'ionian_boots'
   const bootId = jungle && !defensive && profile(c) !== 'ranged' ? tempoBoot : defensive ? (magic || heavyCC ? 'mercurys_treads' : 'plated_steelcaps')
     : ap ? 'boots_of_mana' : c.subclass === 'Artillery' ? 'boots_of_dynamism'
-    : profile(c) === 'ranged' ? 'berserkers_greaves' : 'ionian_boots'
+    : profile(c) === 'ranged' || ['yasuo', 'yone', 'tryndamere'].includes(c.id) ? 'berserkers_greaves' : 'ionian_boots'
   const boots = byId.get(bootId)
   if (!boots) throw new Error('Missing boots: ' + bootId)
   const upgradeItem = byId.get(tier3BootUpgrade[bootId])
@@ -500,7 +500,7 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
   if (threats.heavyTanks) addFlex(ap ? ['liandrys_torment'] :
     ['black_cleaver', 'seryldas_grudge', 'lord_dominiks_regards', 'blade_of_the_ruined_king', 'divine_sunderer'],
     'Fight high-health frontliners')
-  for (const id of [magic ? 'force_of_nature' : 'deaths_dance', ...corePool(c, role), 'amaranths_twinguard']) {
+  for (const id of [magic ? 'force_of_nature' : ap ? 'zhonyas_hourglass' : tank ? 'thornmail' : 'deaths_dance', ...corePool(c, role), 'amaranths_twinguard']) {
     if (flexItems.length === 2) break
     if (!tank && ap && id === 'force_of_nature' && !behind) continue
     addFlex([id], behind ? 'Stabilize the side lane' : 'Extend the core against ' + enemy.name)

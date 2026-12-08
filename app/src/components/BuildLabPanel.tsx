@@ -22,8 +22,13 @@ interface BuildLabPanelProps {
   activePlan: MatchPlan | null
 }
 
+type RuneTree = 'Precision' | 'Domination' | 'Sorcery' | 'Resolve'
+
+const RUNE_TREES: RuneTree[] = ['Precision', 'Domination', 'Sorcery', 'Resolve']
+
 interface LabSlotState {
   keystoneId: string
+  primaryTree: RuneTree
   primaryIds: [string, string, string]
   secondaryId: string
   itemIds: [string, string, string]
@@ -48,12 +53,14 @@ const LAB_PRESETS: LabPreset[] = [
     target: 'bruiser',
     buildA: {
       keystoneId: 'conqueror',
+      primaryTree: 'Precision',
       primaryIds: ['brutal', 'cut_down', 'legend_haste'],
       secondaryId: 'manaflow_band',
       itemIds: ['manamune', 'youmuus_ghostblade', 'seryldas_grudge'],
     },
     buildB: {
       keystoneId: 'electrocute',
+      primaryTree: 'Domination',
       primaryIds: ['sudden_impact', 'chain_assault', 'eyeball_collector'],
       secondaryId: 'scorch',
       itemIds: ['eclipse', 'seryldas_grudge', 'youmuus_ghostblade'],
@@ -67,12 +74,14 @@ const LAB_PRESETS: LabPreset[] = [
     target: 'bruiser',
     buildA: {
       keystoneId: 'conqueror',
+      primaryTree: 'Precision',
       primaryIds: ['brutal', 'last_stand', 'legend_alacrity'],
       secondaryId: 'second_wind',
       itemIds: ['dusk_and_dawn', 'nashors_tooth', 'riftmaker'],
     },
     buildB: {
       keystoneId: 'grasp_of_the_undying',
+      primaryTree: 'Resolve',
       primaryIds: ['demolish', 'second_wind', 'overgrowth'],
       secondaryId: 'last_stand',
       itemIds: ['divine_sunderer', 'blade_of_the_ruined_king', 'hullbreaker'],
@@ -86,12 +95,14 @@ const LAB_PRESETS: LabPreset[] = [
     target: 'bruiser',
     buildA: {
       keystoneId: 'conqueror',
+      primaryTree: 'Precision',
       primaryIds: ['brutal', 'last_stand', 'legend_alacrity'],
       secondaryId: 'overgrowth',
       itemIds: ['dusk_and_dawn', 'nashors_tooth', 'riftmaker'],
     },
     buildB: {
       keystoneId: 'grasp_of_the_undying',
+      primaryTree: 'Resolve',
       primaryIds: ['demolish', 'second_wind', 'overgrowth'],
       secondaryId: 'last_stand',
       itemIds: ['trinity_force', 'blade_of_the_ruined_king', 'black_cleaver'],
@@ -105,12 +116,14 @@ const LAB_PRESETS: LabPreset[] = [
     target: 'tank',
     buildA: {
       keystoneId: 'grasp_of_the_undying',
+      primaryTree: 'Resolve',
       primaryIds: ['demolish', 'second_wind', 'perseverance'],
       secondaryId: 'scorch',
       itemIds: ['trinity_force', 'hullbreaker', 'steraks_gage'],
     },
     buildB: {
       keystoneId: 'grasp_of_the_undying',
+      primaryTree: 'Resolve',
       primaryIds: ['demolish', 'second_wind', 'perseverance'],
       secondaryId: 'last_stand',
       itemIds: ['divine_sunderer', 'hullbreaker', 'deaths_dance'],
@@ -233,6 +246,9 @@ export function BuildLabPanel({
     const core = activePlan.coreItems.map((i) => i.id)
     setBuildA({
       keystoneId: activePlan.runePage.keystoneId,
+      primaryTree: (RUNE_TREES.includes(activePlan.runePage.primaryTree as RuneTree)
+        ? activePlan.runePage.primaryTree
+        : 'Precision') as RuneTree,
       primaryIds: [...activePlan.runePage.primaryIds] as [string, string, string],
       secondaryId: activePlan.runePage.secondaryId,
       itemIds: [
@@ -240,6 +256,28 @@ export function BuildLabPanel({
         core[1] ?? 'black_cleaver',
         core[2] ?? 'deaths_dance',
       ],
+    })
+  }
+
+  function handlePrimaryTreeChange(
+    setState: React.Dispatch<React.SetStateAction<LabSlotState>>,
+    nextTree: RuneTree,
+  ) {
+    const r1 = minorRunes.find((r) => r.tree === nextTree && r.row === 1)?.id ?? ''
+    const r2 = minorRunes.find((r) => r.tree === nextTree && r.row === 2)?.id ?? ''
+    const r3 = minorRunes.find((r) => r.tree === nextTree && r.row === 3)?.id ?? ''
+    setState((prev) => {
+      const currentSecTree = runesById.get(prev.secondaryId)?.tree
+      const nextSec =
+        currentSecTree && currentSecTree !== nextTree
+          ? prev.secondaryId
+          : minorRunes.find((r) => r.tree !== nextTree)?.id ?? prev.secondaryId
+      return {
+        ...prev,
+        primaryTree: nextTree,
+        primaryIds: [r1, r2, r3],
+        secondaryId: nextSec,
+      }
     })
   }
 
@@ -287,13 +325,32 @@ export function BuildLabPanel({
           </div>
         </label>
 
+        <label className="lab-field">
+          <span className="lab-label">Primary Tree (Locks Rows 1–3)</span>
+          <select
+            className="field-select"
+            value={state.primaryTree}
+            onChange={(e) =>
+              handlePrimaryTreeChange(setState, e.target.value as RuneTree)
+            }
+          >
+            {RUNE_TREES.map((tree) => (
+              <option key={tree} value={tree}>
+                {tree}
+              </option>
+            ))}
+          </select>
+        </label>
+
         <div className="lab-minor-grid">
           {([0, 1, 2] as const).map((idx) => {
             const rId = state.primaryIds[idx]
             const rune = runesById.get(rId)
             return (
               <label key={idx} className="lab-field">
-                <span className="lab-label">Primary R{idx + 1}</span>
+                <span className="lab-label">
+                  {state.primaryTree} · Row {idx + 1}
+                </span>
                 <div className="lab-select-with-icon">
                   <GameIcon
                     src={getRuneIconSrc(rId, rune?.icon)}
@@ -316,10 +373,13 @@ export function BuildLabPanel({
                     }}
                   >
                     {minorRunes
-                      .filter((r) => r.row === idx + 1)
+                      .filter(
+                        (r) =>
+                          r.tree === state.primaryTree && r.row === idx + 1,
+                      )
                       .map((r) => (
                         <option key={r.id} value={r.id}>
-                          {r.name} ({r.tree})
+                          {r.name}
                         </option>
                       ))}
                   </select>
@@ -329,7 +389,7 @@ export function BuildLabPanel({
           })}
 
           <label className="lab-field">
-            <span className="lab-label">Secondary</span>
+            <span className="lab-label">Secondary (Other Tree)</span>
             <div className="lab-select-with-icon">
               <GameIcon
                 src={getRuneIconSrc(
@@ -350,11 +410,13 @@ export function BuildLabPanel({
                   setState((prev) => ({ ...prev, secondaryId: e.target.value }))
                 }
               >
-                {minorRunes.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {r.name} ({r.tree} R{r.row})
-                  </option>
-                ))}
+                {minorRunes
+                  .filter((r) => r.tree !== state.primaryTree)
+                  .map((r) => (
+                    <option key={r.id} value={r.id}>
+                      {r.name} ({r.tree} R{r.row})
+                    </option>
+                  ))}
               </select>
             </div>
           </label>
