@@ -4,8 +4,15 @@ import type { Champion, Item, Role, RunePage, TargetDummy } from './types'
 const { rules } = config
 const critModifier: Record<string, number> = { jhin: 0.8, senna: 0.9, yasuo: 0.9, yone: 0.9 }
 const critChanceMult: Record<string, number> = { yasuo: 2, yone: 2 }
-const apOnly = new Set(['rumble', 'gwen', 'mordekaiser', 'kennen', 'vladimir', 'singed', 'teemo'])
-export const usesAP = (c: Champion) => apOnly.has(c.id) || ['akali', 'kayle', 'gragas', 'sylas'].includes(c.id) || c.archetype.startsWith('AP')
+const apOnly = new Set([
+  'rumble', 'gwen', 'mordekaiser', 'kennen', 'vladimir', 'singed', 'teemo',
+  'evelynn', 'lillia', 'fiddlesticks', 'nidalee',
+  'heimerdinger', 'kassadin', 'katarina', 'zyra',
+  'janna', 'lulu', 'milio', 'nami', 'sona', 'soraka', 'yuumi', 'zilean',
+])
+export const usesAP = (c: Champion) => apOnly.has(c.id) ||
+  ['akali', 'kayle', 'gragas', 'sylas', 'diana', 'ekko', 'fizz', 'galio'].includes(c.id) ||
+  c.archetype.startsWith('AP')
 export const isEngageMage = (c: Champion) => ['kennen', 'rumble', 'swain', 'vladimir'].includes(c.id) ||
   (c.id === 'malphite' && usesAP(c))
 
@@ -76,9 +83,20 @@ export function evaluateCombat(
   const bonusHP = stat('hp') + overgrowthHP + graspHP + heartsteelHP
   const maxMana = statAt(c, level, 'mana') + stat('mana') + (hasRune('manaflow_band') ? Math.min(300, 120 + 180 * progress) : 0)
   const baseAD = statAt(c, level, 'ad')
+  const aweAD = items.reduce((sum, i) => {
+    const conv = i.conversions?.find(x => x.from === 'maxMana' && x.to === 'ad')
+    if (conv) return sum + maxMana * conv.ratio
+    if (i.id === 'manamune' || i.id === 'muramana') return sum + maxMana * 0.02
+    return sum
+  }, 0)
+  const steraksAD = passives.reduce((sum, p) => sum + (p.type === 'bonusAdPctOfBaseAd' ? baseAD * (p.pct ?? 0) : 0), 0)
+  const extraADFromHP = passives.reduce((sum, p) => sum + (p.type === 'bonusHpToAd' ? bonusHP * (p.pct ?? 0) : 0), 0)
+  const extraAPFromHP = passives.reduce((sum, p) => sum + (p.type === 'bonusHpToAp' ? bonusHP * (p.pct ?? 0) : 0), 0)
+  const staticBonusAD = stat('ad') + aweAD + steraksAD + extraADFromHP
+  const isApAdaptive = usesAP(c) || stat('ap') > staticBonusAD
   const speed = c.stats.attackSpeed
   const alacrityAS = hasRune('legend_alacrity') ? 3 + 18 * progress : 0
-  const kitBaseAS = (c.id === 'volibear' ? 25 + 0.2 * stat('ap') : 0) + (c.id === 'jax' ? 30 : 0) +
+  const kitBaseAS = (c.id === 'volibear' ? 25 + 0.2 * (stat('ap') + extraAPFromHP) : 0) + (c.id === 'jax' ? 30 : 0) +
     (c.id === 'wukong' ? 20 + 20 * progress : 0) + (c.id === 'irelia' ? 44 + 56 * progress : 0)
   const attacksPerSec = Math.min(rules.maxAttackSpeed, speed.base + speed.ratio *
     (speed.baseBonusPct + speed.perLevelPct * growth(c, level) + stat('attackSpeedPct') + alacrityAS + kitBaseAS) / 100)
@@ -88,8 +106,13 @@ export function evaluateCombat(
   const twinguard = passives.find(p => p.type === 'twinguardBonusResists')
   const unshakeableMult = hasRune('unshakeable') ? 1.07 : 1
   const stoneSkinArmor = c.id === 'wukong' ? 24 : 0
-  const baseArmor = (statAt(c, level, 'armor') + stat('armor') + stoneSkinArmor) * unshakeableMult + (terminus?.armorMrBonus ?? 0) * terminusStacks
-  const baseMR = (statAt(c, level, 'mr') + stat('mr')) * unshakeableMult + (terminus?.armorMrBonus ?? 0) * terminusStacks
+  const jaxRRank = c.id === 'jax' && level >= 5 ? (level >= 13 ? 2 : level >= 9 ? 1 : 0) : -1
+  const jaxRArmor = jaxRRank >= 0 ? ([30, 50, 70][jaxRRank] + 0.5 * staticBonusAD) * 0.5 : 0
+  const jaxRMR = jaxRRank >= 0 ? ([18, 30, 42][jaxRRank] + 0.3 * (stat('ap') + extraAPFromHP)) * 0.5 : 0
+  const baseArmor = (statAt(c, level, 'armor') + stat('armor') + stoneSkinArmor) * unshakeableMult +
+    (terminus?.armorMrBonus ?? 0) * terminusStacks + jaxRArmor
+  const baseMR = (statAt(c, level, 'mr') + stat('mr')) * unshakeableMult +
+    (terminus?.armorMrBonus ?? 0) * terminusStacks + jaxRMR
   const armor = baseArmor * (1 + (twinguard?.pct ?? 0) * 0.5)
   const mr = baseMR * (1 + (twinguard?.pct ?? 0) * 0.5)
   const iceActive = key === 'ice_overlord' && c.hardCC !== false && c.id !== 'dr_mundo'
@@ -102,29 +125,22 @@ export function evaluateCombat(
   const innateArmorPen = (c.id === 'ambessa' && level >= 5 ? (level >= 13 ? 0.3 : level >= 9 ? 0.2 : 0.1) : 0) +
     (c.id === 'pantheon' && level >= 5 ? (level >= 13 ? 0.3 : level >= 9 ? 0.2 : 0.1) : 0) +
     (c.id === 'darius' && level >= 3 ? (level >= 14 ? 0.29 : level >= 12 ? 0.22 : 0.15) : 0)
+  const innateMagicPen = c.id === 'mordekaiser' ? 0.15 : 0
   const jayceShred = c.id === 'jayce' ? 0.11 + 0.14 * progress : 0
+  // Wild Rift stacks innate champion % armor pen additively with item % armor pen (capped at 65%).
   const totalArmorPen = Math.min(0.65, stat('percentArmorPen') + (terminus?.penPct ?? 0) * terminusStacks + innateArmorPen)
-  const totalMagicPen = Math.min(0.55, stat('percentMagicPen') + (terminus?.penPct ?? 0) * terminusStacks)
+  const totalMagicPen = Math.min(0.55, stat('percentMagicPen') + (terminus?.penPct ?? 0) * terminusStacks + innateMagicPen)
   const physical = mitigation(effectiveResist(target.armor, { flatPen: stat('flatArmorPen'),
     percentPen: totalArmorPen, percentReduction: Math.min(0.6, stat('percentArmorReduction') + jayceShred) }))
   const magic = mitigation(effectiveResist(target.mr, { flatPen: stat('flatMagicPen'),
     percentPen: totalMagicPen, percentReduction: Math.min(0.6, stat('percentMagicReduction') + jayceShred) }))
 
-  const aweAD = items.reduce((sum, i) => {
-    const conv = i.conversions?.find(x => x.from === 'maxMana' && x.to === 'ad')
-    if (conv) return sum + maxMana * conv.ratio
-    if (i.id === 'manamune' || i.id === 'muramana') return sum + maxMana * 0.02
-    return sum
-  }, 0)
-  const steraksAD = passives.reduce((sum, p) => sum + (p.type === 'bonusAdPctOfBaseAd' ? baseAD * (p.pct ?? 0) : 0), 0)
-  const extraADFromHP = passives.reduce((sum, p) => sum + (p.type === 'bonusHpToAd' ? bonusHP * (p.pct ?? 0) : 0), 0)
-  const extraAPFromHP = passives.reduce((sum, p) => sum + (p.type === 'bonusHpToAp' ? bonusHP * (p.pct ?? 0) : 0), 0)
   const apMult = 1 + passives.reduce((sum, p) => sum + (p.type === 'apMultiplier' ? (p.pct ?? 0) : 0), 0)
   const critical = (rules.baseCritMultiplier + (passives.find(p => p.type === 'critDamage')?.bonusMultiplier ?? 0))
     * (critModifier[c.id] ?? 1)
   const critChance = Math.min(1, stat('critChance') * (critChanceMult[c.id] ?? 1))
   const spells = (c.abilities ?? []).filter(a => a.base?.some(n => n > 0) || Object.keys(a.scaling ?? {}).length)
-  const adaptive = usesAP(c) ? magic : physical
+  const adaptive = isApAdaptive ? magic : physical
   const phaseRushEhpMult = key === 'phase_rush' ? (c.id === 'singed' ? 1.24 : c.isRanged ? 1.12 : 1.03) : 1
   const singedPhaseMult = key === 'phase_rush' && c.id === 'singed' ? 1.12 : 1
   const celerityMult = hasRune('celerity') ? (c.id === 'singed' || c.id === 'hecarim' || c.isRanged ? 1.05 : 1.02) : 1
@@ -137,6 +153,11 @@ export function evaluateCombat(
     : 1
   const hasDoubleOnHit = passives.some(p => p.type === 'spellbladeAp' && p.doubleOnHit)
   const revitalizeMult = hasRune('revitalize') ? 1.08 : 1
+  const healShieldPower = 1 + stat('healShieldPower')
+  const guardianActive = key === 'guardian' && (!context.role || context.role === 'Support' || context.role === 'Duo')
+  const guardianShield = guardianActive
+    ? (80 + 140 * progress + 0.2 * (stat('ap') + extraAPFromHP) + 0.1 * bonusHP) * healShieldPower
+    : 0
   const steraksShield = passives.some(p => p.type === 'bonusAdPctOfBaseAd') ? 0.75 * bonusHP : 0
   const lifeline = passives.find(p => p.type === 'lifelineShield')
   const shieldMin = (c.isRanged ? lifeline?.rangedMin : lifeline?.meleeMin) ?? 0
@@ -144,7 +165,6 @@ export function evaluateCombat(
   const lifelineShield = shieldMin + (shieldMax - shieldMin) * progress
   const stasis = passives.find(p => p.type === 'stasisSurvival')
   const nullifyingShield = hasRune('nullifying_orb') ? (60 + 120 * progress) : 0
-  const staticBonusAD = stat('ad') + aweAD + steraksAD + extraADFromHP
   const eclipsePassive = passives.find(p => p.type === 'targetMaxHpPhysicalProc')
   const eclipseShield = eclipsePassive
     ? (c.isRanged
@@ -153,16 +173,18 @@ export function evaluateCombat(
     : 0
   const ignorePain = passives.find(p => p.type === 'ignorePain')
   const ignorePainMitigation = ignorePain ? 0.5 * ((c.isRanged ? ignorePain.rangedPct : ignorePain.meleePct) ?? 0) : 0
+  const stoneplateShield = passives.reduce((sum, p) =>
+    sum + (p.type === 'stoneplateShield' ? (p.flat ?? 0) + hp * (p.maxHpPct ?? 0) + bonusHP * (p.bonusHpPct ?? 0) : 0), 0)
   const goldCost = items.reduce((sum, i) => sum + i.cost, 0)
 
   // Minor rune combat multipliers & stats (Patch 7.3g tooltips)
   const focusUp = context.behind ? 0.25 : 1
-  const runeBonusAD = !usesAP(c)
+  const runeBonusAD = !isApAdaptive
     ? (hasRune('eyeball_collector') ? 3 + 9 * progress : 0) +
       (hasRune('gathering_storm') ? 4 + 10 * progress : 0) +
       (hasRune('absolute_focus') ? (2 + 16 * progress) * focusUp : 0)
     : 0
-  const runeBonusAP = usesAP(c)
+  const runeBonusAP = isApAdaptive
     ? (hasRune('eyeball_collector') ? 6 + 18 * progress : 0) +
       (hasRune('gathering_storm') ? 8 + 20 * progress : 0) +
       (hasRune('absolute_focus') ? (3.3 + 26.7 * progress) * focusUp : 0)
@@ -179,9 +201,9 @@ export function evaluateCombat(
     const ramp = Math.min(0.9, Math.max(0.45, (seconds * attacksPerSec + cadence) / 12))
     const stacks = key === 'conqueror' ? 6 * ramp : 0
     const aatroxUltAdMult = c.id === 'aatrox' && level >= 5 && seconds >= 3 ? (level >= 13 ? 1.5 : level >= 9 ? 1.4 : 1.3) : 1
-    const ad = (staticBonusAD + runeBonusAD + (usesAP(c) ? 0 : stacks * (3 + 2 * progress))) * aatroxUltAdMult +
+    const ad = (staticBonusAD + runeBonusAD + (isApAdaptive ? 0 : stacks * (3 + 2 * progress))) * aatroxUltAdMult +
       (baseAD * (aatroxUltAdMult - 1))
-    const ap = (stat('ap') + extraAPFromHP + runeBonusAP + (usesAP(c) ? stacks * (5 + 3 * progress) : 0)) * apMult
+    const ap = (stat('ap') + extraAPFromHP + runeBonusAP + (isApAdaptive ? stacks * (5 + 3 * progress) : 0)) * apMult
     const tempo = key === 'lethal_tempo' ? Math.min(6, seconds * attacksPerSec / 2) : 0
     const rate = Math.min(rules.maxAttackSpeed, attacksPerSec + tempo * speed.ratio * (c.isRanged ? 0.048 : 0.06))
     const spellCasterAutoMult = usesAP(c) && !['kayle', 'gwen', 'teemo'].includes(c.id) ? 0.5 : 1
@@ -189,9 +211,13 @@ export function evaluateCombat(
     const brutalPerHit = hasRune('brutal') ? (5 + 0.06 * ad + 0.03 * ap) * adaptive : 0
     let autosDamage = autos * (baseAD + ad) * (1 + critChance * (critical - 1)) * physical + autos * brutalPerHit
     if (c.id === 'volibear') {
-      // Relentless Storm chain lightning on attacks once stacked (12–68 + 40% AP)
-      const voliLightning = 12 + 56 * progress + 0.4 * ap
+      // Relentless Storm chain lightning on attacks once stacked (11–60 + 45% AP)
+      const voliLightning = 11 + 49 * progress + 0.45 * ap
       autosDamage += Math.max(0, autos - 1) * voliLightning * magic
+    }
+    if (c.id === 'mordekaiser') {
+      // Darkness Rise innate 30% AP on-hit magic damage
+      autosDamage += autos * 0.3 * ap * magic
     }
     if (c.id === 'irelia') {
       // Ionian Fervor 4-stack magic on-hit (10–80 + 20% bonus AD)
@@ -216,7 +242,15 @@ export function evaluateCombat(
       const sr = (k: string) => atRank(a.scalingByRank?.[k]) ?? a.scaling?.[k] ?? 0
       let raw = (atRank(a.base) ?? 0) + ap * sr('ap') + ad * sr('bonusAD') +
         (baseAD + ad) * sr('totalAD') + target.maxHP * sr('targetMaxHP') +
-        bonusHP * sr('bonusHP') + stat('armor') * sr('bonusArmor') + stat('mr') * sr('bonusMR')
+        hp * sr('maxHP') + bonusHP * sr('bonusHP') + stat('armor') * sr('bonusArmor') + stat('mr') * sr('bonusMR') +
+        target.bonusHP * sr('targetBonusHP') + target.maxHP * 0.35 * sr('targetMissingHP') +
+        target.maxHP * ((baseAD + ad) / 100) * sr('targetMaxHPPer100AD') +
+        target.maxHP * (ad / 100) * sr('targetMaxHPPer100BonusAD') +
+        target.maxHP * 0.35 * (ad / 100) * sr('targetMissingHPPer100BonusAD') +
+        target.maxHP * 0.35 * (ap / 100) * sr('targetMissingHPPer100AP')
+      if (a.id === 'voli_w2' && seconds < 4.5) {
+        raw *= 0.6
+      }
       if (c.id === 'smolder' && slot === 'q') {
         raw *= 1 + Math.min(0.585, 0.585 * critChance * (critical / 1.75))
       } else if (c.id === 'aatrox' && slot === 'q') {
@@ -301,6 +335,10 @@ export function evaluateCombat(
         if (healPct > 0) healing += procDmg * (c.isRanged ? 0.35 : 0.55)
       }
       if (p.type === 'onHitMagic') itemProcsDamage += onHitTriggers * hit * magic
+      if (p.type === 'onHitPhysical') {
+        const cleaveHits = Math.min(onHitTriggers, 1 + Math.floor(Math.max(0, seconds - 0.5) / 1.75))
+        itemProcsDamage += cleaveHits * ((p.flat ?? 0) + hp * (p.maxHpPct ?? 0) + bonusHP * (p.bonusHpPct ?? 0.015)) * physical
+      }
       if (p.type === 'onHitTargetCurrentHpPhysical') itemProcsDamage += onHitTriggers * hpPct * target.maxHP * 0.42 * physical
       if (p.type === 'terminusStacks') itemProcsDamage += onHitTriggers * (p.onHitMagic ?? 0) * magic
       if (p.type === 'muramanaShock') {
@@ -352,6 +390,15 @@ export function evaluateCombat(
         itemProcsDamage += tick
         healing += tick * (p.healMult ?? 0)
       }
+      if (p.type === 'auraHealMaxManaPct') {
+        healing += seconds * maxMana * (p.pctPerSec ?? 0.008) * healShieldPower
+      }
+      if (p.type === 'linkedHealShieldPct') {
+        healing += (1 + Math.floor(Math.max(0, seconds - 1) / 4)) * (80 + 0.15 * ap) * (1 + (p.pct ?? 0.35)) * healShieldPower
+      }
+      if (p.type === 'bonusAllyHealFlat') {
+        healing += (1 + Math.floor(Math.max(0, seconds - 1) / 8)) * (p.amount ?? 180) * healShieldPower
+      }
     }
 
     // Minor rune damage & sustain modifiers (Patch 7.3g tooltips)
@@ -394,6 +441,13 @@ export function evaluateCombat(
     const baseDamage = (autosDamage + abilitiesDamage + itemProcsDamage) * ampMult * strideStickMult * singedPhaseMult + minorRuneFlatDmg
     let keystoneDamage = 0
     switch (key) {
+      case 'aery':
+        keystoneDamage += (10 + 50 * progress + 0.15 * ad + 0.1 * ap) * adaptive * (1 + Math.floor(seconds / 4))
+        healing += (20 + 100 * progress + 0.4 * ad + 0.25 * ap) * healShieldPower * (1 + Math.floor(seconds / 5))
+        break
+      case 'guardian':
+        if (guardianActive) healing += guardianShield * 0.45
+        break
       case 'electrocute':
         if (casts + autos >= 3) keystoneDamage += adaptive * (60 + 150 * progress + 0.1 * ad + 0.05 * ap)
         break
@@ -445,7 +499,7 @@ export function evaluateCombat(
   }
 
   const bonePlatingMit = hasRune('bone_plating') ? (110 + 110 * progress) * (context.enemyIsRanged ? 0.45 : 1) : 0
-  const burstShields = (steraksShield + lifelineShield + eclipseShield + nullifyingShield) * revitalizeMult
+  const burstShields = (steraksShield + lifelineShield + eclipseShield + nullifyingShield + guardianShield + 0.5 * stoneplateShield) * revitalizeMult
   const burstIntake = iceAvailability * incoming(1) + (1 - iceAvailability) * incoming(0)
   const mitigatedBurst = target.incomingBurst * burstIntake * (1 - ignorePainMitigation) * (1 - (stasis?.burstMitigation ?? 0))
   const sustainedHP = hp + (0.35 * eclipseShield + 0.25 * lifelineShield) * revitalizeMult

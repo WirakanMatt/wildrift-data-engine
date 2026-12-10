@@ -10,4 +10,7 @@ pipeline/raw_cn_dump/
 *.log
 pipeline/match_screenshots/
 Screenshots/
+WORKFLOW.md
+PLAN.md
+SYNC.md
 app/public/api/latest/match_log.json

@@ -1,4 +1,4 @@
-export type Role = 'Solo' | 'Jungle'
+export type Role = 'Solo' | 'Jungle' | 'Mid' | 'Duo' | 'Support'
 export type GameState = 'ahead_even' | 'behind'
 export interface ThreatFlags {
   heavyHealing: boolean
@@ -22,6 +22,16 @@ export interface RunePage {
 }
 interface Named { id: string; name: string }
 interface Purchase { name: string; cost: number; reason: string }
+export interface ComponentStep { name: string; cost: number }
+export interface EarlyRecall { back: 1 | 2 | 3; name: string; cost: number; reason: string }
+export interface CoreComponentOrder { itemId: string; itemName: string; steps: ComponentStep[] }
+export interface AltBuildPlan {
+  label: string
+  keystoneId: string
+  primaryIds: [string, string, string]
+  secondaryId: string
+  itemIds: string[]
+}
 export interface MatchPlan {
   role?: Role
   championId: string
@@ -30,10 +40,13 @@ export interface MatchPlan {
   runePage: RunePage
   starterItem: Purchase
   firstBack: Purchase
+  earlyRecalls?: EarlyRecall[]
   boots: Named
   bootUpgrade?: Named & { cost?: number; reason?: string }
   coreItems: Named[]
+  coreComponentOrder?: CoreComponentOrder[]
   flexItems: (Named & { trigger: string })[]
+  altBuild?: AltBuildPlan
   whyBullets: [string, string, string]
 }
 interface Growth { base: number; perLevel: number }
@@ -79,6 +92,7 @@ export interface ItemPassive {
   maxBonusPct?: number; capBonusHP?: number
   armorMrBonus?: number; penPct?: number; onHitMagic?: number
   tenacity?: number; maxHpPct?: number; bonusHpPct?: number; rangedMult?: number
+  pctPerSec?: number; amount?: number
 }
 export interface Item extends Named {
   cost: number

@@ -16,6 +16,10 @@ function counterReason(c: Champion, enemy: Champion) {
     Battlemage: 'hold ground and cycle spells through the extended trade',
     Assassin: 'wait for a key defensive cooldown before committing to burst',
     Burst: 'save the spell combo for a clean opening',
+    Marksman: 'space at max attack range and punish every missed cooldown',
+    Enchanter: 'shield the opening trade and out-scale through heal and peel utility',
+    Catcher: 'fish for picks from fog and lock down priority targets before they reset',
+    Specialist: 'control choke points and force fights around your zone setup',
   }
   return 'Against ' + enemy.name + ', ' + (tactics[c.subclass] ?? 'trade around your passive and disengage between windows') + '.'
 }
@@ -52,6 +56,56 @@ export function getCountersForRole(role: Role, enemyId: string, champions: Champ
       reason: reason + ' Subclass estimate, matchup delta unavailable.' })
   }
   return [...result.values()]
+}
+
+export function getMatchupsForChampion(
+  role: Role,
+  championId: string,
+  champions: Champion[],
+  matchupsWr: Matchups,
+): { beats: CounterPickSuggestion[]; counteredBy: CounterPickSuggestion[] } {
+  const roleMap = (role === 'Solo' ? matchupsWr.roles.Solo ?? matchupsWr.roles.Top : matchupsWr.roles[role]) ?? {}
+  const me = champions.find(c => c.id === championId)
+  if (!me) throw new Error('Unknown champion: ' + championId)
+
+  const playable = champions.filter(c => c.id !== me.id && Object.hasOwn(roleMap, c.id) &&
+    !BANNED_COUNTER_IDS.has(c.id) && (role !== 'Solo' || (c.subclass !== 'Marksman' && c.id !== 'akshan')))
+
+  const counteredBy = getCountersForRole(role, championId, champions, matchupsWr)
+
+  const beatMap = new Map<string, CounterPickSuggestion>()
+  const scoredBeats: CounterPickSuggestion[] = []
+  for (const enemy of playable) {
+    const entry = (roleMap[enemy.id]?.hardCounters ?? []).find(x => x.championId === me.id && x.winRateDelta < 0)
+    if (!entry) continue
+    scoredBeats.push({
+      championId: enemy.id,
+      name: enemy.name,
+      subclass: enemy.subclass,
+      winRateDelta: -entry.winRateDelta,
+      reason: counterReason(me, enemy),
+    })
+  }
+  scoredBeats.sort((a, b) => b.winRateDelta - a.winRateDelta || a.championId.localeCompare(b.championId))
+  for (const b of scoredBeats.slice(0, 3)) beatMap.set(b.championId, b)
+
+  if (beatMap.size < 3) {
+    const remaining = playable.filter(c => !beatMap.has(c.id)).sort((a, b) =>
+      Number(Boolean(fallbackReason(me, b))) - Number(Boolean(fallbackReason(me, a))) || a.id.localeCompare(b.id))
+    for (const enemy of remaining) {
+      if (beatMap.size === 3) break
+      const reason = fallbackReason(me, enemy) ?? counterReason(me, enemy)
+      beatMap.set(enemy.id, {
+        championId: enemy.id,
+        name: enemy.name,
+        subclass: enemy.subclass,
+        winRateDelta: 0,
+        reason: reason + ' Subclass estimate, matchup delta unavailable.',
+      })
+    }
+  }
+
+  return { beats: [...beatMap.values()], counteredBy }
 }
 
 export function getBaronCounters(enemyLanerId: string, champions: Champion[], matchupsWr: Matchups): CounterPickSuggestion[] {

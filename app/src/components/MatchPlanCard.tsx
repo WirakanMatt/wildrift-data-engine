@@ -7,8 +7,17 @@ import {
   getRuneIconSrc,
 } from './GameIcon'
 
+import {
+  ChampionTooltipContent,
+  HoverTooltip,
+  ItemTooltipContent,
+  RuneTooltipContent,
+} from './HoverTooltip'
+
 export interface UIChampion extends Champion {
   avatar?: string
+  passive?: { name: string; description?: string; scalingSummary?: string }
+  abilities?: (NonNullable<Champion['abilities']>[number] & { name?: string })[]
 }
 
 export interface UIItem extends Item {
@@ -18,6 +27,7 @@ export interface UIItem extends Item {
 
 export interface UIRune extends Rune {
   icon?: string
+  description?: string
 }
 
 interface MatchPlanCardProps {
@@ -79,27 +89,31 @@ export function MatchPlanCard({
 
       <div className="matchup-banner">
         <div className="matchup-title">
-          <span className="matchup-side">
-            <GameIcon
-              src={getChampionIconSrc(champion.id)}
-              fallbackSrc={champion.avatar}
-              variant="champion"
-              size="sm"
-              label={champion.name}
-            />
-            <span>{champion.name}</span>
-          </span>
+          <HoverTooltip content={<ChampionTooltipContent champion={champion} />}>
+            <span className="matchup-side">
+              <GameIcon
+                src={getChampionIconSrc(champion.id)}
+                fallbackSrc={champion.avatar}
+                variant="champion"
+                size="sm"
+                label={champion.name}
+              />
+              <span>{champion.name}</span>
+            </span>
+          </HoverTooltip>
           <span className="matchup-vs">vs</span>
-          <span className="matchup-side">
-            <GameIcon
-              src={getChampionIconSrc(enemy.id)}
-              fallbackSrc={enemy.avatar}
-              variant="champion"
-              size="sm"
-              label={enemy.name}
-            />
-            <span>{enemy.name}</span>
-          </span>
+          <HoverTooltip content={<ChampionTooltipContent champion={enemy} />}>
+            <span className="matchup-side">
+              <GameIcon
+                src={getChampionIconSrc(enemy.id)}
+                fallbackSrc={enemy.avatar}
+                variant="champion"
+                size="sm"
+                label={enemy.name}
+              />
+              <span>{enemy.name}</span>
+            </span>
+          </HoverTooltip>
         </div>
         <span className="state-tag">
           {plan.gameState === 'behind' ? 'Behind' : 'Even / Ahead'}
@@ -110,24 +124,35 @@ export function MatchPlanCard({
       <div className="plan-section">
         <h3 className="plan-section-title">Full Rune Page</h3>
         <div className="rune-layout">
-          <div className="keystone-box">
-            <GameIcon
-              src={getRuneIconSrc(plan.runePage.keystoneId, keystone?.icon)}
-              fallbackSrc={keystone?.icon}
-              variant="rune"
-              size="lg"
-              label={keystone?.name ?? plan.runePage.keystoneId}
-            />
-            <div className="keystone-copy">
-              <span className="keystone-label">Keystone</span>
-              <span className="keystone-name">
-                {keystone?.name ?? plan.runePage.keystoneId}
-              </span>
-              <span className="keystone-tree">
-                {keystone?.tree ?? plan.runePage.primaryTree} Keystone
-              </span>
+          <HoverTooltip
+            className="hover-anchor-block"
+            content={
+              keystone ? (
+                <RuneTooltipContent rune={keystone} />
+              ) : (
+                <span>{plan.runePage.keystoneId}</span>
+              )
+            }
+          >
+            <div className="keystone-box">
+              <GameIcon
+                src={getRuneIconSrc(plan.runePage.keystoneId, keystone?.icon)}
+                fallbackSrc={keystone?.icon}
+                variant="rune"
+                size="lg"
+                label={keystone?.name ?? plan.runePage.keystoneId}
+              />
+              <div className="keystone-copy">
+                <span className="keystone-label">Keystone</span>
+                <span className="keystone-name">
+                  {keystone?.name ?? plan.runePage.keystoneId}
+                </span>
+                <span className="keystone-tree">
+                  {keystone?.tree ?? plan.runePage.primaryTree} Keystone
+                </span>
+              </div>
             </div>
-          </div>
+          </HoverTooltip>
 
           <div className="rune-trees">
             <div className="rune-tree-block">
@@ -140,18 +165,25 @@ export function MatchPlanCard({
                   const rune = runesById.get(runeId)
                   const runeName = rune?.name ?? runeId
                   return (
-                    <span key={runeId} className="rune-pill">
-                      <GameIcon
-                        src={getRuneIconSrc(runeId, rune?.icon)}
-                        fallbackSrc={rune?.icon}
-                        variant="rune"
-                        size="xs"
-                        label={runeName}
-                      />
-                      <span>
-                        R{index + 1}: {runeName}
+                    <HoverTooltip
+                      key={runeId}
+                      content={
+                        rune ? <RuneTooltipContent rune={rune} /> : <span>{runeName}</span>
+                      }
+                    >
+                      <span className="rune-pill">
+                        <GameIcon
+                          src={getRuneIconSrc(runeId, rune?.icon)}
+                          fallbackSrc={rune?.icon}
+                          variant="rune"
+                          size="xs"
+                          label={runeName}
+                        />
+                        <span>
+                          R{index + 1}: {runeName}
+                        </span>
                       </span>
-                    </span>
+                    </HoverTooltip>
                   )
                 })}
               </div>
@@ -167,16 +199,26 @@ export function MatchPlanCard({
                   const secRune = runesById.get(plan.runePage.secondaryId)
                   const secName = secRune?.name ?? plan.runePage.secondaryId
                   return (
-                    <span className="rune-pill">
-                      <GameIcon
-                        src={getRuneIconSrc(plan.runePage.secondaryId, secRune?.icon)}
-                        fallbackSrc={secRune?.icon}
-                        variant="rune"
-                        size="xs"
-                        label={secName}
-                      />
-                      <span>{secName}</span>
-                    </span>
+                    <HoverTooltip
+                      content={
+                        secRune ? (
+                          <RuneTooltipContent rune={secRune} />
+                        ) : (
+                          <span>{secName}</span>
+                        )
+                      }
+                    >
+                      <span className="rune-pill">
+                        <GameIcon
+                          src={getRuneIconSrc(plan.runePage.secondaryId, secRune?.icon)}
+                          fallbackSrc={secRune?.icon}
+                          variant="rune"
+                          size="xs"
+                          label={secName}
+                        />
+                        <span>{secName}</span>
+                      </span>
+                    </HoverTooltip>
                   )
                 })()}
               </div>
@@ -227,42 +269,75 @@ export function MatchPlanCard({
           </div>
 
           <div className="early-card">
-            <div className="early-item-row">
-              <GameIcon
-                src={getItemIconSrc(plan.boots.id, bootItem?.icon)}
-                fallbackSrc={bootItem?.icon}
-                variant="item"
-                size="md"
-                label={plan.boots.name}
-              />
-              <div className="early-item-meta">
-                <span className="early-step-label">
-                  Boots{bootItem?.cost ? ` (${bootItem.cost}g)` : ''}
-                </span>
-                <span className="early-item-name">{plan.boots.name}</span>
-              </div>
-            </div>
-            <p className="early-reason">{bootReason}</p>
-            {plan.bootUpgrade ? (
-              <div className="boot-upgrade-row">
+            <HoverTooltip
+              className="hover-anchor-block"
+              content={
+                bootItem ? <ItemTooltipContent item={bootItem} /> : <span>{plan.boots.name}</span>
+              }
+            >
+              <div className="early-item-row">
                 <GameIcon
-                  src={getItemIconSrc(
-                    plan.bootUpgrade.id,
-                    itemsById.get(plan.bootUpgrade.id)?.icon,
-                  )}
-                  fallbackSrc={itemsById.get(plan.bootUpgrade.id)?.icon}
+                  src={getItemIconSrc(plan.boots.id, bootItem?.icon)}
+                  fallbackSrc={bootItem?.icon}
                   variant="item"
-                  size="xs"
-                  label={plan.bootUpgrade.name}
+                  size="md"
+                  label={plan.boots.name}
                 />
-                <span className="boot-upgrade-text">
-                  <strong>Upgrade:</strong> {plan.bootUpgrade.name}
-                  {plan.bootUpgrade.cost ? ` (${plan.bootUpgrade.cost}g)` : ''}
-                </span>
+                <div className="early-item-meta">
+                  <span className="early-step-label">
+                    Boots{bootItem?.cost ? ` (${bootItem.cost}g)` : ''}
+                  </span>
+                  <span className="early-item-name">{plan.boots.name}</span>
+                </div>
               </div>
-            ) : null}
+            </HoverTooltip>
+            <p className="early-reason">{bootReason}</p>
+            {plan.bootUpgrade ? (() => {
+              const upgradeItem = itemsById.get(plan.bootUpgrade.id)
+              return (
+                <HoverTooltip
+                  className="hover-anchor-block"
+                  content={
+                    upgradeItem ? (
+                      <ItemTooltipContent item={upgradeItem} />
+                    ) : (
+                      <span>{plan.bootUpgrade.name}</span>
+                    )
+                  }
+                >
+                  <div className="boot-upgrade-row">
+                    <GameIcon
+                      src={getItemIconSrc(plan.bootUpgrade.id, upgradeItem?.icon)}
+                      fallbackSrc={upgradeItem?.icon}
+                      variant="item"
+                      size="xs"
+                      label={plan.bootUpgrade.name}
+                    />
+                    <span className="boot-upgrade-text">
+                      <strong>Upgrade:</strong> {plan.bootUpgrade.name}
+                      {plan.bootUpgrade.cost ? ` (${plan.bootUpgrade.cost}g)` : ''}
+                    </span>
+                  </div>
+                </HoverTooltip>
+              )
+            })() : null}
           </div>
         </div>
+
+        {plan.earlyRecalls?.length ? (
+          <div className="early-recalls-strip" aria-label="Recall Buy Timing">
+            {plan.earlyRecalls.map((recall) => (
+              <div key={recall.back} className="early-recall-chip">
+                <div className="early-recall-head">
+                  <span className="early-step-label">Back {recall.back}</span>
+                  <span className="item-cost">{recall.cost}g</span>
+                </div>
+                <strong className="early-item-name">{recall.name}</strong>
+                <p className="early-reason">{recall.reason}</p>
+              </div>
+            ))}
+          </div>
+        ) : null}
       </div>
 
       {/* Core Build (Slots 1–3, Locked) */}
@@ -271,8 +346,11 @@ export function MatchPlanCard({
         <div className="core-grid">
           {plan.coreItems.map((core, index) => {
             const detail = itemsById.get(core.id)
-            return (
-              <div key={core.id} className="item-card">
+            const order =
+              plan.coreComponentOrder?.find((c) => c.itemId === core.id) ??
+              plan.coreComponentOrder?.[index]
+            const card = (
+              <div className="item-card">
                 <div className="item-top">
                   <span className="slot-number">{index + 1}</span>
                   {detail?.cost ? (
@@ -289,7 +367,23 @@ export function MatchPlanCard({
                   />
                   <span className="item-name">{core.name}</span>
                 </div>
+                {order?.steps.length ? (
+                  <p className="component-steps">
+                    {order.steps.map((s) => `${s.name} (${s.cost}g)`).join(' → ')}
+                  </p>
+                ) : null}
               </div>
+            )
+            return detail ? (
+              <HoverTooltip
+                key={core.id}
+                className="hover-anchor-block"
+                content={<ItemTooltipContent item={detail} />}
+              >
+                {card}
+              </HoverTooltip>
+            ) : (
+              <div key={core.id}>{card}</div>
             )
           })}
         </div>
@@ -304,9 +398,8 @@ export function MatchPlanCard({
           {plan.flexItems.map((flex, index) => {
             const detail = itemsById.get(flex.id)
             const highlighted = isThreatDrivenTrigger(flex.trigger, threats)
-            return (
+            const card = (
               <div
-                key={flex.id}
                 className={`item-card${highlighted ? ' is-threat-driven' : ''}`}
               >
                 <div className="item-top">
@@ -331,6 +424,17 @@ export function MatchPlanCard({
                   {flex.trigger}
                 </span>
               </div>
+            )
+            return detail ? (
+              <HoverTooltip
+                key={flex.id}
+                className="hover-anchor-block"
+                content={<ItemTooltipContent item={detail} />}
+              >
+                {card}
+              </HoverTooltip>
+            ) : (
+              <div key={flex.id}>{card}</div>
             )
           })}
         </div>

@@ -173,4 +173,58 @@ describe('Baron defensive item and damage-window modeling', () => {
     expect(combat.skirmish5s.breakdown.abilities).toBeCloseTo(fullDamage)
     expect(combat.extended10s.breakdown.abilities).toBeCloseTo(fullDamage)
   })
+
+  it('avoids Bloodletter\'s Curse Slot 1 and early Serylda\'s Grudge into squishy ranged lanes', () => {
+    expect(plan('kennen', 'garen').coreItems[0].id).not.toBe('bloodletters_curse')
+    expect(plan('vladimir', 'garen').coreItems[0].id).not.toBe('bloodletters_curse')
+    expect(plan('ambessa', 'vayne').coreItems.slice(0, 2).map(i => i.id)).not.toContain('seryldas_grudge')
+  })
+
+  it('models hybrid AP adaptive force, Jax R resists, Sett maxHP scaling, and Mordekaiser magic pen/on-hit', () => {
+    const apCore = [item('dusk_and_dawn'), item('nashors_tooth'), item('riftmaker')]
+    for (const id of ['volibear', 'jax']) {
+      const c = champion(id)
+      const none = evaluateCombat(c, 13, apCore, { keystoneId: 'none' }, DUMMY_PRESETS.bruiser)
+      const conq = evaluateCombat(c, 13, apCore, { keystoneId: 'conqueror' }, DUMMY_PRESETS.bruiser)
+      expect(conq.skirmish5s.damage).toBeGreaterThan(none.skirmish5s.damage)
+    }
+
+    const jax = champion('jax')
+    const jaxNoR = evaluateCombat(jax, 4, [], page, target)
+    const jaxWithR = evaluateCombat(jax, 13, [], page, target)
+    expect(jaxWithR.meta.effectiveArmor - jaxNoR.meta.effectiveArmor).toBeGreaterThan(
+      statAt(jax, 13, 'armor') - statAt(jax, 4, 'armor') + 25,
+    )
+
+    const sett = champion('sett')
+    const settW = sett.abilities!.find(a => a.id === 'sett_w')!
+    const settBase = evaluateCombat({ ...sett, abilities: [settW] }, 13, [], page, target)
+    const settHP = evaluateCombat({ ...sett, abilities: [settW] }, 13, [item('warmogs_armor')], page, target)
+    expect(settHP.shortTrade2s.breakdown.abilities).toBeGreaterThan(settBase.shortTrade2s.breakdown.abilities * 1.3)
+
+    const morde = champion('mordekaiser')
+    const mordeBase = evaluateCombat(morde, 13, [], page, target)
+    const mordeAP = evaluateCombat(morde, 13, [item('rabadons_deathcap')], page, target)
+    expect(mordeAP.skirmish5s.breakdown.autos).toBeGreaterThan(mordeBase.skirmish5s.breakdown.autos * 1.4)
+  })
+
+  it('models Support healing item passives and Aery / Guardian keystones', () => {
+    const lulu = champion('lulu')
+    const leona = champion('leona')
+    const healBase = evaluateCombat(lulu, 13, [], { keystoneId: 'none' }, target)
+    const diadem = evaluateCombat(lulu, 13, [item('diadem_of_songs')], { keystoneId: 'none' }, target)
+    const harmonic = evaluateCombat(lulu, 13, [item('harmonic_echo')], { keystoneId: 'none' }, target)
+    const redemption = evaluateCombat(lulu, 13, [item('redemption')], { keystoneId: 'none' }, target)
+    const aery = evaluateCombat(lulu, 13, [], { keystoneId: 'aery' }, target)
+    expect(diadem.skirmish5s.healing).toBeGreaterThan(healBase.skirmish5s.healing)
+    expect(harmonic.skirmish5s.healing).toBeGreaterThan(healBase.skirmish5s.healing)
+    expect(redemption.skirmish5s.healing).toBeGreaterThan(healBase.skirmish5s.healing)
+    expect(aery.skirmish5s.healing).toBeGreaterThan(healBase.skirmish5s.healing)
+    expect(aery.skirmish5s.damage).toBeGreaterThan(healBase.skirmish5s.damage)
+
+    const leonaBase = evaluateCombat(leona, 13, [], { keystoneId: 'none' }, target)
+    const guardian = evaluateCombat(leona, 13, [], { keystoneId: 'guardian' }, target)
+    expect(guardian.hpAfterEnemyBurst).toBeGreaterThan(leonaBase.hpAfterEnemyBurst)
+    expect(guardian.skirmish5s.healing).toBeGreaterThan(leonaBase.skirmish5s.healing)
+  })
 })

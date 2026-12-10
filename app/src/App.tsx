@@ -7,7 +7,7 @@ import {
   type UIItem,
   type UIRune,
 } from './components/MatchPlanCard'
-import { getCountersForRole } from './engine/counters'
+import { getCountersForRole, getMatchupsForChampion } from './engine/counters'
 import { buildMatchPlan } from './engine/planner'
 import type {
   GameState,
@@ -32,9 +32,26 @@ interface LoadedData extends PlannerData {
 const QUICK_ENEMY_IDS: Record<Role, readonly string[]> = {
   Solo: ['garen', 'darius', 'ambessa', 'volibear', 'ksante', 'mordekaiser'],
   Jungle: ['lee_sin', 'jarvan_iv', 'vi', 'graves', 'kha_zix', 'nidalee'],
+  Mid: ['ahri', 'syndra', 'zed', 'yasuo', 'akali', 'viktor'],
+  Duo: ['jinx', 'caitlyn', 'ezreal', 'kai_sa', 'lucian', 'vayne'],
+  Support: ['thresh', 'leona', 'lulu', 'lux', 'nautilus', 'nami'],
 }
 
-const ROLE_LABEL: Record<Role, string> = { Solo: 'Baron', Jungle: 'Jungle' }
+const ROLE_LABEL: Record<Role, string> = {
+  Solo: 'Baron',
+  Jungle: 'Jungle',
+  Mid: 'Mid',
+  Duo: 'Duo',
+  Support: 'Support',
+}
+
+const ROLE_ENEMY_TITLE: Record<Role, string> = {
+  Solo: 'Enemy Baron Laner',
+  Jungle: 'Enemy Jungler',
+  Mid: 'Enemy Mid Laner',
+  Duo: 'Enemy Duo (ADC)',
+  Support: 'Enemy Support',
+}
 
 const THREAT_OPTIONS: { key: keyof ThreatFlags; label: string }[] = [
   { key: 'heavyHealing', label: 'Heavy Healing' },
@@ -79,6 +96,7 @@ export default function App() {
   const [error, setError] = useState<string | null>(null)
 
   const [mode, setMode] = useState<'planner' | 'lab'>('planner')
+  const [pickMode, setPickMode] = useState<'counter_enemy' | 'pick_champion'>('counter_enemy')
   const [role, setRole] = useState<Role>('Solo')
   const [enemySearch, setEnemySearch] = useState('')
   const [enemyLanerId, setEnemyLanerId] = useState('garen')
@@ -195,6 +213,11 @@ export default function App() {
 
   const activeChampionId = championId || counters[0]?.championId || ''
 
+  const championMatchups = useMemo(() => {
+    if (!data || !activeChampionId) return { beats: [], counteredBy: [] }
+    return getMatchupsForChampion(role, activeChampionId, data.champions, data.matchupsWr)
+  }, [data, role, activeChampionId])
+
   const matchPlan = useMemo(() => {
     if (!data || !activeChampionId || !enemyLanerId) return null
     return buildMatchPlan({
@@ -247,6 +270,10 @@ export default function App() {
   function handleSelectManualChampion(nextChampionId: string) {
     setChampionId(nextChampionId)
     setManualChampionPick(true)
+    if (pickMode === 'pick_champion' && data && (!enemyLanerId || enemyLanerId === nextChampionId)) {
+      const m = getMatchupsForChampion(role, nextChampionId, data.champions, data.matchupsWr)
+      if (m.beats[0]) setEnemyLanerId(m.beats[0].championId)
+    }
   }
 
   function toggleThreat(key: keyof ThreatFlags) {
@@ -283,7 +310,7 @@ export default function App() {
           </div>
           {mode === 'planner' ? (
             <div className="segmented-toggle role-toggle" role="group" aria-label="Role">
-              {(['Solo', 'Jungle'] as const).map((r) => (
+              {(['Solo', 'Jungle', 'Mid', 'Duo', 'Support'] as const).map((r) => (
                 <button
                   key={r}
                   type="button"
@@ -318,195 +345,442 @@ export default function App() {
           items={data.items}
           runes={data.runes}
           activePlan={matchPlan}
+          enemyLanerId={enemyLanerId}
         />
       ) : (
         <>
-          {/* Step 1: Enemy Baron Laner */}
+          {/* Step 1: Enemy or My Champion (Reverse Selection) */}
           <section className="step-card" aria-labelledby="step-1-title">
             <div className="step-header">
               <div className="step-heading">
                 <span className="step-badge">Step 1</span>
                 <h2 id="step-1-title" className="step-title">
-                  Enemy {role === 'Solo' ? 'Baron Laner' : 'Jungler'}
+                  {pickMode === 'counter_enemy'
+                    ? ROLE_ENEMY_TITLE[role]
+                    : `My ${ROLE_LABEL[role]} Champion`}
                 </h2>
               </div>
-              <span className="step-meta">
-                {soloChampions.length} {ROLE_LABEL[role]} opponents
-              </span>
-            </div>
-
-            <div className="enemy-controls">
-              <input
-                type="search"
-                className="field-input"
-                aria-label="Filter enemies"
-                placeholder="Search enemy (e.g. Darius, Fiora, Sett)..."
-                value={enemySearch}
-                onChange={(e) => {
-                  const next = e.target.value
-                  setEnemySearch(next)
-                  const q = next.trim().toLowerCase()
-                  if (q) {
-                    const exact = soloChampions.find(
-                      (c) => c.name.toLowerCase() === q,
-                    )
-                    if (exact) handleSelectEnemy(exact.id)
-                  }
-                }}
-              />
-
-              <select
-                className="field-select"
-                aria-label="Select enemy"
-                value={
-                  filteredEnemies.some((c) => c.id === enemyLanerId)
-                    ? enemyLanerId
-                    : filteredEnemies[0]?.id ?? enemyLanerId
-                }
-                onChange={(e) => handleSelectEnemy(e.target.value)}
-              >
-                {filteredEnemies.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name} · {c.subclass}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {enemySearch.trim() ? (
-              <div className="chip-group">
-                <span className="chip-label">
-                  {searchMatches.length > 0
-                    ? 'Search Matches'
-                    : 'No matches found'}
+              <div className="pick-mode-controls">
+                <div className="segmented-toggle pick-mode-toggle" role="group" aria-label="Selection mode">
+                  <button
+                    type="button"
+                    className={`segment-btn${pickMode === 'counter_enemy' ? ' is-active' : ''}`}
+                    aria-pressed={pickMode === 'counter_enemy'}
+                    onClick={() => setPickMode('counter_enemy')}
+                  >
+                    Counter Enemy
+                  </button>
+                  <button
+                    type="button"
+                    className={`segment-btn${pickMode === 'pick_champion' ? ' is-active' : ''}`}
+                    aria-pressed={pickMode === 'pick_champion'}
+                    onClick={() => setPickMode('pick_champion')}
+                  >
+                    Pick My Champion
+                  </button>
+                </div>
+                <span className="step-meta">
+                  {soloChampions.length} {ROLE_LABEL[role]} champions
                 </span>
-                {searchMatches.map((c) => (
-                  <button
-                    key={c.id}
-                    type="button"
-                    className={`pill-btn${
-                      enemyLanerId === c.id ? ' is-active-gold' : ''
-                    }`}
-                    onClick={() => handleSelectEnemy(c.id)}
-                  >
-                    <GameIcon
-                      src={getChampionIconSrc(c.id)}
-                      fallbackSrc={c.avatar}
-                      variant="champion"
-                      size="xs"
-                      label={c.name}
-                    />
-                    <span>{c.name}</span>
-                  </button>
-                ))}
               </div>
-            ) : null}
-
-            <div className="chip-group">
-              <span className="chip-label">Quick Select</span>
-              {QUICK_ENEMY_IDS[role].map((id) => {
-                const champ = championsById.get(id)
-                if (!champ) return null
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    className={`pill-btn${
-                      enemyLanerId === id ? ' is-active-gold' : ''
-                    }`}
-                    aria-pressed={enemyLanerId === id}
-                    onClick={() => handleSelectEnemy(id)}
-                  >
-                    <GameIcon
-                      src={getChampionIconSrc(champ.id)}
-                      fallbackSrc={champ.avatar}
-                      variant="champion"
-                      size="xs"
-                      label={champ.name}
-                    />
-                    <span>{champ.name}</span>
-                  </button>
-                )
-              })}
-            </div>
-          </section>
-
-          {/* Step 2: Top 3 Counter-Picks */}
-          <section className="step-card" aria-labelledby="step-2-title">
-            <div className="step-header">
-              <div className="step-heading">
-                <span className="step-badge">Step 2</span>
-                <h2 id="step-2-title" className="step-title">
-                  Top 3 {ROLE_LABEL[role]} Counter-Picks vs {activeEnemy.name}
-                </h2>
-              </div>
-              <span className="step-meta">Tap to lock your pick</span>
             </div>
 
-            <div className="counters-grid">
-              {counters.map((counter) => {
-                const selected = activeChampionId === counter.championId
-                const delta = formatWinRateDelta(counter.winRateDelta)
-                const champ = championsById.get(counter.championId)
-                return (
-                  <button
-                    key={counter.championId}
-                    type="button"
-                    className={`counter-card${selected ? ' is-selected' : ''}`}
-                    aria-pressed={selected}
-                    onClick={() => handleSelectCounter(counter.championId)}
+            {pickMode === 'counter_enemy' ? (
+              <>
+                <div className="enemy-controls">
+                  <input
+                    type="search"
+                    className="field-input"
+                    aria-label="Filter enemies"
+                    placeholder="Search enemy (e.g. Darius, Fiora, Sett)..."
+                    value={enemySearch}
+                    onChange={(e) => {
+                      const next = e.target.value
+                      setEnemySearch(next)
+                      const q = next.trim().toLowerCase()
+                      if (q) {
+                        const exact = soloChampions.find(
+                          (c) => c.name.toLowerCase() === q,
+                        )
+                        if (exact) handleSelectEnemy(exact.id)
+                      }
+                    }}
+                  />
+
+                  <select
+                    className="field-select"
+                    aria-label="Select enemy"
+                    value={
+                      filteredEnemies.some((c) => c.id === enemyLanerId)
+                        ? enemyLanerId
+                        : filteredEnemies[0]?.id ?? enemyLanerId
+                    }
+                    onChange={(e) => handleSelectEnemy(e.target.value)}
                   >
-                    <div className="counter-top">
-                      <div className="counter-identity-wrap">
-                        <GameIcon
-                          src={getChampionIconSrc(counter.championId)}
-                          fallbackSrc={champ?.avatar}
-                          variant="champion"
-                          size="md"
-                          label={counter.name}
-                        />
-                        <div className="counter-identity">
-                          <span className="counter-name">{counter.name}</span>
-                          <span className="subclass-badge">
-                            {counter.subclass}
-                          </span>
-                        </div>
-                      </div>
-                      <span
-                        className={`wr-delta-pill${
-                          delta.isEstimate ? ' is-estimate' : ''
+                    {filteredEnemies.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name} · {c.subclass}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {enemySearch.trim() ? (
+                  <div className="chip-group">
+                    <span className="chip-label">
+                      {searchMatches.length > 0
+                        ? 'Search Matches'
+                        : 'No matches found'}
+                    </span>
+                    {searchMatches.map((c) => (
+                      <button
+                        key={c.id}
+                        type="button"
+                        className={`pill-btn${
+                          enemyLanerId === c.id ? ' is-active-gold' : ''
                         }`}
+                        onClick={() => handleSelectEnemy(c.id)}
                       >
-                        {delta.text}
-                      </span>
-                    </div>
-                    <p className="counter-reason">{counter.reason}</p>
-                  </button>
-                )
-              })}
-            </div>
+                        <GameIcon
+                          src={getChampionIconSrc(c.id)}
+                          fallbackSrc={c.avatar}
+                          variant="champion"
+                          size="xs"
+                          label={c.name}
+                        />
+                        <span>{c.name}</span>
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
 
-            <div className="manual-pick-row">
-              <label
-                htmlFor="manual-champion-select"
-                className="manual-pick-label"
-              >
-                Or pick your champion
-              </label>
-              <select
-                id="manual-champion-select"
-                className="field-select"
-                value={activeChampionId}
-                onChange={(e) => handleSelectManualChampion(e.target.value)}
-              >
-                {soloChampions.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name} · {c.subclass}
-                  </option>
-                ))}
-              </select>
-            </div>
+                <div className="chip-group">
+                  <span className="chip-label">Quick Select</span>
+                  {QUICK_ENEMY_IDS[role].map((id) => {
+                    const champ = championsById.get(id)
+                    if (!champ) return null
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        className={`pill-btn${
+                          enemyLanerId === id ? ' is-active-gold' : ''
+                        }`}
+                        aria-pressed={enemyLanerId === id}
+                        onClick={() => handleSelectEnemy(id)}
+                      >
+                        <GameIcon
+                          src={getChampionIconSrc(champ.id)}
+                          fallbackSrc={champ.avatar}
+                          variant="champion"
+                          size="xs"
+                          label={champ.name}
+                        />
+                        <span>{champ.name}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="enemy-controls">
+                  <input
+                    type="search"
+                    className="field-input"
+                    aria-label="Filter your champions"
+                    placeholder="Search my champion (e.g. Garen, Aatrox, Jax)..."
+                    value={enemySearch}
+                    onChange={(e) => {
+                      const next = e.target.value
+                      setEnemySearch(next)
+                      const q = next.trim().toLowerCase()
+                      if (q) {
+                        const exact = soloChampions.find(
+                          (c) => c.name.toLowerCase() === q,
+                        )
+                        if (exact) handleSelectManualChampion(exact.id)
+                      }
+                    }}
+                  />
+
+                  <select
+                    className="field-select"
+                    aria-label="Select my champion"
+                    value={activeChampionId}
+                    onChange={(e) => handleSelectManualChampion(e.target.value)}
+                  >
+                    {filteredEnemies.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name} · {c.subclass}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {enemySearch.trim() ? (
+                  <div className="chip-group">
+                    <span className="chip-label">
+                      {searchMatches.length > 0
+                        ? 'Search Matches'
+                        : 'No matches found'}
+                    </span>
+                    {searchMatches.map((c) => (
+                      <button
+                        key={c.id}
+                        type="button"
+                        className={`pill-btn${
+                          activeChampionId === c.id ? ' is-active-gold' : ''
+                        }`}
+                        onClick={() => handleSelectManualChampion(c.id)}
+                      >
+                        <GameIcon
+                          src={getChampionIconSrc(c.id)}
+                          fallbackSrc={c.avatar}
+                          variant="champion"
+                          size="xs"
+                          label={c.name}
+                        />
+                        <span>{c.name}</span>
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+
+                <div className="chip-group">
+                  <span className="chip-label">Quick Select</span>
+                  {QUICK_ENEMY_IDS[role].map((id) => {
+                    const champ = championsById.get(id)
+                    if (!champ) return null
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        className={`pill-btn${
+                          activeChampionId === id ? ' is-active-gold' : ''
+                        }`}
+                        aria-pressed={activeChampionId === id}
+                        onClick={() => handleSelectManualChampion(id)}
+                      >
+                        <GameIcon
+                          src={getChampionIconSrc(champ.id)}
+                          fallbackSrc={champ.avatar}
+                          variant="champion"
+                          size="xs"
+                          label={champ.name}
+                        />
+                        <span>{champ.name}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </>
+            )}
           </section>
+
+          {/* Step 2: Counter-Picks or Matchup Targets */}
+          {pickMode === 'counter_enemy' ? (
+            <section className="step-card" aria-labelledby="step-2-title">
+              <div className="step-header">
+                <div className="step-heading">
+                  <span className="step-badge">Step 2</span>
+                  <h2 id="step-2-title" className="step-title">
+                    Top 3 {ROLE_LABEL[role]} Counter-Picks vs {activeEnemy.name}
+                  </h2>
+                </div>
+                <span className="step-meta">Tap to lock your pick</span>
+              </div>
+
+              <div className="counters-grid">
+                {counters.map((counter) => {
+                  const selected = activeChampionId === counter.championId
+                  const delta = formatWinRateDelta(counter.winRateDelta)
+                  const champ = championsById.get(counter.championId)
+                  return (
+                    <button
+                      key={counter.championId}
+                      type="button"
+                      className={`counter-card${selected ? ' is-selected' : ''}`}
+                      aria-pressed={selected}
+                      onClick={() => handleSelectCounter(counter.championId)}
+                    >
+                      <div className="counter-top">
+                        <div className="counter-identity-wrap">
+                          <GameIcon
+                            src={getChampionIconSrc(counter.championId)}
+                            fallbackSrc={champ?.avatar}
+                            variant="champion"
+                            size="md"
+                            label={counter.name}
+                          />
+                          <div className="counter-identity">
+                            <span className="counter-name">{counter.name}</span>
+                            <span className="subclass-badge">
+                              {counter.subclass}
+                            </span>
+                          </div>
+                        </div>
+                        <span
+                          className={`wr-delta-pill${
+                            delta.isEstimate ? ' is-estimate' : ''
+                          }`}
+                        >
+                          {delta.text}
+                        </span>
+                      </div>
+                      <p className="counter-reason">{counter.reason}</p>
+                    </button>
+                  )
+                })}
+              </div>
+
+              <div className="manual-pick-row">
+                <label
+                  htmlFor="manual-champion-select"
+                  className="manual-pick-label"
+                >
+                  Or pick your champion
+                </label>
+                <select
+                  id="manual-champion-select"
+                  className="field-select"
+                  value={activeChampionId}
+                  onChange={(e) => handleSelectManualChampion(e.target.value)}
+                >
+                  {soloChampions.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name} · {c.subclass}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </section>
+          ) : (
+            <section className="step-card" aria-labelledby="step-2-title">
+              <div className="step-header">
+                <div className="step-heading">
+                  <span className="step-badge">Step 2</span>
+                  <h2 id="step-2-title" className="step-title">
+                    {activeChampion.name} Matchups · Tap Opponent for Plan
+                  </h2>
+                </div>
+                <span className="step-meta">Plan updates vs selected enemy</span>
+              </div>
+
+              <h3 className="matchup-group-label">Who {activeChampion.name} Counters</h3>
+              <div className="counters-grid">
+                {championMatchups.beats.map((m) => {
+                  const selected = enemyLanerId === m.championId
+                  const champ = championsById.get(m.championId)
+                  const wrText =
+                    m.winRateDelta === 0
+                      ? 'Subclass Est.'
+                      : `+${m.winRateDelta.toFixed(1)}% WR`
+                  return (
+                    <button
+                      key={`beat-${m.championId}`}
+                      type="button"
+                      className={`counter-card${selected ? ' is-selected' : ''}`}
+                      aria-pressed={selected}
+                      onClick={() => setEnemyLanerId(m.championId)}
+                    >
+                      <div className="counter-top">
+                        <div className="counter-identity-wrap">
+                          <GameIcon
+                            src={getChampionIconSrc(m.championId)}
+                            fallbackSrc={champ?.avatar}
+                            variant="champion"
+                            size="md"
+                            label={m.name}
+                          />
+                          <div className="counter-identity">
+                            <span className="counter-name">{m.name}</span>
+                            <span className="subclass-badge">{m.subclass}</span>
+                          </div>
+                        </div>
+                        <span
+                          className={`wr-delta-pill${
+                            m.winRateDelta === 0 ? ' is-estimate' : ''
+                          }`}
+                        >
+                          {wrText}
+                        </span>
+                      </div>
+                      <p className="counter-reason">{m.reason}</p>
+                    </button>
+                  )
+                })}
+              </div>
+
+              <h3 className="matchup-group-label">Watch Out For</h3>
+              <div className="counters-grid">
+                {championMatchups.counteredBy.map((m) => {
+                  const selected = enemyLanerId === m.championId
+                  const champ = championsById.get(m.championId)
+                  const wrText =
+                    m.winRateDelta === 0
+                      ? 'Watch Threat'
+                      : `${m.winRateDelta.toFixed(1)}% WR`
+                  return (
+                    <button
+                      key={`danger-${m.championId}`}
+                      type="button"
+                      className={`counter-card${selected ? ' is-selected' : ''}`}
+                      aria-pressed={selected}
+                      onClick={() => setEnemyLanerId(m.championId)}
+                    >
+                      <div className="counter-top">
+                        <div className="counter-identity-wrap">
+                          <GameIcon
+                            src={getChampionIconSrc(m.championId)}
+                            fallbackSrc={champ?.avatar}
+                            variant="champion"
+                            size="md"
+                            label={m.name}
+                          />
+                          <div className="counter-identity">
+                            <span className="counter-name">{m.name}</span>
+                            <span className="subclass-badge">{m.subclass}</span>
+                          </div>
+                        </div>
+                        <span
+                          className={`wr-delta-pill${
+                            m.winRateDelta === 0 ? ' is-estimate' : ' is-warning'
+                          }`}
+                        >
+                          {wrText}
+                        </span>
+                      </div>
+                      <p className="counter-reason">{m.reason}</p>
+                    </button>
+                  )
+                })}
+              </div>
+
+              <div className="manual-pick-row">
+                <label
+                  htmlFor="reverse-enemy-select"
+                  className="manual-pick-label"
+                >
+                  Or pick any opponent
+                </label>
+                <select
+                  id="reverse-enemy-select"
+                  className="field-select"
+                  value={enemyLanerId}
+                  onChange={(e) => setEnemyLanerId(e.target.value)}
+                >
+                  {soloChampions
+                    .filter((c) => c.id !== activeChampionId)
+                    .map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name} · {c.subclass}
+                      </option>
+                    ))}
+                </select>
+              </div>
+            </section>
+          )}
 
           {/* Step 3: Match State & Enemy Threats */}
           <section className="step-card" aria-labelledby="step-3-title">

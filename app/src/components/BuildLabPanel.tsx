@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   buildOpponentDummy,
   compareBuilds,
@@ -20,6 +20,7 @@ interface BuildLabPanelProps {
   items: UIItem[]
   runes: UIRune[]
   activePlan: MatchPlan | null
+  enemyLanerId?: string
 }
 
 type RuneTree = 'Precision' | 'Domination' | 'Sorcery' | 'Resolve'
@@ -149,11 +150,33 @@ function slotToCandidate(label: string, s: LabSlotState): BuildCandidate {
   }
 }
 
+function altToLabSlot(
+  alt: NonNullable<MatchPlan['altBuild']>,
+  runesById: Map<string, UIRune>,
+): LabSlotState {
+  const inferredTree = runesById.get(alt.primaryIds[0])?.tree
+  const primaryTree = (RUNE_TREES.includes(inferredTree as RuneTree)
+    ? inferredTree
+    : 'Precision') as RuneTree
+  return {
+    keystoneId: alt.keystoneId,
+    primaryTree,
+    primaryIds: [...alt.primaryIds] as [string, string, string],
+    secondaryId: alt.secondaryId,
+    itemIds: [
+      alt.itemIds[0] ?? 'trinity_force',
+      alt.itemIds[1] ?? 'black_cleaver',
+      alt.itemIds[2] ?? 'deaths_dance',
+    ],
+  }
+}
+
 export function BuildLabPanel({
   champions,
   items,
   runes,
   activePlan,
+  enemyLanerId,
 }: BuildLabPanelProps) {
   const initialPreset = LAB_PRESETS[0]
   const [championId, setChampionId] = useState(initialPreset.championId)
@@ -229,6 +252,50 @@ export function BuildLabPanel({
   const [rowA, rowB] = comparison
   const activeChamp = championsById.get(championId) ?? champions[0]
 
+  function syncFromPlan(plan: MatchPlan) {
+    setChampionId(plan.championId)
+    setEnemyId(enemyLanerId ?? plan.enemyLanerId)
+    setDummyMode('champion')
+    setLevel(13)
+    const core = plan.coreItems.map((i) => i.id)
+    const buildASlot: LabSlotState = {
+      keystoneId: plan.runePage.keystoneId,
+      primaryTree: (RUNE_TREES.includes(plan.runePage.primaryTree as RuneTree)
+        ? plan.runePage.primaryTree
+        : 'Precision') as RuneTree,
+      primaryIds: [...plan.runePage.primaryIds] as [string, string, string],
+      secondaryId: plan.runePage.secondaryId,
+      itemIds: [
+        core[0] ?? 'trinity_force',
+        core[1] ?? 'black_cleaver',
+        core[2] ?? 'deaths_dance',
+      ],
+    }
+    setBuildA(buildASlot)
+    if (plan.altBuild) {
+      setBuildB(altToLabSlot(plan.altBuild, runesById))
+    } else {
+      setBuildB({
+        ...buildASlot,
+        keystoneId:
+          buildASlot.keystoneId === 'conqueror' ? 'grasp_of_the_undying' : 'conqueror',
+      })
+    }
+  }
+
+  useEffect(() => {
+    if (!activePlan) return
+    syncFromPlan(activePlan)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    activePlan?.championId,
+    activePlan?.enemyLanerId,
+    activePlan?.gameState,
+    activePlan?.coreItems,
+    activePlan?.altBuild,
+    enemyLanerId,
+  ])
+
   function applyPreset(preset: LabPreset) {
     setChampionId(preset.championId)
     setLevel(preset.level)
@@ -239,24 +306,7 @@ export function BuildLabPanel({
 
   function loadActiveMatchPlanIntoA() {
     if (!activePlan) return
-    setChampionId(activePlan.championId)
-    setEnemyId(activePlan.enemyLanerId)
-    setDummyMode('champion')
-    setLevel(13)
-    const core = activePlan.coreItems.map((i) => i.id)
-    setBuildA({
-      keystoneId: activePlan.runePage.keystoneId,
-      primaryTree: (RUNE_TREES.includes(activePlan.runePage.primaryTree as RuneTree)
-        ? activePlan.runePage.primaryTree
-        : 'Precision') as RuneTree,
-      primaryIds: [...activePlan.runePage.primaryIds] as [string, string, string],
-      secondaryId: activePlan.runePage.secondaryId,
-      itemIds: [
-        core[0] ?? 'trinity_force',
-        core[1] ?? 'black_cleaver',
-        core[2] ?? 'deaths_dance',
-      ],
-    })
+    syncFromPlan(activePlan)
   }
 
   function handlePrimaryTreeChange(

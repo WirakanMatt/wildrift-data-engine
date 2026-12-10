@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { getBaronCounters } from './counters'
+import { getBaronCounters, getMatchupsForChampion } from './counters'
 import { canBuy, effectiveResist, evaluateCombat, statAt } from './math'
 import { buildBaronMatchPlan, resolveReactiveRunePage } from './planner'
 import type { GameState, PlannerData, ThreatFlags } from './types'
@@ -44,6 +44,15 @@ describe('Baron counter picks', () => {
     expect(suggestions).toHaveLength(3)
     expect(suggestions.every(s => champion(s.championId).isRanged || s.subclass === 'Artillery')).toBe(true)
     expect(getBaronCounters('darius', [...data.champions].reverse(), { roles: { Solo: solo } })).toEqual(suggestions)
+  })
+  it('returns 3 beats and 3 counteredBy matchups without Teemo or pure Marksmen', () => {
+    const { beats, counteredBy } = getMatchupsForChampion('Solo', 'garen', data.champions, data.matchupsWr)
+    expect(beats).toHaveLength(3)
+    expect(counteredBy).toHaveLength(3)
+    for (const entry of [...beats, ...counteredBy]) {
+      expect(entry.championId).not.toBe('teemo')
+      expect(champion(entry.championId).subclass).not.toBe('Marksman')
+    }
   })
 })
 
@@ -157,6 +166,47 @@ describe('combat windows and shop restrictions', () => {
     expect(canBuy(champion('jax'), [], item('runaans_hurricane'))).toBe(false)
     expect(canBuy(champion('gwen'), [], item('black_cleaver'))).toBe(false)
     expect(canBuy(champion('jax'), [item('trinity_force')], item('divine_sunderer'))).toBe(false)
+  })
+  it('starts Baron tanks with Ruby Crystal ahead/even and exposes component order + altBuild', () => {
+    for (const id of ['ornn', 'malphite', 'ksante']) {
+      const p = plan(id, 'garen', 'ahead_even')
+      expect(p.starterItem.name).toBe('Ruby Crystal')
+      expect(p.coreComponentOrder).toHaveLength(3)
+      expect(p.coreComponentOrder?.every(c => c.steps.length > 0)).toBe(true)
+      expect(p.altBuild?.itemIds).toHaveLength(3)
+    }
+  })
+  it('routes 40% Grievous Wounds into early recalls and Core Slots 2-3 against healing threats', () => {
+    const tankPlan = plan('ornn', 'aatrox')
+    expect(tankPlan.earlyRecalls?.some(r => r.name === 'Bramble Vest')).toBe(true)
+    expect(tankPlan.coreItems.slice(1).map(i => i.id)).toContain('thornmail')
+
+    const adPlan = plan('garen', 'fiora')
+    expect(adPlan.earlyRecalls?.some(r => r.name === "Executioner's Calling")).toBe(true)
+    expect(adPlan.coreItems.slice(1).map(i => i.id)).toContain('chempunk_chainsword')
+
+    const apPlan = plan('mordekaiser', 'vladimir')
+    expect(apPlan.earlyRecalls?.some(r => r.name === 'Oblivion Orb')).toBe(true)
+    expect(apPlan.coreItems.slice(1).map(i => i.id)).toContain('morellonomicon')
+  })
+  it('routes K\'Sante to resist-first Iceborn and orders core components by matchup', () => {
+    const ksante = plan('ksante', 'garen', 'ahead_even')
+    expect(ksante.coreItems.map(i => i.id)).toContain('iceborn_gauntlet')
+    expect(ksante.coreItems.map(i => i.id)).not.toContain('heartsteel')
+
+    const vsAp = plan('ornn', 'akali', 'behind')
+    const vsAd = plan('ornn', 'garen', 'ahead_even')
+    const twinguardVsAp = vsAp.coreComponentOrder?.find(c => c.itemId === 'amaranths_twinguard')
+    const twinguardVsAd = vsAd.coreComponentOrder?.find(c => c.itemId === 'amaranths_twinguard')
+    if (twinguardVsAp) expect(twinguardVsAp.steps[0].name).toBe('Negatron Cloak')
+    if (twinguardVsAd) expect(twinguardVsAd.steps[0].name).toBe('Chain Vest')
+
+    const camilleBehind = plan('camille', 'garen', 'behind')
+    const camilleEven = plan('camille', 'garen', 'ahead_even')
+    const trinBehind = camilleBehind.coreComponentOrder?.find(c => c.itemId === 'trinity_force')
+    const trinEven = camilleEven.coreComponentOrder?.find(c => c.itemId === 'trinity_force')
+    if (trinBehind) expect(trinBehind.steps[0].name).toBe('Phage')
+    if (trinEven) expect(trinEven.steps[0].name).toBe('Sheen')
   })
 })
 

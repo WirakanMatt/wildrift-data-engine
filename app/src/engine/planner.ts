@@ -1,5 +1,8 @@
 import { canBuy, evaluateCombat, isEngageMage, statAt, usesAP } from './math'
-import type { Champion, Item, MatchPlan, PlanInput, Role, Rune, RunePage, TargetDummy } from './types'
+import type {
+  AltBuildPlan, Champion, ComponentStep, CoreComponentOrder, EarlyRecall,
+  Item, MatchPlan, PlanInput, Role, Rune, RunePage, TargetDummy,
+} from './types'
 
 const profiles = {
   fighter: ['conqueror', 'grasp_of_the_undying', 'lethal_tempo', 'empowerment'],
@@ -7,21 +10,131 @@ const profiles = {
   tank: ['grasp_of_the_undying', 'ice_overlord', 'guardian'],
   mage: ['conqueror', 'phase_rush', 'arcane_comet', 'electrocute', 'first_strike'],
   ranged: ['conqueror', 'first_strike', 'fleet_footwork', 'lethal_tempo', 'empowerment'],
+  enchanter: ['aery', 'guardian', 'arcane_comet', 'phase_rush'],
 }
 
 function profile(c: Champion): keyof typeof profiles {
-  if (['jayce', 'gnar', 'teemo', 'kayle'].includes(c.id) || ['Artillery', 'Marksman'].includes(c.subclass)) return 'ranged'
+  if (c.id === 'zyra') return 'mage'
+  if (c.id === 'senna') return 'ranged'
+  if (c.id === 'zilean' || (c.subclass === 'Enchanter' && c.id !== 'senna')) return 'enchanter'
+  if (['jayce', 'gnar', 'teemo', 'kayle', 'akshan'].includes(c.id) || c.subclass === 'Marksman') return 'ranged'
   if (['dr_mundo', 'skarner'].includes(c.id) || ['Warden', 'Vanguard'].includes(c.subclass) || c.archetype.includes('Tank')) return 'tank'
   if (usesAP(c)) return 'mage'
+  if (c.subclass === 'Artillery') return 'ranged'
   if (['Diver', 'Skirmisher', 'Assassin'].includes(c.subclass)) return 'diver'
   return 'fighter'
 }
 
+const isSupportEnchanter = (c: Champion) => profile(c) === 'enchanter' || ['karma', 'seraphine'].includes(c.id)
+const isSupportTank = (c: Champion) => profile(c) === 'tank' || ['bard', 'rakan', 'thresh', 'blitzcrank', 'sett'].includes(c.id)
+
 // Jungle tempo: extra keystones and clear/assassin items layered on the lane pools.
 const jungleKeystones = ['conqueror', 'first_strike', 'phase_rush', 'fleet_footwork']
 const jungleAssassinItems = ['duskblade_of_draktharr', 'stridebreaker', 'youmuus_ghostblade', 'eclipse']
+const jungleAdAssassinPool = [
+  'youmuus_ghostblade', 'duskblade_of_draktharr', 'eclipse', 'edge_of_night',
+  'the_collector', 'seryldas_grudge', 'black_cleaver', 'deaths_dance',
+]
+const jungleMarksmanPool = [
+  'trinity_force', 'the_collector', 'terminus', 'blade_of_the_ruined_king',
+  'runaans_hurricane', 'infinity_edge', 'immortal_shieldbow', 'mortal_reminder',
+]
+const HEALING_THREAT_IDS = new Set([
+  'aatrox', 'fiora', 'irelia', 'warwick', 'vladimir', 'dr_mundo', 'volibear', 'olaf',
+  'nasus', 'swain', 'kayn_rhaast', 'tryndamere', 'sylas', 'mordekaiser', 'gwen',
+  'vayne', 'kalista', 'briar', 'yone', 'yasuo',
+])
+const ANTI_HEAL_IDS = new Set(['thornmail', 'chempunk_chainsword', 'morellonomicon', 'mortal_reminder'])
+// Exclude pure on-hit/split scalers like Gwen so heavyHealing stays flex unless explicitly AP bruiser.
+const AP_BRUISER_IDS = new Set(['mordekaiser', 'rumble', 'sylas', 'singed', 'gragas', 'diana', 'lillia'])
+
+function antiHealItemFor(c: Champion): string {
+  if (usesAP(c)) return 'morellonomicon'
+  if (profile(c) === 'tank') return 'thornmail'
+  if (['yasuo', 'yone', 'tryndamere'].includes(c.id) || profile(c) === 'ranged') return 'mortal_reminder'
+  return 'chempunk_chainsword'
+}
+
+const midApControlPool = [
+  'ludens_echo', 'malignance', 'blackfire_torch', 'archangels_staff', 'horizon_focus',
+  'infinity_orb', 'rabadons_deathcap', 'void_staff', 'zhonyas_hourglass', 'liandrys_torment', 'cosmic_drive',
+]
+const midApAssassinPool = [
+  'lich_bane', 'infinity_orb', 'zhonyas_hourglass', 'riftmaker',
+  'rabadons_deathcap', 'void_staff', 'cosmic_drive', 'nashors_tooth',
+]
+const midAdAssassinPool = [
+  'youmuus_ghostblade', 'duskblade_of_draktharr', 'eclipse', 'edge_of_night',
+  'seryldas_grudge', 'the_collector', 'black_cleaver', 'deaths_dance',
+]
+const duoOnHitPool = [
+  'blade_of_the_ruined_king', 'guinsoos_rageblade', 'terminus', 'runaans_hurricane',
+  'wits_end', 'phantom_dancer', 'immortal_shieldbow', 'mortal_reminder', 'bloodthirster',
+]
+const duoTearPool = [
+  'manamune', 'trinity_force', 'essence_reaver', 'seryldas_grudge',
+  'immortal_shieldbow', 'bloodthirster', 'spear_of_shojin', 'infinity_edge',
+]
+const duoCasterPool = [
+  'essence_reaver', 'the_collector', 'bloodthirster', 'infinity_edge',
+  'immortal_shieldbow', 'navori_quickblades', 'lord_dominiks_regards', 'mortal_reminder',
+]
+const duoCritPool = [
+  'bloodthirster', 'stormrazor', 'the_collector', 'infinity_edge', 'runaans_hurricane',
+  'rapid_firecannon', 'phantom_dancer', 'navori_quickblades', 'immortal_shieldbow',
+  'lord_dominiks_regards', 'mortal_reminder',
+]
+const supportEnchanterPool = [
+  'harmonic_echo', 'ardent_censer', 'staff_of_flowing_waters', 'redemption',
+  'echoes_of_helia', 'shurelyas_battlesong', 'imperial_mandate', 'diadem_of_songs', 'mikaels_blessing',
+]
+const supportTankPool = [
+  'zekes_convergence', 'locket_of_the_iron_solari', 'knights_vow', 'redemption',
+  'thornmail', 'amaranths_twinguard', 'force_of_nature', 'iceborn_gauntlet',
+  'dead_mans_plate', 'unending_despair',
+]
+const supportMagePool = [
+  'imperial_mandate', 'liandrys_torment', 'rylais_crystal_scepter', 'ludens_echo',
+  'infinity_orb', 'morellonomicon', 'zhonyas_hourglass', 'malignance', 'horizon_focus',
+]
 
 function corePool(c: Champion, role: Role = 'Solo') {
+  if (role === 'Jungle') {
+    if (!usesAP(c) && (c.subclass === 'Assassin' || c.id === 'rengar')) {
+      return [...jungleAdAssassinPool, ...(c.id === 'kayn_shadow' ? ['manamune'] : [])]
+    }
+    if (['kindred', 'graves'].includes(c.id)) return jungleMarksmanPool
+  }
+  if (role === 'Mid') {
+    if (['galio', 'kayle'].includes(c.id)) return lanePool(c)
+    if (c.id === 'akshan') return ['the_collector', 'blade_of_the_ruined_king', 'infinity_edge', 'bloodthirster', 'immortal_shieldbow', 'terminus', 'mortal_reminder', 'eclipse']
+    if (usesAP(c) && c.subclass === 'Assassin') {
+      return c.id === 'katarina'
+        ? midApAssassinPool.filter(id => id !== 'lich_bane' && id !== 'nashors_tooth')
+        : midApAssassinPool
+    }
+    if (usesAP(c)) return midApControlPool
+    if (c.subclass === 'Assassin') return midAdAssassinPool
+    return lanePool(c)
+  }
+  if (role === 'Duo') {
+    if (['vayne', 'kalista', 'kogmaw', 'kai_sa', 'twitch', 'varus', 'ashe'].includes(c.id)) {
+      return [...duoOnHitPool, ...(c.id === 'kai_sa' ? ['nashors_tooth', 'the_collector', 'infinity_edge'] : [])]
+    }
+    if (c.id === 'ezreal') {
+      return ['manamune', 'trinity_force', 'divine_sunderer', 'seryldas_grudge', 'spear_of_shojin', 'bloodthirster', 'immortal_shieldbow', 'eclipse']
+    }
+    if (c.id === 'smolder') return duoTearPool
+    if (['lucian', 'corki', 'miss_fortune', 'samira'].includes(c.id)) return duoCasterPool
+    return duoCritPool.filter(id => !(id === 'runaans_hurricane' && ['jhin', 'draven'].includes(c.id)))
+  }
+  if (role === 'Support') {
+    if (c.id === 'pyke') return ['youmuus_ghostblade', 'duskblade_of_draktharr', 'edge_of_night', 'seryldas_grudge', 'eclipse', 'deaths_dance']
+    if (c.id === 'senna') return ['manamune', 'rapid_firecannon', 'mortal_reminder', 'the_collector', 'infinity_edge', 'black_cleaver', 'edge_of_night', 'immortal_shieldbow']
+    if (isSupportEnchanter(c)) return supportEnchanterPool
+    if (isSupportTank(c)) return supportTankPool
+    return supportMagePool
+  }
   const base = lanePool(c)
   if (role !== 'Jungle' || profile(c) === 'tank') return base
   const extra = usesAP(c) ? [] : [...jungleAssassinItems, ...(c.id === 'hecarim' || c.id === 'kayn_shadow' ? ['manamune'] : [])]
@@ -29,6 +142,10 @@ function corePool(c: Champion, role: Role = 'Solo') {
 }
 
 function lanePool(c: Champion) {
+  if (c.id === 'ksante') return ['iceborn_gauntlet', 'unending_despair', 'amaranths_twinguard',
+    'thornmail', 'sunfire_aegis', 'hollow_radiance', 'force_of_nature', 'warmogs_armor']
+  if (c.id === 'galio') return ['rod_of_ages', 'hollow_radiance', 'iceborn_gauntlet',
+    'riftmaker', 'amaranths_twinguard', 'infinity_orb', 'zhonyas_hourglass', 'liandrys_torment']
   if (c.id === 'gnar') return ['trinity_force', 'black_cleaver', 'steraks_gage', 'blade_of_the_ruined_king',
     'deaths_dance', 'sundered_sky', 'hullbreaker']
   if (c.id === 'urgot') return ['black_cleaver', 'steraks_gage', 'deaths_dance', 'seryldas_grudge', 'amaranths_twinguard', 'heartsteel', 'hullbreaker']
@@ -99,6 +216,133 @@ const recallComponent: Record<string, [name: string, cost: number]> = {
   riftmaker: ['Haunting Guise', 1300], liandrys_torment: ['Haunting Guise', 1300],
   bloodletters_curse: ['Haunting Guise', 1300], rabadons_deathcap: ['Needlessly Large Rod', 1400],
   cosmic_drive: ['Fiendish Codex', 900], infinity_orb: ['Hextech Alternator', 1100], void_staff: ['Void Amethyst', 1000],
+  edge_of_night: ['Serrated Dirk', 1000], the_collector: ['Serrated Dirk', 1000],
+  chempunk_chainsword: ["Executioner's Calling", 800], morellonomicon: ['Oblivion Orb', 800],
+  mortal_reminder: ["Executioner's Calling", 800],
+  ludens_echo: ['Lost Chapter', 900], malignance: ['Lost Chapter', 900], blackfire_torch: ['Lost Chapter', 900],
+  archangels_staff: ['Tear of the Goddess', 900], seraphs_embrace: ['Tear of the Goddess', 900],
+  rod_of_ages: ['Catalyst of Aeons', 1100], horizon_focus: ['Hextech Alternator', 1100],
+  zhonyas_hourglass: ['Fiendish Codex', 900],
+  harmonic_echo: ['Lost Chapter', 900], ardent_censer: ['Fiendish Codex', 900],
+  staff_of_flowing_waters: ['Fiendish Codex', 900], redemption: ["Kindlegem", 1000],
+  echoes_of_helia: ['Bandleglass Mirror', 950], shurelyas_battlesong: ['Bandleglass Mirror', 950],
+  imperial_mandate: ['Fiendish Codex', 900], diadem_of_songs: ['Tear of the Goddess', 900],
+  mikaels_blessing: ['Negatron Cloak', 900], zekes_convergence: ['Glacial Buckler', 900],
+  locket_of_the_iron_solari: ['Chain Vest', 900], knights_vow: ['Chain Vest', 900],
+  guinsoos_rageblade: ['Recurve Bow', 1200], wits_end: ['Negatron Cloak', 900],
+  phantom_dancer: ['Zeal', 1300], rapid_firecannon: ['Zeal', 1300],
+  stormrazor: ['Pickaxe', 800], kraken_slayer: ['Pickaxe', 800], galeforce: ['Pickaxe', 800],
+}
+
+const itemComponents: Record<string, ComponentStep[]> = {
+  trinity_force: [{ name: 'Sheen', cost: 800 }, { name: 'Phage', cost: 1000 }],
+  divine_sunderer: [{ name: 'Sheen', cost: 800 }, { name: 'Phage', cost: 1000 }],
+  black_cleaver: [{ name: 'Phage', cost: 1000 }, { name: "Caulfield's Warhammer", cost: 1200 }],
+  eclipse: [{ name: "Caulfield's Warhammer", cost: 1200 }, { name: 'Pickaxe', cost: 800 }],
+  youmuus_ghostblade: [{ name: 'Serrated Dirk', cost: 1000 }, { name: "Caulfield's Warhammer", cost: 1200 }],
+  duskblade_of_draktharr: [{ name: 'Serrated Dirk', cost: 1000 }, { name: "Caulfield's Warhammer", cost: 1200 }],
+  edge_of_night: [{ name: 'Serrated Dirk', cost: 1000 }, { name: "Jaurim's Fist", cost: 1200 }],
+  the_collector: [{ name: 'Serrated Dirk', cost: 1000 }, { name: 'Pickaxe', cost: 800 }],
+  seryldas_grudge: [{ name: 'Last Whisper', cost: 1200 }, { name: "Caulfield's Warhammer", cost: 1200 }],
+  mortal_reminder: [{ name: "Executioner's Calling", cost: 800 }, { name: 'Last Whisper', cost: 1200 }],
+  lord_dominiks_regards: [{ name: 'Last Whisper', cost: 1200 }, { name: 'Pickaxe', cost: 800 }],
+  chempunk_chainsword: [{ name: "Executioner's Calling", cost: 800 }, { name: "Jaurim's Fist", cost: 1200 }],
+  thornmail: [{ name: 'Bramble Vest', cost: 1000 }, { name: 'Chain Vest', cost: 900 }],
+  morellonomicon: [{ name: 'Oblivion Orb', cost: 800 }, { name: 'Blasting Wand', cost: 800 }],
+  riftmaker: [{ name: 'Haunting Guise', cost: 1300 }, { name: 'Fiendish Codex', cost: 900 }],
+  liandrys_torment: [{ name: 'Haunting Guise', cost: 1300 }, { name: 'Blasting Wand', cost: 800 }],
+  bloodletters_curse: [{ name: 'Haunting Guise', cost: 1300 }, { name: 'Fiendish Codex', cost: 900 }],
+  infinity_orb: [{ name: 'Hextech Alternator', cost: 1100 }, { name: 'Blasting Wand', cost: 800 }],
+  rabadons_deathcap: [{ name: 'Needlessly Large Rod', cost: 1400 }, { name: 'Needlessly Large Rod', cost: 1400 }],
+  void_staff: [{ name: 'Void Amethyst', cost: 1000 }, { name: 'Blasting Wand', cost: 800 }],
+  lich_bane: [{ name: 'Sheen', cost: 800 }, { name: 'Hextech Alternator', cost: 1100 }],
+  dusk_and_dawn: [{ name: 'Sheen', cost: 800 }, { name: 'Blasting Wand', cost: 800 }],
+  nashors_tooth: [{ name: 'Blasting Wand', cost: 800 }, { name: 'Fiendish Codex', cost: 900 }],
+  cosmic_drive: [{ name: 'Fiendish Codex', cost: 900 }, { name: 'Blasting Wand', cost: 800 }],
+  rylais_crystal_scepter: [{ name: 'Blasting Wand', cost: 800 }, { name: "Giant's Belt", cost: 1000 }],
+  zhonyas_hourglass: [{ name: 'Fiendish Codex', cost: 900 }, { name: 'Chain Vest', cost: 900 }],
+  heartsteel: [{ name: "Giant's Belt", cost: 1000 }, { name: "Giant's Belt", cost: 1000 }],
+  sunfire_aegis: [{ name: "Bami's Cinder", cost: 1200 }, { name: 'Chain Vest', cost: 900 }],
+  hollow_radiance: [{ name: "Bami's Cinder", cost: 1200 }, { name: 'Negatron Cloak', cost: 900 }],
+  iceborn_gauntlet: [{ name: 'Sheen', cost: 800 }, { name: 'Chain Vest', cost: 900 }],
+  amaranths_twinguard: [{ name: 'Chain Vest', cost: 900 }, { name: 'Negatron Cloak', cost: 900 }],
+  force_of_nature: [{ name: 'Negatron Cloak', cost: 900 }, { name: "Giant's Belt", cost: 1000 }],
+  unending_despair: [{ name: 'Chain Vest', cost: 900 }, { name: "Giant's Belt", cost: 1000 }],
+  warmogs_armor: [{ name: "Giant's Belt", cost: 1000 }, { name: "Giant's Belt", cost: 1000 }],
+  titanic_hydra: [{ name: "Giant's Belt", cost: 1000 }, { name: "Jaurim's Fist", cost: 1200 }],
+  deaths_dance: [{ name: "Caulfield's Warhammer", cost: 1200 }, { name: 'Chain Vest', cost: 900 }],
+  steraks_gage: [{ name: "Jaurim's Fist", cost: 1200 }, { name: "Giant's Belt", cost: 1000 }],
+  sundered_sky: [{ name: "Caulfield's Warhammer", cost: 1200 }, { name: "Jaurim's Fist", cost: 1200 }],
+  spear_of_shojin: [{ name: "Jaurim's Fist", cost: 1200 }, { name: "Caulfield's Warhammer", cost: 1200 }],
+  stridebreaker: [{ name: 'Phage', cost: 1000 }, { name: 'Pickaxe', cost: 800 }],
+  goredrinker: [{ name: 'Phage', cost: 1000 }, { name: "Caulfield's Warhammer", cost: 1200 }],
+  hullbreaker: [{ name: 'Phage', cost: 1000 }, { name: "Jaurim's Fist", cost: 1200 }],
+  blade_of_the_ruined_king: [{ name: 'Vampiric Scepter', cost: 1200 }, { name: 'Pickaxe', cost: 800 }],
+  bloodthirster: [{ name: 'Vampiric Scepter', cost: 1200 }, { name: 'Pickaxe', cost: 800 }],
+  immortal_shieldbow: [{ name: 'Vampiric Scepter', cost: 1200 }, { name: 'Pickaxe', cost: 800 }],
+  infinity_edge: [{ name: 'Pickaxe', cost: 800 }, { name: 'Pickaxe', cost: 800 }],
+  manamune: [{ name: 'Tear of the Goddess', cost: 900 }, { name: "Caulfield's Warhammer", cost: 1200 }],
+  terminus: [{ name: 'Pickaxe', cost: 800 }, { name: 'Vampiric Scepter', cost: 1200 }],
+  runaans_hurricane: [{ name: 'Pickaxe', cost: 800 }],
+  essence_reaver: [{ name: "Caulfield's Warhammer", cost: 1200 }, { name: 'Pickaxe', cost: 800 }],
+  navori_quickblades: [{ name: "Caulfield's Warhammer", cost: 1200 }, { name: 'Pickaxe', cost: 800 }],
+  dead_mans_plate: [{ name: 'Chain Vest', cost: 900 }, { name: "Giant's Belt", cost: 1000 }],
+  ludens_echo: [{ name: 'Lost Chapter', cost: 900 }, { name: 'Hextech Alternator', cost: 1100 }],
+  malignance: [{ name: 'Lost Chapter', cost: 900 }, { name: 'Fiendish Codex', cost: 900 }],
+  blackfire_torch: [{ name: 'Lost Chapter', cost: 900 }, { name: 'Blasting Wand', cost: 800 }],
+  archangels_staff: [{ name: 'Tear of the Goddess', cost: 900 }, { name: 'Lost Chapter', cost: 900 }],
+  seraphs_embrace: [{ name: 'Tear of the Goddess', cost: 900 }, { name: 'Lost Chapter', cost: 900 }],
+  rod_of_ages: [{ name: 'Catalyst of Aeons', cost: 1100 }, { name: 'Blasting Wand', cost: 800 }],
+  horizon_focus: [{ name: 'Hextech Alternator', cost: 1100 }, { name: 'Fiendish Codex', cost: 900 }],
+  harmonic_echo: [{ name: 'Lost Chapter', cost: 900 }, { name: 'Fiendish Codex', cost: 900 }],
+  ardent_censer: [{ name: 'Fiendish Codex', cost: 900 }, { name: 'Aether Wisp', cost: 950 }],
+  staff_of_flowing_waters: [{ name: 'Fiendish Codex', cost: 900 }, { name: 'Aether Wisp', cost: 950 }],
+  redemption: [{ name: 'Kindlegem', cost: 1000 }, { name: 'Forbidden Idol', cost: 800 }],
+  echoes_of_helia: [{ name: 'Bandleglass Mirror', cost: 950 }, { name: 'Fiendish Codex', cost: 900 }],
+  shurelyas_battlesong: [{ name: 'Bandleglass Mirror', cost: 950 }, { name: 'Kindlegem', cost: 1000 }],
+  imperial_mandate: [{ name: 'Fiendish Codex', cost: 900 }, { name: 'Kindlegem', cost: 1000 }],
+  diadem_of_songs: [{ name: 'Tear of the Goddess', cost: 900 }, { name: 'Lost Chapter', cost: 900 }],
+  mikaels_blessing: [{ name: 'Negatron Cloak', cost: 900 }, { name: 'Forbidden Idol', cost: 800 }],
+  zekes_convergence: [{ name: 'Glacial Buckler', cost: 900 }, { name: 'Negatron Cloak', cost: 900 }],
+  locket_of_the_iron_solari: [{ name: 'Chain Vest', cost: 900 }, { name: 'Negatron Cloak', cost: 900 }],
+  knights_vow: [{ name: 'Chain Vest', cost: 900 }, { name: 'Kindlegem', cost: 1000 }],
+  guinsoos_rageblade: [{ name: 'Recurve Bow', cost: 1200 }, { name: 'Pickaxe', cost: 800 }],
+  wits_end: [{ name: 'Negatron Cloak', cost: 900 }, { name: 'Recurve Bow', cost: 1200 }],
+  phantom_dancer: [{ name: 'Zeal', cost: 1300 }, { name: 'Pickaxe', cost: 800 }],
+  rapid_firecannon: [{ name: 'Zeal', cost: 1300 }, { name: 'Pickaxe', cost: 800 }],
+  stormrazor: [{ name: 'Pickaxe', cost: 800 }, { name: 'Zeal', cost: 1300 }],
+  kraken_slayer: [{ name: 'Pickaxe', cost: 800 }, { name: 'Recurve Bow', cost: 1200 }],
+  galeforce: [{ name: 'Pickaxe', cost: 800 }, { name: 'Zeal', cost: 1300 }],
+}
+
+const ANTI_HEAL_COMPONENTS = new Set(['Bramble Vest', "Executioner's Calling", 'Oblivion Orb'])
+const DEFENSIVE_SAFETY_COMPONENTS = new Set([
+  "Giant's Belt", 'Phage', "Jaurim's Fist", 'Haunting Guise', 'Catalyst of Aeons',
+  'Tear of the Goddess', 'Chain Vest', 'Negatron Cloak', 'Vampiric Scepter', "Bami's Cinder",
+])
+const OFFENSIVE_TEMPO_COMPONENTS = new Set([
+  'Sheen', 'Serrated Dirk', "Caulfield's Warhammer", 'Pickaxe', 'Hextech Alternator',
+  'Blasting Wand', 'Fiendish Codex', 'Needlessly Large Rod', 'Lost Chapter', 'Last Whisper', 'Void Amethyst',
+])
+
+function buildItemComponents(
+  item: Item,
+  ctx: { behind: boolean; magic: boolean; allIn: boolean; poke: boolean; needsAntiHeal: boolean },
+): ComponentStep[] {
+  const base = itemComponents[item.id] ?? [{
+    name: recallComponent[item.id]?.[0] ?? item.name,
+    cost: recallComponent[item.id]?.[1] ?? item.cost,
+  }]
+  if (base.length <= 1) return [...base]
+  const safeFirst = ctx.behind || ctx.allIn || ctx.poke
+  const priorityOf = (name: string) => {
+    if (ctx.needsAntiHeal && ANTI_HEAL_COMPONENTS.has(name)) return -10
+    if (name === 'Negatron Cloak') return ctx.magic ? -5 : 5
+    if (name === 'Chain Vest' || name === 'Bramble Vest') return ctx.magic ? 5 : -5
+    if (safeFirst) return DEFENSIVE_SAFETY_COMPONENTS.has(name) ? 0 : 3
+    return OFFENSIVE_TEMPO_COMPONENTS.has(name) ? 0 : 3
+  }
+  return [...base].sort((a, b) => priorityOf(a.name) - priorityOf(b.name))
 }
 
 const tier3BootUpgrade: Record<string, string> = {
@@ -183,6 +427,7 @@ const weights = {
   tank: [0.2, 0.45, 0.35],
   mage: [0.35, 0.45, 0.2],
   ranged: [0.55, 0.3, 0.15],
+  enchanter: [0.35, 0.45, 0.2],
 }
 
 function scoreEvaluation(
@@ -195,6 +440,7 @@ function scoreEvaluation(
   role: Role,
   behind: boolean,
   slotIndex: number,
+  antiHealTargetId?: string,
 ) {
   const kind = profile(c)
   const jungle = role === 'Jungle'
@@ -210,7 +456,9 @@ function scoreEvaluation(
   const enemyEHP = Math.max(1, target.maxHP * (1 + (target.armor + target.mr) / 200))
   const dps = short * m.shortTrade2s.damage / 2 + mid * m.skirmish5s.damage / 5 + long * m.extended10s.damage / 10
   const hps = short * m.shortTrade2s.healing / 2 + mid * m.skirmish5s.healing / 5 + long * m.extended10s.healing / 10
-  const sustainWeight = (jungle ? 0.25 : 0.85) * (behind ? 1.35 : 1)
+  const sustainWeight = role === 'Support' && isSupportEnchanter(c)
+    ? 1.6 * (behind ? 1.25 : 1)
+    : (jungle ? 0.25 : 0.85) * (behind ? 1.35 : 1)
   const finishedMeleeCore = !jungle && !c.isRanged && slotIndex === 2
   // Gnar needs health for Mega Gnar engages from the first completed item.
   const baseDurabilityWeight = kind === 'tank' ? 1.5
@@ -233,6 +481,9 @@ function scoreEvaluation(
         ['eclipse', 'manamune', 'youmuus_ghostblade', 'liandrys_torment', 'stridebreaker', 'heartsteel'].includes(currentItem.id))) {
       macroBonus += 10 / (slotIndex + 1)
     }
+    if (['ezreal', 'smolder'].includes(c.id) && slotIndex === 0 && currentItem.id === 'manamune') {
+      macroBonus += 260
+    }
     if (slotIndex === 0 && currentItem.id === 'rabadons_deathcap') {
       macroBonus -= jungle ? 115 : 420
     } else if (behind && slotIndex === 1 && currentItem.id === 'rabadons_deathcap') {
@@ -245,13 +496,16 @@ function scoreEvaluation(
     const tankOpponent = profile(enemy) === 'tank'
     const purePctPen = (currentItem.stats.percentArmorPen ?? 0) > 0
     const pureMagicPen = (currentItem.stats.percentMagicPen ?? 0) >= 0.3
-    // Pure % armor/magic pen waits for Slot 3 or tank lanes; Black Cleaver & Bloodletter's shred are valid bruiser cores.
+    // Pure % armor/magic pen waits for Slot 3 or tank lanes; Black Cleaver & Bloodletter's shred are valid Slot 2-3 bruiser cores.
     if (!jungle && armorPenItem && purePctPen && !tankOpponent) {
-      macroBonus -= [350, 280, 140][slotIndex]
+      macroBonus -= [500, 450, 140][slotIndex]
     } else if (slotIndex < 2 && magicPenItem && pureMagicPen && !tankOpponent) {
       macroBonus -= slotIndex === 0 ? 220 : 50
     } else if (!jungle && slotIndex === 0 && pureMagicPen) {
       macroBonus -= 100
+    }
+    if (!jungle && slotIndex === 0 && currentItem.id === 'bloodletters_curse') {
+      macroBonus -= 220
     }
     if (!jungle && currentItem.id === 'hullbreaker' && ['fighter', 'diver'].includes(kind)) {
       macroBonus += 10
@@ -261,6 +515,26 @@ function scoreEvaluation(
     }
     if (jungle && currentItem.id === 'youmuus_ghostblade') {
       macroBonus += 12
+    }
+    if (jungle && kind === 'tank' && !usesAP(enemy) && magicShare(enemy) < 0.45 &&
+        ['force_of_nature', 'hollow_radiance'].includes(currentItem.id)) {
+      macroBonus -= 500
+    }
+    if (slotIndex === 0 && currentItem.id === 'infinity_edge' && !['yasuo', 'yone', 'tryndamere'].includes(c.id)) {
+      macroBonus -= 220
+    }
+    if (currentItem.id === 'rod_of_ages' && slotIndex > 0) {
+      macroBonus -= 350
+    }
+    if (role === 'Support' && isSupportTank(c)) {
+      if (['zekes_convergence', 'locket_of_the_iron_solari', 'knights_vow', 'redemption'].includes(currentItem.id)) {
+        macroBonus += slotIndex < 2 ? 120 : 40
+      } else if (slotIndex === 0 && ['iceborn_gauntlet', 'force_of_nature', 'amaranths_twinguard'].includes(currentItem.id)) {
+        macroBonus -= 180
+      }
+    }
+    if (antiHealTargetId && slotIndex >= 1 && currentItem.id === antiHealTargetId) {
+      macroBonus += 500
     }
   }
 
@@ -295,7 +569,9 @@ export function optimizeRunePage(
   const baseline = resolveReactiveRunePage(c, enemy, key, core, runes)
   const itemMap = byId ?? new Map<string, Item>()
   const evalCore = core.map((item, idx) =>
-    idx === 0 && item.id === 'manamune' ? itemMap.get('muramana') ?? item : item,
+    idx === 0 && item.id === 'manamune' ? itemMap.get('muramana') ?? item
+      : idx === 0 && item.id === 'archangels_staff' ? itemMap.get('seraphs_embrace') ?? item
+      : item,
   )
   const target = laneTarget(enemy, 10, role === 'Solo' ? 1 : 0)
   const kind = profile(c)
@@ -383,6 +659,7 @@ function optimize(
   byId: Map<string, Item>,
   role: Role = 'Solo',
   behind = false,
+  antiHealTargetId?: string,
 ) {
   const kind = profile(c)
   const jungle = role === 'Jungle'
@@ -395,11 +672,25 @@ function optimize(
   const allowIceJungle = kind === 'tank' || ['Vanguard', 'Warden'].includes(c.subclass) ||
     (c.hardCC !== false && c.subclass === 'Juggernaut')
   const allowElectroJungle = ['Assassin', 'Burst', 'Diver', 'Artillery'].includes(c.subclass)
-  const keystones = jungle
-    ? [...new Set([...laneKeys, ...jungleKeystones, ...(allowElectroJungle ? ['electrocute'] : []), ...(allowIceJungle ? ['ice_overlord'] : [])])]
-    : laneKeys
+  const keystones = role === 'Duo'
+    ? (c.id === 'samira' ? ['conqueror', 'fleet_footwork', 'empowerment']
+        : c.id === 'jhin' ? ['fleet_footwork', 'first_strike', 'empowerment']
+        : c.id === 'caitlyn' ? ['lethal_tempo', 'fleet_footwork', 'first_strike', 'empowerment']
+        : ['ezreal', 'smolder', 'corki'].includes(c.id) ? ['conqueror', 'first_strike', 'empowerment', 'fleet_footwork']
+        : ['lucian', 'miss_fortune', 'draven'].includes(c.id) ? ['empowerment', 'conqueror', 'first_strike', 'fleet_footwork']
+        : ['lethal_tempo', 'fleet_footwork', 'empowerment'])
+    : role === 'Support'
+      ? (isSupportEnchanter(c) ? ['aery', 'guardian', 'arcane_comet']
+          : c.id === 'pyke' ? ['ice_overlord', 'electrocute', 'first_strike']
+          : c.id === 'senna' ? ['fleet_footwork', 'empowerment', 'grasp_of_the_undying', 'first_strike']
+          : isSupportTank(c) ? ['guardian', 'ice_overlord', 'grasp_of_the_undying']
+          : ['arcane_comet', 'aery', 'electrocute', 'first_strike'])
+      : jungle
+        ? [...new Set([...laneKeys, ...jungleKeystones, ...(allowElectroJungle ? ['electrocute'] : []), ...(allowIceJungle ? ['ice_overlord'] : [])])]
+        : laneKeys
   const stages = [7, 10, 13].map((level, slot) => ({ level, target: laneTarget(enemy, level, jungle ? 0 : slot) }))
   const muramana = byId.get('muramana')
+  const seraphs = byId.get('seraphs_embrace')
 
   const finalists: { score: number; key: string; items: Item[] }[] = []
   for (const key of keystones.filter(id => runes.some(r => r.slot === 'keystone' && r.id === id))) {
@@ -411,11 +702,15 @@ function optimize(
       for (const item of pool) {
         if (!canBuy(c, owned, item)) continue
         const next = [...owned, item]
-        // Slot 1 Manamune stacks into Muramana by Slot 2/3 (level >= 10)
+        // Slot 1 Tear items stack into Muramana / Seraph's by Slot 2/3 (level >= 10)
         const evalItems = next.map((it, idx) =>
-          idx === 0 && it.id === 'manamune' && slot >= 1 && muramana ? muramana : it,
+          idx === 0 && it.id === 'manamune' && slot >= 1 && muramana ? muramana
+            : idx === 0 && it.id === 'archangels_staff' && slot >= 1 && seraphs ? seraphs
+            : it,
         )
-        const total = score + scoreEvaluation(c, enemy, evalItems, basePage, level, target, role, behind, slot)
+        const total = score + scoreEvaluation(
+          c, enemy, evalItems, basePage, level, target, role, behind, slot, antiHealTargetId,
+        )
         if (slot < 2) search(next, total)
         else if (!keyBest || total > keyBest.score) keyBest = { score: total, key, items: next }
       }
@@ -427,13 +722,15 @@ function optimize(
 
   // Re-rank top keystone finalists with full co-optimized minor rune pages
   finalists.sort((a, b) => b.score - a.score)
-  let bestJoint: { score: number; key: string; items: Item[]; runePage: RunePage } | undefined
+  const ranked: { score: number; key: string; items: Item[]; runePage: RunePage }[] = []
   for (const cand of finalists.slice(0, 4)) {
     const solved = optimizeRunePage(c, enemy, cand.key, cand.items, runes, role, behind, byId)
     let jointScore = 0
     for (let slot = 0; slot < 3; slot++) {
       const prefix = cand.items.slice(0, slot + 1).map((it, idx) =>
-        idx === 0 && it.id === 'manamune' && slot >= 1 && muramana ? muramana : it,
+        idx === 0 && it.id === 'manamune' && slot >= 1 && muramana ? muramana
+          : idx === 0 && it.id === 'archangels_staff' && slot >= 1 && seraphs ? seraphs
+          : it,
       )
       jointScore += scoreEvaluation(
         c,
@@ -445,13 +742,15 @@ function optimize(
         role,
         behind,
         slot,
+        antiHealTargetId,
       )
     }
-    if (!bestJoint || jointScore > bestJoint.score) {
-      bestJoint = { score: jointScore, key: cand.key, items: cand.items, runePage: solved.page }
-    }
+    ranked.push({ score: jointScore, key: cand.key, items: cand.items, runePage: solved.page })
   }
-  return bestJoint!
+  ranked.sort((a, b) => b.score - a.score)
+  const best = ranked[0]
+  const runnerUp = ranked.slice(1).find(r => r.key !== best.key || r.items[0].id !== best.items[0].id) ?? ranked[1]
+  return { best, runnerUp }
 }
 
 export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameState, threats, data }: PlanInput): MatchPlan {
@@ -473,9 +772,20 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
   const defensive = behind || tank
   const heavyCC = (enemy.hardCCSlots?.length ?? 0) >= 2
   const tempoBoot = ap ? 'boots_of_mana' : ['Assassin', 'Diver'].includes(c.subclass) ? 'boots_of_dynamism' : 'ionian_boots'
-  const bootId = jungle && !defensive && profile(c) !== 'ranged' ? tempoBoot : defensive ? (magic || heavyCC ? 'mercurys_treads' : 'plated_steelcaps')
-    : ap ? 'boots_of_mana' : c.subclass === 'Artillery' ? 'boots_of_dynamism'
-    : profile(c) === 'ranged' || ['yasuo', 'yone', 'tryndamere'].includes(c.id) ? 'berserkers_greaves' : 'ionian_boots'
+  const bootId = role === 'Support'
+    ? (isSupportTank(c) ? (magic || heavyCC ? 'mercurys_treads' : 'plated_steelcaps')
+        : isSupportEnchanter(c) ? 'ionian_boots'
+        : ['pyke', 'senna'].includes(c.id) ? (behind ? 'ionian_boots' : 'boots_of_dynamism')
+        : 'boots_of_mana')
+    : role === 'Duo'
+      ? (behind && (magic || allIn || heavyCC) ? (magic || heavyCC ? 'mercurys_treads' : 'plated_steelcaps')
+          : c.id === 'jhin' ? 'boots_of_dynamism'
+          : ['ezreal', 'smolder'].includes(c.id) ? 'ionian_boots'
+          : ['samira', 'draven', 'lucian'].includes(c.id) ? 'gluttonous_greaves'
+          : 'berserkers_greaves')
+      : jungle && !defensive && profile(c) !== 'ranged' ? tempoBoot : defensive ? (magic || heavyCC ? 'mercurys_treads' : 'plated_steelcaps')
+      : ap ? 'boots_of_mana' : c.subclass === 'Artillery' ? 'boots_of_dynamism'
+      : profile(c) === 'ranged' || ['yasuo', 'yone', 'tryndamere'].includes(c.id) ? 'berserkers_greaves' : 'ionian_boots'
   const boots = byId.get(bootId)
   if (!boots) throw new Error('Missing boots: ' + bootId)
   const upgradeItem = byId.get(tier3BootUpgrade[bootId])
@@ -496,8 +806,15 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
         }
       : undefined
 
-  const pool = choices(corePool(c, role))
-  const best = optimize(c, enemy, pool, data.runes, byId, role, behind)
+  const needsAntiHeal = threats.heavyHealing || HEALING_THREAT_IDS.has(enemy.id)
+  const antiHealCoreEligible = needsAntiHeal && (['tank', 'fighter', 'diver'].includes(profile(c)) || AP_BRUISER_IDS.has(c.id))
+  const antiHealTargetId = antiHealCoreEligible ? antiHealItemFor(c) : undefined
+  const basePoolIds = corePool(c, role)
+  const poolIds = antiHealTargetId && !basePoolIds.includes(antiHealTargetId)
+    ? [...basePoolIds, antiHealTargetId]
+    : basePoolIds
+  const pool = choices(poolIds)
+  const { best, runnerUp } = optimize(c, enemy, pool, data.runes, byId, role, behind, antiHealTargetId)
   const runePage = best.runePage
   const owned = [boots, ...best.items]
   const flexItems: MatchPlan['flexItems'] = []
@@ -509,23 +826,38 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
       flexItems.push({ id: item.id, name: item.name, trigger })
     }
   }
-  if (threats.heavyHealing) addFlex(ap ? ['morellonomicon'] : tank ? ['thornmail'] :
+  if (threats.heavyHealing && !owned.some(i => ANTI_HEAL_IDS.has(i.id))) addFlex(ap ? ['morellonomicon'] : tank ? ['thornmail'] :
     ['mortal_reminder', 'chempunk_chainsword'], 'Reduce enemy healing')
   if (threats.heavyShields) addFlex([ap ? 'oceanids_trident' : 'serpents_fang'], 'Reduce enemy shields')
   if (threats.critCarries) addFlex(['randuins_omen'], 'Survive repeated critical strikes')
   if (threats.heavyTanks) addFlex(ap ? ['liandrys_torment'] :
     ['black_cleaver', 'seryldas_grudge', 'lord_dominiks_regards', 'blade_of_the_ruined_king', 'divine_sunderer'],
     'Fight high-health frontliners')
-  for (const id of [magic ? 'force_of_nature' : ap ? 'zhonyas_hourglass' : tank ? 'thornmail' : 'deaths_dance', ...corePool(c, role), 'amaranths_twinguard']) {
+  for (const id of [magic ? 'force_of_nature' : ap ? 'zhonyas_hourglass' : tank ? 'thornmail' : 'deaths_dance', ...poolIds, 'amaranths_twinguard']) {
     if (flexItems.length === 2) break
     if (!tank && ap && id === 'force_of_nature' && !behind) continue
     addFlex([id], behind ? 'Stabilize the side lane' : 'Extend the core against ' + enemy.name)
   }
   if (flexItems.length !== 2) throw new Error('Insufficient legal flex items')
   const invaded = behind && Boolean(allIn)
-  const starter = jungle ? (invaded ? 'Ruby Crystal' : ap ? 'Amplifying Tome' : 'Long Sword') : behind && magic ? 'Null-Magic Mantle' : behind || allIn ? 'Ruby Crystal' :
-    ap ? 'Amplifying Tome' : 'Long Sword'
-  const reason = starter === 'Null-Magic Mantle' ? 'Resist the magic damage in the opening trade.'
+  const supportStarter = role === 'Support'
+    ? (c.id === 'bard' || isSupportEnchanter(c)
+        ? { name: 'Talisman of Ascension', reason: 'Generate passive support gold and boost heal/shield power in lane.' }
+        : profile(c) === 'tank' || ['blitzcrank', 'rakan', 'thresh', 'sett'].includes(c.id)
+          ? { name: 'Bulwark of the Mountain', reason: 'Share minion gold with your Duo and stack health for engage.' }
+          : { name: 'Black Mist Scythe', reason: 'Earn support gold from lane poke and scale early combat stats.' })
+    : undefined
+  const laneDefenseStarter = behind || (role === 'Solo' && Boolean(allIn))
+  const starter = supportStarter
+    ? supportStarter.name
+    : tank
+      ? (!jungle && behind && magic ? 'Null-Magic Mantle' : 'Ruby Crystal')
+      : jungle ? (invaded ? 'Ruby Crystal' : ap ? 'Amplifying Tome' : 'Long Sword')
+      : behind && magic ? 'Null-Magic Mantle' : laneDefenseStarter ? 'Ruby Crystal'
+      : ap ? 'Amplifying Tome' : 'Long Sword'
+  const reason = supportStarter
+    ? supportStarter.reason
+    : starter === 'Null-Magic Mantle' ? 'Resist the magic damage in the opening trade.'
     : starter === 'Ruby Crystal' ? 'Add health before the enemy commits.' : (jungle ? 'Speed up the first clear and add early gank damage.' : 'Increase lane damage from the first wave.')
   let [name, cost] = recallComponent[best.items[0].id] ?? [best.items[0].name, best.items[0].cost]
   if (behind && (!jungle || invaded)) {
@@ -543,6 +875,49 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
         : 'Build toward ' + best.items[0].name + '.',
   }
   const named = ({ id, name }: Item) => ({ id, name })
+  const slot1Steps = itemComponents[best.items[0].id] ?? [{ name: firstBack.name, cost: firstBack.cost }]
+  const slot1Primary = slot1Steps[0] ?? { name: firstBack.name, cost: firstBack.cost }
+  const slot1Second = slot1Steps[1] ?? { name: boots.name, cost: 1400 }
+  const slot2PrimaryRec = recallComponent[best.items[1].id]
+  const slot2Primary = slot2PrimaryRec ? { name: slot2PrimaryRec[0], cost: slot2PrimaryRec[1] } : { name: best.items[1].name, cost: best.items[1].cost }
+  const gwComp = ap ? { name: 'Oblivion Orb', cost: 800 } : tank ? { name: 'Bramble Vest', cost: 1000 } : { name: "Executioner's Calling", cost: 800 }
+  const earlyRecalls: EarlyRecall[] = antiHealCoreEligible
+    ? behind
+      ? [
+          { back: 1, name: gwComp.name, cost: gwComp.cost, reason: `Cut ${enemy.name}'s early healing immediately.` },
+          { back: 2, name: slot1Primary.name, cost: slot1Primary.cost, reason: `Build toward ${best.items[0].name}.` },
+          { back: 3, name: slot1Second.name, cost: slot1Second.cost, reason: `Finish ${best.items[0].name} power spike.` },
+        ]
+      : [
+          { back: 1, name: firstBack.name, cost: firstBack.cost, reason: firstBack.reason },
+          { back: 2, name: gwComp.name, cost: gwComp.cost, reason: `Apply 40% Grievous Wounds before ${enemy.name}'s sustain takes over.` },
+          { back: 3, name: slot1Steps[1]?.name ?? slot2Primary.name, cost: slot1Steps[1]?.cost ?? slot2Primary.cost, reason: slot1Steps[1] ? `Finish ${best.items[0].name} before grouping.` : `Start ${best.items[1].name}.` },
+        ]
+    : [
+        { back: 1, name: firstBack.name, cost: firstBack.cost, reason: firstBack.reason },
+        { back: 2, name: slot1Second.name, cost: slot1Second.cost, reason: slot1Steps[1] ? `Complete ${best.items[0].name} components.` : `Upgrade ${boots.name} tempo.` },
+        { back: 3, name: slot2Primary.name, cost: slot2Primary.cost, reason: `Start ${best.items[1].name}.` },
+      ]
+  const coreComponentOrder: CoreComponentOrder[] = best.items.map(it => ({
+    itemId: it.id,
+    itemName: it.name,
+    steps: buildItemComponents(it, {
+      behind,
+      magic,
+      allIn: Boolean(allIn),
+      poke: enemy.isRanged || profile(enemy) === 'ranged',
+      needsAntiHeal,
+    }),
+  }))
+  const altBuild: AltBuildPlan | undefined = runnerUp
+    ? {
+        label: (data.runes.find(r => r.id === runnerUp.key)?.name ?? runnerUp.key) + ' + ' + runnerUp.items[0].name,
+        keystoneId: runnerUp.key,
+        primaryIds: runnerUp.runePage.primaryIds,
+        secondaryId: runnerUp.runePage.secondaryId,
+        itemIds: runnerUp.items.map(i => i.id),
+      }
+    : undefined
   return {
     role,
     championId,
@@ -551,10 +926,13 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
     runePage,
     starterItem: { name: starter, cost: 500, reason },
     firstBack,
+    earlyRecalls,
     boots: named(boots),
     bootUpgrade,
     coreItems: best.items.map(named),
+    coreComponentOrder,
     flexItems,
+    altBuild,
     whyBullets: [
       best.items[0].id === 'manamune'
         ? 'Rush Manamune first to stack into Muramana by mid-game for massive Shock proc damage.'
