@@ -33,12 +33,19 @@ function fallbackReason(counter: Champion, enemy: Champion) {
     return 'Sidestep the tank’s engage and extend the duel while its control is on cooldown.'
 }
 
-export function getCountersForRole(role: Role, enemyId: string, champions: Champion[], matchupsWr: Matchups): CounterPickSuggestion[] {
+export function getCountersForRole(
+  role: Role,
+  enemyId: string,
+  champions: Champion[],
+  matchupsWr: Matchups,
+  excludedIds?: ReadonlySet<string>,
+): CounterPickSuggestion[] {
   const solo = (role === 'Solo' ? matchupsWr.roles.Solo ?? matchupsWr.roles.Top : matchupsWr.roles[role]) ?? {}
   const enemy = champions.find(c => c.id === enemyId)
   if (!enemy) throw new Error('Unknown enemy laner: ' + enemyId)
   const playable = champions.filter(c => c.id !== enemy.id && Object.hasOwn(solo, c.id) &&
-    !BANNED_COUNTER_IDS.has(c.id) && (role !== 'Solo' || (c.subclass !== 'Marksman' && c.id !== 'akshan')))
+    !BANNED_COUNTER_IDS.has(c.id) && (!excludedIds || !excludedIds.has(c.id)) &&
+    (role !== 'Solo' || (c.subclass !== 'Marksman' && c.id !== 'akshan')))
   const result = new Map<string, CounterPickSuggestion>()
   // Deltas are reported from the enemy laner's perspective (most negative first).
   for (const entry of [...(solo[enemy.id]?.hardCounters ?? [])].sort((a, b) => a.winRateDelta - b.winRateDelta)) {
@@ -63,15 +70,17 @@ export function getMatchupsForChampion(
   championId: string,
   champions: Champion[],
   matchupsWr: Matchups,
+  excludedIds?: ReadonlySet<string>,
 ): { beats: CounterPickSuggestion[]; counteredBy: CounterPickSuggestion[] } {
   const roleMap = (role === 'Solo' ? matchupsWr.roles.Solo ?? matchupsWr.roles.Top : matchupsWr.roles[role]) ?? {}
   const me = champions.find(c => c.id === championId)
   if (!me) throw new Error('Unknown champion: ' + championId)
 
   const playable = champions.filter(c => c.id !== me.id && Object.hasOwn(roleMap, c.id) &&
-    !BANNED_COUNTER_IDS.has(c.id) && (role !== 'Solo' || (c.subclass !== 'Marksman' && c.id !== 'akshan')))
+    !BANNED_COUNTER_IDS.has(c.id) && (!excludedIds || !excludedIds.has(c.id)) &&
+    (role !== 'Solo' || (c.subclass !== 'Marksman' && c.id !== 'akshan')))
 
-  const counteredBy = getCountersForRole(role, championId, champions, matchupsWr)
+  const counteredBy = getCountersForRole(role, championId, champions, matchupsWr, excludedIds)
 
   const beatMap = new Map<string, CounterPickSuggestion>()
   const scoredBeats: CounterPickSuggestion[] = []

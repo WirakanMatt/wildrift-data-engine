@@ -55,6 +55,8 @@ function antiHealItemFor(c: Champion): string {
   return 'chempunk_chainsword'
 }
 
+const STACKING_ITEMS = new Set(['heartsteel', 'rod_of_ages', 'manamune', 'archangels_staff'])
+
 const midApControlPool = [
   'ludens_echo', 'malignance', 'blackfire_torch', 'archangels_staff', 'horizon_focus',
   'infinity_orb', 'rabadons_deathcap', 'void_staff', 'zhonyas_hourglass', 'liandrys_torment', 'cosmic_drive',
@@ -232,6 +234,7 @@ const recallComponent: Record<string, [name: string, cost: number]> = {
   guinsoos_rageblade: ['Recurve Bow', 1200], wits_end: ['Negatron Cloak', 900],
   phantom_dancer: ['Zeal', 1300], rapid_firecannon: ['Zeal', 1300],
   stormrazor: ['Pickaxe', 800], kraken_slayer: ['Pickaxe', 800], galeforce: ['Pickaxe', 800],
+  essence_reaver: ["Caulfield's Warhammer", 1200], terminus: ['Pickaxe', 800],
 }
 
 const itemComponents: Record<string, ComponentStep[]> = {
@@ -523,7 +526,7 @@ function scoreEvaluation(
     if (slotIndex === 0 && currentItem.id === 'infinity_edge' && !['yasuo', 'yone', 'tryndamere'].includes(c.id)) {
       macroBonus -= 220
     }
-    if (currentItem.id === 'rod_of_ages' && slotIndex > 0) {
+    if (STACKING_ITEMS.has(currentItem.id) && slotIndex > 0) {
       macroBonus -= 350
     }
     if (role === 'Support' && isSupportTank(c)) {
@@ -820,20 +823,52 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
   const flexItems: MatchPlan['flexItems'] = []
   function addFlex(ids: string[], trigger: string) {
     if (flexItems.length >= 2) return
-    const item = choices(ids).find(i => canBuy(c, owned, i))
+    // Stacking items only pay off when bought early; never recommend them as late flex slots.
+    const item = choices(ids).find(i => !STACKING_ITEMS.has(i.id) && canBuy(c, owned, i))
     if (item) {
       owned.push(item)
       flexItems.push({ id: item.id, name: item.name, trigger })
     }
   }
-  if (threats.heavyHealing && !owned.some(i => ANTI_HEAL_IDS.has(i.id))) addFlex(ap ? ['morellonomicon'] : tank ? ['thornmail'] :
-    ['mortal_reminder', 'chempunk_chainsword'], 'Reduce enemy healing')
-  if (threats.heavyShields) addFlex([ap ? 'oceanids_trident' : 'serpents_fang'], 'Reduce enemy shields')
-  if (threats.critCarries) addFlex(['randuins_omen'], 'Survive repeated critical strikes')
-  if (threats.heavyTanks) addFlex(ap ? ['liandrys_torment'] :
-    ['black_cleaver', 'seryldas_grudge', 'lord_dominiks_regards', 'blade_of_the_ruined_king', 'divine_sunderer'],
-    'Fight high-health frontliners')
-  for (const id of [magic ? 'force_of_nature' : ap ? 'zhonyas_hourglass' : tank ? 'thornmail' : 'deaths_dance', ...poolIds, 'amaranths_twinguard']) {
+  if (threats.heavyHealing && !owned.some(i => ANTI_HEAL_IDS.has(i.id))) {
+    addFlex([antiHealItemFor(c)], 'Reduce enemy healing')
+  }
+  if (threats.heavyShields) {
+    const shieldResponse = role === 'Support' && isSupportEnchanter(c)
+      ? ['oceanids_trident', 'imperial_mandate', 'redemption']
+      : [ap ? 'oceanids_trident' : 'serpents_fang']
+    addFlex(shieldResponse, 'Reduce enemy shields')
+  }
+  if (threats.critCarries) {
+    const critResponse = !ap && (tank || !c.isRanged && ['fighter', 'diver'].includes(profile(c)))
+      ? ['randuins_omen', 'frozen_heart', 'deaths_dance']
+      : ap
+        ? (role === 'Support' && isSupportEnchanter(c)
+            ? ['locket_of_the_iron_solari', 'redemption', 'mikaels_blessing']
+            : ['zhonyas_hourglass', 'cosmic_drive'])
+        : role === 'Duo' || profile(c) === 'ranged'
+          ? ['immortal_shieldbow', 'bloodthirster', 'guardian_angel']
+          : ['randuins_omen', 'frozen_heart', 'deaths_dance']
+    addFlex(critResponse, 'Survive repeated critical strikes')
+  }
+  if (threats.heavyTanks) {
+    const tankResponse = role === 'Support' && isSupportEnchanter(c)
+        ? ['imperial_mandate', 'ardent_censer', 'staff_of_flowing_waters', 'redemption']
+        : ap
+          ? ['liandrys_torment', 'void_staff', 'bloodletters_curse']
+          : role === 'Duo' || c.isRanged
+            ? ['lord_dominiks_regards', 'mortal_reminder', 'blade_of_the_ruined_king', 'terminus', 'seryldas_grudge']
+            : ['black_cleaver', 'blade_of_the_ruined_king', 'divine_sunderer', 'seryldas_grudge']
+    addFlex(tankResponse, 'Fight high-health frontliners')
+  }
+  const fallbackIds = role === 'Duo'
+    ? [magic ? 'wits_end' : 'immortal_shieldbow', 'bloodthirster', 'lord_dominiks_regards', ...poolIds]
+    : role === 'Support' && isSupportEnchanter(c)
+      ? ['mikaels_blessing', 'redemption', 'locket_of_the_iron_solari', 'shurelyas_battlesong', ...poolIds]
+      : role === 'Mid' && ap
+        ? ['zhonyas_hourglass', 'cosmic_drive', 'void_staff', ...poolIds]
+        : [magic ? 'force_of_nature' : ap ? 'zhonyas_hourglass' : tank ? 'thornmail' : 'deaths_dance', ...poolIds, 'amaranths_twinguard']
+  for (const id of fallbackIds) {
     if (flexItems.length === 2) break
     if (!tank && ap && id === 'force_of_nature' && !behind) continue
     addFlex([id], behind ? 'Stabilize the side lane' : 'Extend the core against ' + enemy.name)
@@ -859,17 +894,33 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
     ? supportStarter.reason
     : starter === 'Null-Magic Mantle' ? 'Resist the magic damage in the opening trade.'
     : starter === 'Ruby Crystal' ? 'Add health before the enemy commits.' : (jungle ? 'Speed up the first clear and add early gank damage.' : 'Increase lane damage from the first wave.')
-  let [name, cost] = recallComponent[best.items[0].id] ?? [best.items[0].name, best.items[0].cost]
-  if (behind && (!jungle || invaded)) {
-    if (magic) [name, cost] = ['Negatron Cloak', 900]
-    else if (threats.heavyHealing) [name, cost] = ['Bramble Vest', 1000]
+  const glassCannonBack = role === 'Duo' ||
+    (role === 'Mid' && ap && !tank) ||
+    (role === 'Support' && isSupportEnchanter(c))
+  const defensiveBack = behind && (!jungle || invaded) && !glassCannonBack
+  let [name, cost] = recallComponent[best.items[0].id] ??
+    (itemComponents[best.items[0].id]?.[0]
+      ? [itemComponents[best.items[0].id][0].name, itemComponents[best.items[0].id][0].cost]
+      : [best.items[0].name, best.items[0].cost])
+  if (defensiveBack) {
+    if (threats.heavyHealing || antiHealCoreEligible) {
+      const gwItem = antiHealTargetId ?? antiHealItemFor(c)
+      const component: [string, number] = gwItem === 'thornmail'
+        ? ['Bramble Vest', 1000]
+        : gwItem === 'morellonomicon'
+          ? ['Oblivion Orb', 800]
+          : ["Executioner's Calling", 800]
+      ;[name, cost] = component
+    } else if (magic) [name, cost] = ['Negatron Cloak', 900]
     else [name, cost] = ['Chain Vest', 900]
   }
   const firstBack = {
     name,
     cost,
-    reason: behind && (!jungle || invaded)
-      ? 'Buy lane defense against ' + enemy.name + '.'
+    reason: defensiveBack
+      ? (threats.heavyHealing || antiHealCoreEligible
+          ? `Cut ${enemy.name}'s early healing immediately.`
+          : 'Buy lane defense against ' + enemy.name + '.')
       : best.items[0].id === 'manamune'
         ? 'Stack Tear early so Manamune transforms into Muramana by Slot 2.'
         : 'Build toward ' + best.items[0].name + '.',
@@ -881,23 +932,23 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
   const slot2PrimaryRec = recallComponent[best.items[1].id]
   const slot2Primary = slot2PrimaryRec ? { name: slot2PrimaryRec[0], cost: slot2PrimaryRec[1] } : { name: best.items[1].name, cost: best.items[1].cost }
   const gwComp = ap ? { name: 'Oblivion Orb', cost: 800 } : tank ? { name: 'Bramble Vest', cost: 1000 } : { name: "Executioner's Calling", cost: 800 }
-  const earlyRecalls: EarlyRecall[] = antiHealCoreEligible
-    ? behind
+  const earlyRecalls: EarlyRecall[] = defensiveBack
+    ? [
+        { back: 1, name: firstBack.name, cost: firstBack.cost, reason: firstBack.reason },
+        { back: 2, name: slot1Primary.name, cost: slot1Primary.cost, reason: `Build toward ${best.items[0].name}.` },
+        { back: 3, name: slot1Second.name, cost: slot1Second.cost, reason: slot1Steps[1] ? `Finish ${best.items[0].name} power spike.` : `Upgrade ${boots.name} tempo.` },
+      ]
+    : antiHealCoreEligible
       ? [
-          { back: 1, name: gwComp.name, cost: gwComp.cost, reason: `Cut ${enemy.name}'s early healing immediately.` },
-          { back: 2, name: slot1Primary.name, cost: slot1Primary.cost, reason: `Build toward ${best.items[0].name}.` },
-          { back: 3, name: slot1Second.name, cost: slot1Second.cost, reason: `Finish ${best.items[0].name} power spike.` },
-        ]
-      : [
           { back: 1, name: firstBack.name, cost: firstBack.cost, reason: firstBack.reason },
           { back: 2, name: gwComp.name, cost: gwComp.cost, reason: `Apply 40% Grievous Wounds before ${enemy.name}'s sustain takes over.` },
           { back: 3, name: slot1Steps[1]?.name ?? slot2Primary.name, cost: slot1Steps[1]?.cost ?? slot2Primary.cost, reason: slot1Steps[1] ? `Finish ${best.items[0].name} before grouping.` : `Start ${best.items[1].name}.` },
         ]
-    : [
-        { back: 1, name: firstBack.name, cost: firstBack.cost, reason: firstBack.reason },
-        { back: 2, name: slot1Second.name, cost: slot1Second.cost, reason: slot1Steps[1] ? `Complete ${best.items[0].name} components.` : `Upgrade ${boots.name} tempo.` },
-        { back: 3, name: slot2Primary.name, cost: slot2Primary.cost, reason: `Start ${best.items[1].name}.` },
-      ]
+      : [
+          { back: 1, name: firstBack.name, cost: firstBack.cost, reason: firstBack.reason },
+          { back: 2, name: slot1Second.name, cost: slot1Second.cost, reason: slot1Steps[1] ? `Complete ${best.items[0].name} components.` : `Upgrade ${boots.name} tempo.` },
+          { back: 3, name: slot2Primary.name, cost: slot2Primary.cost, reason: `Start ${best.items[1].name}.` },
+        ]
   const coreComponentOrder: CoreComponentOrder[] = best.items.map(it => ({
     itemId: it.id,
     itemName: it.name,

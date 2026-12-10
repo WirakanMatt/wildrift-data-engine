@@ -105,8 +105,13 @@ describe('Baron plan behavior', () => {
     expect(p.flexItems.some(i => candidates.some(k => k === i.id))).toBe(true)
     expect(p.coreItems).toEqual(plan(id).coreItems)
   })
-  it('buys Bramble Vest into physical healing when behind', () => {
-    expect(plan('urgot', 'garen', 'behind', { heavyHealing: true }).firstBack.name).toBe('Bramble Vest')
+  it('buys class-matched anti-heal components when behind', () => {
+    expect(plan('urgot', 'garen', 'behind', { heavyHealing: true }).firstBack.name).toBe("Executioner's Calling")
+  })
+  it('keeps Executioner\'s Calling and Slot 1 component on behind Solo Jayce vs Garen heavyHealing', () => {
+    const jayce = plan('jayce', 'garen', 'behind', { heavyHealing: true })
+    expect(jayce.firstBack.name).toBe("Executioner's Calling")
+    expect(jayce.earlyRecalls?.some(r => r.name === jayce.coreComponentOrder![0].steps[0].name)).toBe(true)
   })
   it.each([
     ['urgot', ['trinity_force', 'blade_of_the_ruined_king', 'terminus', 'wits_end']],

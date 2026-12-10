@@ -6,6 +6,16 @@ export interface ThreatFlags {
   critCarries: boolean
   heavyTanks: boolean
 }
+export interface DraftState {
+  bans: string[]
+  allyPicks: Partial<Record<Role, string>>
+  enemyPicks: Partial<Record<Role, string>>
+}
+export type ThreatOverrides = Partial<Record<keyof ThreatFlags, boolean>>
+export interface ThreatInferenceResult {
+  threats: ThreatFlags
+  reasons: Record<keyof ThreatFlags, string[]>
+}
 export interface CounterPickSuggestion {
   championId: string
   name: string
