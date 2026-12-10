@@ -170,7 +170,13 @@
     "cnLiveStats": {
       "ap": 95.0,
       "percentMagicPen": 0.4
-    }
+    },
+    "passives": [
+      {
+        "type": "utilityTag",
+        "tag": "percentMagicPen"
+      }
+    ]
   },
   {
     "id": "rabadons_deathcap",
@@ -227,7 +233,13 @@
       "ap": 50.0,
       "hp": 350.0,
       "mana": 400.0
-    }
+    },
+    "passives": [
+      {
+        "type": "utilityTag",
+        "tag": "statOnlyFrontline"
+      }
+    ]
   },
   {
     "id": "iceborn_gauntlet",
@@ -357,7 +369,13 @@
     "cnLiveStats": {
       "ap": 110.0,
       "flatMagicPen": 15.0
-    }
+    },
+    "passives": [
+      {
+        "type": "damageAmp",
+        "pct": 0.08
+      }
+    ]
   },
   {
     "id": "staff_of_flowing_waters",
@@ -385,7 +403,13 @@
     "cnLiveStats": {
       "ap": 50.0,
       "abilityHaste": 10.0
-    }
+    },
+    "passives": [
+      {
+        "type": "utilityTag",
+        "tag": "allyHealShieldBuff"
+      }
+    ]
   },
   {
     "id": "edge_of_night",
@@ -412,7 +436,13 @@
       "ad": 50.0,
       "hp": 250.0,
       "flatArmorPen": 12.0
-    }
+    },
+    "passives": [
+      {
+        "type": "spellshield",
+        "burstMitigation": 0.2
+      }
+    ]
   },
   {
     "id": "imperial_mandate",
@@ -439,7 +469,16 @@
     "cnLiveStats": {
       "ap": 60.0,
       "abilityHaste": 20.0
-    }
+    },
+    "passives": [
+      {
+        "type": "procBurst",
+        "flat": 50,
+        "apRatio": 0.25,
+        "cooldownSec": 8,
+        "damageType": "magic"
+      }
+    ]
   },
   {
     "id": "black_mist_scythe",
@@ -528,7 +567,13 @@
       "ap": 70.0,
       "hp": 300.0,
       "abilityHaste": 25.0
-    }
+    },
+    "passives": [
+      {
+        "type": "utilityTag",
+        "tag": "ms_haste"
+      }
+    ]
   },
   {
     "id": "riftmaker",
@@ -746,7 +791,13 @@
       "ap": 75.0,
       "percentMagicPen": 0.3,
       "abilityHaste": 20.0
-    }
+    },
+    "passives": [
+      {
+        "type": "bonusAllyHealFlat",
+        "amount": 100
+      }
+    ]
   },
   {
     "id": "echoes_of_helia",
@@ -801,7 +852,7 @@
     "passives": [
       {
         "type": "onHitTargetCurrentHpPhysical",
-        "meleePct": 0.08,
+        "meleePct": 0.09,
         "rangedPct": 0.06
       }
     ],
@@ -839,7 +890,17 @@
     "tier": "completed",
     "cnLiveStats": {
       "ad": 75.0
-    }
+    },
+    "passives": [
+      {
+        "type": "emergencyShield",
+        "meleeMin": 165,
+        "meleeMax": 345,
+        "rangedMin": 165,
+        "rangedMax": 345,
+        "pct": 0.5
+      }
+    ]
   },
   {
     "id": "trinity_force",
@@ -935,7 +996,13 @@
       "ad": 35.0,
       "critChance": 0.25,
       "percentArmorPen": 0.3
-    }
+    },
+    "passives": [
+      {
+        "type": "utilityTag",
+        "tag": "grievousWounds"
+      }
+    ]
   },
   {
     "id": "youmuus_ghostblade",
@@ -960,7 +1027,13 @@
       "ad": 55.0,
       "flatArmorPen": 15.0,
       "abilityHaste": 15.0
-    }
+    },
+    "passives": [
+      {
+        "type": "utilityTag",
+        "tag": "momentumMoveSpeed"
+      }
+    ]
   },
   {
     "id": "duskblade_of_draktharr",
@@ -985,7 +1058,19 @@
       "ad": 55.0,
       "flatArmorPen": 18.0,
       "abilityHaste": 10.0
-    }
+    },
+    "passives": [
+      {
+        "type": "nthAutoBonus",
+        "firstOnly": true,
+        "meleeMin": 60,
+        "meleeMax": 160,
+        "rangedMin": 60,
+        "rangedMax": 160,
+        "cooldownSec": 15,
+        "damageType": "physical"
+      }
+    ]
   },
   {
     "id": "guardian_angel",
@@ -1010,7 +1095,13 @@
     "cnLiveStats": {
       "ad": 45.0,
       "armor": 40.0
-    }
+    },
+    "passives": [
+      {
+        "type": "stasisSurvival",
+        "burstMitigation": 0.25
+      }
+    ]
   },
   {
     "id": "muramana",
@@ -1149,7 +1240,13 @@
       "ad": 50.0,
       "percentArmorPen": 0.35,
       "abilityHaste": 15.0
-    }
+    },
+    "passives": [
+      {
+        "type": "utilityTag",
+        "tag": "slow"
+      }
+    ]
   },
   {
     "id": "divine_sunderer",
@@ -1212,7 +1309,13 @@
       "ad": 50.0,
       "flatArmorPen": 15.0,
       "abilityHaste": 10.0
-    }
+    },
+    "passives": [
+      {
+        "type": "utilityTag",
+        "tag": "shieldReaver"
+      }
+    ]
   },
   {
     "id": "lord_dominiks_regards",
@@ -1271,7 +1374,13 @@
       "ad": 50.0,
       "flatArmorPen": 10.0,
       "critChance": 0.25
-    }
+    },
+    "passives": [
+      {
+        "type": "executeThreshold",
+        "pct": 0.05
+      }
+    ]
   },
   {
     "id": "spear_of_shojin",
@@ -1436,7 +1545,13 @@
       "ad": 40.0,
       "hp": 400.0,
       "abilityHaste": 20.0
-    }
+    },
+    "passives": [
+      {
+        "type": "utilityTag",
+        "tag": "armorShred"
+      }
+    ]
   },
   {
     "id": "guinsoos_rageblade",
@@ -1608,7 +1723,13 @@
     "cnLiveStats": {
       "hp": 700.0,
       "abilityHaste": 20.0
-    }
+    },
+    "passives": [
+      {
+        "type": "utilityTag",
+        "tag": "outOfCombatRegen"
+      }
+    ]
   },
   {
     "id": "randuins_omen",
@@ -1636,7 +1757,17 @@
     "cnLiveStats": {
       "hp": 400.0,
       "armor": 75.0
-    }
+    },
+    "passives": [
+      {
+        "type": "ehpBonus",
+        "pct": 0.04
+      },
+      {
+        "type": "utilityTag",
+        "tag": "critReduction"
+      }
+    ]
   },
   {
     "id": "thornmail",
@@ -1663,7 +1794,19 @@
     "cnLiveStats": {
       "hp": 200.0,
       "armor": 75.0
-    }
+    },
+    "passives": [
+      {
+        "type": "thornsReflect",
+        "flat": 20,
+        "armorRatio": 0.06,
+        "bonusHpPct": 0.01
+      },
+      {
+        "type": "utilityTag",
+        "tag": "grievousWounds"
+      }
+    ]
   },
   {
     "id": "ardent_censer",
@@ -1731,7 +1874,17 @@
       "armor": 80.0,
       "abilityHaste": 20.0,
       "attackSpeedPct": 25.0
-    }
+    },
+    "passives": [
+      {
+        "type": "ehpBonus",
+        "pct": 0.05
+      },
+      {
+        "type": "utilityTag",
+        "tag": "attackSpeedSlow"
+      }
+    ]
   },
   {
     "id": "force_of_nature",
@@ -1756,7 +1909,17 @@
     "cnLiveStats": {
       "hp": 400.0,
       "mr": 60.0
-    }
+    },
+    "passives": [
+      {
+        "type": "ehpBonus",
+        "pct": 0.06
+      },
+      {
+        "type": "utilityTag",
+        "tag": "magicResistStacks"
+      }
+    ]
   },
   {
     "id": "dawnshroud",
@@ -1785,7 +1948,20 @@
       "hp": 250.0,
       "armor": 50.0,
       "mr": 30.0
-    }
+    },
+    "passives": [
+      {
+        "type": "procBurst",
+        "flat": 40,
+        "bonusHpRatio": 0.025,
+        "cooldownSec": 3,
+        "damageType": "magic"
+      },
+      {
+        "type": "ehpBonus",
+        "pct": 0.05
+      }
+    ]
   },
   {
     "id": "amaranths_twinguard",
@@ -1925,7 +2101,15 @@
       "armor": 25.0,
       "mr": 25.0,
       "abilityHaste": 10.0
-    }
+    },
+    "passives": [
+      {
+        "type": "immolateAura",
+        "baseDpsMin": 12,
+        "baseDpsMax": 12,
+        "bonusHpDpsRatio": 0
+      }
+    ]
   },
   {
     "id": "hullbreaker",
@@ -2452,7 +2636,13 @@
       "hp": 350.0,
       "mr": 45.0,
       "abilityHaste": 10.0
-    }
+    },
+    "passives": [
+      {
+        "type": "magicDamageAmp",
+        "pct": 0.12
+      }
+    ]
   },
   {
     "id": "unending_despair",
@@ -2554,7 +2744,13 @@
       "ap": 65.0,
       "hp": 350.0,
       "abilityHaste": 15.0
-    }
+    },
+    "passives": [
+      {
+        "type": "utilityTag",
+        "tag": "magicResistShred"
+      }
+    ]
   },
   {
     "id": "talisman_of_ascension",
@@ -2609,7 +2805,21 @@
     "into": [],
     "tags": "",
     "itemType": "Spell",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "manaToAp",
+        "pct": 0.02
+      },
+      {
+        "type": "emergencyShield",
+        "meleeMin": 150,
+        "meleeMax": 150,
+        "rangedMin": 150,
+        "rangedMax": 150,
+        "pct": 0.5
+      }
+    ]
   },
   {
     "id": "rylais_crystal_scepter",
@@ -2636,7 +2846,13 @@
     "into": [],
     "tags": "",
     "itemType": "Spell",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "utilityTag",
+        "tag": "slow"
+      }
+    ]
   },
   {
     "id": "ludens_echo",
@@ -2663,7 +2879,16 @@
     "into": [],
     "tags": "",
     "itemType": "Spell",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "procBurst",
+        "flat": 75,
+        "apRatio": 0.08,
+        "cooldownSec": 6,
+        "damageType": "magic"
+      }
+    ]
   },
   {
     "id": "morellonomicon",
@@ -2693,7 +2918,13 @@
     "into": [],
     "tags": "",
     "itemType": "Spell",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "utilityTag",
+        "tag": "grievousWounds"
+      }
+    ]
   },
   {
     "id": "seraphs_embrace",
@@ -2724,7 +2955,21 @@
     "into": [],
     "tags": "",
     "itemType": "Spell",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "manaToAp",
+        "pct": 0.02
+      },
+      {
+        "type": "emergencyShield",
+        "meleeMin": 200,
+        "meleeMax": 350,
+        "rangedMin": 200,
+        "rangedMax": 350,
+        "pct": 0.5
+      }
+    ]
   },
   {
     "id": "oceanids_trident",
@@ -2752,7 +2997,13 @@
     "into": [],
     "tags": "",
     "itemType": "Spell",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "utilityTag",
+        "tag": "shieldReaver"
+      }
+    ]
   },
   {
     "id": "horizon_focus",
@@ -2779,7 +3030,13 @@
     "into": [],
     "tags": "",
     "itemType": "Spell",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "damageAmp",
+        "pct": 0.06
+      }
+    ]
   },
   {
     "id": "banshees_veil",
@@ -2807,7 +3064,13 @@
     "into": [],
     "tags": "",
     "itemType": "Spell",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "spellshield",
+        "burstMitigation": 0.2
+      }
+    ]
   },
   {
     "id": "hexoptics_c44",
@@ -2834,7 +3097,13 @@
     "into": [],
     "tags": "",
     "itemType": "Attack",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "damageAmp",
+        "pct": 0.05
+      }
+    ]
   },
   {
     "id": "yun_tal_wildarrows",
@@ -2861,7 +3130,14 @@
     "into": [],
     "tags": "",
     "itemType": "Attack",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "attackSpeedBonus",
+        "pct": 20,
+        "uptime": 0.4
+      }
+    ]
   },
   {
     "id": "fiendhunter_bolts",
@@ -2887,7 +3163,14 @@
     "into": [],
     "tags": "",
     "itemType": "Attack",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "attackSpeedBonus",
+        "pct": 50,
+        "uptime": 0.4
+      }
+    ]
   },
   {
     "id": "statikk_shiv",
@@ -2916,7 +3199,15 @@
     "into": [],
     "tags": "",
     "itemType": "Attack",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "nthAutoBonus",
+        "everyN": 3,
+        "flat": 60,
+        "damageType": "magic"
+      }
+    ]
   },
   {
     "id": "maw_of_malmortius",
@@ -2948,7 +3239,17 @@
     "into": [],
     "tags": "",
     "itemType": "Attack",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "emergencyShield",
+        "meleeMin": 150,
+        "meleeMax": 350,
+        "rangedMin": 150,
+        "rangedMax": 350,
+        "pct": 0.5
+      }
+    ]
   },
   {
     "id": "rapid_firecannon",
@@ -3008,7 +3309,13 @@
     "tags": "",
     "itemType": "Attack",
     "tier": "completed",
-    "rangedOnly": true
+    "rangedOnly": true,
+    "passives": [
+      {
+        "type": "bonusAutos",
+        "pct": 0.25
+      }
+    ]
   },
   {
     "id": "chempunk_chainsword",
@@ -3037,7 +3344,13 @@
     "into": [],
     "tags": "",
     "itemType": "Attack",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "utilityTag",
+        "tag": "grievousWounds"
+      }
+    ]
   },
   {
     "id": "deaths_dance",
@@ -3099,7 +3412,14 @@
     "into": [],
     "tags": "",
     "itemType": "Attack",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "attackSpeedBonus",
+        "pct": 30,
+        "uptime": 0.5
+      }
+    ]
   },
   {
     "id": "manamune",
@@ -3163,7 +3483,13 @@
     "into": [],
     "tags": "",
     "itemType": "Attack",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "abilityHasteBonus",
+        "amount": 10
+      }
+    ]
   },
   {
     "id": "immortal_shieldbow",
@@ -3265,7 +3591,19 @@
     "into": [],
     "tags": "",
     "itemType": "Attack",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "nthAutoBonus",
+        "everyN": 3,
+        "meleeMin": 150,
+        "meleeMax": 210,
+        "rangedMin": 120,
+        "rangedMax": 168,
+        "damageType": "physical",
+        "missingHpAmp": 0.2
+      }
+    ]
   },
   {
     "id": "quicksilver_enchant",
@@ -3319,7 +3657,16 @@
     "into": [],
     "tags": "",
     "itemType": "Attack",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "procBurst",
+        "flat": 100,
+        "totalAdMult": 0.3,
+        "cooldownSec": 30,
+        "damageType": "physical"
+      }
+    ]
   },
   {
     "id": "mercurial_scimitar",
@@ -3349,7 +3696,13 @@
     "into": [],
     "tags": "",
     "itemType": "Attack",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "utilityTag",
+        "tag": "tenacitySlowPeel"
+      }
+    ]
   },
   {
     "id": "dead_mans_plate",
@@ -3448,7 +3801,13 @@
     "into": [],
     "tags": "",
     "itemType": "Defence",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "manaToBonusHp",
+        "pct": 0.15
+      }
+    ]
   },
   {
     "id": "fimbulwinter",
@@ -3476,7 +3835,21 @@
     "into": [],
     "tags": "",
     "itemType": "Defence",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "manaToBonusHp",
+        "pct": 0.15
+      },
+      {
+        "type": "emergencyShield",
+        "meleeMin": 150,
+        "meleeMax": 300,
+        "rangedMin": 150,
+        "rangedMax": 300,
+        "pct": 0.5
+      }
+    ]
   },
   {
     "id": "mantle_of_the_twelfth_hour",
@@ -3507,7 +3880,14 @@
     "into": [],
     "tags": "",
     "itemType": "Defence",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "emergencyShield",
+        "maxHpPct": 0.1,
+        "pct": 0.5
+      }
+    ]
   },
   {
     "id": "kaenic_rookern",
@@ -3533,7 +3913,18 @@
     "into": [],
     "tags": "",
     "itemType": "Defence",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "emergencyShield",
+        "meleeMin": 50,
+        "meleeMax": 150,
+        "rangedMin": 50,
+        "rangedMax": 150,
+        "maxHpPct": 0.14,
+        "pct": 1
+      }
+    ]
   },
   {
     "id": "yordle_trap",
@@ -3565,7 +3956,13 @@
     "into": [],
     "tags": "",
     "itemType": "Defence",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "utilityTag",
+        "tag": "moveAttackSpeedAura"
+      }
+    ]
   },
   {
     "id": "radiant_virtue",
@@ -3594,7 +3991,13 @@
     "into": [],
     "tags": "",
     "itemType": "Defence",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "bonusAllyHealFlat",
+        "amount": 120
+      }
+    ]
   },
   {
     "id": "knights_vow",
@@ -3621,7 +4024,13 @@
     "into": [],
     "tags": "",
     "itemType": "Defence",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "ehpBonus",
+        "pct": 0.03
+      }
+    ]
   },
   {
     "id": "shurelyas_battlesong",
@@ -3647,7 +4056,13 @@
     "into": [],
     "tags": "",
     "itemType": "Support",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "utilityTag",
+        "tag": "allyMoveSpeedSurge"
+      }
+    ]
   },
   {
     "id": "hextech_rocketbelt",
@@ -3675,7 +4090,16 @@
     "into": [],
     "tags": "",
     "itemType": "Spell",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "procBurst",
+        "flat": 100,
+        "apRatio": 0.1,
+        "cooldownSec": 40,
+        "damageType": "magic"
+      }
+    ]
   },
   {
     "id": "zhonyas_hourglass",
@@ -3735,20 +4159,30 @@
     "into": [],
     "tags": "",
     "itemType": "Support",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "bonusAllyHealFlat",
+        "amount": 150
+      }
+    ]
   },
   {
     "id": "gluttonous_greaves",
     "cnEquipId": "2408",
     "name": "Gluttonous Greaves",
     "cnName": "贪婪之靴",
-    "cost": 1000,
+    "cost": 1200,
     "category": "Boots",
     "englishVerified": true,
     "uniqueGroups": [
       "boots"
     ],
-    "stats": {},
+    "stats": {
+      "ad": 12,
+      "ap": 20,
+      "vamp": 0.07
+    },
     "utilityTags": [
       "Sustain"
     ],
@@ -3787,7 +4221,16 @@
     "into": [],
     "tags": "",
     "itemType": "Spell",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "procBurst",
+        "flat": 125,
+        "apRatio": 0.1,
+        "cooldownSec": 20,
+        "damageType": "magic"
+      }
+    ]
   },
   {
     "id": "experimental_hexplate",
@@ -3815,6 +4258,26 @@
     "into": [],
     "tags": "",
     "itemType": "Attack",
-    "tier": "completed"
+    "tier": "completed",
+    "passives": [
+      {
+        "type": "attackSpeedBonus",
+        "pct": 30,
+        "uptime": 0.3
+      }
+    ]
+  },
+  {
+    "id": "fated_ashes",
+    "name": "Fated Ashes",
+    "category": "AP / Mage",
+    "cost": 800,
+    "uniqueGroups": [],
+    "stats": {
+      "ap": 30
+    },
+    "utilityTags": [],
+    "englishVerified": true,
+    "tier": "epic"
   }
 ]

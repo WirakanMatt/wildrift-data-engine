@@ -48,7 +48,8 @@ describe('Step 4 Practice Tool calibration and build diversity', () => {
       threats: quiet,
       data,
     })
-    expect(kayle.coreItems.slice(0, 2).map((i) => i.id)).toEqual(['nashors_tooth', 'dusk_and_dawn'])
+    expect(kayle.coreItems.slice(0, 2).map(i => i.id).sort()).toEqual(['blade_of_the_ruined_king', 'guinsoos_rageblade'])
+    expect(kayle.altBuild?.itemIds.slice(0, 2)).toEqual(['nashors_tooth', 'dusk_and_dawn'])
 
     const urgot = buildMatchPlan({
       role: 'Solo',
@@ -112,7 +113,7 @@ describe('Baron core survivability', () => {
 
     expect(new Set(physicalLane.map(coreKey)).size).toBeGreaterThanOrEqual(3)
     expect(physicalLane.filter(p => p.coreItems.some(i =>
-      ['amaranths_twinguard', 'unending_despair', 'hollow_radiance'].includes(i.id))).length).toBeGreaterThanOrEqual(5)
+      ['amaranths_twinguard', 'unending_despair', 'hollow_radiance', 'dawnshroud'].includes(i.id))).length).toBeGreaterThanOrEqual(5)
     expect(physicalLane.filter(p => p.runePage.keystoneId === 'grasp_of_the_undying').length).toBeGreaterThan(2)
     expect(magicLane.some(p => p.runePage.keystoneId === 'ice_overlord')).toBe(true)
     expect(magicLane.reduce((sum, p) => sum + coreMR(p), 0))

@@ -103,6 +103,8 @@ export interface ItemPassive {
   armorMrBonus?: number; penPct?: number; onHitMagic?: number
   tenacity?: number; maxHpPct?: number; bonusHpPct?: number; rangedMult?: number
   pctPerSec?: number; amount?: number
+  everyN?: number; firstOnly?: boolean; missingHpAmp?: number
+  uptime?: number; tag?: string; armorRatio?: number
 }
 export interface Item extends Named {
   cost: number

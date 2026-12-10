@@ -1,5 +1,5 @@
 {
-  "patch": "7.3g",
+  "patch": "7.3h",
   "rules": {
     "maxLevel": 15,
     "baseCritMultiplier": 2.0,
@@ -2102,17 +2102,6 @@
       ]
     },
     {
-      "id": "the_collector",
-      "name": "The Collector",
-      "cost": 2900,
-      "uniqueGroups": [],
-      "stats": {
-        "ad": 40,
-        "critChance": 0.25,
-        "flatArmorPen": 10
-      }
-    },
-    {
       "id": "infinity_edge",
       "name": "Infinity Edge",
       "cost": 3400,
@@ -2408,16 +2397,6 @@
         "ad": 40,
         "critChance": 0.25,
         "abilityHaste": 20
-      }
-    },
-    {
-      "id": "bloodthirster",
-      "name": "Bloodthirster",
-      "cost": 3200,
-      "uniqueGroups": [],
-      "stats": {
-        "ad": 50,
-        "critChance": 0.25
       }
     },
     {
@@ -2732,7 +2711,7 @@
       "passives": [
         {
           "type": "onHitTargetCurrentHpPhysical",
-          "meleePct": 0.08,
+          "meleePct": 0.09,
           "rangedPct": 0.06
         }
       ]

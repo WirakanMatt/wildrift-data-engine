@@ -48,7 +48,9 @@ const ANTI_HEAL_IDS = new Set(['thornmail', 'chempunk_chainsword', 'morellonomic
 // Exclude pure on-hit/split scalers like Gwen so heavyHealing stays flex unless explicitly AP bruiser.
 const AP_BRUISER_IDS = new Set(['mordekaiser', 'rumble', 'sylas', 'singed', 'gragas', 'diana', 'lillia'])
 
-function antiHealItemFor(c: Champion): string {
+function antiHealItemFor(c: Champion, role: Role): string {
+  // Baron Kayle builds AD on-hit with Terminus occupying the penetration group.
+  if (role === 'Solo' && c.id === 'kayle') return 'chempunk_chainsword'
   if (usesAP(c)) return 'morellonomicon'
   if (profile(c) === 'tank') return 'thornmail'
   if (['yasuo', 'yone', 'tryndamere'].includes(c.id) || profile(c) === 'ranged') return 'mortal_reminder'
@@ -100,7 +102,71 @@ const supportMagePool = [
   'infinity_orb', 'morellonomicon', 'zhonyas_hourglass', 'malignance', 'horizon_focus',
 ]
 
+// Patch 7.3h Baron Lane (Solo) tuning — see PLAN.md Ticket 10B.
+const BARON_GLUTTON_IDS = new Set(['aatrox', 'ambessa', 'camille', 'darius', 'fiora', 'garen', 'olaf', 'renekton',
+  'riven', 'irelia', 'jax', 'wukong', 'tryndamere', 'yasuo', 'yone'])
+const BARON_GRASP_IDS = new Set(['camille', 'gangplank', 'ksante', 'ornn', 'shen', 'sion', 'poppy', 'dr_mundo', 'chogath', 'malphite'])
+const BARON_CONQUEROR_IDS = new Set(['aatrox', 'darius', 'olaf', 'renekton', 'riven', 'sett', 'mordekaiser', 'ambessa',
+  'garen', 'jax', 'volibear'])
+const BARON_AD_CASTERS = new Set(['aatrox', 'ambessa', 'darius', 'garen', 'jayce', 'riven', 'illaoi', 'urgot', 'pantheon', 'sion', 'ksante'])
+const BARON_ONHIT_DUELISTS = new Set(['fiora', 'jax', 'irelia', 'renekton', 'kayle', 'tryndamere', 'viego', 'yasuo', 'yone', 'sett'])
+const BARON_PURE_TANKS = new Set(['ksante', 'ornn', 'malphite', 'shen', 'poppy', 'sion', 'dr_mundo', 'chogath', 'nautilus'])
+const BARON_AP_TANKS = new Set(['chogath', 'malphite', 'nautilus', 'gragas'])
+const TANK_DEFAULT_POOL = ['heartsteel', 'iceborn_gauntlet', 'sunfire_aegis', 'hollow_radiance',
+  'unending_despair', 'warmogs_armor', 'titanic_hydra', 'amaranths_twinguard', 'force_of_nature']
+
+function baronPool(c: Champion): string[] | undefined {
+  switch (c.id) {
+    case 'jayce': return ['manamune', 'the_collector', 'mortal_reminder', 'lord_dominiks_regards', 'infinity_edge', 'immortal_shieldbow']
+    case 'kayle': return ['blade_of_the_ruined_king', 'guinsoos_rageblade', 'terminus', 'wits_end', 'nashors_tooth']
+    case 'jax': return ['dusk_and_dawn', 'blade_of_the_ruined_king', 'riftmaker', 'steraks_gage', 'amaranths_twinguard']
+    case 'volibear': return ['dusk_and_dawn', 'riftmaker', 'nashors_tooth', 'amaranths_twinguard']
+    case 'renekton': return ['blade_of_the_ruined_king', 'black_cleaver', 'goredrinker', 'steraks_gage']
+    case 'wukong': return ['trinity_force', 'sundered_sky', 'seryldas_grudge', 'black_cleaver']
+    case 'ksante': return ['dawnshroud', 'thornmail', 'frozen_heart', 'amaranths_twinguard']
+    case 'poppy': case 'shen': case 'sion':
+      return ['dawnshroud', 'thornmail', 'amaranths_twinguard', ...TANK_DEFAULT_POOL.filter(id => id !== 'iceborn_gauntlet')]
+    case 'dr_mundo': case 'sett': return ['heartsteel', 'titanic_hydra', 'overlords_bloodmail', 'warmogs_armor']
+    case 'chogath': return ['rod_of_ages', 'riftmaker', 'amaranths_twinguard', 'liandrys_torment']
+    case 'gragas': return ['rod_of_ages', 'heartsteel', 'riftmaker', 'liandrys_torment', 'dusk_and_dawn', 'lich_bane']
+    case 'nautilus': return ['rod_of_ages', 'heartsteel', 'riftmaker', 'liandrys_torment', 'amaranths_twinguard']
+    case 'smolder': return ['essence_reaver', 'spear_of_shojin', 'trinity_force', 'rapid_firecannon', 'bloodthirster', 'mortal_reminder']
+    default: return undefined
+  }
+}
+function baronAltPool(c: Champion): string[] | undefined {
+  switch (c.id) {
+    case 'kayle': return ['nashors_tooth', 'dusk_and_dawn', 'rabadons_deathcap', 'riftmaker', 'infinity_orb']
+    case 'jax': return ['trinity_force', 'blade_of_the_ruined_king', 'steraks_gage', 'riftmaker', 'dusk_and_dawn']
+    case 'volibear': return ['divine_sunderer', 'black_cleaver', 'trinity_force', 'steraks_gage']
+    default: return undefined
+  }
+}
+function baronKeystones(c: Champion, enemy: Champion): string[] | undefined {
+  if (c.id === 'akali') return ['electrocute', 'first_strike']
+  if (c.id === 'vladimir') return ['phase_rush']
+  if (['yasuo', 'yone'].includes(c.id)) return ['lethal_tempo']
+  if (c.id === 'urgot') return ['empowerment']
+  if (BARON_GRASP_IDS.has(c.id)) return ['grasp_of_the_undying', ...(profile(c) === 'tank' ? ['ice_overlord'] : [])]
+  if (['fiora', 'wukong'].includes(c.id) && !enemy.isRanged) return ['grasp_of_the_undying', 'conqueror']
+  if (BARON_CONQUEROR_IDS.has(c.id)) return ['conqueror']
+  return undefined
+}
+/** Tree / rune constraints for Baron champions whose page is fixed by the audit. */
+function baronRuneRules(c: Champion): { primary?: string[]; secondary?: string[]; secondaryIds?: string[]; bonus?: string[] } | undefined {
+  if (c.id === 'akali') return { primary: ['Domination'], secondary: ['Resolve', 'Precision'], secondaryIds: ['overgrowth', 'triumph'],
+    bonus: ['sudden_impact', 'eyeball_collector'] }
+  if (c.id === 'vladimir') return { primary: ['Sorcery'], secondary: ['Resolve'], secondaryIds: ['overgrowth', 'second_wind'],
+    bonus: ['nimbus_cloak', 'gathering_storm', 'transcendence'] }
+  if (['yasuo', 'yone'].includes(c.id)) return { primary: ['Precision'], secondary: ['Resolve'], secondaryIds: ['bone_plating', 'second_wind', 'overgrowth'] }
+  return undefined
+}
+
 function corePool(c: Champion, role: Role = 'Solo') {
+  if (role === 'Solo') {
+    const special = baronPool(c)
+    if (special) return special
+  }
   if (role === 'Jungle') {
     if (!usesAP(c) && (c.subclass === 'Assassin' || c.id === 'rengar')) {
       return [...jungleAdAssassinPool, ...(c.id === 'kayn_shadow' ? ['manamune'] : [])]
@@ -579,6 +645,7 @@ export function optimizeRunePage(
   const target = laneTarget(enemy, 10, role === 'Solo' ? 1 : 0)
   const kind = profile(c)
   const jungle = role === 'Jungle'
+  const fixedRules = role === 'Solo' ? baronRuneRules(c) : undefined
   const minorIn = (tree: string, row: number) =>
     runes.filter(r => r.slot === 'minor' && r.tree === tree && r.row === row)
 
@@ -594,11 +661,15 @@ export function optimizeRunePage(
     if (ids.includes('sudden_impact') && !['Diver', 'Assassin', 'Skirmisher'].includes(c.subclass)) bonus -= 25
     if (kind === 'tank' && (ids.includes('eyeball_collector') || ids.includes('chain_assault'))) bonus -= 22
     if (c.id === 'singed' && (ids.includes('brutal') || ids.includes('legend_alacrity'))) bonus -= 25
+    // Melee Baron bruisers/tanks fight below 70% HP, so Absolute Focus never pays off.
+    if (role === 'Solo' && (!c.isRanged || ['urgot', 'jayce'].includes(c.id)) && ids.includes('absolute_focus')) bonus -= 10000
+    for (const id of fixedRules?.bonus ?? []) if (ids.includes(id)) bonus += 60
     return bonus
   }
 
   let bestTreePage: { page: RunePage; score: number } | undefined
   for (const primaryTree of TREES) {
+    if (fixedRules?.primary && !fixedRules.primary.includes(primaryTree)) continue
     // Coordinate-descent over Rows 1, 2, 3 within this tree so each tree runs in ~9 evals
     const row1 = minorIn(primaryTree, 1)
     const row2 = minorIn(primaryTree, 2)
@@ -628,7 +699,9 @@ export function optimizeRunePage(
     let bestSec: { tree: string; id: string; score: number } | undefined
     for (const secTree of TREES) {
       if (secTree === primaryTree) continue
-      for (const sec of runes.filter(r => r.slot === 'minor' && r.tree === secTree)) {
+      if (fixedRules?.secondary && !fixedRules.secondary.includes(secTree)) continue
+      for (const sec of runes.filter(r => r.slot === 'minor' && r.tree === secTree &&
+          (!fixedRules?.secondaryIds || fixedRules.secondaryIds.includes(r.id)))) {
         const candidatePage = { keystoneId: key, primaryIds: picks, secondaryId: sec.id }
         const s = scoreEvaluation(c, enemy, evalCore, candidatePage, 10, target, role, behind, 1) +
           minorUtilityBonus([...picks, sec.id])
@@ -675,7 +748,8 @@ function optimize(
   const allowIceJungle = kind === 'tank' || ['Vanguard', 'Warden'].includes(c.subclass) ||
     (c.hardCC !== false && c.subclass === 'Juggernaut')
   const allowElectroJungle = ['Assassin', 'Burst', 'Diver', 'Artillery'].includes(c.subclass)
-  const keystones = role === 'Duo'
+  const baronKeys = role === 'Solo' ? baronKeystones(c, enemy) : undefined
+  const keystones = baronKeys ?? (role === 'Duo'
     ? (c.id === 'samira' ? ['conqueror', 'fleet_footwork', 'empowerment']
         : c.id === 'jhin' ? ['fleet_footwork', 'first_strike', 'empowerment']
         : c.id === 'caitlyn' ? ['lethal_tempo', 'fleet_footwork', 'first_strike', 'empowerment']
@@ -690,7 +764,7 @@ function optimize(
           : ['arcane_comet', 'aery', 'electrocute', 'first_strike'])
       : jungle
         ? [...new Set([...laneKeys, ...jungleKeystones, ...(allowElectroJungle ? ['electrocute'] : []), ...(allowIceJungle ? ['ice_overlord'] : [])])]
-        : laneKeys
+        : laneKeys)
   const stages = [7, 10, 13].map((level, slot) => ({ level, target: laneTarget(enemy, level, jungle ? 0 : slot) }))
   const muramana = byId.get('muramana')
   const seraphs = byId.get('seraphs_embrace')
@@ -766,7 +840,8 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
   const c = champion(championId), enemy = champion(enemyLanerId)
   const byId = new Map(data.items.map(i => [i.id, i]))
   const choices = (ids: string[]) => ids.flatMap(id => byId.get(id) ?? [])
-  const ap = usesAP(c) || c.id === 'kayle'
+  // Baron Kayle defaults to the AD on-hit build (AP is the altBuild).
+  const ap = (usesAP(c) || c.id === 'kayle') && !(role === 'Solo' && c.id === 'kayle')
   const tank = profile(c) === 'tank'
   const behind = gameState === 'behind'
   const magic = magicShare(enemy) > 0.5
@@ -786,6 +861,8 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
           : ['ezreal', 'smolder'].includes(c.id) ? 'ionian_boots'
           : ['samira', 'draven', 'lucian'].includes(c.id) ? 'gluttonous_greaves'
           : 'berserkers_greaves')
+      : role === 'Solo' && !defensive && BARON_GLUTTON_IDS.has(c.id) ? 'gluttonous_greaves'
+      : role === 'Solo' && !defensive && c.id === 'kayle' ? 'berserkers_greaves'
       : jungle && !defensive && profile(c) !== 'ranged' ? tempoBoot : defensive ? (magic || heavyCC ? 'mercurys_treads' : 'plated_steelcaps')
       : ap ? 'boots_of_mana' : c.subclass === 'Artillery' ? 'boots_of_dynamism'
       : profile(c) === 'ranged' || ['yasuo', 'yone', 'tryndamere'].includes(c.id) ? 'berserkers_greaves' : 'ionian_boots'
@@ -811,13 +888,25 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
 
   const needsAntiHeal = threats.heavyHealing || HEALING_THREAT_IDS.has(enemy.id)
   const antiHealCoreEligible = needsAntiHeal && (['tank', 'fighter', 'diver'].includes(profile(c)) || AP_BRUISER_IDS.has(c.id))
-  const antiHealTargetId = antiHealCoreEligible ? antiHealItemFor(c) : undefined
+  const antiHealTargetId = antiHealCoreEligible ? antiHealItemFor(c, role) : undefined
   const basePoolIds = corePool(c, role)
   const poolIds = antiHealTargetId && !basePoolIds.includes(antiHealTargetId)
     ? [...basePoolIds, antiHealTargetId]
     : basePoolIds
   const pool = choices(poolIds)
-  const { best, runnerUp } = optimize(c, enemy, pool, data.runes, byId, role, behind, antiHealTargetId)
+  const solved = optimize(c, enemy, pool, data.runes, byId, role, behind, antiHealTargetId)
+  const { best } = solved
+  let { runnerUp } = solved
+  const altIds = role === 'Solo' ? baronAltPool(c) : undefined
+  if (altIds) {
+    const alt = optimize(c, enemy, choices(altIds), data.runes, byId, role, behind, antiHealTargetId).best
+    if (alt.items.map(i => i.id).join() !== best.items.map(i => i.id).join()) runnerUp = alt
+  }
+  if (!runnerUp && role === 'Solo') {
+    // Single-keystone Baron pages still get an alternative core (without the Slot 1 item).
+    const altPool = pool.filter(i => i.id !== best.items[0].id)
+    if (altPool.length >= 3) runnerUp = optimize(c, enemy, altPool, data.runes, byId, role, behind, antiHealTargetId).best
+  }
   const runePage = best.runePage
   const owned = [boots, ...best.items]
   const flexItems: MatchPlan['flexItems'] = []
@@ -831,7 +920,7 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
     }
   }
   if (threats.heavyHealing && !owned.some(i => ANTI_HEAL_IDS.has(i.id))) {
-    addFlex([antiHealItemFor(c)], 'Reduce enemy healing')
+    addFlex([antiHealItemFor(c, role)], 'Reduce enemy healing')
   }
   if (threats.heavyShields) {
     const shieldResponse = role === 'Support' && isSupportEnchanter(c)
@@ -852,13 +941,23 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
     addFlex(critResponse, 'Survive repeated critical strikes')
   }
   if (threats.heavyTanks) {
-    const tankResponse = role === 'Support' && isSupportEnchanter(c)
+    const baronTanks = role === 'Solo' && BARON_PURE_TANKS.has(c.id)
+    const baronTankResponse = !baronTanks ? undefined
+      : BARON_AP_TANKS.has(c.id) ? ['liandrys_torment', 'dawnshroud', 'void_staff']
+      : ['dr_mundo', 'sett'].includes(c.id) ? ['overlords_bloodmail', 'titanic_hydra', 'dawnshroud']
+      : ['dawnshroud', 'overlords_bloodmail', 'titanic_hydra']
+    const baronAdResponse = role === 'Solo' && !ap && !baronTanks
+      ? BARON_AD_CASTERS.has(c.id) ? ['black_cleaver', 'seryldas_grudge', 'mortal_reminder']
+        : BARON_ONHIT_DUELISTS.has(c.id) ? ['blade_of_the_ruined_king', 'black_cleaver', 'divine_sunderer', 'seryldas_grudge']
+        : undefined
+      : undefined
+    const tankResponse = baronTankResponse ?? baronAdResponse ?? (role === 'Support' && isSupportEnchanter(c)
         ? ['imperial_mandate', 'ardent_censer', 'staff_of_flowing_waters', 'redemption']
         : ap
           ? ['liandrys_torment', 'void_staff', 'bloodletters_curse']
           : role === 'Duo' || c.isRanged
             ? ['lord_dominiks_regards', 'mortal_reminder', 'blade_of_the_ruined_king', 'terminus', 'seryldas_grudge']
-            : ['black_cleaver', 'blade_of_the_ruined_king', 'divine_sunderer', 'seryldas_grudge']
+            : ['black_cleaver', 'blade_of_the_ruined_king', 'divine_sunderer', 'seryldas_grudge'])
     addFlex(tankResponse, 'Fight high-health frontliners')
   }
   const fallbackIds = role === 'Duo'
@@ -868,7 +967,13 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
       : role === 'Mid' && ap
         ? ['zhonyas_hourglass', 'cosmic_drive', 'void_staff', ...poolIds]
         : [magic ? 'force_of_nature' : ap ? 'zhonyas_hourglass' : tank ? 'thornmail' : 'deaths_dance', ...poolIds, 'amaranths_twinguard']
-  for (const id of fallbackIds) {
+  // Narrow Baron pools may run out of flex candidates; top up from the generic lane pool without breaking the tank/caster rules.
+  const baronTopUp = role === 'Solo' && baronPool(c)
+    ? [...lanePool(c), 'deaths_dance', 'zhonyas_hourglass', 'thornmail', 'amaranths_twinguard', 'force_of_nature']
+      .filter(id => !(BARON_PURE_TANKS.has(c.id) && id === 'black_cleaver') &&
+        !(BARON_AD_CASTERS.has(c.id) && id === 'blade_of_the_ruined_king'))
+    : []
+  for (const id of [...fallbackIds, ...baronTopUp]) {
     if (flexItems.length === 2) break
     if (!tank && ap && id === 'force_of_nature' && !behind) continue
     addFlex([id], behind ? 'Stabilize the side lane' : 'Extend the core against ' + enemy.name)
@@ -904,7 +1009,7 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
       : [best.items[0].name, best.items[0].cost])
   if (defensiveBack) {
     if (threats.heavyHealing || antiHealCoreEligible) {
-      const gwItem = antiHealTargetId ?? antiHealItemFor(c)
+      const gwItem = antiHealTargetId ?? antiHealItemFor(c, role)
       const component: [string, number] = gwItem === 'thornmail'
         ? ['Bramble Vest', 1000]
         : gwItem === 'morellonomicon'

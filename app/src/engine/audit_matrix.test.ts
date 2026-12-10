@@ -70,7 +70,10 @@ describe.each(roles)('planner matrix audit: %s', role => {
         if (plan.coreItems.slice(1).some(item => stackingItems.has(item.id))) violations.push(`${label}: stacking item after Slot 1`)
         if (plan.flexItems.some(item => stackingItems.has(item.id))) violations.push(`${label}: stacking item in flex slot`)
         if (plan.coreItems.some(item => !canBuy(c, [], itemById.get(item.id)!))) violations.push(`${label}: off-archetype core ${plan.coreItems.map(item => item.id).join(',')}`)
-        if (usesAP(c) && purchases.some(item => (itemById.get(item.id)?.stats.ad ?? 0) > 0)) violations.push(`${label}: AD item on AP champion ${purchases.map(item => item.id).join(',')}`)
+        const onHitKayle = role === 'Solo' && c.id === 'kayle'
+        if (onHitKayle && !plan.coreItems.some(i => i.id === 'blade_of_the_ruined_king')) violations.push(`${label}: missing on-hit Kayle core`)
+        if (onHitKayle && threats.heavyHealing && !purchases.some(i => ['chempunk_chainsword', 'mortal_reminder'].includes(i.id))) violations.push(`${label}: missing AD anti-heal`)
+        if (!onHitKayle && usesAP(c) && purchases.some(item => (itemById.get(item.id)?.stats.ad ?? 0) > 0)) violations.push(`${label}: AD item on AP champion ${purchases.map(item => item.id).join(',')}`)
 
         const flexIds = plan.flexItems.map(item => item.id)
         const isEnchanterSupport = role === 'Support' && enchanterIds.has(c.id)

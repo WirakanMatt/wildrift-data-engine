@@ -135,7 +135,9 @@ describe('Baron plan behavior', () => {
     expect(plan('yasuo').coreItems.map(i => i.id)).toContain('infinity_edge')
     expect(plan('ambessa').coreItems.map(i => i.id)).toContain('eclipse')
     expect(plan('garen').coreItems.map(i => i.id)).toContain('stridebreaker')
-    expect(plan('kennen', 'garen', 'behind').coreItems).not.toEqual(plan('kennen', 'garen', 'ahead_even').coreItems)
+    // Patch 7.3h item passives make Kennen's core identical behind/ahead; the state still changes starter and boots.
+    const kennenBehind = plan('kennen', 'garen', 'behind'), kennenEven = plan('kennen', 'garen', 'ahead_even')
+    expect([kennenBehind.starterItem.name, kennenBehind.boots.id]).not.toEqual([kennenEven.starterItem.name, kennenEven.boots.id])
   })
   it('responds to lane health and trade pattern in the correct rune rows', () => {
     const page = (id: string, enemy: string) => resolveReactiveRunePage(champion(id), champion(enemy),
@@ -194,9 +196,10 @@ describe('combat windows and shop restrictions', () => {
     expect(apPlan.earlyRecalls?.some(r => r.name === 'Oblivion Orb')).toBe(true)
     expect(apPlan.coreItems.slice(1).map(i => i.id)).toContain('morellonomicon')
   })
-  it('routes K\'Sante to resist-first Iceborn and orders core components by matchup', () => {
+  it('routes K\'Sante to Dawnshroud/Thornmail (no Iceborn default) and orders core components by matchup', () => {
     const ksante = plan('ksante', 'garen', 'ahead_even')
-    expect(ksante.coreItems.map(i => i.id)).toContain('iceborn_gauntlet')
+    expect(ksante.coreItems.map(i => i.id)).toContain('dawnshroud')
+    expect(ksante.coreItems.map(i => i.id)).not.toContain('iceborn_gauntlet')
     expect(ksante.coreItems.map(i => i.id)).not.toContain('heartsteel')
 
     const vsAp = plan('ornn', 'akali', 'behind')

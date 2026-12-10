@@ -69,7 +69,8 @@ export function evaluateCombat(
   const level = clampLevel(requestedLevel)
   const progress = (level - 1) / (rules.maxLevel - 1)
   const stat = (key: string) => items.reduce((sum, i) => sum + (i.stats[key] ?? 0), 0)
-  const passives = items.flatMap(i => i.passives ?? [])
+  // Utility tags describe non-numeric effects and do not contribute combat stats.
+  const passives = items.flatMap(i => i.passives ?? []).filter(p => p.type !== 'utilityTag')
   const minorRunes = new Set([...(page.primaryIds ?? []), ...(page.secondaryId ? [page.secondaryId] : [])])
   const hasRune = (id: string) => minorRunes.has(id)
 
@@ -77,11 +78,13 @@ export function evaluateCombat(
     ? (context.graspStacks ?? 0) * 8 * (c.isRanged ? 0.4 : 1)
     : 0
   const heartsteelHP = items.some(i => i.id === 'heartsteel') ? (context.heartsteelStacks ?? 0) : 0
-  const rawBaseHP = statAt(c, level, 'hp') + stat('hp') + graspHP + heartsteelHP
+  const manaPreview = statAt(c, level, 'mana') + stat('mana') + (hasRune('manaflow_band') ? Math.min(300, 120 + 180 * progress) : 0)
+  const manaToHP = passives.reduce((sum, p) => sum + (p.type === 'manaToBonusHp' ? manaPreview * (p.pct ?? 0) : 0), 0)
+  const rawBaseHP = statAt(c, level, 'hp') + stat('hp') + graspHP + heartsteelHP + manaToHP
   const overgrowthHP = hasRune('overgrowth') ? (level >= 10 ? 120 + rawBaseHP * 0.03 : 45) : 0
   const hp = rawBaseHP + overgrowthHP
-  const bonusHP = stat('hp') + overgrowthHP + graspHP + heartsteelHP
-  const maxMana = statAt(c, level, 'mana') + stat('mana') + (hasRune('manaflow_band') ? Math.min(300, 120 + 180 * progress) : 0)
+  const bonusHP = stat('hp') + overgrowthHP + graspHP + heartsteelHP + manaToHP
+  const maxMana = manaPreview
   const baseAD = statAt(c, level, 'ad')
   const aweAD = items.reduce((sum, i) => {
     const conv = i.conversions?.find(x => x.from === 'maxMana' && x.to === 'ad')
@@ -91,15 +94,18 @@ export function evaluateCombat(
   }, 0)
   const steraksAD = passives.reduce((sum, p) => sum + (p.type === 'bonusAdPctOfBaseAd' ? baseAD * (p.pct ?? 0) : 0), 0)
   const extraADFromHP = passives.reduce((sum, p) => sum + (p.type === 'bonusHpToAd' ? bonusHP * (p.pct ?? 0) : 0), 0)
-  const extraAPFromHP = passives.reduce((sum, p) => sum + (p.type === 'bonusHpToAp' ? bonusHP * (p.pct ?? 0) : 0), 0)
+  const extraAPFromHP = passives.reduce((sum, p) => sum + (p.type === 'bonusHpToAp' ? bonusHP * (p.pct ?? 0) : 0), 0) +
+    passives.reduce((sum, p) => sum + (p.type === 'manaToAp' ? maxMana * (p.pct ?? 0) : 0), 0)
   const staticBonusAD = stat('ad') + aweAD + steraksAD + extraADFromHP
   const isApAdaptive = usesAP(c) || stat('ap') > staticBonusAD
   const speed = c.stats.attackSpeed
   const alacrityAS = hasRune('legend_alacrity') ? 3 + 18 * progress : 0
   const kitBaseAS = (c.id === 'volibear' ? 25 + 0.2 * (stat('ap') + extraAPFromHP) : 0) + (c.id === 'jax' ? 30 : 0) +
     (c.id === 'wukong' ? 20 + 20 * progress : 0) + (c.id === 'irelia' ? 44 + 56 * progress : 0)
+  const itemAttackSpeedBonus = passives.reduce((sum, p) =>
+    sum + (p.type === 'attackSpeedBonus' ? (p.pct ?? 0) * (p.uptime ?? 1) : 0), 0)
   const attacksPerSec = Math.min(rules.maxAttackSpeed, speed.base + speed.ratio *
-    (speed.baseBonusPct + speed.perLevelPct * growth(c, level) + stat('attackSpeedPct') + alacrityAS + kitBaseAS) / 100)
+    (speed.baseBonusPct + speed.perLevelPct * growth(c, level) + stat('attackSpeedPct') + itemAttackSpeedBonus + alacrityAS + kitBaseAS) / 100)
   const key = page.keystoneId
   const terminus = passives.find(p => p.type === 'terminusStacks')
   const terminusStacks = terminus ? 2 / 3 : 0
@@ -175,6 +181,17 @@ export function evaluateCombat(
   const ignorePainMitigation = ignorePain ? 0.5 * ((c.isRanged ? ignorePain.rangedPct : ignorePain.meleePct) ?? 0) : 0
   const stoneplateShield = passives.reduce((sum, p) =>
     sum + (p.type === 'stoneplateShield' ? (p.flat ?? 0) + hp * (p.maxHpPct ?? 0) + bonusHP * (p.bonusHpPct ?? 0) : 0), 0)
+  const itemHasteBonus = passives.reduce((sum, p) => sum + (p.type === 'abilityHasteBonus' ? (p.amount ?? 0) : 0), 0)
+  const emergencyShield = passives.reduce((sum, p) => {
+    if (p.type !== 'emergencyShield') return sum
+    const lo = (c.isRanged ? p.rangedMin : p.meleeMin) ?? 0
+    const hi = (c.isRanged ? p.rangedMax : p.meleeMax) ?? lo
+    return sum + (lo + (hi - lo) * progress + hp * (p.maxHpPct ?? 0)) * (p.pct ?? 1)
+  }, 0)
+  const spellshieldMit = passives.reduce((sum, p) => sum + (p.type === 'spellshield' ? (p.burstMitigation ?? 0) : 0), 0)
+  const itemEhpBonus = passives.reduce((sum, p) => sum + (p.type === 'ehpBonus' ? (p.pct ?? 0) : 0), 0)
+  const magicAmpPct = passives.reduce((sum, p) => sum + (p.type === 'magicDamageAmp' ? (p.pct ?? 0) : 0), 0)
+  const executePct = passives.reduce((sum, p) => sum + (p.type === 'executeThreshold' ? (p.pct ?? 0) : 0), 0)
   const goldCost = items.reduce((sum, i) => sum + i.cost, 0)
 
   // Minor rune combat multipliers & stats (Patch 7.3g tooltips)
@@ -261,7 +278,7 @@ export function evaluateCombat(
       } else if (c.id === 'vladimir' && (slot === 'q' || slot === 'e')) {
         raw *= slot === 'q' ? 1.4 : 1.5
       }
-      const haste = stat('abilityHaste') + runeHaste + (phaseRushActive && slot !== 'r' ? 10 : 0)
+      const haste = stat('abilityHaste') + itemHasteBonus + runeHaste + (phaseRushActive && slot !== 'r' ? 10 : 0)
       const nasusR = c.id === 'nasus' && slot === 'q' && level >= 5 && seconds >= 5 ? 0.65 : 1
       const cdMult = (phaseRushActive && slot !== 'r' ? 0.85 : 1) * (hasRune('transcendence') && level >= 9 && slot !== 'r' ? 0.96 : 1) * nasusR
       const uses = 1 + Math.floor((seconds - 1) * (1 + haste / 100) / Math.max(1, (atRank(a.cooldown) ?? 12) * cdMult))
@@ -334,6 +351,27 @@ export function evaluateCombat(
         const healPct = (c.isRanged ? p.healRangedPct : p.healMeleePct) ?? 0
         if (healPct > 0) healing += procDmg * (c.isRanged ? 0.35 : 0.55)
       }
+      if (p.type === 'nthAutoBonus') {
+        const lo = (c.isRanged ? p.rangedMin : p.meleeMin) ?? p.flat ?? 0
+        const hi = (c.isRanged ? p.rangedMax : p.meleeMax) ?? lo
+        const perProc = (lo + (hi - lo) * progress) * (1 + (p.missingHpAmp ?? 0))
+        const mit = p.damageType === 'magic' ? magic : p.damageType === 'true' ? 1 : physical
+        const nProcs = p.firstOnly
+          ? (autos >= 1 ? 1 + Math.floor(Math.max(0, seconds - 1) / Math.max(1, p.cooldownSec ?? 15)) : 0)
+          : Math.floor(autos / Math.max(1, p.everyN ?? 3))
+        itemProcsDamage += nProcs * perProc * mit
+      }
+      if (p.type === 'procBurst') {
+        const uses = 1 + Math.floor(Math.max(0, seconds - 1) / Math.max(1, p.cooldownSec ?? 12))
+        const raw = (p.flat ?? 0) + ap * (p.apRatio ?? 0) + baseAD * (p.baseAdMult ?? 0) +
+          (baseAD + ad) * (p.totalAdMult ?? 0) + bonusHP * (p.bonusHpRatio ?? 0)
+        itemProcsDamage += uses * raw * (p.damageType === 'magic' ? magic : p.damageType === 'true' ? 1 : physical)
+      }
+      if (p.type === 'thornsReflect') {
+        const reflected = Math.max(1, seconds * 0.8)
+        itemProcsDamage += reflected * ((p.flat ?? 0) + stat('armor') * (p.armorRatio ?? 0) + bonusHP * (p.bonusHpPct ?? 0)) * magic
+      }
+      if (p.type === 'bonusAutos') autosDamage += autosDamage * (p.pct ?? 0)
       if (p.type === 'onHitMagic') itemProcsDamage += onHitTriggers * hit * magic
       if (p.type === 'onHitPhysical') {
         const cleaveHits = Math.min(onHitTriggers, 1 + Math.floor(Math.max(0, seconds - 0.5) / 1.75))
@@ -437,7 +475,10 @@ export function evaluateCombat(
     }
 
     const damageAmp = passives.reduce((sum, p) => sum + (p.type === 'damageAmp' ? (p.pct ?? 0) : 0), 0)
-    const ampMult = (damageAmp > 0 ? 1 + Math.min(0.15, damageAmp * Math.min(1, seconds / 5)) : 1) * giantSlayerMult * runeDmgMult
+    const magicAmp = 1 + magicAmpPct * (isApAdaptive ? 1 : 0.25)
+    const executeMult = executePct > 0 ? 1 / (1 - executePct) : 1
+    const ampMult = (damageAmp > 0 ? 1 + Math.min(0.15, damageAmp * Math.min(1, seconds / 5)) : 1) * giantSlayerMult * runeDmgMult *
+      magicAmp * executeMult
     const baseDamage = (autosDamage + abilitiesDamage + itemProcsDamage) * ampMult * strideStickMult * singedPhaseMult + minorRuneFlatDmg
     let keystoneDamage = 0
     switch (key) {
@@ -499,12 +540,12 @@ export function evaluateCombat(
   }
 
   const bonePlatingMit = hasRune('bone_plating') ? (110 + 110 * progress) * (context.enemyIsRanged ? 0.45 : 1) : 0
-  const burstShields = (steraksShield + lifelineShield + eclipseShield + nullifyingShield + guardianShield + 0.5 * stoneplateShield) * revitalizeMult
+  const burstShields = (steraksShield + emergencyShield + lifelineShield + eclipseShield + nullifyingShield + guardianShield + 0.5 * stoneplateShield) * revitalizeMult
   const burstIntake = iceAvailability * incoming(1) + (1 - iceAvailability) * incoming(0)
-  const mitigatedBurst = target.incomingBurst * burstIntake * (1 - ignorePainMitigation) * (1 - (stasis?.burstMitigation ?? 0))
+  const mitigatedBurst = target.incomingBurst * burstIntake * (1 - ignorePainMitigation) * (1 - (stasis?.burstMitigation ?? 0)) * (1 - Math.min(0.5, spellshieldMit))
   const sustainedHP = hp + (0.35 * eclipseShield + 0.25 * lifelineShield) * revitalizeMult
   const weightedEHP = (sustainedHP / incoming(0.18)) * phaseRushEhpMult * celerityMult *
-    (hasStrideSlow ? 1.04 : 1) * (stasis ? 1.08 : 1) / (1 - ignorePainMitigation * 0.5)
+    (hasStrideSlow ? 1.04 : 1) * (stasis ? 1.08 : 1) * (1 + spellshieldMit * 0.25) * (1 + itemEhpBonus) / (1 - ignorePainMitigation * 0.5)
   return {
     shortTrade2s: window(2),
     skirmish5s: window(5),

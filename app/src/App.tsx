@@ -132,7 +132,7 @@ export default function App() {
           : Object.keys(matchupsWr.roles.Solo ?? {})[0] ?? champions[0].id
         const initialCounters = getCountersForRole('Solo', initialEnemy, champions, matchupsWr)
 
-        setData({ champions, items, runes, matchupsWr, patch: overridesMeta.patch ?? '7.3g' })
+        setData({ champions, items, runes, matchupsWr, patch: overridesMeta.patch ?? '7.3h' })
         setEnemyLanerId(initialEnemy)
         setChampionId(initialCounters[0]?.championId ?? champions[0].id)
       } catch (err) {
@@ -428,7 +428,7 @@ export default function App() {
               </button>
             ))}
           </div>
-          <span className="patch-pill">Patch {data?.patch ?? '7.3g'}</span>
+          <span className="patch-pill">Patch {data?.patch ?? '7.3h'}</span>
           <button type="button" className={`pill-btn draft-toggle${draftOpen ? ' is-active-gold' : ''}`}
             style={{ minHeight: 44 }} aria-expanded={draftOpen} onClick={() => setDraftOpen((o) => !o)}>
             {draftActive > 0 ? `Draft · ${bans}B / ${picks}P` : 'Draft Mode'}
@@ -492,7 +492,7 @@ export default function App() {
       {error ? (
         <div className="status-card is-error" role="alert">Unable to load planner data: {error}</div>
       ) : !data || !matchPlan || !activeChampion || !activeEnemy ? (
-        <div className="status-card" aria-live="polite">Loading Patch 7.3g champions, items, runes, and matchups…</div>
+        <div className="status-card" aria-live="polite">Loading Patch 7.3h champions, items, runes, and matchups…</div>
       ) : tab === 'overview' ? (
         <OverviewTab
           plan={matchPlan}

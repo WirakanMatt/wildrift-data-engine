@@ -10817,7 +10817,7 @@
         "perLevel": 3.6
       },
       "armor": {
-        "base": 30.0,
+        "base": 34.0,
         "perLevel": 5.0
       },
       "mr": {
@@ -10923,10 +10923,10 @@
           "ap": 0.45
         },
         "cooldown": [
-          10.0,
-          9.0,
-          9.0,
-          8.0
+          8.0,
+          7.0,
+          6.0,
+          5.0
         ],
         "hits": 1,
         "canCrit": false,
@@ -12775,7 +12775,7 @@
     ],
     "stats": {
       "hp": {
-        "base": 630.0,
+        "base": 600.0,
         "perLevel": 120.0
       },
       "mana": {
@@ -17645,13 +17645,13 @@
         "name": "闪耀长枪",
         "damageType": "magic",
         "base": [
-          50.0,
-          85.0,
-          120.0,
-          155.0
+          60.0,
+          105.0,
+          150.0,
+          195.0
         ],
         "scaling": {
-          "ap": 0.3
+          "ap": 0.5
         },
         "cooldown": [
           7.0,
@@ -17678,9 +17678,9 @@
         },
         "cooldown": [
           10.0,
-          10.0,
-          10.0,
-          10.0
+          9.5,
+          9.0,
+          8.5
         ],
         "hits": 1,
         "canCrit": false,
@@ -20738,8 +20738,8 @@
         "perLevel": 50.0
       },
       "ad": {
-        "base": 54.0,
-        "perLevel": 5.0
+        "base": 56.0,
+        "perLevel": 4.0
       },
       "armor": {
         "base": 43.0,
@@ -20839,7 +20839,7 @@
           400.0
         ],
         "scaling": {
-          "bonusAD": 1.2
+          "bonusAD": 1.1
         },
         "cooldown": [
           120.0,
@@ -27601,7 +27601,7 @@
       },
       "ad": {
         "base": 60.0,
-        "perLevel": 5.0
+        "perLevel": 4.5
       },
       "armor": {
         "base": 35.0,
@@ -30153,7 +30153,7 @@
         "perLevel": 0.0
       },
       "ad": {
-        "base": 60.0,
+        "base": 64.0,
         "perLevel": 4.2
       },
       "armor": {
@@ -30625,7 +30625,7 @@
         "perLevel": 3.6
       },
       "armor": {
-        "base": 37.0,
+        "base": 34.0,
         "perLevel": 5.0
       },
       "mr": {
@@ -30724,7 +30724,7 @@
         ],
         "scaling": {
           "ap": 0.35,
-          "bonusHP": 0.03
+          "bonusHP": 0.02
         },
         "cooldown": [
           12.5,
