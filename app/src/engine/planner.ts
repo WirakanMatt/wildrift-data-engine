@@ -102,43 +102,52 @@ const supportMagePool = [
   'infinity_orb', 'morellonomicon', 'zhonyas_hourglass', 'malignance', 'horizon_focus',
 ]
 
-// Patch 7.3h Baron Lane (Solo) tuning — see PLAN.md Ticket 10B.
+// Patch 7.3h Baron Lane (Solo) tuning — see PLAN.md Ticket 10B + Hullbreaker / WR-exclusive pass.
 const BARON_GLUTTON_IDS = new Set(['aatrox', 'ambessa', 'camille', 'darius', 'fiora', 'garen', 'olaf', 'renekton',
-  'riven', 'irelia', 'jax', 'wukong', 'tryndamere', 'yasuo', 'yone'])
-const BARON_GRASP_IDS = new Set(['camille', 'gangplank', 'ksante', 'ornn', 'shen', 'sion', 'poppy', 'dr_mundo', 'chogath', 'malphite'])
+  'riven', 'irelia', 'jax', 'wukong', 'tryndamere', 'yasuo', 'yone', 'sett'])
+const BARON_GRASP_IDS = new Set(['camille', 'gangplank', 'ksante', 'ornn', 'shen', 'sion', 'poppy', 'skarner', 'dr_mundo', 'chogath', 'malphite'])
 const BARON_CONQUEROR_IDS = new Set(['aatrox', 'darius', 'olaf', 'renekton', 'riven', 'sett', 'mordekaiser', 'ambessa',
   'garen', 'jax', 'volibear'])
-const BARON_AD_CASTERS = new Set(['aatrox', 'ambessa', 'darius', 'garen', 'jayce', 'riven', 'illaoi', 'urgot', 'pantheon', 'sion', 'ksante'])
+const BARON_AD_CASTERS = new Set(['aatrox', 'ambessa', 'darius', 'garen', 'jayce', 'riven', 'illaoi', 'urgot', 'pantheon', 'sion', 'ksante', 'nasus', 'smolder'])
 const BARON_ONHIT_DUELISTS = new Set(['fiora', 'jax', 'irelia', 'renekton', 'kayle', 'tryndamere', 'viego', 'yasuo', 'yone', 'sett'])
-const BARON_PURE_TANKS = new Set(['ksante', 'ornn', 'malphite', 'shen', 'poppy', 'sion', 'dr_mundo', 'chogath', 'nautilus'])
+const BARON_PURE_TANKS = new Set(['ksante', 'ornn', 'malphite', 'shen', 'poppy', 'sion', 'skarner', 'dr_mundo', 'chogath', 'nautilus'])
 const BARON_AP_TANKS = new Set(['chogath', 'malphite', 'nautilus', 'gragas'])
 const TANK_DEFAULT_POOL = ['heartsteel', 'iceborn_gauntlet', 'sunfire_aegis', 'hollow_radiance',
-  'unending_despair', 'warmogs_armor', 'titanic_hydra', 'amaranths_twinguard', 'force_of_nature']
+  'unending_despair', 'warmogs_armor', 'titanic_hydra', 'amaranths_twinguard', 'force_of_nature', 'mantle_of_the_twelfth_hour']
 
 function baronPool(c: Champion): string[] | undefined {
   switch (c.id) {
     case 'jayce': return ['manamune', 'the_collector', 'mortal_reminder', 'lord_dominiks_regards', 'infinity_edge', 'immortal_shieldbow']
     case 'kayle': return ['blade_of_the_ruined_king', 'guinsoos_rageblade', 'terminus', 'wits_end', 'nashors_tooth']
-    case 'jax': return ['dusk_and_dawn', 'blade_of_the_ruined_king', 'riftmaker', 'steraks_gage', 'amaranths_twinguard']
-    case 'volibear': return ['dusk_and_dawn', 'riftmaker', 'nashors_tooth', 'amaranths_twinguard']
-    case 'renekton': return ['blade_of_the_ruined_king', 'black_cleaver', 'goredrinker', 'steraks_gage']
+    case 'jax': return ['dusk_and_dawn', 'blade_of_the_ruined_king', 'riftmaker', 'hullbreaker', 'steraks_gage', 'amaranths_twinguard']
+    case 'volibear': return ['dusk_and_dawn', 'riftmaker', 'nashors_tooth', 'bloodletters_curse', 'amaranths_twinguard']
+    case 'renekton': return ['blade_of_the_ruined_king', 'hullbreaker', 'black_cleaver', 'goredrinker', 'steraks_gage']
+    case 'pantheon': return ['blade_of_the_ruined_king', 'hullbreaker', 'eclipse', 'black_cleaver', 'sundered_sky']
+    case 'fiora': return ['trinity_force', 'hullbreaker', 'blade_of_the_ruined_king', 'black_cleaver', 'deaths_dance']
     case 'wukong': return ['trinity_force', 'sundered_sky', 'seryldas_grudge', 'black_cleaver']
-    case 'ksante': return ['dawnshroud', 'thornmail', 'frozen_heart', 'amaranths_twinguard']
-    case 'poppy': case 'shen': case 'sion':
-      return ['dawnshroud', 'thornmail', 'amaranths_twinguard', ...TANK_DEFAULT_POOL.filter(id => id !== 'iceborn_gauntlet')]
-    case 'dr_mundo': case 'sett': return ['heartsteel', 'titanic_hydra', 'overlords_bloodmail', 'warmogs_armor']
-    case 'chogath': return ['rod_of_ages', 'riftmaker', 'amaranths_twinguard', 'liandrys_torment']
-    case 'gragas': return ['rod_of_ages', 'heartsteel', 'riftmaker', 'liandrys_torment', 'dusk_and_dawn', 'lich_bane']
-    case 'nautilus': return ['rod_of_ages', 'heartsteel', 'riftmaker', 'liandrys_torment', 'amaranths_twinguard']
-    case 'smolder': return ['essence_reaver', 'spear_of_shojin', 'trinity_force', 'rapid_firecannon', 'bloodthirster', 'mortal_reminder']
+    case 'ksante': return ['dawnshroud', 'thornmail', 'mantle_of_the_twelfth_hour', 'frozen_heart', 'amaranths_twinguard']
+    case 'poppy': case 'shen': case 'skarner':
+      return ['dawnshroud', 'mantle_of_the_twelfth_hour', 'yordle_trap', 'thornmail', 'amaranths_twinguard', ...TANK_DEFAULT_POOL.filter(id => id !== 'iceborn_gauntlet')]
+    case 'sion': case 'ornn':
+      return ['dawnshroud', 'mantle_of_the_twelfth_hour', 'thornmail', 'amaranths_twinguard', ...TANK_DEFAULT_POOL.filter(id => id !== 'iceborn_gauntlet')]
+    case 'malphite':
+      return ['dawnshroud', 'mantle_of_the_twelfth_hour', 'thornmail', 'amaranths_twinguard', 'heartsteel', 'sunfire_aegis', 'liandrys_torment']
+    case 'dr_mundo': return ['heartsteel', 'titanic_hydra', 'overlords_bloodmail', 'mantle_of_the_twelfth_hour', 'warmogs_armor']
+    case 'sett': return ['heartsteel', 'titanic_hydra', 'overlords_bloodmail', 'hullbreaker', 'mantle_of_the_twelfth_hour']
+    case 'chogath': return ['rod_of_ages', 'riftmaker', 'bloodletters_curse', 'amaranths_twinguard', 'liandrys_torment']
+    case 'gragas': return ['rod_of_ages', 'heartsteel', 'riftmaker', 'bloodletters_curse', 'liandrys_torment', 'dusk_and_dawn', 'lich_bane']
+    case 'nautilus': return ['rod_of_ages', 'heartsteel', 'riftmaker', 'liandrys_torment', 'dawnshroud', 'amaranths_twinguard']
+    case 'smolder': return ['essence_reaver', 'spear_of_shojin', 'trinity_force', 'mortal_reminder', 'rapid_firecannon', 'bloodthirster']
     default: return undefined
   }
 }
 function baronAltPool(c: Champion): string[] | undefined {
   switch (c.id) {
     case 'kayle': return ['nashors_tooth', 'dusk_and_dawn', 'rabadons_deathcap', 'riftmaker', 'infinity_orb']
-    case 'jax': return ['trinity_force', 'blade_of_the_ruined_king', 'steraks_gage', 'riftmaker', 'dusk_and_dawn']
+    case 'jax': return ['trinity_force', 'blade_of_the_ruined_king', 'hullbreaker', 'steraks_gage', 'riftmaker']
     case 'volibear': return ['divine_sunderer', 'black_cleaver', 'trinity_force', 'steraks_gage']
+    case 'sett': return ['hullbreaker', 'titanic_hydra', 'overlords_bloodmail', 'mantle_of_the_twelfth_hour']
+    case 'pantheon': return ['eclipse', 'black_cleaver', 'sundered_sky', 'deaths_dance']
     default: return undefined
   }
 }
@@ -301,6 +310,7 @@ const recallComponent: Record<string, [name: string, cost: number]> = {
   phantom_dancer: ['Zeal', 1300], rapid_firecannon: ['Zeal', 1300],
   stormrazor: ['Pickaxe', 800], kraken_slayer: ['Pickaxe', 800], galeforce: ['Pickaxe', 800],
   essence_reaver: ["Caulfield's Warhammer", 1200], terminus: ['Pickaxe', 800],
+  mantle_of_the_twelfth_hour: ["Giant's Belt", 1000], yordle_trap: ['Chain Vest', 900], dawnshroud: ['Chain Vest', 900],
 }
 
 const itemComponents: Record<string, ComponentStep[]> = {
@@ -589,7 +599,7 @@ function scoreEvaluation(
         ['force_of_nature', 'hollow_radiance'].includes(currentItem.id)) {
       macroBonus -= 500
     }
-    if (slotIndex === 0 && currentItem.id === 'infinity_edge' && !['yasuo', 'yone', 'tryndamere'].includes(c.id)) {
+    if (slotIndex === 0 && currentItem.id === 'infinity_edge' && c.id !== 'tryndamere') {
       macroBonus -= 220
     }
     if (STACKING_ITEMS.has(currentItem.id) && slotIndex > 0) {
@@ -943,18 +953,24 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
   if (threats.heavyTanks) {
     const baronTanks = role === 'Solo' && BARON_PURE_TANKS.has(c.id)
     const baronTankResponse = !baronTanks ? undefined
-      : BARON_AP_TANKS.has(c.id) ? ['liandrys_torment', 'dawnshroud', 'void_staff']
-      : ['dr_mundo', 'sett'].includes(c.id) ? ['overlords_bloodmail', 'titanic_hydra', 'dawnshroud']
-      : ['dawnshroud', 'overlords_bloodmail', 'titanic_hydra']
-    const baronAdResponse = role === 'Solo' && !ap && !baronTanks
+      : BARON_AP_TANKS.has(c.id) ? ['liandrys_torment', 'bloodletters_curse', 'dawnshroud']
+      : ['dr_mundo', 'sett'].includes(c.id) ? ['overlords_bloodmail', 'titanic_hydra', 'mantle_of_the_twelfth_hour']
+      : ['dawnshroud', 'mantle_of_the_twelfth_hour', 'overlords_bloodmail', 'titanic_hydra']
+    const baronSpecialResponse = role !== 'Solo' ? undefined
+      : c.id === 'volibear' ? ['bloodletters_curse', 'liandrys_torment', 'riftmaker']
+      : ['yasuo', 'yone'].includes(c.id) ? ['lord_dominiks_regards', 'mortal_reminder', 'blade_of_the_ruined_king']
+      : c.id === 'kayle' ? ['wits_end', 'kraken_slayer', 'blade_of_the_ruined_king']
+      : c.id === 'smolder' ? ['lord_dominiks_regards', 'mortal_reminder', 'spear_of_shojin', 'trinity_force']
+      : undefined
+    const baronAdResponse = role === 'Solo' && !ap && !baronTanks && !baronSpecialResponse
       ? BARON_AD_CASTERS.has(c.id) ? ['black_cleaver', 'seryldas_grudge', 'mortal_reminder']
         : BARON_ONHIT_DUELISTS.has(c.id) ? ['blade_of_the_ruined_king', 'black_cleaver', 'divine_sunderer', 'seryldas_grudge']
         : undefined
       : undefined
-    const tankResponse = baronTankResponse ?? baronAdResponse ?? (role === 'Support' && isSupportEnchanter(c)
+    const tankResponse = baronSpecialResponse ?? baronTankResponse ?? baronAdResponse ?? (role === 'Support' && isSupportEnchanter(c)
         ? ['imperial_mandate', 'ardent_censer', 'staff_of_flowing_waters', 'redemption']
         : ap
-          ? ['liandrys_torment', 'void_staff', 'bloodletters_curse']
+          ? ['liandrys_torment', 'bloodletters_curse', 'void_staff']
           : role === 'Duo' || c.isRanged
             ? ['lord_dominiks_regards', 'mortal_reminder', 'blade_of_the_ruined_king', 'terminus', 'seryldas_grudge']
             : ['black_cleaver', 'blade_of_the_ruined_king', 'divine_sunderer', 'seryldas_grudge'])
