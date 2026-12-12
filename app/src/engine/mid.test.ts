@@ -20,7 +20,7 @@ describe('Mid role', () => {
     expect(midIds).toHaveLength(44)
     for (const id of midIds) {
       const picks = getCountersForRole('Mid', id, data.champions, data.matchupsWr)
-      expect(picks).toHaveLength(3)
+      expect(picks).toHaveLength(6)
       for (const p of picks) {
         expect(midIds).toContain(p.championId)
         expect(p.championId).not.toBe('teemo')

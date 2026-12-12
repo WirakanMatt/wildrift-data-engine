@@ -13,7 +13,7 @@ describe('Jungle role', () => {
     const jungle = Object.keys(data.matchupsWr.roles.Jungle)
     for (const id of jungle) {
       const picks = getCountersForRole('Jungle', id, data.champions, data.matchupsWr)
-      expect(picks).toHaveLength(3)
+      expect(picks).toHaveLength(6)
       for (const p of picks) { expect(jungle).toContain(p.championId); expect(p.championId).not.toBe('teemo') }
     }
   })

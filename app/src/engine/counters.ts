@@ -1,6 +1,7 @@
 import type { Champion, CounterPickSuggestion, Matchups, Role } from './types'
 
 const BANNED_COUNTER_IDS = new Set(['teemo'])
+const COUNTER_LIMIT = 6
 
 function counterReason(c: Champion, enemy: Champion) {
   if (c.id === 'kennen') return 'Flank ' + enemy.name + ' with Slicing Maelstrom to stun the backline.'
@@ -50,14 +51,21 @@ export function getCountersForRole(
   // Deltas are reported from the enemy laner's perspective (most negative first).
   for (const entry of [...(solo[enemy.id]?.hardCounters ?? [])].sort((a, b) => a.winRateDelta - b.winRateDelta)) {
     const counter = playable.find(c => c.id === entry.championId)
-    if (counter && !result.has(counter.id))
-      result.set(counter.id, { ...entry, subclass: counter.subclass, reason: counterReason(counter, enemy) })
-    if (result.size === 3) break
+    if (counter && !result.has(counter.id)) {
+      const customReason = entry.reason?.trim()
+      result.set(counter.id, {
+        ...entry,
+        name: entry.name || counter.name,
+        subclass: counter.subclass,
+        reason: customReason || counterReason(counter, enemy),
+      })
+    }
+    if (result.size === COUNTER_LIMIT) break
   }
   const remaining = playable.filter(c => !result.has(c.id)).sort((a, b) =>
     Number(Boolean(fallbackReason(b, enemy))) - Number(Boolean(fallbackReason(a, enemy))) || a.id.localeCompare(b.id))
   for (const c of remaining) {
-    if (result.size === 3) break
+    if (result.size === COUNTER_LIMIT) break
     const reason = c.id === 'kennen' ? counterReason(c, enemy) : fallbackReason(c, enemy) ?? counterReason(c, enemy)
     result.set(c.id, { championId: c.id, name: c.name, subclass: c.subclass, winRateDelta: 0,
       reason: reason + ' Subclass estimate, matchup delta unavailable.' })
@@ -87,22 +95,23 @@ export function getMatchupsForChampion(
   for (const enemy of playable) {
     const entry = (roleMap[enemy.id]?.hardCounters ?? []).find(x => x.championId === me.id && x.winRateDelta < 0)
     if (!entry) continue
+    const customReason = entry.reason?.trim()
     scoredBeats.push({
       championId: enemy.id,
       name: enemy.name,
       subclass: enemy.subclass,
       winRateDelta: -entry.winRateDelta,
-      reason: counterReason(me, enemy),
+      reason: customReason || counterReason(me, enemy),
     })
   }
   scoredBeats.sort((a, b) => b.winRateDelta - a.winRateDelta || a.championId.localeCompare(b.championId))
-  for (const b of scoredBeats.slice(0, 3)) beatMap.set(b.championId, b)
+  for (const b of scoredBeats.slice(0, COUNTER_LIMIT)) beatMap.set(b.championId, b)
 
-  if (beatMap.size < 3) {
+  if (beatMap.size < COUNTER_LIMIT) {
     const remaining = playable.filter(c => !beatMap.has(c.id)).sort((a, b) =>
       Number(Boolean(fallbackReason(me, b))) - Number(Boolean(fallbackReason(me, a))) || a.id.localeCompare(b.id))
     for (const enemy of remaining) {
-      if (beatMap.size === 3) break
+      if (beatMap.size === COUNTER_LIMIT) break
       const reason = fallbackReason(me, enemy) ?? counterReason(me, enemy)
       beatMap.set(enemy.id, {
         championId: enemy.id,

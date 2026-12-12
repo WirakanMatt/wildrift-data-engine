@@ -22,7 +22,7 @@ describe('Duo and Support roles', () => {
     expect(duoIds).toHaveLength(22)
     for (const id of duoIds) {
       const picks = getCountersForRole('Duo', id, data.champions, data.matchupsWr)
-      expect(picks).toHaveLength(3)
+      expect(picks).toHaveLength(6)
       for (const p of picks) {
         expect(duoIds).toContain(p.championId)
         expect(p.championId).not.toBe('teemo')
@@ -52,7 +52,7 @@ describe('Duo and Support roles', () => {
     expect(supIds).toHaveLength(35)
     for (const id of supIds) {
       const picks = getCountersForRole('Support', id, data.champions, data.matchupsWr)
-      expect(picks).toHaveLength(3)
+      expect(picks).toHaveLength(6)
       for (const p of picks) {
         expect(supIds).toContain(p.championId)
         expect(p.championId).not.toBe('teemo')

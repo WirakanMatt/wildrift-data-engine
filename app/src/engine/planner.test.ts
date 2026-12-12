@@ -19,10 +19,10 @@ const item = (id: string) => data.items.find(i => i.id === id)!
 const rune = (id: string) => data.runes.find(r => r.id === id)!
 
 describe('Baron counter picks', () => {
-  it.each(Object.keys(data.matchupsWr.roles.Solo))('returns the three strongest available counters to %s', id => {
+  it.each(Object.keys(data.matchupsWr.roles.Solo))('returns the six strongest available counters to %s', id => {
     const picks = getBaronCounters(id, data.champions, data.matchupsWr)
-    expect(picks).toHaveLength(3)
-    expect(new Set(picks.map(x => x.championId)).size).toBe(3)
+    expect(picks).toHaveLength(6)
+    expect(new Set(picks.map(x => x.championId)).size).toBe(6)
     const solo = data.matchupsWr.roles.Solo
     const ranked = solo[id].hardCounters.filter(x => solo[x.championId] && x.championId !== id &&
       !['teemo', 'akshan'].includes(x.championId) && champion(x.championId).subclass !== 'Marksman')
@@ -34,21 +34,21 @@ describe('Baron counter picks', () => {
       expect(champion(p.championId).subclass).not.toBe('Marksman')
       expect(p.reason.length).toBeGreaterThan(0)
     }
-    for (const [index, expected] of ranked.slice(0, 3).entries())
+    for (const [index, expected] of ranked.slice(0, 6).entries())
       expect(picks[index]).toMatchObject({ championId: expected.championId, winRateDelta: expected.winRateDelta })
-    if (id === 'kalista') expect(picks.find(p => p.championId === 'kennen')?.reason).toMatch(/Slicing Maelstrom/)
+    if (id === 'kalista') expect(picks.find(p => p.championId === 'nasus')?.reason).toMatch(/Wither/)
   })
   it('fills missing Juggernaut matchups with deterministic ranged counters', () => {
     const solo = { ...data.matchupsWr.roles.Solo, darius: { hardCounters: [] } }
     const suggestions = getBaronCounters('darius', data.champions, { roles: { Solo: solo } })
-    expect(suggestions).toHaveLength(3)
+    expect(suggestions).toHaveLength(6)
     expect(suggestions.every(s => champion(s.championId).isRanged || s.subclass === 'Artillery')).toBe(true)
     expect(getBaronCounters('darius', [...data.champions].reverse(), { roles: { Solo: solo } })).toEqual(suggestions)
   })
   it('returns 3 beats and 3 counteredBy matchups without Teemo or pure Marksmen', () => {
     const { beats, counteredBy } = getMatchupsForChampion('Solo', 'garen', data.champions, data.matchupsWr)
-    expect(beats).toHaveLength(3)
-    expect(counteredBy).toHaveLength(3)
+    expect(beats).toHaveLength(6)
+    expect(counteredBy).toHaveLength(6)
     for (const entry of [...beats, ...counteredBy]) {
       expect(entry.championId).not.toBe('teemo')
       expect(champion(entry.championId).subclass).not.toBe('Marksman')
@@ -99,7 +99,7 @@ describe('Baron plan behavior', () => {
     ['heavyHealing', 'gwen', ['morellonomicon']],
     ['heavyShields', 'gwen', ['oceanids_trident']],
     ['critCarries', 'jax', ['randuins_omen']],
-    ['heavyTanks', 'rumble', ['liandrys_torment']]
+    ['heavyTanks', 'rumble', ['liandrys_torment', 'bloodletters_curse', 'void_staff']]
   ] as const)('puts the %s response in a flex slot', (flag, id, candidates) => {
     const p = plan(id, 'garen', 'ahead_even', { [flag]: true })
     expect(p.flexItems.some(i => candidates.some(k => k === i.id))).toBe(true)
@@ -134,7 +134,7 @@ describe('Baron plan behavior', () => {
     expect(plan('mordekaiser').coreItems.map(i => i.id)).not.toContain('nashors_tooth')
     expect(plan('yasuo').coreItems.map(i => i.id)).toContain('infinity_edge')
     expect(plan('ambessa').coreItems.map(i => i.id)).toContain('eclipse')
-    expect(plan('garen').coreItems.map(i => i.id)).toContain('stridebreaker')
+    expect(plan('garen').coreItems.map(i => i.id)).toContain('black_cleaver')
     // Patch 7.3h item passives make Kennen's core identical behind/ahead; the state still changes starter and boots.
     const kennenBehind = plan('kennen', 'garen', 'behind'), kennenEven = plan('kennen', 'garen', 'ahead_even')
     expect([kennenBehind.starterItem.name, kennenBehind.boots.id]).not.toEqual([kennenEven.starterItem.name, kennenEven.boots.id])

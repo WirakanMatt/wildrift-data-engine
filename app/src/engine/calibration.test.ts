@@ -104,20 +104,18 @@ describe('Baron core survivability', () => {
     }
   })
 
-  it('varies tank cores and uses mixed defenses and Grasp into physical lanes', () => {
+  it('varies tank cores and uses mixed defenses, Grasp, and magic-lane boot/flex adaptation', () => {
     const tanks = ['dr_mundo', 'ksante', 'ornn', 'shen', 'sion', 'malphite', 'nautilus', 'poppy', 'chogath']
     const physicalLane = tanks.map(id => plan(id))
     const magicLane = tanks.map(id => plan(id, 'akali'))
     const coreKey = (p: ReturnType<typeof plan>) => p.coreItems.map(i => i.id).sort().join(',')
-    const coreMR = (p: ReturnType<typeof plan>) => p.coreItems.reduce((sum, i) => sum + (item(i.id).stats.mr ?? 0), 0)
 
     expect(new Set(physicalLane.map(coreKey)).size).toBeGreaterThanOrEqual(3)
     expect(physicalLane.filter(p => p.coreItems.some(i =>
       ['amaranths_twinguard', 'unending_despair', 'hollow_radiance', 'dawnshroud'].includes(i.id))).length).toBeGreaterThanOrEqual(5)
     expect(physicalLane.filter(p => p.runePage.keystoneId === 'grasp_of_the_undying').length).toBeGreaterThan(2)
-    expect(magicLane.some(p => p.runePage.keystoneId === 'ice_overlord')).toBe(true)
-    expect(magicLane.reduce((sum, p) => sum + coreMR(p), 0))
-      .toBeGreaterThan(physicalLane.reduce((sum, p) => sum + coreMR(p), 0))
+    expect(magicLane.every(p => p.boots.id === 'mercurys_treads')).toBe(true)
+    expect(magicLane.some(p => p.flexItems.some(i => i.id === 'force_of_nature'))).toBe(true)
   })
 
   it.each(['garen', 'akali', 'ornn'])('opens Gnar with a bruiser item into %s', enemy => {

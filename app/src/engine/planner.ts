@@ -1,3 +1,4 @@
+import { BARON_BUILD_DNA } from './baron_dna'
 import { canBuy, evaluateCombat, isEngageMage, statAt, usesAP } from './math'
 import type {
   AltBuildPlan, Champion, ComponentStep, CoreComponentOrder, EarlyRecall,
@@ -860,6 +861,7 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
   const defensive = behind || tank
   const heavyCC = (enemy.hardCCSlots?.length ?? 0) >= 2
   const tempoBoot = ap ? 'boots_of_mana' : ['Assassin', 'Diver'].includes(c.subclass) ? 'boots_of_dynamism' : 'ionian_boots'
+  const baronDna = role === 'Solo' ? BARON_BUILD_DNA[c.id] : undefined
   const bootId = role === 'Support'
     ? (isSupportTank(c) ? (magic || heavyCC ? 'mercurys_treads' : 'plated_steelcaps')
         : isSupportEnchanter(c) ? 'ionian_boots'
@@ -871,6 +873,7 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
           : ['ezreal', 'smolder'].includes(c.id) ? 'ionian_boots'
           : ['samira', 'draven', 'lucian'].includes(c.id) ? 'gluttonous_greaves'
           : 'berserkers_greaves')
+      : baronDna && !defensive ? baronDna.bootsAhead
       : role === 'Solo' && !defensive && BARON_GLUTTON_IDS.has(c.id) ? 'gluttonous_greaves'
       : role === 'Solo' && !defensive && c.id === 'kayle' ? 'berserkers_greaves'
       : jungle && !defensive && profile(c) !== 'ranged' ? tempoBoot : defensive ? (magic || heavyCC ? 'mercurys_treads' : 'plated_steelcaps')
@@ -904,18 +907,74 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
     ? [...basePoolIds, antiHealTargetId]
     : basePoolIds
   const pool = choices(poolIds)
-  const solved = optimize(c, enemy, pool, data.runes, byId, role, behind, antiHealTargetId)
-  const { best } = solved
-  let { runnerUp } = solved
-  const altIds = role === 'Solo' ? baronAltPool(c) : undefined
-  if (altIds) {
-    const alt = optimize(c, enemy, choices(altIds), data.runes, byId, role, behind, antiHealTargetId).best
-    if (alt.items.map(i => i.id).join() !== best.items.map(i => i.id).join()) runnerUp = alt
-  }
-  if (!runnerUp && role === 'Solo') {
-    // Single-keystone Baron pages still get an alternative core (without the Slot 1 item).
-    const altPool = pool.filter(i => i.id !== best.items[0].id)
-    if (altPool.length >= 3) runnerUp = optimize(c, enemy, altPool, data.runes, byId, role, behind, antiHealTargetId).best
+
+  let best: { score: number; key: string; items: Item[]; runePage: RunePage }
+  let runnerUp: { score: number; key: string; items: Item[]; runePage: RunePage } | undefined
+
+  if (baronDna) {
+    // Dummy-free Baron Lane Build DNA path: construct core, alt, and reactive runes from kit DNA.
+    const resolveDnaItems = (ids: [string, string, string], injectAntiHeal: boolean): Item[] => {
+      const picked = choices(ids)
+      if (picked.length !== 3) throw new Error('Invalid Baron DNA core for ' + c.id)
+      if (injectAntiHeal && antiHealTargetId && !picked.some(i => ANTI_HEAL_IDS.has(i.id))) {
+        const gw = byId.get(antiHealTargetId)
+        if (gw) {
+          if (canBuy(c, [picked[0], picked[1]], gw)) return [picked[0], picked[1], gw]
+          if (canBuy(c, [picked[0]], gw) && canBuy(c, [picked[0], gw], picked[2])) return [picked[0], gw, picked[2]]
+        }
+      }
+      return picked
+    }
+    const resolveDnaRunes = (key: string, coreItems: Item[]): RunePage => {
+      const rules = baronRuneRules(c)
+      if (!rules) return resolveReactiveRunePage(c, enemy, key, coreItems, data.runes)
+      const minor = (tree: string, row: number, preferred: string[]) => {
+        const rowRunes = data.runes.filter(r => r.slot === 'minor' && r.tree === tree && r.row === row)
+        return (preferred.map(id => rowRunes.find(r => r.id === id)).find(Boolean) ?? rowRunes[0])!.id
+      }
+      const pTree = rules.primary?.[0] ?? 'Precision'
+      const sTree = rules.secondary?.[0] ?? 'Resolve'
+      const poke = enemy.isRanged || profile(enemy) === 'ranged'
+      const pref = rules.bonus ?? []
+      const primaryIds: [string, string, string] = [
+        minor(pTree, 1, pref),
+        minor(pTree, 2, pref),
+        minor(pTree, 3, pref),
+      ]
+      const secCandidates = data.runes.filter(r => r.slot === 'minor' && r.tree === sTree &&
+        (!rules.secondaryIds || rules.secondaryIds.includes(r.id)))
+      const secPreferred = poke ? 'second_wind' : 'bone_plating'
+      const secondaryId = (secCandidates.find(r => r.id === secPreferred) ?? secCandidates[0])!.id
+      return { keystoneId: key, primaryTree: pTree, primaryIds, secondaryTree: sTree, secondaryId }
+    }
+    const coreItems = resolveDnaItems(behind ? baronDna.coreBehind : baronDna.coreAhead, true)
+    const altItems = resolveDnaItems(baronDna.altCore, false)
+    best = {
+      score: 0,
+      key: baronDna.keystone,
+      items: coreItems,
+      runePage: resolveDnaRunes(baronDna.keystone, coreItems),
+    }
+    runnerUp = {
+      score: 0,
+      key: baronDna.keystone,
+      items: altItems,
+      runePage: resolveDnaRunes(baronDna.keystone, altItems),
+    }
+  } else {
+    const solved = optimize(c, enemy, pool, data.runes, byId, role, behind, antiHealTargetId)
+    best = solved.best
+    runnerUp = solved.runnerUp
+    const altIds = role === 'Solo' ? baronAltPool(c) : undefined
+    if (altIds) {
+      const alt = optimize(c, enemy, choices(altIds), data.runes, byId, role, behind, antiHealTargetId).best
+      if (alt.items.map(i => i.id).join() !== best.items.map(i => i.id).join()) runnerUp = alt
+    }
+    if (!runnerUp && role === 'Solo') {
+      // Single-keystone Baron pages still get an alternative core (without the Slot 1 item).
+      const altPool = pool.filter(i => i.id !== best.items[0].id)
+      if (altPool.length >= 3) runnerUp = optimize(c, enemy, altPool, data.runes, byId, role, behind, antiHealTargetId).best
+    }
   }
   const runePage = best.runePage
   const owned = [boots, ...best.items]
@@ -1106,9 +1165,11 @@ export function buildMatchPlan({ role = 'Solo', championId, enemyLanerId, gameSt
     flexItems,
     altBuild,
     whyBullets: [
-      best.items[0].id === 'manamune'
-        ? 'Rush Manamune first to stack into Muramana by mid-game for massive Shock proc damage.'
-        : 'Rush ' + best.items[0].name + (jungle ? ' for the first-clear and gank spike.' : ' for the level-seven lane spike.'),
+      baronDna
+        ? baronDna.kitNotes
+        : best.items[0].id === 'manamune'
+          ? 'Rush Manamune first to stack into Muramana by mid-game for massive Shock proc damage.'
+          : 'Rush ' + best.items[0].name + (jungle ? ' for the first-clear and gank spike.' : ' for the level-seven lane spike.'),
       data.runes.find(r => r.id === best.key)!.name + ' + ' +
         (data.runes.find(r => r.id === runePage.primaryIds[0])?.name ?? runePage.primaryTree) +
         ' pairs with ' + best.items[0].name + ' for ' +

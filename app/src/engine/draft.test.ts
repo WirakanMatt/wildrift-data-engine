@@ -32,18 +32,18 @@ describe('draft engine', () => {
     expect(getDraftExcludedIds(draft, { keepIds: ['ahri'] }).has('ahri')).toBe(false)
   })
 
-  it('filters banned/picked champions out of counters and matchups while still returning 3', () => {
+  it('filters banned/picked champions out of counters and matchups while still returning 6', () => {
     const base = getCountersForRole('Solo', 'garen', champions, matchupsWr)
     const excluded = new Set(base.map(b => b.championId))
     const filtered = getCountersForRole('Solo', 'garen', champions, matchupsWr, excluded)
-    expect(filtered).toHaveLength(3)
+    expect(filtered).toHaveLength(6)
     for (const f of filtered) expect(excluded.has(f.championId)).toBe(false)
 
     const m = getMatchupsForChampion('Solo', 'garen', champions, matchupsWr)
     const ex = new Set([...m.beats, ...m.counteredBy].map(x => x.championId))
     const mf = getMatchupsForChampion('Solo', 'garen', champions, matchupsWr, ex)
-    expect(mf.beats).toHaveLength(3)
-    expect(mf.counteredBy).toHaveLength(3)
+    expect(mf.beats).toHaveLength(6)
+    expect(mf.counteredBy).toHaveLength(6)
     for (const x of [...mf.beats, ...mf.counteredBy]) expect(ex.has(x.championId)).toBe(false)
   })
 

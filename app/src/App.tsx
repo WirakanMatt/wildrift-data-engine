@@ -384,7 +384,7 @@ export default function App() {
 
         {!pickingMine ? (
           <>
-            <h3 className="matchup-group-label">Top 3 {ROLE_LABEL[role]} Counter-Picks vs {activeEnemy.name}</h3>
+            <h3 className="matchup-group-label">Top 6 {ROLE_LABEL[role]} Counter-Picks vs {activeEnemy.name}</h3>
             <div className="counters-grid">
               {counters.map((c) => suggestionCard(c, 'counter', activeChampionId === c.championId, () => handleSelectCounter(c.championId)))}
             </div>
